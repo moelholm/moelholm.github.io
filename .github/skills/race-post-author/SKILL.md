@@ -8,6 +8,8 @@ argument-hint: "Specify the race name and whether it should be a nano-race-note 
 
 Create engaging, enthusiastic running race blog posts (either compact `nano-race-note` posts or full race reports) in `site/blog_collections/_running/`.
 
+When updating this skill, use “the author” rather than a name or account handle. Keep personal details and language preferences out of the instructions and examples; preserve concrete paths, photo dimensions, and post formats.
+
 ## When to Use
 
 - The user asks to create a new running race blog post, mini post, or nano post (`nano-race-note`)

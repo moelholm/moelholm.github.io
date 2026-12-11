@@ -8,6 +8,8 @@ argument-hint: "Specify the changed area or pull request to validate"
 
 Use this skill when validating changes to the site or its pull-request preview.
 
+When updating this skill, use roles rather than names or account handles. Omit personal details and language preferences; keep commands, paths, and pass/fail criteria specific enough to use in a fresh checkout.
+
 ## Validation workflow
 
 1. Inspect the changed files and choose the smallest relevant checks first (for example, `node --check` for JavaScript and `git diff --check` for whitespace).
