@@ -1625,13 +1625,6 @@
  },
  {
   "date": "2026-07-20",
-  "sport": "MountainBikeRide",
-  "distance": 34785,
-  "elevation": 386,
-  "moving": 10327
- },
- {
-  "date": "2026-07-20",
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
