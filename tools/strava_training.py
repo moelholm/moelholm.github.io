@@ -15,12 +15,12 @@ import requests
 API_BASE = "https://www.strava.com/api/v3"
 TRAINING_DAYS = 183
 PER_PAGE = 200
-EXCLUDED = ("Walk", "Ride", "EBikeRide", "VirtualRide", "Handcycle", "Velomobile")
+EXCLUDED = ("Walk", "Handcycle", "Velomobile")
 
 
 def is_training(activity: Dict[str, Any]) -> bool:
     sport = str(activity.get("sport_type") or activity.get("type") or "")
-    return not activity.get("commute") and sport not in EXCLUDED
+    return not activity.get("commute") and "Ride" not in sport and sport not in EXCLUDED
 
 
 def compact(activity: Dict[str, Any]) -> Dict[str, Any]:

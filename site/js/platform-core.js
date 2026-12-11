@@ -7,7 +7,7 @@
 
   var HALF_KM = 21.0975;
   var MARATHON_KM = 42.195;
-  var SPORT_LABELS = { Run: "Running", HybridRacing: "HYROX", WeightTraining: "Strength", Workout: "Strength" };
+  var SPORT_LABELS = { Run: "Running", TrailRun: "Running", HybridRacing: "HYROX", WeightTraining: "Strength", Workout: "Strength" };
 
   function num(value) {
     var n = Number(value);
