@@ -51,3 +51,12 @@ test("the training split jumps to that sport on the training page", async ({ pag
   await expect(page.locator('[data-sports] [data-value="Running"]')).toHaveAttribute("aria-pressed", "true");
   expect(problems).toEqual([]);
 });
+
+test("latest activities open the matching entry", async ({ page, problems }) => {
+  await page.goto("/");
+  const activity = page.locator(".pf-latest a[href^='/activities/#']").first();
+  const anchor = (await activity.getAttribute("href")).split("#")[1];
+  await activity.click();
+  await expect(page.locator(`#${anchor}`)).toBeVisible();
+  expect(problems).toEqual([]);
+});

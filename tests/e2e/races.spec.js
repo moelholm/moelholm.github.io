@@ -110,3 +110,10 @@ test("each race shows its own photos, even when posts share an image folder", as
   expect(missing).toEqual([]);
   expect(problems).toEqual([]);
 });
+
+test("a race report links to its race on the races page", async ({ page, problems }) => {
+  await page.goto("/blog/running/2025/09/16/race_mors_100_miles.html");
+  await page.locator("[data-race-link]").click();
+  await expect(page.locator("[data-detail] h2")).toHaveText("Mors 100 Miles - 2025");
+  expect(problems).toEqual([]);
+});

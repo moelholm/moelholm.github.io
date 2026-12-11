@@ -109,3 +109,5 @@
 .leaflet-container { background: #0b141b; font-family: $font-sans; }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: $surface-2; color: $text-body; }
 .leaflet-popup-content a { color: #6ee7b7; }
+.leaflet-bar a { background: $surface-2; border-color: $border-color; color: $text-body; &:hover { background: $surface-3; color: #fff; } }
+.leaflet-control-attribution { background: rgba(11, 20, 27, 0.75) !important; color: $text-muted; a { color: $text-muted; } }

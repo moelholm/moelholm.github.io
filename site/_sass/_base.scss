@@ -116,7 +116,7 @@ option { background: $surface-2; color: $heading-primary; }
 input[type="range"] { background: transparent; accent-color: $trail-green; }
 
 // Buttons ------------------------------------------------------------------------------
-.btn { border-radius: 999px; font-weight: 600; }
+.btn { border-radius: 999px; font-weight: 600; color: $link-color; &:hover { color: $link-hover-color; } }
 .btn-primary, .btn-success {
   background: $trail-green; border-color: $trail-green; color: #04130e;
   &:hover { background: $link-color; border-color: $link-color; color: #04130e; }

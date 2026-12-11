@@ -25,7 +25,9 @@
   // State <-> address, so every view can be linked to and the browser's back button works.
   function fromQuery(search) {
     var q = new URLSearchParams(search);
-    state = { view: q.get("view") || "all", anchor: q.get("date") || today, sport: q.get("sport") || "", runType: q.get("type") || "", shown: PAGE };
+    var view = VIEWS.some(function (v) { return v[0] === q.get("view"); }) ? q.get("view") : "all";
+    var date = /^\d{4}-\d{2}-\d{2}$/.test(q.get("date") || "") ? q.get("date") : today;
+    state = { view: view, anchor: date, sport: q.get("sport") || "", runType: q.get("type") || "", shown: PAGE };
     if (state.runType) state.sport = "Running";
     if (state.view === "all") state.anchor = today;
   }

@@ -43,7 +43,7 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
     <a class="pf-tile" href="/races/"><i class="fa-solid fa-map-location-dot"></i><strong>Races</strong><small>{{ race_posts.size }} races, routes and stats</small></a>
     <a class="pf-tile" href="/training/"><i class="fa-solid fa-chart-column"></i><strong>Training</strong><small>Long runs, workouts and more</small></a>
     <a class="pf-tile" href="{{ calendar_url }}"><i class="fa-regular fa-calendar-check"></i><strong>Race calendar</strong><small>{% if next_race %}Next: {{ next_race.title }}{% else %}Plans and results{% endif %}</small></a>
-    <a class="pf-tile" href="/activities/"><i class="fa-brands fa-strava"></i><strong>Activities</strong><small>{{ activities.first.name | default: "Latest from Strava" }}</small></a>
+    <a class="pf-tile" href="/activities/"><i class="fa-brands fa-strava"></i><strong>Activities</strong><small>{{ site.data.training.size }} sessions, last 6 months</small></a>
     <a class="pf-tile" href="/toots/"><i class="fa-brands fa-mastodon"></i><strong>Updates</strong><small>Latest from Mastodon</small></a>
     <a class="pf-tile" href="/running/"><i class="fa-solid fa-book-open"></i><strong>Posts</strong><small>{{ posts.size }} race reports and notes</small></a>
   </nav>
@@ -113,16 +113,46 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
       </div>
     </header>
 
-    <div class="pf-feeds">
-      {% include home/section_list.html title='Upcoming Races' emoji='🏁' items=upcoming_races limit=3 kind='upcoming_races' more_url=calendar_url %}
-      {% include home/section_list.html title='Activities' emoji='🏃' items=activities limit=3 kind='activities' more_url='/activities/' %}
-      {% include home/section_list.html title='Updates' emoji='🐘' items=updates limit=3 kind='toots' more_url='/toots/' %}
-      {% include home/section_list.html title='Posts' emoji='📖' items=posts limit=3 kind='running' more_url='/running/' %}
+    <div class="pf-grid pf-grid--even pf-latest">
+      <article class="pf-panel">
+        <header class="pf-panel__head"><h3>Training split</h3><a class="pf-more" href="/training/">Last 6 months <i class="fa-solid fa-arrow-right"></i></a></header>
+        <div class="pf-donut" data-sports></div>
+      </article>
+      <article class="pf-panel">
+        <header class="pf-panel__head"><h3><i class="fa-brands fa-strava"></i> Activities</h3><a class="pf-more" href="/activities/">All activities <i class="fa-solid fa-arrow-right"></i></a></header>
+        <ul class="pf-racelist pf-racelist--flat">
+          {%- for t in site.data.training limit: 5 -%}
+          {%- assign sport = t.sport | replace: "WeightTraining", "Strength" | replace: "TrailRun", "Trail run" | replace: "VirtualRun", "Treadmill" | replace: "HighIntensityIntervalTraining", "HYROX training" | replace: "HybridRacing", "HYROX training" -%}
+          <li class="pf-racerow"><a class="pf-racerow__main" href="/activities/#activities-{{ t.id }}"><span class="pf-racerow__date">{{ t.date | date: "%b %-d" }}</span><strong>{{ t.name | default: sport }}</strong><small>{{ sport }}{% if t.distance > 0 %} · {{ t.distance | divided_by: 1000.0 | round: 1 }} km{% endif %} · {{ t.moving | divided_by: 60 }} min</small></a></li>
+          {%- endfor -%}
+        </ul>
+      </article>
+      <article class="pf-panel">
+        <header class="pf-panel__head"><h3><i class="fa-regular fa-calendar-check"></i> Upcoming races</h3><a class="pf-more" href="{{ calendar_url }}">Race calendar <i class="fa-solid fa-arrow-right"></i></a></header>
+        <ul class="pf-racelist pf-racelist--flat">
+          {%- for r in upcoming_races limit: 5 -%}
+          <li class="pf-racerow"><a class="pf-racerow__main" href="{{ r.blog_url | default: r.url | default: calendar_url }}"{% if r.url and r.blog_url == nil %} target="_blank" rel="noopener"{% endif %}><span class="pf-racerow__date">{{ r.date | date: "%b %-d" }}</span><strong>{{ r.title }}</strong><small>{{ r.distance }}{% if r.tags.size > 0 %} · {{ r.tags | join: ", " }}{% endif %}</small></a></li>
+          {%- else -%}
+          <li class="pf-empty">Nothing planned yet.</li>
+          {%- endfor -%}
+        </ul>
+      </article>
+      <article class="pf-panel">
+        <header class="pf-panel__head"><h3><i class="fa-solid fa-book-open"></i> Posts</h3><a class="pf-more" href="/running/">All posts <i class="fa-solid fa-arrow-right"></i></a></header>
+        <ul class="pf-racelist pf-racelist--flat">
+          {%- for p in posts limit: 5 -%}
+          <li class="pf-racerow"><a class="pf-racerow__main" href="{{ p.url }}"><span class="pf-racerow__date">{{ p.date | date: "%b %-d" }}</span><strong>{{ p.title }}</strong><small>{{ p.content | strip_html | truncatewords: 14 }}</small></a></li>
+          {%- endfor -%}
+        </ul>
+      </article>
+      <article class="pf-panel">
+        <header class="pf-panel__head"><h3><i class="fa-brands fa-mastodon"></i> Updates</h3><a class="pf-more" href="/toots/">All updates <i class="fa-solid fa-arrow-right"></i></a></header>
+        <ul class="pf-racelist pf-racelist--flat">
+          {%- for u in updates limit: 3 -%}
+          <li class="pf-racerow"><a class="pf-racerow__main" href="/toots/#toot-{{ u.id }}"><span class="pf-racerow__date">{{ u.date | date: "%b %-d" }}</span><strong>{{ u.content | strip_html | truncatewords: 12 }}</strong><small>{{ u.content | strip_html | truncatewords: 40 | split: " " | slice: 12, 28 | join: " " }}</small></a></li>
+          {%- endfor -%}
+        </ul>
+      </article>
     </div>
-
-    <article class="pf-panel pf-panel--sports">
-      <header class="pf-panel__head"><h3>Training split</h3><a class="pf-more" href="/training/">Last 6 months <i class="fa-solid fa-arrow-right"></i></a></header>
-      <div class="pf-donut" data-sports></div>
-    </article>
   </section>
 </div>

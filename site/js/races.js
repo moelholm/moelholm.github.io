@@ -71,7 +71,7 @@
   function renderList(list) {
     $("[data-summary]").textContent = list.length + (list.length === 1 ? " race" : " races");
     $("[data-list]").innerHTML = list.map(function (r) {
-      var thumb = r.cover ? '<img src="' + esc(r.cover) + '" alt="" loading="lazy">' : '<span class="pf-thumb__ph"><i class="fa-solid fa-person-running"></i></span>';
+      var thumb = r.cover ? '<img src="' + esc(r.cover) + '" alt="" loading="lazy" decoding="async">' : '<span class="pf-thumb__ph"><i class="fa-solid fa-person-running"></i></span>';
       return '<li><button type="button" class="pf-item' + (selected === r ? " is-active" : "") + (comparing && compareWith === r ? " is-compare" : "") +
         '" data-key="' + esc(r.key) + '"><span class="pf-thumb">' + thumb + '</span><span class="pf-item__body"><strong>' + esc(r.title) + "</strong><small>" +
         km(r.distance) + " · " + esc(r.duration || "-") + (r.rank ? " · #" + r.rank.place : "") + "</small></span>" + tag(RaceTypes.primary(r.types)) + "</button></li>";

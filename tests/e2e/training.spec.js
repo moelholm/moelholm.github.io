@@ -55,3 +55,14 @@ test("run types are deep-linkable from the run type chart", async ({ page, probl
   await expect(sessions(page).locator(".pf-tag").first()).toHaveText("Workout");
   expect(problems).toEqual([]);
 });
+
+test("unknown view or date in the address falls back to the six-month view", async ({ page, problems }) => {
+  await page.goto("/training/");
+  const latest = (await platformData(page)).activities.map((a) => a.date).sort().pop();
+  const later = new Date(Date.parse(latest) + 10 * 864e5).toISOString().slice(0, 10);
+  await page.goto(`/training/?view=${encodeURIComponent("<img src=x onerror=window.__pwn=1>")}&date=${later}`);
+  await expect(page.locator('[data-views] [data-value="all"]')).toHaveClass(/is-active/);
+  await expect(page.locator("[data-stats] img")).toHaveCount(0);
+  expect(await page.evaluate(() => window.__pwn)).toBeUndefined();
+  expect(problems).toEqual([]);
+});
