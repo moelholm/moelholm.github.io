@@ -9,12 +9,26 @@ The finishing position is read from the race summary row (Position|..;) in each 
   {%- for post in _races -%}
     {%- include platform_row.html content=post.content label="Position" -%}
     {%- assign _pos = row_value -%}
-    {%- comment -%} Photo folder as used by the post itself; older posts are named after the race date. {%- endcomment -%}
-    {%- assign _folder = post.date | date: "%Y-%m-%d" -%}
+    {%- comment -%} Photos the post itself shows, in order (posts published on the same date share a folder); otherwise the post's date folder. {%- endcomment -%}
     {%- assign _parts = post.content | split: "/img_running/" -%}
-    {%- if _parts.size > 1 -%}{%- assign _folder = _parts[1] | split: "/" | first -%}{%- endif -%}
-    {%- assign _dir = "/img_running/" | append: _folder | append: "/" -%}
-    {%- assign _imgs = site.static_files | where_exp: "f", "f.path contains _dir" | where_exp: "f", "f.name != '.DS_Store'" | sort: "path" -%}
+    {%- assign _list = "" -%}
+    {%- for _part in _parts offset: 1 -%}
+      {%- assign _file = _part | split: '"' | first | split: "'" | first | split: ")" | first | strip -%}
+      {%- assign _ext = _file | split: "." | last | downcase -%}
+      {%- assign _path = "/img_running/" | append: _file -%}
+      {%- assign _seen = "|" | append: _list | append: "|" -%}
+      {%- assign _key = "|" | append: _path | append: "|" -%}
+      {%- if "jpg jpeg png webp gif" contains _ext -%}{%- unless _seen contains _key -%}
+        {%- unless _list == "" -%}{%- assign _list = _list | append: "|" -%}{%- endunless -%}
+        {%- assign _list = _list | append: _path -%}
+      {%- endunless -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if _list == "" -%}
+      {%- assign _dir = post.date | date: "%Y-%m-%d" | prepend: "/img_running/" | append: "/" -%}
+      {%- assign _imgs = site.static_files | where_exp: "f", "f.path contains _dir" | where_exp: "f", "f.name != '.DS_Store'" | sort: "path" | map: "path" -%}
+      {%- assign _list = _imgs | join: "|" -%}
+    {%- endif -%}
+    {%- assign _photos = _list | split: "|" -%}
     {%- assign _results = post.race_results_official | default: "" | replace: "&amp;", "&" -%}
     {%- assign _website = post.race_website | default: "" | replace: "&amp;", "&" -%}
     {%- assign _strava = post.race_results_strava | default: "" | replace: "&amp;", "&" -%}
@@ -39,7 +53,7 @@ The finishing position is read from the race summary row (Position|..;) in each 
       "route": {{ _route.polyline | default: "" | jsonify }},
       "altitude": {{ _route.altitude | default: "" | jsonify }},
       "photos": [
-        {%- for img in _imgs limit: 24 -%}{{ img.path | uri_escape | jsonify }}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+        {%- for img in _photos limit: 24 -%}{{ img | uri_escape | jsonify }}{% unless forloop.last %},{% endunless %}{%- endfor -%}
       ]
     }{% unless forloop.last %},{% endunless %}
   {%- endfor -%}

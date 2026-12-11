@@ -98,3 +98,15 @@ test("year and type in the address preselect the filters", async ({ page, proble
   expect(count).toBeLessThan(data.races.filter((r) => r.date.startsWith(year)).length + 1);
   expect(problems).toEqual([]);
 });
+
+test("each race shows its own photos, even when posts share an image folder", async ({ page, problems }) => {
+  const data = await platformData(page);
+  const covers = data.races.map((r) => r.photos[0]).filter(Boolean);
+  expect(new Set(covers).size).toBe(covers.length);
+  const photos = data.races.flatMap((r) => r.photos);
+  expect(new Set(photos).size).toBe(photos.length);
+  const missing = [];
+  for (const src of covers) if (!(await page.request.get(src)).ok()) missing.push(src);
+  expect(missing).toEqual([]);
+  expect(problems).toEqual([]);
+});
