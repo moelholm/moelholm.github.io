@@ -1,6 +1,6 @@
 ---
 name: site-build-validation
-description: "Run targeted checks and validate moelholm.github.io site builds and pull-request previews. Use when: testing or building the Jekyll site, investigating a failed preview, or verifying a pushed site change."
+description: "Validate Jekyll site builds and pull-request previews. Use when testing the site, investigating a failed preview, or verifying a pushed change."
 argument-hint: "Specify the changed area or pull request to validate"
 ---
 

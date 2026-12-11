@@ -172,7 +172,7 @@
     state.activity = id;
     history.replaceState(null, "", query({}));
     var photos = (a.photos || []).map(function (p) {
-      return '<a href="' + esc(p.url) + '" target="_blank" rel="noopener"><img src="' + esc(p.thumb) + '" alt="Photo from ' + esc(a.name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>';
+      return '<a data-session-photo href="' + esc(p.url) + '"><img src="' + esc(p.thumb) + '" alt="Photo from ' + esc(a.name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>';
     }).join("");
     dialog.querySelector("[data-activity-body]").innerHTML =
       '<p class="pf-meta">' + day(a.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + (a.time ? " · " + esc(a.time) : "") + "</p>" +
@@ -235,7 +235,25 @@
     if (e.target.closest("[data-show-more]")) { state.shown += PAGE; renderSessions(current().period.filter(matches)); }
   });
 
-  root.querySelector("[data-activity-dialog]").addEventListener("close", function () { state.activity = ""; history.replaceState(null, "", query({})); });
+  var dialog = $("[data-activity-dialog]"), viewingPhotos = false;
+  dialog.addEventListener("click", function (event) {
+    var photo = event.target.closest("[data-session-photo]");
+    if (!photo || !window.Spotlight) return;
+    event.preventDefault();
+    var links = Array.from(dialog.querySelectorAll("[data-session-photo]"));
+    // Spotlight attaches to the document body, behind an open native modal.
+    viewingPhotos = true;
+    dialog.close();
+    window.Spotlight.show(links.map(function (link) { return { src: link.getAttribute("href") }; }), {
+      index: links.indexOf(photo) + 1,
+      onclose: function () { viewingPhotos = false; dialog.showModal(); photo.focus(); }
+    });
+  });
+  dialog.addEventListener("close", function () {
+    if (viewingPhotos || dialog.open) return;
+    state.activity = "";
+    history.replaceState(null, "", query({}));
+  });
 
   fromQuery(location.search);
   render();

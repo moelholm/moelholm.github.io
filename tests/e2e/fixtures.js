@@ -6,6 +6,7 @@ const path = require("path");
 
 const nm = (file) => path.join(__dirname, "../../node_modules", file);
 const CDN = {
+  "https://rawcdn.githack.com/nextapps-de/spotlight/0.7.8/dist/spotlight.bundle.js": nm("spotlight.js/dist/spotlight.bundle.js"),
   "https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css": nm("bootstrap/dist/css/bootstrap.min.css"),
   "https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js": nm("bootstrap/dist/js/bootstrap.min.js"),
   "https://code.jquery.com/jquery-3.3.1.slim.min.js": nm("jquery/dist/jquery.slim.min.js"),

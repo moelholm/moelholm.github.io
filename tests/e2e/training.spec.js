@@ -79,6 +79,16 @@ test("a session opens in a dialog with kudos, lazy photos and the Strava link", 
   await expect(dialog.locator(".pf-stat", { hasText: "Kudos" })).toContainText(String(withPhotos.kudos));
   await expect(dialog.locator(".pf-photos img")).toHaveCount(withPhotos.photos.length);
   await expect(dialog.locator(`a[href="https://www.strava.com/activities/${withPhotos.id}"]`)).toBeVisible();
+  const photo = dialog.locator(".pf-photos a").first();
+  await photo.click();
+  const viewer = page.locator("#spotlight");
+  await expect(viewer).toBeVisible();
+  await expect(viewer.locator("img").first()).toHaveAttribute("src", withPhotos.photos[0].url);
+  expect(page.context().pages()).toHaveLength(1);
+  await viewer.locator(".spl-close").click();
+  await expect(photo).toBeFocused();
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`activity=${withPhotos.id}`));
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(page).not.toHaveURL(/activity=/);

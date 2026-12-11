@@ -1,10 +1,10 @@
 ---
 name: race-post-author
-description: "Create and edit running race blog posts (full race reports and nano-race-note posts) for moelholm.github.io, including gathering race data from Strava/Mastodon/calendar, maintaining race-map location metadata, updating race_calendar, and resizing/cropping race photos. Use when: writing a new race blog post, creating a nano/mini race note, processing race photos, updating race results, or maintaining race locations."
+description: "Create and edit running race reports and nano-race-note posts using Strava, Mastodon and calendar data. Use when writing posts, processing race photos, updating results, or maintaining race-map locations."
 argument-hint: "Specify the race name and whether it should be a nano-race-note or full post"
 ---
 
-# Running Race Post Author (`moelholm.github.io`)
+# Running Race Post Author
 
 Create engaging, enthusiastic running race blog posts (either compact `nano-race-note` posts or full race reports) in `site/blog_collections/_running/`.
 
@@ -151,18 +151,19 @@ Keep the structure tight and punchy:
 
 ### 5. Photo Processing Workflow
 
-0. **Getting the photos into the agent environment**: Chat attachments (5 at a time, not saved as files) and PR comment uploads (25 MB limit) don't work for a full photo set. Instead, have the user zip the originals (HEIC + PNG; keep EXIF) and upload the zip as a **draft release** asset from their own machine (2 GB limit, only visible to collaborators). Give them the direct link to create a draft release: [Draft a new release](https://github.com/moelholm/moelholm.github.io/releases/new). On the release form, tell them to attach the ZIP in the **Attach binaries** area (the dashed upload area), not **Add files** beside the Markdown release notes; that control attaches files to the description and has a 25 MB limit. Save the release as a draft, not as a published release. They can do this in a mobile browser too.
+0. **Getting the photos into the agent environment**: For a full photo set, ask for a ZIP of the originals (keep EXIF) as a **draft release** asset. Get the repository URL with `gh repo view --json url -q .url` and append `/releases/new` to share the upload link. Use **Attach binaries**, not **Add files** beside the release notes. Save as a draft; do not publish.
 
    From a computer with the GitHub CLI, the alternative is:
    ```bash
-   gh release create <race>-photos-tmp --draft --repo moelholm/moelholm.github.io \
+   gh release create <race>-photos-tmp --draft \
      --title "tmp: <race> photos" "/path/to/Photos.zip"
    ```
    Then download and unzip it in the agent environment, skipping the Live Photo `.MP4` clips:
    ```bash
-   (mkdir -p /tmp/kp && cd /tmp/kp && gh release download <race>-photos-tmp --repo moelholm/moelholm.github.io --clobber && unzip -q -o *.zip -d src -x '*.MP4' '*.mp4')
+   mkdir -p /tmp/kp && gh release download <race>-photos-tmp --dir /tmp/kp --clobber
+   (cd /tmp/kp && unzip -q -o *.zip -d src -x '*.MP4' '*.mp4')
    ```
-   Keep the release until the photo selection is final, so originals can be fetched again for swaps. The agent token can't delete releases (HTTP 403), so remind the user to delete it afterwards: `gh release delete <race>-photos-tmp --repo moelholm/moelholm.github.io --yes --cleanup-tag`.
+   Run the `gh` commands from the repository checkout. Keep the release until the photo selection is final. If the agent token cannot delete it, ask the contributor to run `gh release delete <race>-photos-tmp --yes --cleanup-tag`.
    If `pip install` is blocked (PEP 668), install Pillow/pillow-heif into a venv: `python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q pillow pillow-heif`.
 1. **Image Folder**: Store images in `site/img_running/<blog-post-date>/` using the post `date` (NOT `race_date`), because `site/_includes/blog_race_photo_table.html` resolves `/img_running/{{ page.date | date: "%Y-%m-%d" }}/`.
 2. **Convert everything to exactly 600×450** (HEIC/PNG/JPG; do NOT rely on CSS to equalize heights):
