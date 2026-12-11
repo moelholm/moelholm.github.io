@@ -7,7 +7,12 @@
   "sport": "Run",
   "distance": 10301,
   "elevation": 18,
-  "moving": 3570
+  "moving": 3570,
+  "workout": 0,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/gmDwXMuJtP-Ey8QvFs-5g0Jp19iuwr8-KJXmSy6y10g-1024x768.jpg"
+  ],
+  "photo_count": 1
  },
  {
   "id": "21298457329",
@@ -17,7 +22,12 @@
   "sport": "Run",
   "distance": 5036,
   "elevation": 8,
-  "moving": 1673
+  "moving": 1673,
+  "workout": 0,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/HpYeZcxUdNOk-7LMV7YHWKT9GwvaNQ8VymwIp8ENtOA-1024x768.jpg"
+  ],
+  "photo_count": 1
  },
  {
   "id": "21293988756",
@@ -27,7 +37,16 @@
   "sport": "HybridRacing",
   "distance": 0,
   "elevation": 0,
-  "moving": 2714
+  "moving": 2714,
+  "workout": 0,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/UoHsS4tFE1-rN0scx6OEJ8dF1W_XdM7YaxbsbATW6QU-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/Hjant312PWd5ButMM_FidJLdZr0U1dn_KPGm52j7aHA-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/Wirc172JRluJxcKtsJ0P2o-jJZhWzj1uYy51lm1fCDA-768x1024.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/lwANc0Pb34buZyAI1fDanuAGCT60pL_seqQUWkc5jbA-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/wucDQXLvKxb1ySrD5OYUQ8Dv_nCnV4voWzq7ZfW0fzk-1024x768.jpg"
+  ],
+  "photo_count": 5
  },
  {
   "id": "21286692900",
@@ -37,7 +56,8 @@
   "sport": "Run",
   "distance": 6208,
   "elevation": 10,
-  "moving": 2251
+  "moving": 2251,
+  "workout": 0
  },
  {
   "id": "21282180227",
@@ -47,7 +67,15 @@
   "sport": "HybridRacing",
   "distance": 0,
   "elevation": 0,
-  "moving": 2930
+  "moving": 2930,
+  "workout": 0,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/m_dlzKEfbrnRbS_0v2k8Vz7gsCzaxPvj6gGS7wlSuig-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/n_Bpz7Ar7xJov7zwaBLGzxRCMt1z9bVnSiU2Q6Wz_6c-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/t6b_JBruwOw-j6b7Mn_19k6rhx7bKpiyTXpF5LymbN4-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/cHI2uSBOcrRR3_xSy_fyo3iKDlgvfzhc-bW-2WF76mo-1024x768.jpg"
+  ],
+  "photo_count": 4
  },
  {
   "id": "21274245267",
@@ -57,7 +85,14 @@
   "sport": "Run",
   "distance": 8322,
   "elevation": 12,
-  "moving": 2294
+  "moving": 2294,
+  "workout": 3,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/sEwVDFUIg32kxMcae0eZUeTQec1THtjKt2Updio0Zjc-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/Iu5G3J4JvuB5FA_obOsi1AJojz85xlKIjjzeEYEhziw-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/rCDu9wf2UgYI0ROjSYr-YUGUQK3MOS6ZDl0MQUFy-_g-1024x877.jpg"
+  ],
+  "photo_count": 3
  },
  {
   "id": "21262363192",
@@ -67,7 +102,12 @@
   "sport": "Run",
   "distance": 5041,
   "elevation": 0,
-  "moving": 2035
+  "moving": 2035,
+  "workout": 0,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/ceHjimh1URi8wbWp5CbJCJB01HuYUGXnCqVpKeqKa1s-1024x768.jpg"
+  ],
+  "photo_count": 1
  },
  {
   "id": "21261986475",
@@ -77,7 +117,14 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 4005
+  "moving": 4005,
+  "workout": 30,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/SvLGB5NKPYSrkzZ-N7xYM_WsRGTQ8xDmoPgNH8KohNA-1024x682.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/BotILZhXJIwXKAFp-G65M0lt74UgbeCCMn4HyoiPbmY-1024x682.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/0HNFw7LeRVAkXy2vj_i3ug-1ncBVgKkrWVD3d9HTqAc-1024x682.jpg"
+  ],
+  "photo_count": 3
  },
  {
   "id": "21247711934",
@@ -87,7 +134,17 @@
   "sport": "TrailRun",
   "distance": 23829,
   "elevation": 334,
-  "moving": 9091
+  "moving": 9091,
+  "workout": 0,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/_4chd_RtNDpzDwfjGr9wS1poiVW1hqSELasZdvgceSY-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/z5S4u30GNsu01XDZ8eqiIWGvIigOvjkSTOiKMi-jg8M-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/r4aI3cCImjxnKELCdQT6L1tUPdOo-wI6Zhqy5tJbZ_Q-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/u1NR1-JRwDW9ZIXbHCcLVrpkfA2uI3mTDtrmNcZyAec-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/b_D1lSQLE2VHRTed1qUM853tUFxt7yn-bZEstmAfk-s-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/pEPhQRLtl9ktDWAtdVFhPdYpW4ZkYOleIbdzFFTLO7U-1024x768.jpg"
+  ],
+  "photo_count": 13
  },
  {
   "id": "21236687369",
@@ -97,7 +154,15 @@
   "sport": "Run",
   "distance": 6163,
   "elevation": 0,
-  "moving": 2330
+  "moving": 2330,
+  "workout": 0,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/jY5RRj8DW_jtLyhmPGB0Tdduf-LhnxO_HUEd5QIvQm0-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/teGql53B7MBmpsNsb6A_6efK3AcYz6qI_0UovsIWVaA-768x1024.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/6kyY5uAayw6aK2T9ren5jcza4XZ0WNUbpBnCOx0cqwY-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/lxU6XleN6mJAbJktFJyg1E5Ju_DtW9YDNlZYG9OuCXI-1024x768.jpg"
+  ],
+  "photo_count": 4
  },
  {
   "id": "21235688045",
@@ -107,7 +172,8 @@
   "sport": "Swim",
   "distance": 600,
   "elevation": 0,
-  "moving": 1596
+  "moving": 1596,
+  "workout": 0
  },
  {
   "id": "21227550151",
@@ -117,7 +183,12 @@
   "sport": "Run",
   "distance": 5047,
   "elevation": 0,
-  "moving": 2036
+  "moving": 2036,
+  "workout": 0,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/_ClxZq425LEeXS1ik6uUKcbFnU183rCWQ2mMOswhTK4-1024x768.jpg"
+  ],
+  "photo_count": 1
  },
  {
   "id": "21227145699",
@@ -127,7 +198,12 @@
   "sport": "Workout",
   "distance": 0,
   "elevation": 0,
-  "moving": 557
+  "moving": 557,
+  "workout": 0,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/Erq5o7YAeje4I_dnA5gSFP22XYuU1lLybUoMRqR10xA-1024x1024.jpg"
+  ],
+  "photo_count": 1
  },
  {
   "id": "21227046035",
@@ -137,7 +213,13 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 4241
+  "moving": 4241,
+  "workout": 30,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/_MC9gWXEKeFpX84MRhwLNVer5k6pUr-8g3PsTxD3onw-1024x682.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/9oWWhb39G6XcZtRB26M1QbND7lCEFRK8qCI_Z5avecE-1024x682.jpg"
+  ],
+  "photo_count": 2
  },
  {
   "id": "21216419624",
@@ -147,7 +229,12 @@
   "sport": "Run",
   "distance": 6174,
   "elevation": 10,
-  "moving": 1859
+  "moving": 1859,
+  "workout": 0,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/GP5Gchlce4xoWkn1HJw7M0U6rjrVRR1W0y1GmXKY_M8-1024x768.jpg"
+  ],
+  "photo_count": 1
  },
  {
   "id": "21202892085",
@@ -157,7 +244,8 @@
   "sport": "Run",
   "distance": 6176,
   "elevation": 12,
-  "moving": 2154
+  "moving": 2154,
+  "workout": 0
  },
  {
   "id": "21198405994",
@@ -167,7 +255,12 @@
   "sport": "HybridRacing",
   "distance": 500,
   "elevation": 0,
-  "moving": 2489
+  "moving": 2489,
+  "workout": 0,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/XuPFyBmbahmAlT5ie7ATyTIKQYg8uSHGpoW-_VQMnn0-1024x768.jpg"
+  ],
+  "photo_count": 1
  },
  {
   "id": "21190621698",
@@ -177,7 +270,15 @@
   "sport": "Run",
   "distance": 12000,
   "elevation": 0,
-  "moving": 4397
+  "moving": 4397,
+  "workout": 0,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/Mj0q1Li3Hx3JvbwLMZD86x1FbCJvMCjMlY32WsL-5CA-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/ZzIhbNrpxCTnfysOJKt2utrM9DOiGFfvcsFgk_lP724-472x1024.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/ooXyZNdVcfCHIZYgh1WGfhCAw9Q2V-RWSRraeYCBmKY-472x1024.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/dYnizkdSKkF7PsUAWUV1LkJgSrscDb4Vmv_3rjwqtsQ-472x1024.jpg"
+  ],
+  "photo_count": 4
  },
  {
   "id": "21178742143",
@@ -187,7 +288,12 @@
   "sport": "Run",
   "distance": 5050,
   "elevation": 0,
-  "moving": 2015
+  "moving": 2015,
+  "workout": 0,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/z-Swr3_qP-WDO2BcxmCUUP0PtB3b3x832ORXmrIDL5c-1024x768.jpg"
+  ],
+  "photo_count": 1
  },
  {
   "id": "21178312601",
@@ -197,7 +303,16 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 3983
+  "moving": 3983,
+  "workout": 30,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/2-13AcjWgFGJoyeSU-1uNaGg43uQADoOiHVzHjVCDjs-1024x682.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/lRN4EweVCtSn77S8CjJBAYe-wrWY6WVqP-EhFJgNmHc-1024x682.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/_nWdz8-Yti1Ig1yYJNv-QmIPirMsIvrJoysN-BsHyMc-1024x682.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/ETfHcUJHPxvzR5Gwmt5YuGMeklNsGmFdvHioyUGuQcA-1024x682.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/lynDhUA0S0DtnRA_NjEr1EqLqsr4qpeVc1T2fpv0vXI-1024x768.jpg"
+  ],
+  "photo_count": 5
  },
  {
   "id": "21165011648",
@@ -207,7 +322,13 @@
   "sport": "Run",
   "distance": 22039,
   "elevation": 98,
-  "moving": 6992
+  "moving": 6992,
+  "workout": 2,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/CWIxWgLBFt55leQx2Y9iumQiEh-5NI66D1-7pDRUV3o-768x1024.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/c430AdCJXQoA6mJ0VkqAAzO7N6gUDTwEP6Zp9QxIJVk-1024x928.jpg"
+  ],
+  "photo_count": 2
  },
  {
   "id": "21154740732",
@@ -217,7 +338,8 @@
   "sport": "Run",
   "distance": 15060,
   "elevation": 46,
-  "moving": 5273
+  "moving": 5273,
+  "workout": 0
  },
  {
   "id": "21143079149",
@@ -227,7 +349,15 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 4895
+  "moving": 4895,
+  "workout": 30,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/Hk5sEy7vnoGRb7AaWaXSF9j7UJFvurBidYqcaIxi5J8-1024x682.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/9jeZtwIvqXO1Cd3djvqi0RsJsm_c1n7IKtJ3TH59L9w-1024x682.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/i6bcFDN42-b6zdsaXGzyCTvfjofWilQZjG8tyPIekGc-1024x682.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/11uJf4ex723DXfAWWNne31PmXCoKsaK7gJTzWYwy6mc-1024x682.jpg"
+  ],
+  "photo_count": 4
  },
  {
   "id": "21139295278",
@@ -237,7 +367,8 @@
   "sport": "Run",
   "distance": 6280,
   "elevation": 11,
-  "moving": 2326
+  "moving": 2326,
+  "workout": 0
  },
  {
   "id": "21132894954",
@@ -247,7 +378,12 @@
   "sport": "Run",
   "distance": 8112,
   "elevation": 13,
-  "moving": 3087
+  "moving": 3087,
+  "workout": 0,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/cfYAIsJLOwvPjAD450HYmKzcaedOVG2ChCRAetY4uCE-1024x768.jpg"
+  ],
+  "photo_count": 1
  },
  {
   "id": "21120720104",
@@ -257,7 +393,8 @@
   "sport": "Run",
   "distance": 6163,
   "elevation": 7,
-  "moving": 2175
+  "moving": 2175,
+  "workout": 0
  },
  {
   "id": "21116225586",
@@ -267,7 +404,14 @@
   "sport": "HybridRacing",
   "distance": 0,
   "elevation": 0,
-  "moving": 3183
+  "moving": 3183,
+  "workout": 0,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/XMM8l_9eMkJohzAfG8nxYbWthAWSrA-3KxAVchy-blU-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/ZaagKVHbiWsxO2FnoQ6HiPheF3diC4Ov_uEBmalGbKU-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/QNR0fSt6MKhpYx0EgsrojtQ44evusGqghBvHHL37k6s-1024x768.jpg"
+  ],
+  "photo_count": 3
  },
  {
   "id": "21108672555",
@@ -277,7 +421,12 @@
   "sport": "Run",
   "distance": 12199,
   "elevation": 15,
-  "moving": 3563
+  "moving": 3563,
+  "workout": 0,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/CS3svR9j2nQQHeEO3G0y6NszXKxvcey32n5xqmlLUJA-1024x768.jpg"
+  ],
+  "photo_count": 1
  },
  {
   "id": "21098006960",
@@ -287,7 +436,12 @@
   "sport": "Run",
   "distance": 5010,
   "elevation": 0,
-  "moving": 1916
+  "moving": 1916,
+  "workout": 0,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/YMQwD4fEI7EKbloDuNJgIzPXbTLZOEEU8QuKmvP2e10-1024x768.jpg"
+  ],
+  "photo_count": 1
  },
  {
   "id": "21097490711",
@@ -297,7 +451,12 @@
   "sport": "Workout",
   "distance": 0,
   "elevation": 0,
-  "moving": 484
+  "moving": 484,
+  "workout": 0,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/6bfb1WMd_oDOqT20Oqhem7jac_ehGiWXj5VyRVyci6E-1024x1024.jpg"
+  ],
+  "photo_count": 1
  },
  {
   "id": "21097324436",
@@ -307,7 +466,13 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 3870
+  "moving": 3870,
+  "workout": 30,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/OhY08PmJi0Nm3hVYT_l3d1ve89p9vX1DYmtsGbINm90-1024x682.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/RXj3T9kd-OSpP3TZIAFgSMSnkKCWdhN7gykFfaRv81k-1024x682.jpg"
+  ],
+  "photo_count": 2
  },
  {
   "id": "21079934376",
@@ -317,7 +482,14 @@
   "sport": "Run",
   "distance": 22025,
   "elevation": 26,
-  "moving": 6544
+  "moving": 6544,
+  "workout": 2,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/ZuAciX04B7TRyrhl-iTVObR52rpRdHrsCOj06r8u5Vg-1024x757.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/smSOVeBjtfxHms-cJrRWwUQNdwzuvDessfIvNacARZY-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/Eo_x9nsGsBizsPCgOTYfYrqmsRWq2bdp-fqkXBV6xYk-1024x884.jpg"
+  ],
+  "photo_count": 3
  },
  {
   "id": "21066846235",
@@ -327,7 +499,17 @@
   "sport": "TrailRun",
   "distance": 17522,
   "elevation": 127,
-  "moving": 6592
+  "moving": 6592,
+  "workout": 0,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/HGFdYgZXwuohWPrYef6H19WhEnhtP3lVilzmoPDRNQo-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/CoTaVEyUFXtbagGdhipLa4QEZaMi7HidORQ2WDgxK5w-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/LhhrvoSa4KERVwAEI0aT0XaneKDYCKdK2VxdsDK48E0-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/FhUh4VdbjPnIy1cg8V5wfpX8Vod3wPSbL20xRZKarY8-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/lxu1yfTegfhNna16b17LLlc1zHuJ4j2vCmDDP762ClA-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/gAwz8HKgR4DRi9vIHg07_lzJuBsOpRshKQEY8zfnu6Y-1024x768.jpg"
+  ],
+  "photo_count": 6
  },
  {
   "id": "21060268981",
@@ -337,7 +519,13 @@
   "sport": "Run",
   "distance": 5010,
   "elevation": 0,
-  "moving": 2115
+  "moving": 2115,
+  "workout": 0,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/dbPaZUfSxZ5gbRZzhic6txEBPi4QcZO63CMLp-GGIW4-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/5LPee_VQFY7aTr5A5BoPzjhErIFTUQ1M2r8OPM9O3Oc-768x1024.jpg"
+  ],
+  "photo_count": 2
  },
  {
   "id": "21059796365",
@@ -347,7 +535,12 @@
   "sport": "HybridRacing",
   "distance": 0,
   "elevation": 0,
-  "moving": 627
+  "moving": 627,
+  "workout": 0,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/fwlhncqlvhPRFxiQnNcKYEfpgaEKLMx-bZ8B1wZpbtg-764x1024.jpg"
+  ],
+  "photo_count": 1
  },
  {
   "id": "21059626080",
@@ -357,7 +550,15 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 4554
+  "moving": 4554,
+  "workout": 30,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/IJbx4VPwafMawRIER2HI611yE7hTc2vzb2TLoQC3p6I-1024x682.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/xqbzpBOkrpcPKeOoyTDSIHk9givgJpSCZ0jInY-TLFQ-1024x682.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/qgT-lImm7D5Xy-g4nZH6gv5OVjDVEr1-Y8el-tgEFv8-1024x682.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/sVBW4OqEdlx6KC3U-KElMVuNWFrjmkPE7HRq5IoeoC4-1024x682.jpg"
+  ],
+  "photo_count": 4
  },
  {
   "id": "21048212521",
@@ -367,7 +568,8 @@
   "sport": "Run",
   "distance": 12140,
   "elevation": 13,
-  "moving": 3727
+  "moving": 3727,
+  "workout": 0
  },
  {
   "id": "21038081941",
@@ -377,7 +579,8 @@
   "sport": "Run",
   "distance": 6119,
   "elevation": 7,
-  "moving": 2007
+  "moving": 2007,
+  "workout": 0
  },
  {
   "id": "21030746443",
@@ -387,7 +590,8 @@
   "sport": "HybridRacing",
   "distance": 0,
   "elevation": 0,
-  "moving": 3403
+  "moving": 3403,
+  "workout": 0
  },
  {
   "id": "21022960269",
@@ -397,7 +601,8 @@
   "sport": "Run",
   "distance": 12236,
   "elevation": 18,
-  "moving": 3759
+  "moving": 3759,
+  "workout": 0
  },
  {
   "id": "21011287013",
@@ -407,7 +612,8 @@
   "sport": "Run",
   "distance": 5010,
   "elevation": 0,
-  "moving": 1639
+  "moving": 1639,
+  "workout": 0
  },
  {
   "id": "21010880958",
@@ -417,7 +623,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2924
+  "moving": 2924,
+  "workout": 30
  },
  {
   "id": "21005040272",
@@ -427,7 +634,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2385
+  "moving": 2385,
+  "workout": 30
  },
  {
   "id": "20994228349",
@@ -437,7 +645,8 @@
   "sport": "Run",
   "distance": 22335,
   "elevation": 23,
-  "moving": 6349
+  "moving": 6349,
+  "workout": 2
  },
  {
   "id": "20982089357",
@@ -447,7 +656,8 @@
   "sport": "Run",
   "distance": 5048,
   "elevation": 8,
-  "moving": 1860
+  "moving": 1860,
+  "workout": 0
  },
  {
   "id": "20981448829",
@@ -457,7 +667,8 @@
   "sport": "Workout",
   "distance": 0,
   "elevation": 0,
-  "moving": 733
+  "moving": 733,
+  "workout": 0
  },
  {
   "id": "20981144659",
@@ -467,7 +678,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 3419
+  "moving": 3419,
+  "workout": 30
  },
  {
   "id": "20973413529",
@@ -477,7 +689,8 @@
   "sport": "Run",
   "distance": 5010,
   "elevation": 0,
-  "moving": 2123
+  "moving": 2123,
+  "workout": 0
  },
  {
   "id": "20972995020",
@@ -487,7 +700,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2703
+  "moving": 2703,
+  "workout": 30
  },
  {
   "id": "20961192867",
@@ -497,7 +711,8 @@
   "sport": "Run",
   "distance": 10248,
   "elevation": 24,
-  "moving": 2946
+  "moving": 2946,
+  "workout": 3
  },
  {
   "id": "20949360546",
@@ -507,7 +722,8 @@
   "sport": "Run",
   "distance": 6090,
   "elevation": 8,
-  "moving": 1927
+  "moving": 1927,
+  "workout": 0
  },
  {
   "id": "20942667957",
@@ -517,7 +733,8 @@
   "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 3301
+  "moving": 3301,
+  "workout": 0
  },
  {
   "id": "20934409924",
@@ -527,7 +744,8 @@
   "sport": "Run",
   "distance": 6253,
   "elevation": 9,
-  "moving": 2073
+  "moving": 2073,
+  "workout": 0
  },
  {
   "id": "20929196825",
@@ -537,7 +755,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 3032
+  "moving": 3032,
+  "workout": 30
  },
  {
   "id": "20921488483",
@@ -547,7 +766,8 @@
   "sport": "Run",
   "distance": 5020,
   "elevation": 0,
-  "moving": 1778
+  "moving": 1778,
+  "workout": 0
  },
  {
   "id": "20921140729",
@@ -557,7 +777,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2992
+  "moving": 2992,
+  "workout": 30
  },
  {
   "id": "20908236772",
@@ -567,7 +788,8 @@
   "sport": "Run",
   "distance": 8320,
   "elevation": 12,
-  "moving": 2736
+  "moving": 2736,
+  "workout": 0
  },
  {
   "id": "20895548044",
@@ -577,7 +799,8 @@
   "sport": "Run",
   "distance": 68365,
   "elevation": 344,
-  "moving": 21131
+  "moving": 21131,
+  "workout": 1
  },
  {
   "id": "20884050445",
@@ -587,7 +810,8 @@
   "sport": "Run",
   "distance": 5000,
   "elevation": 0,
-  "moving": 2143
+  "moving": 2143,
+  "workout": 0
  },
  {
   "id": "20883607925",
@@ -597,7 +821,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 3734
+  "moving": 3734,
+  "workout": 30
  },
  {
   "id": "20871571568",
@@ -607,7 +832,8 @@
   "sport": "Run",
   "distance": 5025,
   "elevation": 10,
-  "moving": 1514
+  "moving": 1514,
+  "workout": 0
  },
  {
   "id": "20871188698",
@@ -617,7 +843,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 3098
+  "moving": 3098,
+  "workout": 30
  },
  {
   "id": "20857485277",
@@ -627,7 +854,8 @@
   "sport": "Run",
   "distance": 5273,
   "elevation": 9,
-  "moving": 1772
+  "moving": 1772,
+  "workout": 0
  },
  {
   "id": "20852638031",
@@ -637,7 +865,8 @@
   "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 3363
+  "moving": 3363,
+  "workout": 0
  },
  {
   "id": "20843626085",
@@ -647,7 +876,8 @@
   "sport": "Run",
   "distance": 5000,
   "elevation": 0,
-  "moving": 2033
+  "moving": 2033,
+  "workout": 0
  },
  {
   "id": "20843195064",
@@ -657,7 +887,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2825
+  "moving": 2825,
+  "workout": 30
  },
  {
   "id": "20830791438",
@@ -667,7 +898,8 @@
   "sport": "Run",
   "distance": 5000,
   "elevation": 0,
-  "moving": 2252
+  "moving": 2252,
+  "workout": 0
  },
  {
   "id": "20830274056",
@@ -677,7 +909,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2566
+  "moving": 2566,
+  "workout": 30
  },
  {
   "id": "20812651871",
@@ -687,7 +920,8 @@
   "sport": "Run",
   "distance": 5248,
   "elevation": 30,
-  "moving": 2190
+  "moving": 2190,
+  "workout": 0
  },
  {
   "id": "20805831217",
@@ -697,7 +931,8 @@
   "sport": "TrailRun",
   "distance": 53082,
   "elevation": 848,
-  "moving": 18815
+  "moving": 18815,
+  "workout": 1
  },
  {
   "id": "20787293122",
@@ -707,7 +942,8 @@
   "sport": "Run",
   "distance": 5213,
   "elevation": 12,
-  "moving": 2156
+  "moving": 2156,
+  "workout": 0
  },
  {
   "id": "20774191489",
@@ -717,7 +953,8 @@
   "sport": "Run",
   "distance": 5487,
   "elevation": 9,
-  "moving": 2140
+  "moving": 2140,
+  "workout": 0
  },
  {
   "id": "20766193293",
@@ -727,7 +964,8 @@
   "sport": "Run",
   "distance": 5792,
   "elevation": 8,
-  "moving": 1974
+  "moving": 1974,
+  "workout": 0
  },
  {
   "id": "20760937505",
@@ -737,7 +975,8 @@
   "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 3327
+  "moving": 3327,
+  "workout": 0
  },
  {
   "id": "20751777706",
@@ -747,7 +986,8 @@
   "sport": "Run",
   "distance": 5391,
   "elevation": 10,
-  "moving": 1825
+  "moving": 1825,
+  "workout": 0
  },
  {
   "id": "20739000475",
@@ -757,7 +997,8 @@
   "sport": "Run",
   "distance": 5000,
   "elevation": 0,
-  "moving": 1902
+  "moving": 1902,
+  "workout": 0
  },
  {
   "id": "20738631638",
@@ -767,7 +1008,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 4666
+  "moving": 4666,
+  "workout": 30
  },
  {
   "id": "20722752581",
@@ -777,7 +1019,8 @@
   "sport": "TrailRun",
   "distance": 22140,
   "elevation": 529,
-  "moving": 9579
+  "moving": 9579,
+  "workout": 0
  },
  {
   "id": "20708233513",
@@ -787,7 +1030,8 @@
   "sport": "Run",
   "distance": 13128,
   "elevation": 29,
-  "moving": 4836
+  "moving": 4836,
+  "workout": 0
  },
  {
   "id": "20701789412",
@@ -797,7 +1041,8 @@
   "sport": "Run",
   "distance": 5000,
   "elevation": 0,
-  "moving": 2263
+  "moving": 2263,
+  "workout": 0
  },
  {
   "id": "20701761172",
@@ -807,7 +1052,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 4950
+  "moving": 4950,
+  "workout": 30
  },
  {
   "id": "20688823610",
@@ -817,7 +1063,8 @@
   "sport": "Run",
   "distance": 15017,
   "elevation": 30,
-  "moving": 4525
+  "moving": 4525,
+  "workout": 3
  },
  {
   "id": "20677236170",
@@ -827,7 +1074,8 @@
   "sport": "Run",
   "distance": 7650,
   "elevation": 11,
-  "moving": 2571
+  "moving": 2571,
+  "workout": 0
  },
  {
   "id": "20670547077",
@@ -837,7 +1085,8 @@
   "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2855
+  "moving": 2855,
+  "workout": 0
  },
  {
   "id": "20661802501",
@@ -847,7 +1096,8 @@
   "sport": "Run",
   "distance": 12391,
   "elevation": 42,
-  "moving": 4412
+  "moving": 4412,
+  "workout": 0
  },
  {
   "id": "20648130780",
@@ -857,7 +1107,8 @@
   "sport": "Run",
   "distance": 5036,
   "elevation": 12,
-  "moving": 1625
+  "moving": 1625,
+  "workout": 0
  },
  {
   "id": "20647760272",
@@ -867,7 +1118,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 4925
+  "moving": 4925,
+  "workout": 30
  },
  {
   "id": "20633787251",
@@ -877,7 +1129,8 @@
   "sport": "Run",
   "distance": 25253,
   "elevation": 104,
-  "moving": 7820
+  "moving": 7820,
+  "workout": 2
  },
  {
   "id": "20616494181",
@@ -887,7 +1140,8 @@
   "sport": "Run",
   "distance": 12162,
   "elevation": 15,
-  "moving": 4443
+  "moving": 4443,
+  "workout": 0
  },
  {
   "id": "20609750781",
@@ -897,7 +1151,8 @@
   "sport": "Run",
   "distance": 5076,
   "elevation": 8,
-  "moving": 1604
+  "moving": 1604,
+  "workout": 0
  },
  {
   "id": "20609378684",
@@ -907,7 +1162,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 4637
+  "moving": 4637,
+  "workout": 30
  },
  {
   "id": "20596621454",
@@ -917,7 +1173,8 @@
   "sport": "Run",
   "distance": 14455,
   "elevation": 38,
-  "moving": 4666
+  "moving": 4666,
+  "workout": 3
  },
  {
   "id": "20582293199",
@@ -927,7 +1184,8 @@
   "sport": "Run",
   "distance": 5042,
   "elevation": 9,
-  "moving": 1764
+  "moving": 1764,
+  "workout": 0
  },
  {
   "id": "20577468590",
@@ -937,7 +1195,8 @@
   "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 3571
+  "moving": 3571,
+  "workout": 0
  },
  {
   "id": "20567327561",
@@ -947,7 +1206,8 @@
   "sport": "Run",
   "distance": 5355,
   "elevation": 16,
-  "moving": 1780
+  "moving": 1780,
+  "workout": 0
  },
  {
   "id": "20555988460",
@@ -957,7 +1217,8 @@
   "sport": "Run",
   "distance": 5292,
   "elevation": 10,
-  "moving": 1754
+  "moving": 1754,
+  "workout": 0
  },
  {
   "id": "20555469064",
@@ -967,7 +1228,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 5238
+  "moving": 5238,
+  "workout": 30
  },
  {
   "id": "20539185905",
@@ -977,7 +1239,8 @@
   "sport": "Run",
   "distance": 264,
   "elevation": 0,
-  "moving": 98
+  "moving": 98,
+  "workout": 0
  },
  {
   "id": "20539141555",
@@ -987,7 +1250,8 @@
   "sport": "Run",
   "distance": 21333,
   "elevation": 70,
-  "moving": 5523
+  "moving": 5523,
+  "workout": 3
  },
  {
   "id": "20537530054",
@@ -997,7 +1261,8 @@
   "sport": "Run",
   "distance": 290,
   "elevation": 7,
-  "moving": 103
+  "moving": 103,
+  "workout": 0
  },
  {
   "id": "20529836647",
@@ -1007,7 +1272,8 @@
   "sport": "TrailRun",
   "distance": 12108,
   "elevation": 38,
-  "moving": 3428
+  "moving": 3428,
+  "workout": 3
  },
  {
   "id": "20516812888",
@@ -1017,7 +1283,8 @@
   "sport": "Run",
   "distance": 5428,
   "elevation": 7,
-  "moving": 1810
+  "moving": 1810,
+  "workout": 0
  },
  {
   "id": "20516405054",
@@ -1027,7 +1294,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 5444
+  "moving": 5444,
+  "workout": 30
  },
  {
   "id": "20513011327",
@@ -1037,7 +1305,8 @@
   "sport": "Run",
   "distance": 5953,
   "elevation": 18,
-  "moving": 2995
+  "moving": 2995,
+  "workout": 0
  },
  {
   "id": "20503392274",
@@ -1047,7 +1316,8 @@
   "sport": "Run",
   "distance": 15070,
   "elevation": 41,
-  "moving": 5451
+  "moving": 5451,
+  "workout": 0
  },
  {
   "id": "20491219831",
@@ -1057,7 +1327,8 @@
   "sport": "Run",
   "distance": 5515,
   "elevation": 10,
-  "moving": 2105
+  "moving": 2105,
+  "workout": 0
  },
  {
   "id": "20489194416",
@@ -1067,7 +1338,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2287
+  "moving": 2287,
+  "workout": 30
  },
  {
   "id": "20484389111",
@@ -1077,7 +1349,8 @@
   "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2917
+  "moving": 2917,
+  "workout": 0
  },
  {
   "id": "20476156522",
@@ -1087,7 +1360,8 @@
   "sport": "Run",
   "distance": 7686,
   "elevation": 32,
-  "moving": 2391
+  "moving": 2391,
+  "workout": 0
  },
  {
   "id": "20474532132",
@@ -1097,7 +1371,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2840
+  "moving": 2840,
+  "workout": 30
  },
  {
   "id": "20461247003",
@@ -1107,7 +1382,8 @@
   "sport": "Run",
   "distance": 13234,
   "elevation": 37,
-  "moving": 3772
+  "moving": 3772,
+  "workout": 0
  },
  {
   "id": "20450088394",
@@ -1117,7 +1393,8 @@
   "sport": "Run",
   "distance": 3006,
   "elevation": 0,
-  "moving": 1422
+  "moving": 1422,
+  "workout": 0
  },
  {
   "id": "20449586141",
@@ -1127,7 +1404,8 @@
   "sport": "Run",
   "distance": 7000,
   "elevation": 0,
-  "moving": 4731
+  "moving": 4731,
+  "workout": 3
  },
  {
   "id": "20432613541",
@@ -1137,7 +1415,8 @@
   "sport": "Run",
   "distance": 15346,
   "elevation": 52,
-  "moving": 5276
+  "moving": 5276,
+  "workout": 0
  },
  {
   "id": "20430826340",
@@ -1147,7 +1426,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 5565
+  "moving": 5565,
+  "workout": 30
  },
  {
   "id": "20415365115",
@@ -1157,7 +1437,8 @@
   "sport": "Run",
   "distance": 6677,
   "elevation": 11,
-  "moving": 2015
+  "moving": 2015,
+  "workout": 0
  },
  {
   "id": "20401883769",
@@ -1167,7 +1448,8 @@
   "sport": "Run",
   "distance": 6638,
   "elevation": 15,
-  "moving": 2208
+  "moving": 2208,
+  "workout": 0
  },
  {
   "id": "20387914917",
@@ -1177,7 +1459,8 @@
   "sport": "Run",
   "distance": 6612,
   "elevation": 13,
-  "moving": 2637
+  "moving": 2637,
+  "workout": 0
  },
  {
   "id": "20382020705",
@@ -1187,7 +1470,8 @@
   "sport": "Run",
   "distance": 6648,
   "elevation": 10,
-  "moving": 2014
+  "moving": 2014,
+  "workout": 0
  },
  {
   "id": "20373493704",
@@ -1197,7 +1481,8 @@
   "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2873
+  "moving": 2873,
+  "workout": 0
  },
  {
   "id": "20365638088",
@@ -1207,7 +1492,8 @@
   "sport": "Run",
   "distance": 5020,
   "elevation": 0,
-  "moving": 2227
+  "moving": 2227,
+  "workout": 0
  },
  {
   "id": "20365152030",
@@ -1217,7 +1503,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 4909
+  "moving": 4909,
+  "workout": 30
  },
  {
   "id": "20350059056",
@@ -1227,7 +1514,8 @@
   "sport": "Run",
   "distance": 42725,
   "elevation": 162,
-  "moving": 12147
+  "moving": 12147,
+  "workout": 1
  },
  {
   "id": "20332296293",
@@ -1237,7 +1525,8 @@
   "sport": "Run",
   "distance": 7686,
   "elevation": 9,
-  "moving": 2942
+  "moving": 2942,
+  "workout": 0
  },
  {
   "id": "20324488844",
@@ -1247,7 +1536,8 @@
   "sport": "Run",
   "distance": 7660,
   "elevation": 13,
-  "moving": 2754
+  "moving": 2754,
+  "workout": 0
  },
  {
   "id": "20319714683",
@@ -1257,7 +1547,8 @@
   "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2933
+  "moving": 2933,
+  "workout": 0
  },
  {
   "id": "20311543231",
@@ -1267,7 +1558,8 @@
   "sport": "Run",
   "distance": 7666,
   "elevation": 14,
-  "moving": 2913
+  "moving": 2913,
+  "workout": 0
  },
  {
   "id": "20306365876",
@@ -1277,7 +1569,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 4546
+  "moving": 4546,
+  "workout": 30
  },
  {
   "id": "20298876841",
@@ -1287,7 +1580,8 @@
   "sport": "Run",
   "distance": 8654,
   "elevation": 14,
-  "moving": 2446
+  "moving": 2446,
+  "workout": 3
  },
  {
   "id": "20291894494",
@@ -1297,7 +1591,8 @@
   "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 3159
+  "moving": 3159,
+  "workout": 0
  },
  {
   "id": "20284605443",
@@ -1307,7 +1602,8 @@
   "sport": "Run",
   "distance": 7681,
   "elevation": 11,
-  "moving": 2691
+  "moving": 2691,
+  "workout": 0
  },
  {
   "id": "20281813362",
@@ -1317,7 +1613,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2515
+  "moving": 2515,
+  "workout": 30
  },
  {
   "id": "20263379913",
@@ -1327,7 +1624,8 @@
   "sport": "Run",
   "distance": 7500,
   "elevation": 0,
-  "moving": 2613
+  "moving": 2613,
+  "workout": 0
  },
  {
   "id": "20263092659",
@@ -1337,7 +1635,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2098
+  "moving": 2098,
+  "workout": 30
  },
  {
   "id": "20253114150",
@@ -1347,7 +1646,8 @@
   "sport": "Run",
   "distance": 8000,
   "elevation": 0,
-  "moving": 3814
+  "moving": 3814,
+  "workout": 3
  },
  {
   "id": "20243790409",
@@ -1357,7 +1657,8 @@
   "sport": "Run",
   "distance": 8308,
   "elevation": 35,
-  "moving": 2389
+  "moving": 2389,
+  "workout": 0
  },
  {
   "id": "20227619919",
@@ -1367,7 +1668,8 @@
   "sport": "Run",
   "distance": 7613,
   "elevation": 29,
-  "moving": 2813
+  "moving": 2813,
+  "workout": 0
  },
  {
   "id": "20215062154",
@@ -1377,7 +1679,8 @@
   "sport": "Run",
   "distance": 7581,
   "elevation": 15,
-  "moving": 2993
+  "moving": 2993,
+  "workout": 0
  },
  {
   "id": "20214379275",
@@ -1387,7 +1690,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2763
+  "moving": 2763,
+  "workout": 30
  },
  {
   "id": "20200369603",
@@ -1397,7 +1701,8 @@
   "sport": "Run",
   "distance": 7684,
   "elevation": 18,
-  "moving": 2603
+  "moving": 2603,
+  "workout": 0
  },
  {
   "id": "20189546942",
@@ -1407,7 +1712,8 @@
   "sport": "Run",
   "distance": 7632,
   "elevation": 10,
-  "moving": 3196
+  "moving": 3196,
+  "workout": 0
  },
  {
   "id": "20171783256",
@@ -1417,7 +1723,8 @@
   "sport": "Run",
   "distance": 7500,
   "elevation": 0,
-  "moving": 3468
+  "moving": 3468,
+  "workout": 0
  },
  {
   "id": "20171060833",
@@ -1427,7 +1734,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 1632
+  "moving": 1632,
+  "workout": 30
  },
  {
   "id": "20151971419",
@@ -1437,7 +1745,8 @@
   "sport": "Run",
   "distance": 161740,
   "elevation": 1423,
-  "moving": 62226
+  "moving": 62226,
+  "workout": 1
  },
  {
   "id": "20125484930",
@@ -1447,7 +1756,8 @@
   "sport": "Run",
   "distance": 7674,
   "elevation": 12,
-  "moving": 2955
+  "moving": 2955,
+  "workout": 0
  },
  {
   "id": "20119684780",
@@ -1457,7 +1767,8 @@
   "sport": "Run",
   "distance": 7716,
   "elevation": 11,
-  "moving": 2794
+  "moving": 2794,
+  "workout": 0
  },
  {
   "id": "20118230306",
@@ -1467,7 +1778,8 @@
   "sport": "Run",
   "distance": 1694,
   "elevation": 6,
-  "moving": 833
+  "moving": 833,
+  "workout": 1
  },
  {
   "id": "20103641782",
@@ -1477,7 +1789,8 @@
   "sport": "Run",
   "distance": 10775,
   "elevation": 23,
-  "moving": 3530
+  "moving": 3530,
+  "workout": 0
  },
  {
   "id": "20088766881",
@@ -1487,7 +1800,8 @@
   "sport": "Run",
   "distance": 10106,
   "elevation": 17,
-  "moving": 3453
+  "moving": 3453,
+  "workout": 0
  },
  {
   "id": "20075713867",
@@ -1497,7 +1811,8 @@
   "sport": "Run",
   "distance": 8332,
   "elevation": 20,
-  "moving": 3079
+  "moving": 3079,
+  "workout": 0
  },
  {
   "id": "20074130153",
@@ -1507,7 +1822,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 3290
+  "moving": 3290,
+  "workout": 30
  },
  {
   "id": "20064500417",
@@ -1517,7 +1833,8 @@
   "sport": "Run",
   "distance": 10645,
   "elevation": 19,
-  "moving": 3508
+  "moving": 3508,
+  "workout": 0
  },
  {
   "id": "20048352572",
@@ -1527,7 +1844,8 @@
   "sport": "Run",
   "distance": 8000,
   "elevation": 0,
-  "moving": 3402
+  "moving": 3402,
+  "workout": 0
  },
  {
   "id": "20046887328",
@@ -1537,7 +1855,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 3043
+  "moving": 3043,
+  "workout": 30
  },
  {
   "id": "20034112517",
@@ -1547,7 +1866,8 @@
   "sport": "Run",
   "distance": 8616,
   "elevation": 15,
-  "moving": 2662
+  "moving": 2662,
+  "workout": 0
  },
  {
   "id": "20029221262",
@@ -1557,7 +1877,8 @@
   "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2919
+  "moving": 2919,
+  "workout": 0
  },
  {
   "id": "20020776077",
@@ -1567,7 +1888,8 @@
   "sport": "Run",
   "distance": 15184,
   "elevation": 49,
-  "moving": 5169
+  "moving": 5169,
+  "workout": 0
  },
  {
   "id": "20008925021",
@@ -1577,7 +1899,8 @@
   "sport": "Run",
   "distance": 10072,
   "elevation": 15,
-  "moving": 3511
+  "moving": 3511,
+  "workout": 0
  },
  {
   "id": "20000739050",
@@ -1587,7 +1910,8 @@
   "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 3447
+  "moving": 3447,
+  "workout": 0
  },
  {
   "id": "19991378480",
@@ -1597,7 +1921,8 @@
   "sport": "Run",
   "distance": 10042,
   "elevation": 16,
-  "moving": 2879
+  "moving": 2879,
+  "workout": 0
  },
  {
   "id": "19976618980",
@@ -1607,7 +1932,8 @@
   "sport": "Run",
   "distance": 7701,
   "elevation": 8,
-  "moving": 2837
+  "moving": 2837,
+  "workout": 0
  },
  {
   "id": "19967131133",
@@ -1617,7 +1943,8 @@
   "sport": "Run",
   "distance": 6531,
   "elevation": 10,
-  "moving": 2387
+  "moving": 2387,
+  "workout": 0
  },
  {
   "id": "19964041433",
@@ -1627,7 +1954,8 @@
   "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 1368
+  "moving": 1368,
+  "workout": 0
  },
  {
   "id": "19963651840",
@@ -1637,7 +1965,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 3117
+  "moving": 3117,
+  "workout": 30
  },
  {
   "id": "19958859207",
@@ -1647,7 +1976,8 @@
   "sport": "Run",
   "distance": 12041,
   "elevation": 13,
-  "moving": 4323
+  "moving": 4323,
+  "workout": 0
  },
  {
   "id": "19953351187",
@@ -1657,7 +1987,8 @@
   "sport": "Run",
   "distance": 8035,
   "elevation": 12,
-  "moving": 2849
+  "moving": 2849,
+  "workout": 0
  },
  {
   "id": "19943946166",
@@ -1667,7 +1998,8 @@
   "sport": "Run",
   "distance": 12035,
   "elevation": 132,
-  "moving": 4470
+  "moving": 4470,
+  "workout": 0
  },
  {
   "id": "19936460509",
@@ -1677,7 +2009,8 @@
   "sport": "Run",
   "distance": 8100,
   "elevation": 10,
-  "moving": 2336
+  "moving": 2336,
+  "workout": 3
  },
  {
   "id": "19931886489",
@@ -1687,7 +2020,8 @@
   "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2837
+  "moving": 2837,
+  "workout": 0
  },
  {
   "id": "19923786354",
@@ -1697,7 +2031,8 @@
   "sport": "Run",
   "distance": 12135,
   "elevation": 85,
-  "moving": 4264
+  "moving": 4264,
+  "workout": 0
  },
  {
   "id": "19909949094",
@@ -1707,7 +2042,8 @@
   "sport": "Run",
   "distance": 8069,
   "elevation": 13,
-  "moving": 2712
+  "moving": 2712,
+  "workout": 0
  },
  {
   "id": "19909003476",
@@ -1717,7 +2053,8 @@
   "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 3433
+  "moving": 3433,
+  "workout": 0
  },
  {
   "id": "19908121559",
@@ -1727,7 +2064,8 @@
   "sport": "Run",
   "distance": 451,
   "elevation": 1,
-  "moving": 148
+  "moving": 148,
+  "workout": 0
  },
  {
   "id": "19903364462",
@@ -1737,7 +2075,8 @@
   "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 3406
+  "moving": 3406,
+  "workout": 0
  },
  {
   "id": "19894040758",
@@ -1747,7 +2086,8 @@
   "sport": "Run",
   "distance": 10031,
   "elevation": 16,
-  "moving": 3579
+  "moving": 3579,
+  "workout": 0
  },
  {
   "id": "19881535908",
@@ -1757,7 +2097,8 @@
   "sport": "Run",
   "distance": 7704,
   "elevation": 11,
-  "moving": 2783
+  "moving": 2783,
+  "workout": 0
  },
  {
   "id": "19864053088",
@@ -1767,7 +2108,8 @@
   "sport": "Run",
   "distance": 51860,
   "elevation": 114,
-  "moving": 17024
+  "moving": 17024,
+  "workout": 1
  },
  {
   "id": "19849270367",
@@ -1777,7 +2119,8 @@
   "sport": "Run",
   "distance": 60380,
   "elevation": 128,
-  "moving": 19092
+  "moving": 19092,
+  "workout": 1
  },
  {
   "id": "19837966712",
@@ -1787,7 +2130,8 @@
   "sport": "Run",
   "distance": 7732,
   "elevation": 14,
-  "moving": 2873
+  "moving": 2873,
+  "workout": 0
  },
  {
   "id": "19832642995",
@@ -1797,7 +2141,8 @@
   "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2354
+  "moving": 2354,
+  "workout": 0
  },
  {
   "id": "19824253205",
@@ -1807,7 +2152,8 @@
   "sport": "Run",
   "distance": 7672,
   "elevation": 19,
-  "moving": 2274
+  "moving": 2274,
+  "workout": 3
  },
  {
   "id": "19811038322",
@@ -1817,7 +2163,8 @@
   "sport": "Run",
   "distance": 15035,
   "elevation": 40,
-  "moving": 5284
+  "moving": 5284,
+  "workout": 0
  },
  {
   "id": "19804184312",
@@ -1827,7 +2174,8 @@
   "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2750
+  "moving": 2750,
+  "workout": 0
  },
  {
   "id": "19795450655",
@@ -1837,7 +2185,8 @@
   "sport": "Run",
   "distance": 8000,
   "elevation": 0,
-  "moving": 3373
+  "moving": 3373,
+  "workout": 0
  },
  {
   "id": "19780028465",
@@ -1847,7 +2196,8 @@
   "sport": "Run",
   "distance": 15081,
   "elevation": 47,
-  "moving": 4501
+  "moving": 4501,
+  "workout": 0
  },
  {
   "id": "19781253740",
@@ -1857,7 +2207,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 1980
+  "moving": 1980,
+  "workout": 30
  },
  {
   "id": "19761792872",
@@ -1867,7 +2218,8 @@
   "sport": "Run",
   "distance": 13039,
   "elevation": 38,
-  "moving": 4418
+  "moving": 4418,
+  "workout": 0
  },
  {
   "id": "19746907743",
@@ -1877,7 +2229,8 @@
   "sport": "Run",
   "distance": 12254,
   "elevation": 29,
-  "moving": 4670
+  "moving": 4670,
+  "workout": 0
  },
  {
   "id": "19740408832",
@@ -1887,7 +2240,8 @@
   "sport": "Run",
   "distance": 15028,
   "elevation": 22,
-  "moving": 4766
+  "moving": 4766,
+  "workout": 0
  },
  {
   "id": "19734569563",
@@ -1897,7 +2251,8 @@
   "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 3000
+  "moving": 3000,
+  "workout": 0
  },
  {
   "id": "19726158826",
@@ -1907,7 +2262,8 @@
   "sport": "Run",
   "distance": 7683,
   "elevation": 13,
-  "moving": 2788
+  "moving": 2788,
+  "workout": 0
  },
  {
   "id": "19714692598",
@@ -1917,7 +2273,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2160
+  "moving": 2160,
+  "workout": 30
  },
  {
   "id": "19712993045",
@@ -1927,7 +2284,8 @@
   "sport": "Run",
   "distance": 15090,
   "elevation": 21,
-  "moving": 3946
+  "moving": 3946,
+  "workout": 0
  },
  {
   "id": "19697045139",
@@ -1937,7 +2295,8 @@
   "sport": "Run",
   "distance": 15333,
   "elevation": 18,
-  "moving": 4602
+  "moving": 4602,
+  "workout": 0
  },
  {
   "id": "19681953569",
@@ -1947,7 +2306,8 @@
   "sport": "Run",
   "distance": 7705,
   "elevation": 27,
-  "moving": 2700
+  "moving": 2700,
+  "workout": 0
  },
  {
   "id": "19682928372",
@@ -1957,7 +2317,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 4020
+  "moving": 4020,
+  "workout": 30
  },
  {
   "id": "19672632863",
@@ -1967,7 +2328,8 @@
   "sport": "Run",
   "distance": 12255,
   "elevation": 13,
-  "moving": 4169
+  "moving": 4169,
+  "workout": 0
  },
  {
   "id": "19664560346",
@@ -1977,7 +2339,8 @@
   "sport": "Run",
   "distance": 30069,
   "elevation": 35,
-  "moving": 8593
+  "moving": 8593,
+  "workout": 2
  },
  {
   "id": "19657996635",
@@ -1987,7 +2350,8 @@
   "sport": "Run",
   "distance": 7436,
   "elevation": 10,
-  "moving": 2602
+  "moving": 2602,
+  "workout": 0
  },
  {
   "id": "19649415812",
@@ -1997,7 +2361,8 @@
   "sport": "Run",
   "distance": 15232,
   "elevation": 22,
-  "moving": 4460
+  "moving": 4460,
+  "workout": 3
  },
  {
   "id": "19642257370",
@@ -2007,7 +2372,8 @@
   "sport": "Run",
   "distance": 12639,
   "elevation": 61,
-  "moving": 4349
+  "moving": 4349,
+  "workout": 0
  },
  {
   "id": "19630537463",
@@ -2017,7 +2383,8 @@
   "sport": "Workout",
   "distance": 0,
   "elevation": 0,
-  "moving": 241
+  "moving": 241,
+  "workout": 0
  },
  {
   "id": "19628527941",
@@ -2027,7 +2394,8 @@
   "sport": "Run",
   "distance": 15174,
   "elevation": 60,
-  "moving": 5366
+  "moving": 5366,
+  "workout": 0
  },
  {
   "id": "19617085859",
@@ -2037,7 +2405,8 @@
   "sport": "Workout",
   "distance": 0,
   "elevation": 0,
-  "moving": 199
+  "moving": 199,
+  "workout": 0
  },
  {
   "id": "19614111333",
@@ -2047,7 +2416,8 @@
   "sport": "Run",
   "distance": 8474,
   "elevation": 32,
-  "moving": 2918
+  "moving": 2918,
+  "workout": 0
  },
  {
   "id": "19607661009",
@@ -2057,7 +2427,8 @@
   "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2572
+  "moving": 2572,
+  "workout": 0
  },
  {
   "id": "19602551892",
@@ -2067,7 +2438,8 @@
   "sport": "Workout",
   "distance": 0,
   "elevation": 0,
-  "moving": 294
+  "moving": 294,
+  "workout": 0
  },
  {
   "id": "19601698841",
@@ -2077,7 +2449,8 @@
   "sport": "Run",
   "distance": 7326,
   "elevation": 11,
-  "moving": 2141
+  "moving": 2141,
+  "workout": 0
  },
  {
   "id": "19591747729",
@@ -2087,7 +2460,8 @@
   "sport": "Run",
   "distance": 8529,
   "elevation": 13,
-  "moving": 2969
+  "moving": 2969,
+  "workout": 0
  },
  {
   "id": "19585989416",
@@ -2097,7 +2471,8 @@
   "sport": "Workout",
   "distance": 0,
   "elevation": 0,
-  "moving": 291
+  "moving": 291,
+  "workout": 0
  },
  {
   "id": "19584217751",
@@ -2107,7 +2482,8 @@
   "sport": "Run",
   "distance": 8400,
   "elevation": 10,
-  "moving": 3006
+  "moving": 3006,
+  "workout": 0
  },
  {
   "id": "19572462236",
@@ -2117,7 +2493,8 @@
   "sport": "Run",
   "distance": 11765,
   "elevation": 17,
-  "moving": 3577
+  "moving": 3577,
+  "workout": 0
  },
  {
   "id": "19569671867",
@@ -2127,7 +2504,8 @@
   "sport": "Workout",
   "distance": 0,
   "elevation": 0,
-  "moving": 212
+  "moving": 212,
+  "workout": 0
  },
  {
   "id": "19571455660",
@@ -2137,7 +2515,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 4200
+  "moving": 4200,
+  "workout": 30
  },
  {
   "id": "19565146865",
@@ -2147,7 +2526,8 @@
   "sport": "TrailRun",
   "distance": 18768,
   "elevation": 351,
-  "moving": 7578
+  "moving": 7578,
+  "workout": 0
  },
  {
   "id": "19558501215",
@@ -2157,7 +2537,8 @@
   "sport": "Run",
   "distance": 12315,
   "elevation": 39,
-  "moving": 4422
+  "moving": 4422,
+  "workout": 0
  },
  {
   "id": "19551591246",
@@ -2167,7 +2548,8 @@
   "sport": "Run",
   "distance": 10026,
   "elevation": 12,
-  "moving": 3223
+  "moving": 3223,
+  "workout": 0
  },
  {
   "id": "19543912246",
@@ -2177,7 +2559,8 @@
   "sport": "Run",
   "distance": 16034,
   "elevation": 17,
-  "moving": 4615
+  "moving": 4615,
+  "workout": 3
  },
  {
   "id": "19532695643",
@@ -2187,7 +2570,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2640
+  "moving": 2640,
+  "workout": 30
  },
  {
   "id": "19530210252",
@@ -2197,7 +2581,8 @@
   "sport": "Run",
   "distance": 12114,
   "elevation": 22,
-  "moving": 4042
+  "moving": 4042,
+  "workout": 0
  },
  {
   "id": "19519269958",
@@ -2207,7 +2592,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 1920
+  "moving": 1920,
+  "workout": 30
  },
  {
   "id": "19516122930",
@@ -2217,7 +2603,8 @@
   "sport": "TrailRun",
   "distance": 15180,
   "elevation": 86,
-  "moving": 4972
+  "moving": 4972,
+  "workout": 0
  },
  {
   "id": "19501378954",
@@ -2227,7 +2614,8 @@
   "sport": "Run",
   "distance": 15103,
   "elevation": 33,
-  "moving": 5087
+  "moving": 5087,
+  "workout": 0
  },
  {
   "id": "19490537229",
@@ -2237,7 +2625,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 1860
+  "moving": 1860,
+  "workout": 30
  },
  {
   "id": "19487325345",
@@ -2247,7 +2636,8 @@
   "sport": "Run",
   "distance": 9449,
   "elevation": 24,
-  "moving": 3225
+  "moving": 3225,
+  "workout": 0
  },
  {
   "id": "19471097284",
@@ -2257,7 +2647,8 @@
   "sport": "Run",
   "distance": 31042,
   "elevation": 26,
-  "moving": 8569
+  "moving": 8569,
+  "workout": 2
  },
  {
   "id": "19453601774",
@@ -2267,7 +2658,8 @@
   "sport": "Run",
   "distance": 8034,
   "elevation": 82,
-  "moving": 2564
+  "moving": 2564,
+  "workout": 0
  },
  {
   "id": "19440900659",
@@ -2277,7 +2669,8 @@
   "sport": "Run",
   "distance": 8117,
   "elevation": 51,
-  "moving": 3058
+  "moving": 3058,
+  "workout": 0
  },
  {
   "id": "19427231327",
@@ -2287,7 +2680,8 @@
   "sport": "Run",
   "distance": 15520,
   "elevation": 8,
-  "moving": 4639
+  "moving": 4639,
+  "workout": 3
  },
  {
   "id": "19412945334",
@@ -2297,7 +2691,8 @@
   "sport": "Run",
   "distance": 15192,
   "elevation": 81,
-  "moving": 5008
+  "moving": 5008,
+  "workout": 3
  },
  {
   "id": "19397950897",
@@ -2307,7 +2702,8 @@
   "sport": "Run",
   "distance": 11447,
   "elevation": 4,
-  "moving": 4110
+  "moving": 4110,
+  "workout": 0
  },
  {
   "id": "19463072349",
@@ -2317,7 +2713,8 @@
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 900
+  "moving": 900,
+  "workout": 30
  },
  {
   "id": "19384400381",
@@ -2327,7 +2724,8 @@
   "sport": "Run",
   "distance": 15434,
   "elevation": 35,
-  "moving": 5467
+  "moving": 5467,
+  "workout": 0
  },
  {
   "id": "19371165979",
@@ -2337,7 +2735,8 @@
   "sport": "Run",
   "distance": 15625,
   "elevation": 10,
-  "moving": 4496
+  "moving": 4496,
+  "workout": 3
  },
  {
   "id": "19357997126",
@@ -2347,7 +2746,8 @@
   "sport": "Run",
   "distance": 15731,
   "elevation": 14,
-  "moving": 5601
+  "moving": 5601,
+  "workout": 0
  },
  {
   "id": "19345465139",
@@ -2357,7 +2757,8 @@
   "sport": "Run",
   "distance": 12272,
   "elevation": 123,
-  "moving": 3925
+  "moving": 3925,
+  "workout": 0
  },
  {
   "id": "19337473156",
@@ -2367,7 +2768,8 @@
   "sport": "Hike",
   "distance": 3302,
   "elevation": 186,
-  "moving": 3300
+  "moving": 3300,
+  "workout": 0
  },
  {
   "id": "19332388074",
@@ -2377,7 +2779,8 @@
   "sport": "TrailRun",
   "distance": 14388,
   "elevation": 982,
-  "moving": 8334
+  "moving": 8334,
+  "workout": 0
  },
  {
   "id": "19322628857",
@@ -2387,7 +2790,8 @@
   "sport": "Run",
   "distance": 13504,
   "elevation": 129,
-  "moving": 4921
+  "moving": 4921,
+  "workout": 0
  },
  {
   "id": "19320326592",
@@ -2397,7 +2801,8 @@
   "sport": "Hike",
   "distance": 3704,
   "elevation": 106,
-  "moving": 3806
+  "moving": 3806,
+  "workout": 0
  },
  {
   "id": "19320227210",
@@ -2407,7 +2812,8 @@
   "sport": "Rowing",
   "distance": 2027,
   "elevation": 0,
-  "moving": 2555
+  "moving": 2555,
+  "workout": 0
  },
  {
   "id": "19320226941",
@@ -2417,7 +2823,8 @@
   "sport": "Hike",
   "distance": 112,
   "elevation": 0,
-  "moving": 164
+  "moving": 164,
+  "workout": 0
  },
  {
   "id": "19304409003",
@@ -2427,7 +2834,8 @@
   "sport": "TrailRun",
   "distance": 18433,
   "elevation": 956,
-  "moving": 10082
+  "moving": 10082,
+  "workout": 0
  },
  {
   "id": "19293257474",
@@ -2437,7 +2845,8 @@
   "sport": "Hike",
   "distance": 4579,
   "elevation": 194,
-  "moving": 4726
+  "moving": 4726,
+  "workout": 0
  },
  {
   "id": "19290514263",
@@ -2447,7 +2856,8 @@
   "sport": "TrailRun",
   "distance": 10579,
   "elevation": 326,
-  "moving": 4589
+  "moving": 4589,
+  "workout": 0
  },
  {
   "id": "19285017709",
@@ -2457,7 +2867,8 @@
   "sport": "Hike",
   "distance": 2069,
   "elevation": 135,
-  "moving": 2482
+  "moving": 2482,
+  "workout": 0
  },
  {
   "id": "19277939618",
@@ -2467,7 +2878,8 @@
   "sport": "TrailRun",
   "distance": 7953,
   "elevation": 433,
-  "moving": 5158
+  "moving": 5158,
+  "workout": 0
  },
  {
   "id": "19263563606",
@@ -2477,7 +2889,8 @@
   "sport": "Run",
   "distance": 10229,
   "elevation": 8,
-  "moving": 3134
+  "moving": 3134,
+  "workout": 0
  },
  {
   "id": "19251304570",
@@ -2487,7 +2900,8 @@
   "sport": "Run",
   "distance": 8050,
   "elevation": 8,
-  "moving": 3218
+  "moving": 3218,
+  "workout": 0
  },
  {
   "id": "19247382831",
@@ -2497,7 +2911,8 @@
   "sport": "Run",
   "distance": 12111,
   "elevation": 22,
-  "moving": 3743
+  "moving": 3743,
+  "workout": 0
  },
  {
   "id": "19223684792",
@@ -2507,7 +2922,8 @@
   "sport": "Run",
   "distance": 8101,
   "elevation": 11,
-  "moving": 2971
+  "moving": 2971,
+  "workout": 0
  },
  {
   "id": "19215820478",
@@ -2517,7 +2933,8 @@
   "sport": "Run",
   "distance": 15032,
   "elevation": 92,
-  "moving": 5076
+  "moving": 5076,
+  "workout": 0
  },
  {
   "id": "19202206499",
@@ -2527,7 +2944,8 @@
   "sport": "Run",
   "distance": 8031,
   "elevation": 14,
-  "moving": 2832
+  "moving": 2832,
+  "workout": 0
  },
  {
   "id": "19190878154",
@@ -2537,7 +2955,8 @@
   "sport": "TrailRun",
   "distance": 11055,
   "elevation": 111,
-  "moving": 4059
+  "moving": 4059,
+  "workout": 0
  },
  {
   "id": "19184780741",
@@ -2547,7 +2966,8 @@
   "sport": "Run",
   "distance": 11032,
   "elevation": 32,
-  "moving": 3985
+  "moving": 3985,
+  "workout": 0
  },
  {
   "id": "19178593075",
@@ -2557,7 +2977,8 @@
   "sport": "Run",
   "distance": 11234,
   "elevation": 16,
-  "moving": 2873
+  "moving": 2873,
+  "workout": 3
  },
  {
   "id": "19171643355",
@@ -2567,7 +2988,8 @@
   "sport": "Run",
   "distance": 11311,
   "elevation": 21,
-  "moving": 4231
+  "moving": 4231,
+  "workout": 0
  },
  {
   "id": "19164693712",
@@ -2577,7 +2999,8 @@
   "sport": "TrailRun",
   "distance": 12053,
   "elevation": 134,
-  "moving": 4459
+  "moving": 4459,
+  "workout": 0
  },
  {
   "id": "19153229615",
@@ -2587,7 +3010,8 @@
   "sport": "Run",
   "distance": 15069,
   "elevation": 68,
-  "moving": 5132
+  "moving": 5132,
+  "workout": 0
  },
  {
   "id": "19142808591",
@@ -2597,7 +3021,8 @@
   "sport": "Run",
   "distance": 8144,
   "elevation": 10,
-  "moving": 2372
+  "moving": 2372,
+  "workout": 0
  },
  {
   "id": "19124718012",
@@ -2607,7 +3032,8 @@
   "sport": "Run",
   "distance": 15172,
   "elevation": 14,
-  "moving": 4830
+  "moving": 4830,
+  "workout": 3
  },
  {
   "id": "19111503746",
@@ -2617,7 +3043,8 @@
   "sport": "Run",
   "distance": 7588,
   "elevation": 16,
-  "moving": 2765
+  "moving": 2765,
+  "workout": 0
  },
  {
   "id": "19096501650",
@@ -2627,7 +3054,8 @@
   "sport": "Run",
   "distance": 3606,
   "elevation": 8,
-  "moving": 1187
+  "moving": 1187,
+  "workout": 0
  },
  {
   "id": "19095743961",
@@ -2637,7 +3065,8 @@
   "sport": "Run",
   "distance": 22044,
   "elevation": 44,
-  "moving": 6199
+  "moving": 6199,
+  "workout": 0
  },
  {
   "id": "19081535775",
@@ -2647,7 +3076,8 @@
   "sport": "Run",
   "distance": 22044,
   "elevation": 27,
-  "moving": 8292
+  "moving": 8292,
+  "workout": 0
  },
  {
   "id": "19075943155",
@@ -2657,7 +3087,8 @@
   "sport": "Run",
   "distance": 15027,
   "elevation": 22,
-  "moving": 4109
+  "moving": 4109,
+  "workout": 0
  },
  {
   "id": "19057420477",
@@ -2667,7 +3098,8 @@
   "sport": "Run",
   "distance": 7767,
   "elevation": 37,
-  "moving": 2819
+  "moving": 2819,
+  "workout": 0
  },
  {
   "id": "19050308735",
@@ -2677,7 +3109,8 @@
   "sport": "Run",
   "distance": 8809,
   "elevation": 8,
-  "moving": 3107
+  "moving": 3107,
+  "workout": 0
  },
  {
   "id": "19044254603",
@@ -2687,7 +3120,8 @@
   "sport": "Run",
   "distance": 7733,
   "elevation": 9,
-  "moving": 2849
+  "moving": 2849,
+  "workout": 0
  },
  {
   "id": "19039169737",
@@ -2697,7 +3131,8 @@
   "sport": "Run",
   "distance": 11191,
   "elevation": 14,
-  "moving": 3532
+  "moving": 3532,
+  "workout": 3
  },
  {
   "id": "19023521632",
@@ -2707,7 +3142,8 @@
   "sport": "Run",
   "distance": 15039,
   "elevation": 27,
-  "moving": 5149
+  "moving": 5149,
+  "workout": 0
  },
  {
   "id": "19006219919",
@@ -2717,7 +3153,8 @@
   "sport": "Run",
   "distance": 22449,
   "elevation": 56,
-  "moving": 8061
+  "moving": 8061,
+  "workout": 0
  },
  {
   "id": "18992978883",
@@ -2727,7 +3164,8 @@
   "sport": "Run",
   "distance": 22225,
   "elevation": 26,
-  "moving": 7047
+  "moving": 7047,
+  "workout": 0
  },
  {
   "id": "18984232230",
@@ -2737,7 +3175,8 @@
   "sport": "Run",
   "distance": 7636,
   "elevation": 16,
-  "moving": 2616
+  "moving": 2616,
+  "workout": 0
  },
  {
   "id": "18972829212",
@@ -2747,7 +3186,8 @@
   "sport": "TrailRun",
   "distance": 15525,
   "elevation": 58,
-  "moving": 5569
+  "moving": 5569,
+  "workout": 0
  },
  {
   "id": "18959411166",
@@ -2757,7 +3197,8 @@
   "sport": "Run",
   "distance": 7500,
   "elevation": 0,
-  "moving": 3023
+  "moving": 3023,
+  "workout": 0
  },
  {
   "id": "18945916034",
@@ -2767,7 +3208,8 @@
   "sport": "Run",
   "distance": 7577,
   "elevation": 10,
-  "moving": 2656
+  "moving": 2656,
+  "workout": 0
  },
  {
   "id": "18929815824",
@@ -2777,7 +3219,8 @@
   "sport": "Run",
   "distance": 7598,
   "elevation": 19,
-  "moving": 2648
+  "moving": 2648,
+  "workout": 0
  },
  {
   "id": "18913869354",
@@ -2787,7 +3230,8 @@
   "sport": "Run",
   "distance": 21371,
   "elevation": 95,
-  "moving": 5327
+  "moving": 5327,
+  "workout": 1
  },
  {
   "id": "18901802768",
@@ -2797,7 +3241,8 @@
   "sport": "Run",
   "distance": 7534,
   "elevation": 16,
-  "moving": 2679
+  "moving": 2679,
+  "workout": 0
  },
  {
   "id": "18891844035",
@@ -2807,6 +3252,7 @@
   "sport": "Run",
   "distance": 7794,
   "elevation": 17,
-  "moving": 2488
+  "moving": 2488,
+  "workout": 0
  }
 ]
