@@ -515,3 +515,4 @@
 .pf-map--overview { height: 260px; margin-bottom: 1rem; @media (min-width: $bp-ipad-min) { height: 380px; } }
 .pf-profile { display: block; width: 100%; height: 110px; }
 .pf-profile__range { display: flex; justify-content: space-between; color: $text-muted; font-size: 0.74rem; }
+.pf-dot { display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.4rem; border-radius: 50%; vertical-align: 0.05rem; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.4); }

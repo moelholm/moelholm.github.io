@@ -68,6 +68,7 @@
     r.elevation = r.elevation === "" || r.elevation == null ? null : num(r.elevation);
     r.secs = seconds(r.duration);
     r.year = r.date.slice(0, 4);
+    r.key = r.year + "-" + r.slug;  // slugs repeat across editions
     r.rank = rank(r.position);
     r.relay = r.tags.indexOf("relay") > -1;
     r.types = RaceTypes.of(r);

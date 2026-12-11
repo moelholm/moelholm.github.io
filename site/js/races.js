@@ -34,7 +34,7 @@
   function chips(selector, key, values, label) {
     $(selector).innerHTML = [""].concat(values).map(function (v) {
       return '<button type="button" class="pf-pill' + (filters[key] === v ? " is-active" : "") + '" data-chip="' + key + '" data-value="' + esc(v) + '" aria-pressed="' + (filters[key] === v) + '">' +
-        esc(v ? (label ? label(v) : v) : "All") + "</button>";
+        (key === "type" && v ? '<i class="pf-dot" style="background:' + TYPE_COLORS[v] + '"></i>' : "") + esc(v ? (label ? label(v) : v) : "All") + "</button>";
     }).join("");
   }
   function renderChips() {
@@ -200,7 +200,7 @@
     selected = r;
     refresh(userInitiated);
     renderDetail();
-    if (r && userInitiated) history.replaceState(null, "", "#" + encodeURIComponent(r.slug));
+    if (r && userInitiated) history.replaceState(null, "", "#" + encodeURIComponent(r.key));
     if (scroll && stacked.matches) $("[data-detail]").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
@@ -232,8 +232,8 @@
     }
   });
 
-  var slug = decodeURIComponent(location.hash.slice(1));
-  var fromHash = races.filter(function (r) { return r.slug === slug; })[0];
+  var hash = decodeURIComponent(location.hash.slice(1));
+  var fromHash = races.filter(function (r) { return r.key === hash || r.slug === hash; })[0];
   initMap();
   selected = fromHash || filtered()[0] || null;
   refresh(Boolean(fromHash));

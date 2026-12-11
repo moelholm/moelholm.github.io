@@ -46,6 +46,14 @@ test("groups editions of the same race by title without the year", () => {
   assert.deepEqual(Core.editionsOf(races, races[0]).map((r) => r.year), ["2025", "2026"]);
 });
 
+test("editions sharing a slug still get unique keys for deep links", () => {
+  const races = Core.prepareRaces([
+    race({ slug: "race_mors_100_miles", date: "2025-09-01" }),
+    race({ slug: "race_mors_100_miles", date: "2026-09-01" })
+  ]);
+  assert.deepEqual(races.map((r) => r.key), ["2026-race_mors_100_miles", "2025-race_mors_100_miles"]);
+});
+
 test("pace uses the official half and marathon distances", () => {
   const [half, full, other] = Core.prepareRaces([
     race({ tags: ["halfmarathon"], distance: 21.3, date: "2025-01-01" }),
