@@ -21,10 +21,11 @@
   }
 
   function niceStep(max) {
-    return max <= 100 ? 25 : max <= 250 ? 50 : max <= 600 ? 100 : 250;
+    return max <= 5 ? 1 : max <= 10 ? 2 : max <= 25 ? 5 : max <= 50 ? 10 : max <= 100 ? 25 : max <= 250 ? 50 : max <= 600 ? 100 : 250;
   }
 
-  // points: [{label, value, detail}]; the chart is drawn at the host's real width so text never scales.
+  // points: [{label, value, detail, tick?, href?}]; `tick` overrides the axis label (e.g. "" to thin out dense axes) and
+  // clicking a bar with an href follows it. The chart is drawn at the host's real width so text never scales.
   function bars(host, points, unit) {
     var W = Math.max(host.clientWidth, 260), H = 220, L = 36, B = 26, T = 12, R = 6;
     var max = Math.max.apply(null, points.map(function (p) { return p.value; }).concat([1]));
@@ -41,9 +42,9 @@
     var line = [];
     points.forEach(function (p, i) {
       var h = (p.value / top) * ih, w = Math.min(slot * 0.62, 38), x = L + i * slot + (slot - w) / 2, barTop = T + ih - h;
-      svg += '<rect class="pf-bar" tabindex="0" x="' + x + '" y="' + barTop + '" width="' + w + '" height="' + Math.max(h, p.value ? 2 : 0) +
+      svg += '<rect class="pf-bar' + (p.href ? " pf-bar--link" : "") + '" tabindex="0" x="' + x + '" y="' + barTop + '" width="' + w + '" height="' + Math.max(h, p.value ? 2 : 0) +
         '" rx="4" fill="url(#pf-bar)" data-i="' + i + '"/>' +
-        '<text x="' + (x + w / 2) + '" y="' + (H - 7) + '" text-anchor="middle" class="pf-axis">' + esc(p.label) + "</text>";
+        '<text x="' + (x + w / 2) + '" y="' + (H - 7) + '" text-anchor="middle" class="pf-axis">' + esc(p.tick == null ? p.label : p.tick) + "</text>";
       line.push([x + w / 2, Math.min(barTop, T + ih - 1)]);
     });
     svg += '<path d="' + smoothPath(line) + '" class="pf-line"/></svg>';
@@ -59,25 +60,34 @@
         tip.style.left = Math.min(Math.max(rect.left - hostRect.left + rect.width / 2, 80), hostRect.width - 80) + "px";
         tip.style.top = Math.max(rect.top - hostRect.top - 8, 0) + "px";
       }
-      ["mouseenter", "focus", "click"].forEach(function (name) { bar.addEventListener(name, show); });
+      ["mouseenter", "focus"].forEach(function (name) { bar.addEventListener(name, show); });
+      bar.addEventListener("click", function () {
+        var href = points[bar.getAttribute("data-i")].href;
+        if (href) location.href = href; else show();
+      });
+      bar.addEventListener("keydown", function (e) { if (e.key === "Enter") bar.dispatchEvent(new MouseEvent("click")); });
       ["mouseleave", "blur"].forEach(function (name) { bar.addEventListener(name, function () { tip.hidden = true; }); });
     });
   }
 
-  // parts: [{label, value, sub}]
+  // parts: [{label, value, sub, href?, swatch?, figure?}]: an href links the legend entry, `swatch` colours the part with the
+  // matching .pf-swatch--/.pf-arc-- classes (race and run types) and `figure` replaces the percentage.
   function donut(parts, centerTop, centerBottom) {
     var total = parts.reduce(function (sum, p) { return sum + p.value; }, 0);
     if (!total) return '<p class="pf-empty">No data yet.</p>';
     var R = 54, C = 2 * Math.PI * R, offset = 0, arcs = "";
     parts.forEach(function (p, i) {
       var len = Math.max((p.value / total) * C - 2, 0);
-      arcs += '<circle r="' + R + '" cx="70" cy="70" fill="none" stroke="' + PALETTE[i % PALETTE.length] + '" stroke-width="16" stroke-dasharray="' +
+      var paint = p.swatch ? ' class="pf-arc--' + p.swatch + '"' : ' stroke="' + PALETTE[i % PALETTE.length] + '"';
+      arcs += '<circle r="' + R + '" cx="70" cy="70" fill="none"' + paint + ' stroke-width="16" stroke-dasharray="' +
         len + " " + (C - len) + '" stroke-dashoffset="' + (-offset) + '" transform="rotate(-90 70 70)"/>';
       offset += (p.value / total) * C;
     });
     var legend = parts.map(function (p, i) {
-      return '<li><i style="background:' + PALETTE[i % PALETTE.length] + '"></i><span><strong>' + esc(p.label) + " · " +
-        Math.round((p.value / total) * 100) + "%</strong><small>" + esc(p.sub) + "</small></span></li>";
+      var dot = p.swatch ? '<i class="pf-swatch--' + p.swatch + '"></i>' : '<i style="background:' + PALETTE[i % PALETTE.length] + '"></i>';
+      var body = dot + "<span><strong>" + esc(p.label) + " · " + esc(p.figure != null ? p.figure : Math.round((p.value / total) * 100) + "%") +
+        "</strong><small>" + esc(p.sub) + "</small></span>";
+      return "<li>" + (p.href ? '<a href="' + esc(p.href) + '">' + body + "</a>" : body) + "</li>";
     }).join("");
     return '<svg viewBox="0 0 140 140" class="pf-donut__svg" role="img" aria-label="' + esc(centerTop + " " + centerBottom) + '">' + arcs +
       '<text x="70" y="68" text-anchor="middle" class="pf-donut__num">' + esc(centerTop) + "</text>" +

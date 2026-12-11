@@ -3,7 +3,7 @@ const path = require("path");
 const { test, expect } = require("./fixtures");
 
 const SITE = path.join(__dirname, "../../site/_site");
-const PAGES = ["/", "/races/", "/activities/", "/toots/", "/running/", "/tags.html", "/about.html",
+const PAGES = ["/", "/races/", "/training/", "/activities/", "/toots/", "/running/", "/tags.html", "/about.html",
   "/race-calendar-2026/", "/race-calendar-2027/", "/blog/running/2025/09/16/race_mors_100_miles.html"];
 
 for (const url of PAGES) {

@@ -15,7 +15,7 @@
   }
 
   function markerIcon(r, active) {
-    var size = active ? 22 : 14;
+    var size = active ? 16 : 10;
     return L.divIcon({
       className: "pf-marker pf-marker--" + RaceTypes.primary(r.types) + (active ? " is-active" : ""),
       iconSize: [size, size]
@@ -23,8 +23,8 @@
   }
 
   function clusterIcon(cluster) {
-    var count = cluster.getChildCount(), size = count < 10 ? 32 : 40;
-    return L.divIcon({ className: "pf-cluster", html: String(count), iconSize: [size, size] });
+    var count = cluster.getChildCount(), size = count < 10 ? 24 : 30;
+    return L.divIcon({ className: "pf-cluster", html: "<span>" + count + "</span>", iconSize: [size, size] });
   }
 
   // Every race as a type-coloured dot. Nearby races cluster; races at the same spot spiderfy.
@@ -39,7 +39,7 @@
       var list = races.filter(located);
       list.forEach(function (r) {
         var marker = L.marker(point(r), { title: r.title, icon: markerIcon(r, r.key === activeKey) })
-          .bindPopup(options.popup(r))
+          .bindPopup(options.popup(r), { autoPanPaddingTopLeft: [56, 12] })
           .on("click", function () { options.onSelect(r); });
         marker.race = r;
         markers[r.key] = marker;

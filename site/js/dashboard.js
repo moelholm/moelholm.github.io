@@ -12,6 +12,7 @@
   var years = C.years(races);
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var INTEL = "/races/#";
+  var RACES = "/races/";
   var state = { year: years[0] };
 
   function $(selector) { return root.querySelector(selector); }
@@ -23,7 +24,8 @@
     return '<span class="pf-delta pf-delta--' + (pct >= 0 ? "up" : "down") + '">' + (pct >= 0 ? "+" : "") + pct + "% vs " + label + "</span>";
   }
 
-  function kpis(s, prev, prevLabel) {
+  // Each KPI links to the races page with the same selection.
+  function kpis(s, href, prev, prevLabel) {
     var p = prev && prev.count ? prev : null;
     return [
       { icon: "fa-medal", label: "Races", value: fmt(s.count), sub: s.ultra + " ultra · " + s.marathon + " marathon · " + s.half + " half", delta: p ? delta(s.count, p.count, prevLabel) : "" },
@@ -31,8 +33,9 @@
       { icon: "fa-stopwatch", label: "Time", value: fmt(s.secs / 3600, 1) + " h", delta: p ? delta(s.secs, p.secs, prevLabel) : "" },
       { icon: "fa-mountain", label: "Climbing", value: fmt(s.elevation) + " m", delta: p ? delta(s.elevation, p.elevation, prevLabel) : "" }
     ].map(function (k) {
-      return '<article class="pf-kpi"><p class="pf-kpi__label"><i class="fa-solid ' + k.icon + '"></i> ' + k.label + '</p><p class="pf-kpi__value">' + k.value +
-        '</p><p class="pf-kpi__sub">' + (k.sub || k.delta || "&nbsp;") + (k.sub && k.delta ? "<br>" + k.delta : "") + "</p></article>";
+      return '<a class="pf-kpi" href="' + href + '"><p class="pf-kpi__label"><i class="fa-solid ' + k.icon + '"></i> ' + k.label +
+        '<i class="fa-solid fa-arrow-right pf-kpi__go" aria-hidden="true"></i></p><p class="pf-kpi__value">' + k.value +
+        '</p><p class="pf-kpi__sub">' + (k.sub || k.delta || "&nbsp;") + (k.sub && k.delta ? "<br>" + k.delta : "") + "</p></a>";
     }).join("");
   }
 
@@ -44,17 +47,16 @@
 
   function seasonChart(list) {
     var points = C.monthlyVolume(list).map(function (m) {
-      return { label: MONTHS[m.month], value: m.km, detail: m.races.map(function (r) { return r.name; }).join(", ") };
+      return { label: MONTHS[m.month], value: m.km, detail: m.races.map(function (r) { return r.name; }).join(", "), href: m.races.length ? RACES + "?year=" + state.year : "" };
     });
     PlatformCharts.bars($("[data-season-chart]"), points, "km");
   }
 
   function seasonMix(list) {
-    var mix = C.mix(list), top = list.length || 1;
-    html("[data-season-mix]", mix.map(function (m) {
-      return '<li><span class="pf-mix__label">' + esc(m.label) + '</span><span class="pf-mix__bar"><i style="width:' + Math.round((m.count / top) * 100) +
-        '%"></i></span><span class="pf-mix__value">' + m.count + " · " + fmt(m.km) + " km</span></li>";
-    }).join("") || '<li class="pf-empty">No races this season.</li>');
+    var parts = C.mix(list).map(function (m) {
+      return { label: m.label, value: m.count, figure: m.count, swatch: m.type, sub: fmt(m.km) + " km", href: RACES + "?year=" + state.year + "&type=" + m.type };
+    });
+    html("[data-season-mix]", parts.length ? PlatformCharts.donut(parts, String(list.length), "races") : '<p class="pf-empty">No races this season.</p>');
   }
 
   function raceRow(r) {
@@ -66,7 +68,7 @@
   function bestPerformances(list) {
     html("[data-best]", C.bestPerformances(list, 5).map(function (r) {
       var medal = r.rank.place <= 3 ? ["🥇", "🥈", "🥉"][r.rank.place - 1] : "";
-      return '<li><a href="' + esc(r.url) + '"><strong>' + esc(r.name) + " · " + C.km(r.distance) + "</strong><span>#" + r.rank.place + " of " + fmt(r.rank.total) +
+      return '<li><a href="' + INTEL + esc(r.key) + '"><strong>' + esc(r.name) + " · " + C.km(r.distance) + "</strong><span>#" + r.rank.place + " of " + fmt(r.rank.total) +
         " · top " + C.topPercent(r) + "% · " + esc(r.location) + '</span></a><em class="pf-medal">' + medal + "</em></li>";
     }).join("") || '<li class="pf-empty">No ranked results.</li>');
   }
@@ -75,7 +77,7 @@
     var list = C.inYear(races, state.year);
     var prevYear = String(C.num(state.year) - 1);
     $("[data-season-title]").textContent = state.year;
-    html("[data-season-kpis]", kpis(C.summarize(list), C.summarize(C.inYear(races, prevYear)), prevYear));
+    html("[data-season-kpis]", kpis(C.summarize(list), RACES + "?year=" + state.year, C.summarize(C.inYear(races, prevYear)), prevYear));
     pills();
     seasonChart(list);
     seasonMix(list);
@@ -93,22 +95,24 @@
     ].filter(Boolean);
     html("[data-prs]", rows.map(function (row) {
       var r = row[3];
-      return '<a class="pf-pr" href="' + esc(r.url) + '"><span class="pf-pr__label">' + row[0] + '</span><code class="pf-pr__value">' + esc(row[1]) +
+      return '<a class="pf-pr" href="' + INTEL + esc(r.key) + '"><span class="pf-pr__label">' + row[0] + '</span><code class="pf-pr__value">' + esc(row[1]) +
         '</code><span class="pf-pr__where">' + esc(r.name) + " " + r.year + "<small>" + esc(row[2]) + "</small></span></a>";
     }).join("") || '<p class="pf-empty">No records yet.</p>');
   }
 
   function allTime() {
     var years = C.yearlyVolume(races);
-    html("[data-total-kpis]", kpis(C.summarize(races)));
+    html("[data-total-kpis]", kpis(C.summarize(races), RACES));
     $("[data-total-range]").textContent = years.length > 1 ? years[0].year + " - " + years[years.length - 1].year : (years[0] ? years[0].year : "");
     personalRecords();
-    return years.map(function (y) { return { label: y.year, value: y.km, detail: y.count + " races" }; });
+    return years.map(function (y) { return { label: y.year, value: y.km, detail: y.count + " races", href: RACES + "?year=" + y.year }; });
   }
 
   function sports() {
     var split = C.sportSplit(DATA.activities);
-    var parts = split.map(function (g) { return { label: g.label, value: g.secs, sub: fmt(g.secs / 3600, 1) + " h · " + fmt(g.km, 1) + " km" }; });
+    var parts = split.map(function (g) {
+      return { label: g.label, value: g.secs, sub: fmt(g.secs / 3600, 1) + " h · " + fmt(g.km, 1) + " km", href: "/training/?sport=" + encodeURIComponent(g.label) };
+    });
     html("[data-sports]", PlatformCharts.donut(parts, String(DATA.activities.length), "activities"));
   }
 

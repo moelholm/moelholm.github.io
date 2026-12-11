@@ -27,3 +27,27 @@ test("training split lists HIIT together with HYROX", async ({ page, problems })
   await expect(page.locator("[data-sports]")).not.toContainText("HybridRacing");
   expect(problems).toEqual([]);
 });
+
+test("season figures and the race mix jump to the matching races", async ({ page, problems }) => {
+  await page.goto("/");
+  const year = await page.locator("[data-year-pills] [aria-pressed=true]").getAttribute("data-year");
+  await page.locator("[data-season-kpis] .pf-kpi").first().click();
+  await expect(page).toHaveURL(new RegExp(`/races/\\?year=${year}$`));
+  await expect(page.locator(`[data-years] [data-value="${year}"]`)).toHaveAttribute("aria-pressed", "true");
+
+  await page.goBack();
+  const type = page.locator("[data-season-mix] .pf-legend a").first();
+  const href = await type.getAttribute("href");
+  await type.click();
+  const chosen = new URL(href, "http://x").searchParams.get("type");
+  await expect(page.locator(`[data-types] [data-value="${chosen}"]`)).toHaveAttribute("aria-pressed", "true");
+  expect(problems).toEqual([]);
+});
+
+test("the training split jumps to that sport on the training page", async ({ page, problems }) => {
+  await page.goto("/");
+  await page.locator("[data-sports] .pf-legend a", { hasText: "Running" }).click();
+  await expect(page).toHaveURL(/\/training\/\?sport=Running/);
+  await expect(page.locator('[data-sports] [data-value="Running"]')).toHaveAttribute("aria-pressed", "true");
+  expect(problems).toEqual([]);
+});

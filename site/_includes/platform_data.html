@@ -47,8 +47,11 @@ The finishing position is read from the race summary row (Position|..;) in each 
   "activities": [
   {%- for a in site.data.training -%}
     {
+      "id": {{ a.id | jsonify }},
+      "name": {{ a.name | jsonify }},
       "date": {{ a.date | jsonify }},
       "sport": {{ a.sport | jsonify }},
+      "workout": {{ a.workout | default: 0 | jsonify }},
       "distance": {{ a.distance | jsonify }},
       "elevation": {{ a.elevation | jsonify }},
       "moving": {{ a.moving | jsonify }}

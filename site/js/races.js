@@ -8,7 +8,8 @@
 
   var C = PlatformCore, esc = PlatformCharts.esc, fmt = C.fmt, km = C.km;
   var races = C.prepareRaces(JSON.parse(dataEl.textContent).races);
-  var filters = { search: "", type: "", country: "", year: "" };
+  var query = new URLSearchParams(location.search);
+  var filters = { search: "", type: query.get("type") || "", country: query.get("country") || "", year: query.get("year") || "" };
   var selected = null, compareWith = null, comparing = false;
   var hasMaps = Boolean(window.L && L.markerClusterGroup);
   var overview = null, routeMap = null;
@@ -219,8 +220,9 @@
     if (r && r !== selected) { select(r); scrollToDetail(); }
   });
 
+  $('[data-f="country"]').value = filters.country;
   var linked = fromHash();
-  selected = linked || races[0] || null;
+  selected = linked || filtered()[0] || races[0] || null;
   refresh();
   renderDetail();
   if (overview && selected) overview.highlight(selected);

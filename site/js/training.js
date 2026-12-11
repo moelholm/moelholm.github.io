@@ -1,0 +1,205 @@
+// Training page: six months of Strava training by week, month or all six months, filtered by sport and run type.
+(function () {
+  "use strict";
+
+  var root = document.querySelector("[data-training]");
+  var dataEl = document.getElementById("platform-data");
+  if (!root || !dataEl) return;
+
+  var C = PlatformCore, esc = PlatformCharts.esc, fmt = C.fmt;
+  var DATA = JSON.parse(dataEl.textContent);
+  var all = C.prepareTraining(DATA.activities, DATA.races);
+  var VIEWS = [["week", "Week"], ["month", "Month"], ["all", "6 months"]];
+  var PAGE = 25;
+  var today = new Date().toISOString().slice(0, 10);
+  var window6 = C.rangeOf("all", today);
+  var state = {};
+
+  function $(selector) { return root.querySelector(selector); }
+  function hours(secs) { return fmt(secs / 3600, 1) + " h"; }
+  function day(iso, opts) { return new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", Object.assign({ timeZone: "UTC" }, opts)); }
+  function stat(label, value, sub) {
+    return '<div class="pf-stat"><span>' + label + "</span><strong>" + value + "</strong>" + (sub ? "<small>" + sub + "</small>" : "") + "</div>";
+  }
+
+  // State <-> address, so every view can be linked to and the browser's back button works.
+  function fromQuery(search) {
+    var q = new URLSearchParams(search);
+    state = { view: q.get("view") || "all", anchor: q.get("date") || today, sport: q.get("sport") || "", runType: q.get("type") || "", shown: PAGE };
+    if (state.runType) state.sport = "Running";
+    if (state.view === "all") state.anchor = today;
+  }
+  function query(changes) {
+    var s = Object.assign({}, state, changes), q = new URLSearchParams();
+    if (s.view !== "all") { q.set("view", s.view); q.set("date", s.anchor); }
+    if (s.sport) q.set("sport", s.sport);
+    if (s.runType) q.set("type", s.runType);
+    var text = q.toString();
+    return text ? "?" + text : location.pathname;
+  }
+
+  function range() { return C.rangeOf(state.view, state.anchor); }
+  function within(r) { return function (a) { return a.date >= r.from && a.date <= r.to; }; }
+  function matches(a) { return (!state.sport || a.group === state.sport) && (!state.runType || a.runType === state.runType); }
+
+  function rangeLabel(r) {
+    if (state.view === "month") return day(r.from, { month: "long", year: "numeric" });
+    var sameMonth = r.from.slice(0, 7) === r.to.slice(0, 7);
+    return day(r.from, sameMonth ? { day: "numeric" } : { day: "numeric", month: "short" }) + " – " + day(r.to, { day: "numeric", month: "short", year: "numeric" });
+  }
+
+  function pills(selector, key, options, swatch) {
+    $(selector).innerHTML = options.map(function (o) {
+      var on = state[key] === o[0];
+      return '<button type="button" class="pf-pill' + (on ? " is-active" : "") + '" data-set="' + key + '" data-value="' + esc(o[0]) + '" aria-pressed="' + on + '">' +
+        (swatch && o[0] ? '<i class="pf-swatch pf-swatch--run-' + o[0] + '"></i>' : "") + esc(o[1]) + "</button>";
+    }).join("");
+  }
+
+  function renderFilters(r, period) {
+    pills("[data-views]", "view", VIEWS);
+    $("[data-range-label]").textContent = rangeLabel(r);
+    $('[data-step="-1"]').disabled = state.view === "all" || r.from <= window6.from;
+    $('[data-step="1"]').disabled = state.view === "all" || r.to >= today;
+    pills("[data-sports]", "sport", [["", "All"]].concat(C.sportSplit(period).map(function (g) { return [g.label, g.label]; })));
+    var runTypes = state.sport === "Running" || state.sport === "" ? C.runTypeSplit(period) : [];
+    $("[data-run-types]").hidden = !runTypes.length;
+    pills("[data-run-types]", "runType", [["", "All runs"]].concat(runTypes.map(function (g) { return [g.type, g.label]; })), true);
+  }
+
+  // The previous week or month; cut to the same number of days while the current one is still running.
+  function previous(r) {
+    var p = C.rangeOf(state.view, C.shiftAnchor(state.view, state.anchor, -1));
+    if (r.to > today) p.to = C.addDays(p.from, C.dailyVolume([], r.from, today).length - 1);
+    return p;
+  }
+
+  function delta(now, before) {
+    if (!before) return "";
+    var pct = Math.round(((now - before) / before) * 100);
+    return '<span class="pf-delta pf-delta--' + (pct >= 0 ? "up" : "down") + '">' + (pct >= 0 ? "+" : "") + pct + "% vs last " + state.view + "</span>";
+  }
+
+  function renderStats(r, list) {
+    var s = C.trainingSummary(list), days = C.dailyVolume(list, r.from, r.to), active = days.filter(function (d) { return d.count; }).length;
+    var prev = state.view === "all" ? null : C.trainingSummary(all.filter(matches).filter(within(previous(r))));
+    var weeks = days.length / 7;
+    $("[data-stats]").innerHTML = stat("Sessions", fmt(s.count), active + " active of " + days.length + " days") +
+      stat("Time", hours(s.secs), prev ? delta(s.secs, prev.secs) : "") +
+      stat("Distance", fmt(s.km) + " km", prev ? delta(s.km, prev.km) : "") +
+      stat("Climbing", fmt(s.elevation) + " m") +
+      stat("Per week", hours(s.secs / weeks), fmt(s.km / weeks, 1) + " km") +
+      stat("Longest run", s.longestRun ? C.km(Math.round(s.longestRun.km * 10) / 10) : "-", s.longestRun ? day(s.longestRun.date, { day: "numeric", month: "short" }) : "");
+  }
+
+  // Days for a week or month, weeks for six months.
+  function renderVolume(r, list) {
+    var points;
+    if (state.view === "all") {
+      var weeks = C.weeklyVolume(list, 27, r.to);
+      points = weeks.map(function (w, i) {
+        var label = day(w.start, { day: "numeric", month: "short" });
+        return { label: "Week of " + label, tick: (weeks.length - 1 - i) % 4 ? "" : label, value: Math.round(w.secs / 360) / 10,
+          detail: w.count + " sessions · " + fmt(w.km, 1) + " km", href: query({ view: "week", anchor: w.start }) };
+      });
+    } else {
+      points = C.dailyVolume(list, r.from, r.to).map(function (d, i) {
+        var label = state.view === "week" ? day(d.date, { weekday: "short" }) : String(i + 1);
+        return { label: day(d.date, { weekday: "short", day: "numeric", month: "short" }), tick: state.view === "week" || i % 5 === 0 ? label : "",
+          value: Math.round(d.secs / 360) / 10, detail: d.count + " sessions · " + fmt(d.km, 1) + " km" };
+      });
+    }
+    $("[data-volume-title]").textContent = state.view === "all" ? "Hours per week" : "Hours per day";
+    PlatformCharts.bars($("[data-volume]"), points, "h");
+  }
+
+  function renderSplits(period, list) {
+    var runs = C.runTypeSplit(state.sport && state.sport !== "Running" ? [] : list.filter(function (a) { return a.runType; }));
+    $("[data-run-split]").innerHTML = PlatformCharts.donut(runs.map(function (g) {
+      return { label: g.label, value: g.secs, swatch: "run-" + g.type, sub: g.count + " runs · " + fmt(g.km) + " km · " + hours(g.secs), href: query({ sport: "Running", runType: g.type }) };
+    }), String(runs.reduce(function (n, g) { return n + g.count; }, 0)), "runs");
+    var sports = C.sportSplit(period);
+    $("[data-sport-split]").innerHTML = PlatformCharts.donut(sports.map(function (g) {
+      return { label: g.label, value: g.secs, sub: g.count + " sessions · " + hours(g.secs) + (g.km >= 1 ? " · " + fmt(g.km) + " km" : ""), href: query({ sport: g.label, runType: "" }) };
+    }), String(period.length), "sessions");
+  }
+
+  // GitHub-style calendar of the six months: one column per week, one cell per day, shaded by training time.
+  function renderHeatmap(r) {
+    var start = C.addDays(window6.from, -C.weekday(window6.from));
+    var days = C.dailyVolume(all.filter(matches), start, today), S = 14, L = 22, T = 16, cols = Math.ceil(days.length / 7);
+    var W = L + cols * S, H = T + 7 * S, svg = "";
+    days.forEach(function (d, i) {
+      var col = Math.floor(i / 7), row = i % 7, level = !d.secs ? 0 : d.secs < 1800 ? 1 : d.secs < 3600 ? 2 : d.secs < 7200 ? 3 : 4;
+      if (row === 0 && (col === 0 || d.date.slice(8) <= "07")) {
+        svg += '<text x="' + (L + col * S) + '" y="10" class="pf-axis">' + day(d.date, { month: "short" }) + "</text>";
+      }
+      svg += '<rect class="pf-heat--' + level + (d.date >= r.from && d.date <= r.to && state.view !== "all" ? " is-in" : "") + '" x="' + (L + col * S) + '" y="' + (T + row * S) +
+        '" width="' + (S - 3) + '" height="' + (S - 3) + '" rx="2.5" data-day="' + d.date + '"><title>' + day(d.date, { weekday: "short", day: "numeric", month: "short" }) +
+        (d.count ? " · " + hours(d.secs) + " · " + d.count + " sessions" : " · rest") + "</title></rect>";
+    });
+    ["Mon", "Wed", "Fri"].forEach(function (name, i) { svg += '<text x="0" y="' + (T + i * 2 * S + 9) + '" class="pf-axis">' + name + "</text>"; });
+    $("[data-heatmap]").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Training per day, last six months">' + svg + "</svg>";
+  }
+
+  function session(a) {
+    var tag = a.runType ? '<span class="pf-tag pf-tag--run-' + a.runType + '">' + C.RUN_TYPES[a.runType] + "</span>" : '<span class="pf-tag">' + esc(a.group) + "</span>";
+    var facts = [C.clock(a.moving)];
+    if (a.distance) facts.unshift(C.km(Math.round(a.km * 10) / 10));
+    if (a.runType && a.distance) facts.push(C.pace(a.moving, a.km));
+    return '<li><a class="pf-session" href="https://www.strava.com/activities/' + esc(a.id) + '" target="_blank" rel="noopener">' +
+      '<span class="pf-session__date">' + day(a.date, { weekday: "short" }) + "<br>" + day(a.date, { day: "numeric", month: "short" }) + "</span><span><strong>" +
+      esc(a.name || a.group) + "</strong><small>" + facts.join(" · ") + "</small></span>" + tag + "</a></li>";
+  }
+
+  function renderSessions(list) {
+    $("[data-summary]").textContent = list.length + (list.length === 1 ? " session" : " sessions");
+    $("[data-sessions]").innerHTML = list.slice(0, state.shown).map(session).join("") || '<li class="pf-empty">No sessions in this period.</li>';
+    $("[data-show-more]").hidden = list.length <= state.shown;
+  }
+
+  function current() { var r = range(); return { r: r, period: all.filter(within(r)) }; }
+
+  function render() {
+    var c = current(), list = c.period.filter(matches);
+    history.replaceState(null, "", query({}));
+    renderFilters(c.r, c.period);
+    renderStats(c.r, list);
+    renderVolume(c.r, list);
+    renderSplits(c.period, list);
+    renderHeatmap(c.r);
+    renderSessions(list);
+  }
+
+  function update(changes) {
+    Object.assign(state, changes, { shown: PAGE });
+    if (state.view === "all") state.anchor = today;
+    if (state.anchor > today) state.anchor = today;
+    render();
+  }
+
+  root.addEventListener("click", function (e) {
+    var pill = e.target.closest("[data-set]");
+    if (pill) {
+      var key = pill.getAttribute("data-set"), changes = {};
+      changes[key] = pill.getAttribute("data-value");
+      if (key === "sport" && changes.sport !== "Running") changes.runType = "";
+      if (key === "runType" && changes.runType) changes.sport = "Running";
+      if (key === "view" && changes.view !== "all" && state.view === "all") changes.anchor = today;
+      update(changes);
+      return;
+    }
+    var step = e.target.closest("[data-step]");
+    if (step) { update({ anchor: C.shiftAnchor(state.view, state.anchor, Number(step.getAttribute("data-step"))) }); return; }
+    var cell = e.target.closest("[data-day]");
+    if (cell) { update({ view: "week", anchor: cell.getAttribute("data-day") }); return; }
+    // Chart and legend links inside the page re-render in place.
+    var link = e.target.closest('a[href^="?"], a[href="' + location.pathname + '"]');
+    if (link) { e.preventDefault(); fromQuery(link.getAttribute("href").replace(location.pathname, "")); render(); return; }
+    if (e.target.closest("[data-show-more]")) { state.shown += PAGE; renderSessions(current().period.filter(matches)); }
+  });
+
+  fromQuery(location.search);
+  render();
+  PlatformCharts.onResize($("[data-volume]"), function () { var c = current(); renderVolume(c.r, c.period.filter(matches)); });
+})();

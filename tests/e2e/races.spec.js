@@ -71,6 +71,9 @@ test("clicking a map marker selects that race", async ({ page, problems }) => {
   await page.locator("[data-overview-map] .pf-marker").click();
   await expect(page).toHaveURL(/#2025-race_mozart/);
   await expect(page.locator("[data-detail] h2")).toContainText("mozart 100");
+  // The site's dark map styles win over Leaflet's defaults.
+  await expect(page.locator(".leaflet-popup-content-wrapper")).not.toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(page.locator(".leaflet-tile").first()).toHaveCSS("filter", /invert/);
   await page.locator(".leaflet-popup [data-details]").click();
   await expect(page.locator("[data-detail]")).toBeInViewport();
   expect(problems).toEqual([]);
@@ -81,5 +84,17 @@ test("nearby races cluster and zoom apart", async ({ page, problems }) => {
   const before = await page.locator("[data-overview-map] .pf-marker").count();
   await cluster.click();
   await expect.poll(() => page.locator("[data-overview-map] .pf-marker").count()).toBeGreaterThan(before);
+  expect(problems).toEqual([]);
+});
+
+test("year and type in the address preselect the filters", async ({ page, problems }) => {
+  const data = await platformData(page);
+  const year = data.races[0].date.slice(0, 4);
+  await page.goto(`/races/?year=${year}&type=ultra`);
+  await expect(page.locator(`[data-years] [data-value="${year}"]`)).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('[data-types] [data-value="ultra"]')).toHaveAttribute("aria-pressed", "true");
+  const count = await list(page).count();
+  expect(count).toBeGreaterThan(0);
+  expect(count).toBeLessThan(data.races.filter((r) => r.date.startsWith(year)).length + 1);
   expect(problems).toEqual([]);
 });

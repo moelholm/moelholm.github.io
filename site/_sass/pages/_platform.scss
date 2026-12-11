@@ -210,13 +210,18 @@
   @media (min-width: $bp-desktop-min) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 }
 .pf-kpi {
+  display: block;
   min-width: 0;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+  &:hover, &:focus-visible { border-color: $trail-green; transform: translateY(-1px); text-decoration: none; color: inherit; }
   padding: 0.85rem 0.95rem;
   border: 1px solid $border-color;
   border-radius: $panel-border-radius;
   background: linear-gradient(180deg, $surface-2 0%, $surface-1 100%);
   p { margin: 0; }
 }
+.pf-kpi__go { float: right; margin: 0 !important; opacity: 0.6; }
 .pf-kpi__label { color: $text-muted; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; i { margin-right: 0.3rem; color: $trail-green; } }
 .pf-kpi__value { margin-top: 0.4rem !important; font-family: $font-mono; font-size: 1.45rem; font-weight: 700; line-height: 1.1; color: #fff; @media (min-width: $bp-ipad-min) { font-size: 1.9rem; } }
 .pf-kpi__sub { margin-top: 0.3rem !important; color: $text-muted; font-size: 0.78rem; }
@@ -240,6 +245,7 @@
 .pf-axis { fill: $text-muted; font-size: 10px; font-family: $font-sans; }
 .pf-line { fill: none; stroke: $accent-cyan; stroke-width: 2.2; stroke-linejoin: round; opacity: 0.85; pointer-events: none; }
 .pf-bar { transition: filter 0.15s ease; outline: none; &:hover, &:focus { filter: brightness(1.35); } }
+.pf-bar--link { cursor: pointer; }
 .pf-tip {
   position: absolute;
   transform: translate(-50%, -100%);
@@ -267,24 +273,14 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  li { display: flex; gap: 0.6rem; align-items: flex-start; }
+  li, a { display: flex; gap: 0.6rem; align-items: flex-start; }
+  a { margin: -0.25rem -0.4rem; padding: 0.25rem 0.4rem; border-radius: 8px; color: inherit; &:hover, &:focus-visible { background: $surface-3; text-decoration: none; } }
   i { flex: none; width: 0.6rem; height: 0.6rem; margin-top: 0.35rem; border-radius: 50%; }
   strong { display: block; color: #fff; font-size: 0.88rem; }
   small { color: $text-muted; font-size: 0.76rem; }
 }
 
-// Race mix, records, performances, race list -----------------------------------------------
-.pf-mix {
-  display: grid;
-  gap: 0.6rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.2rem 0.6rem; align-items: center; font-size: 0.85rem; }
-  .pf-mix__label { color: #fff; font-weight: 600; }
-  .pf-mix__value { grid-column: 2; color: $text-muted; font-size: 0.76rem; }
-}
-.pf-mix__bar { height: 6px; border-radius: 3px; background: $surface-3; i { display: block; height: 100%; border-radius: 3px; background: $trail-green; } }
+// Records, performances, race list -----------------------------------------------
 
 .pf-pr {
   display: grid;
@@ -442,7 +438,7 @@ $race-type-colors: (trail: #22c55e, ultra: #f43f5e, halfmarathon: #22b8cf, marat
   border: 1px solid $border-color;
   border-radius: 14px;
   background: linear-gradient(180deg, $surface-2, $surface-1);
-  span { display: block; color: $text-muted; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  > span { display: block; color: $text-muted; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
   strong { display: block; margin-top: 0.3rem; font-family: $font-mono; font-size: 1.2rem; color: #fff; }
   small { color: $text-muted; }
 }
@@ -518,12 +514,13 @@ $race-type-colors: (trail: #22c55e, ultra: #f43f5e, halfmarathon: #22b8cf, marat
 .pf-profile__range { display: flex; justify-content: space-between; color: $text-muted; font-size: 0.74rem; }
 
 // Type swatches: chip legend and map markers share the same colours.
-.pf-swatch, .pf-marker { display: inline-block; border-radius: 50%; box-shadow: 0 0 0 2px #0b141b; }
+.pf-swatch, .pf-marker { display: inline-block; border-radius: 50%; box-shadow: 0 0 0 1.5px #0b141b; }
 .pf-swatch { width: 0.6rem; height: 0.6rem; margin-right: 0.4rem; vertical-align: 0.05rem; }
 .pf-marker { cursor: pointer; transition: box-shadow 0.15s; }
-.pf-marker.is-active { box-shadow: 0 0 0 3px #fff, 0 0 14px rgba(255, 255, 255, 0.6); z-index: 1000 !important; }
+.pf-marker.is-active { box-shadow: 0 0 0 2px #fff, 0 0 10px rgba(255, 255, 255, 0.6); z-index: 1000 !important; }
 @each $type, $color in $race-type-colors {
   .pf-swatch--#{$type}, .pf-marker--#{$type} { background: $color; }
+  .pf-arc--#{$type} { stroke: $color; }
 }
 .pf-map--route { height: 240px; margin-bottom: 0.8rem; @media (min-width: $bp-ipad-min) { height: 300px; } }
 .pf-route { stroke: #10b981; stroke-linecap: round; stroke-linejoin: round; fill: none; }
@@ -531,13 +528,63 @@ $race-type-colors: (trail: #22c55e, ultra: #f43f5e, halfmarathon: #22b8cf, marat
 .pf-route__start { fill: #10b981; }
 .pf-route__finish { fill: #f43f5e; }
 .pf-cluster {
-  display: grid;
-  place-items: center;
-  border: 2px solid rgba(16, 185, 129, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #10b981;
   border-radius: 50%;
-  background: rgba(11, 20, 27, 0.9);
+  background: rgba(11, 20, 27, 0.92);
   color: #fff;
   font-weight: 700;
-  font-size: 0.8rem;
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+  font-size: 0.7rem;
+  line-height: 1;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+// Training page ----------------------------------------------------------------------------
+$run-type-colors: (easy: #10b981, long: #22b8cf, workout: #f59e0b, race: #f43f5e);
+@each $type, $color in $run-type-colors {
+  .pf-swatch--run-#{$type} { background: $color; }
+  .pf-arc--run-#{$type} { stroke: $color; }
+  .pf-tag--run-#{$type} { background: rgba($color, 0.14); color: mix(#fff, $color, 45%); border-color: rgba($color, 0.35); }
+}
+.pf-sessions { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.pf-session {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr) auto;
+  gap: 0.2rem 0.7rem;
+  align-items: center;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid $border-color;
+  border-radius: 12px;
+  background: $surface-2;
+  color: $text-body;
+  &:hover, &:focus-visible { border-color: $trail-green; text-decoration: none; color: $text-body; }
+  strong { display: block; overflow: hidden; color: #fff; font-size: 0.88rem; text-overflow: ellipsis; white-space: nowrap; }
+  small { color: $text-muted; font-size: 0.74rem; }
+}
+.pf-session__date { color: $text-muted; font-family: $font-mono; font-size: 0.74rem; line-height: 1.2; }
+.pf-more-btn { display: block; margin: 0.8rem auto 0; }
+.pf-timebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
+.pf-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  strong { min-width: 9.5rem; color: #fff; font-size: 0.9rem; text-align: center; }
+  .pf-pill { min-width: 2.4rem; &:disabled { opacity: 0.3; cursor: default; } }
+}
+.pf-heatmap svg { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+.pf-heatmap rect { cursor: pointer; }
+$heat-levels: ($surface-3, rgba(16, 185, 129, 0.3), rgba(16, 185, 129, 0.55), rgba(16, 185, 129, 0.8), #34d399);
+@for $i from 1 through 5 {
+  .pf-heat--#{$i - 1} { fill: nth($heat-levels, $i); background: nth($heat-levels, $i); }
+}
+.pf-heatmap .is-in { stroke: #fff; stroke-width: 1.2; }
+.pf-heat-legend {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: $text-muted;
+  font-size: 0.72rem;
+  i { width: 10px; height: 10px; border-radius: 2px; }
 }

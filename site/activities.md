@@ -11,7 +11,8 @@ lead: All my training from the last six months on Strava. Commutes are left out.
 
 {%- comment -%}
 The list is the six-month training base (_data/training.json). The latest activities also exist in
-the activities collection with description and photos; those are merged in by Strava id.
+the activities collection with description and local photos; those are merged in by Strava id.
+Other activities link their photos straight from Strava's CDN.
 {%- endcomment -%}
 {% assign rich = site.activities | where_exp: 'a', 'a.is_meta != true' %}
 {% if site.data.training.size > 0 %}
@@ -58,6 +59,15 @@ the activities collection with description and photos; those are merged in by St
 					</div>
 				{% endcapture %}
 			{% endif %}
+		{% endif %}
+		{% if media_html == '' and t.photos and t.photos.size > 0 %}
+			{% capture media_html %}
+				<div class="media-grid mt-2 spotlight-group">
+					{% for url in t.photos %}
+						<img src="{{ url }}" data-src="{{ url }}" alt="Photo from {{ title | escape }}" class="spotlight media-thumb" loading="lazy" referrerpolicy="no-referrer" />
+					{% endfor %}
+				</div>
+			{% endcapture %}
 		{% endif %}
 
 		{% capture extra_block %}

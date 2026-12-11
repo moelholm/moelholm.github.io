@@ -7,7 +7,11 @@
 
   var HALF_KM = 21.0975;
   var MARATHON_KM = 42.195;
-  var SPORT_LABELS = { Run: "Running", TrailRun: "Running", HybridRacing: "HYROX training", HighIntensityIntervalTraining: "HYROX training", Swim: "Swimming", Hike: "Hiking", WeightTraining: "Strength", Workout: "Strength" };
+  var SPORT_LABELS = { Run: "Running", TrailRun: "Running", VirtualRun: "Running", HybridRacing: "HYROX training", HighIntensityIntervalTraining: "HYROX training", Swim: "Swimming", Hike: "Hiking", WeightTraining: "Strength", Workout: "Strength" };
+  var RUN_TYPES = { easy: "Easy run", long: "Long run", workout: "Workout", race: "Race" };
+  var STRAVA_RUN_TYPES = { 1: "race", 2: "long", 3: "workout" };
+  var LONG_RUN_M = 18000;
+  var WORKOUT_NAME = /tempo|interval|repeat|progressi|fartlek|threshold|compromised|\d+\s*x\s*(?!strides)\d/i;
 
   function num(value) {
     var n = Number(value);
@@ -155,13 +159,103 @@
   function sportSplit(activities) {
     var by = {};
     activities.forEach(function (a) {
-      var label = SPORT_LABELS[a.sport] || a.sport;
+      var label = sportLabel(a.sport);
       var g = by[label] = by[label] || { label: label, secs: 0, km: 0, count: 0 };
       g.secs += a.moving;
       g.km += a.distance / 1000;
       g.count++;
     });
     return Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return b.secs - a.secs; });
+  }
+
+  // Training ---------------------------------------------------------------------------------------
+
+  function sportLabel(sport) { return SPORT_LABELS[sport] || sport; }
+
+  // Strava's run type when set, else a race on a race day, else the name ("Tempo", "Long Run"), else the distance.
+  function runType(a, raceDates) {
+    if (sportLabel(a.sport) !== "Running") return "";
+    if (STRAVA_RUN_TYPES[a.workout]) return STRAVA_RUN_TYPES[a.workout];
+    if (raceDates && raceDates[a.date]) return "race";
+    if (/long run/i.test(a.name)) return "long";
+    if (WORKOUT_NAME.test(a.name)) return "workout";
+    return a.distance >= LONG_RUN_M ? "long" : "easy";
+  }
+
+  function prepareTraining(activities, races) {
+    var raceDates = {};
+    (races || []).forEach(function (r) { raceDates[r.date] = true; });
+    return activities.map(function (raw) {
+      var a = Object.assign({}, raw);
+      a.group = sportLabel(a.sport);
+      a.runType = runType(a, raceDates);
+      a.km = a.distance / 1000;
+      return a;
+    });
+  }
+
+  function isoDate(d) { return d.toISOString().slice(0, 10); }
+  function addDays(iso, n) { return isoDate(new Date(Date.parse(iso + "T00:00:00Z") + n * 86400000)); }
+  function weekday(iso) { return (new Date(iso + "T00:00:00Z").getUTCDay() + 6) % 7; }  // Monday = 0
+
+  // The week (Monday-Sunday), calendar month or six months around `anchor`.
+  function rangeOf(view, anchor) {
+    if (view === "week") { var from = addDays(anchor, -weekday(anchor)); return { from: from, to: addDays(from, 6) }; }
+    if (view === "month") {
+      var first = anchor.slice(0, 8) + "01";
+      return { from: first, to: addDays(addDays(first, 31).slice(0, 8) + "01", -1) };
+    }
+    return { from: addDays(anchor, -182), to: anchor };
+  }
+
+  // The same kind of range just before (dir -1) or after (dir 1) the one around `anchor`.
+  function shiftAnchor(view, anchor, dir) {
+    var r = rangeOf(view, anchor);
+    return dir < 0 ? addDays(r.from, -1) : addDays(r.to, 1);
+  }
+
+  function dailyVolume(list, from, to) {
+    var days = [], index = {};
+    for (var d = from; d <= to; d = addDays(d, 1)) { index[d] = days.length; days.push({ date: d, secs: 0, km: 0, count: 0 }); }
+    list.forEach(function (a) {
+      var day = days[index[a.date]];
+      if (day) { day.secs += a.moving; day.km += a.distance / 1000; day.count++; }
+    });
+    return days;
+  }
+
+  // Totals per Monday-based week, oldest first, for the `weeks` weeks up to and including `today`.
+  function weeklyVolume(list, weeks, today) {
+    var end = new Date(today + "T00:00:00Z"), monday = new Date(end.getTime() - ((end.getUTCDay() + 6) % 7) * 86400000);
+    var out = [];
+    for (var i = weeks - 1; i >= 0; i--) out.push({ start: isoDate(new Date(monday.getTime() - i * 7 * 86400000)), secs: 0, km: 0, count: 0 });
+    list.forEach(function (a) {
+      for (var w = out.length - 1; w >= 0; w--) {
+        if (a.date >= out[w].start) {
+          if (a.date <= today) { out[w].secs += a.moving; out[w].km += a.distance / 1000; out[w].count++; }
+          return;
+        }
+      }
+    });
+    return out;
+  }
+
+  function trainingSummary(list) {
+    var s = { count: list.length, secs: 0, km: 0, elevation: 0, longestRun: null };
+    list.forEach(function (a) {
+      s.secs += a.moving;
+      s.km += a.distance / 1000;
+      s.elevation += a.elevation;
+      if (a.runType && (!s.longestRun || a.distance > s.longestRun.distance)) s.longestRun = a;
+    });
+    return s;
+  }
+
+  function runTypeSplit(list) {
+    return Object.keys(RUN_TYPES).map(function (type) {
+      var runs = list.filter(function (a) { return a.runType === type; }), s = trainingSummary(runs);
+      return { type: type, label: RUN_TYPES[type], count: s.count, secs: s.secs, km: s.km };
+    }).filter(function (g) { return g.count; });
   }
 
   function editionsOf(races, race) {
@@ -189,6 +283,9 @@
     seriesKey: seriesKey, seriesName: seriesName, decodePolyline: decodePolyline,
     prepareRaces: prepareRaces, years: years, inYear: inYear, summarize: summarize,
     monthlyVolume: monthlyVolume, yearlyVolume: yearlyVolume, mix: mix,
-    personalRecords: personalRecords, bestPerformances: bestPerformances, sportSplit: sportSplit, editionsOf: editionsOf
+    personalRecords: personalRecords, bestPerformances: bestPerformances, sportSplit: sportSplit, editionsOf: editionsOf,
+    RUN_TYPES: RUN_TYPES, sportLabel: sportLabel, runType: runType, prepareTraining: prepareTraining,
+    weeklyVolume: weeklyVolume, trainingSummary: trainingSummary, runTypeSplit: runTypeSplit,
+    addDays: addDays, weekday: weekday, rangeOf: rangeOf, shiftAnchor: shiftAnchor, dailyVolume: dailyVolume
   };
 });

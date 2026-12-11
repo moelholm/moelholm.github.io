@@ -133,3 +133,55 @@ test("decodePolyline decodes the reference encoded polyline", () => {
   assert.deepEqual(pts, [[38.5, -120.2], [40.7, -120.95], [43.252, -126.453]]);
   assert.deepEqual(Core.decodePolyline(""), []);
 });
+
+function run(overrides) {
+  return Object.assign({ name: "Morning Run", sport: "Run", date: "2026-12-07", distance: 8000, elevation: 10, moving: 2400, workout: 0 }, overrides);
+}
+
+test("run types: Strava's own type first, then race days, the name and the distance", () => {
+  const races = { "2026-10-24": true };
+  assert.equal(Core.runType(run({ workout: 3, name: "Easy" }), races), "workout");
+  assert.equal(Core.runType(run({ workout: 2 }), races), "long");
+  assert.equal(Core.runType(run({ date: "2026-10-24" }), races), "race");
+  assert.equal(Core.runType(run({ name: "Morning Run | Long Run | 26K Progressive Long Run" }), races), "long");
+  assert.equal(Core.runType(run({ name: "Afternoon Run | Intervals | 4 x 800m" }), races), "workout");
+  assert.equal(Core.runType(run({ name: "Lunch Run | 6K Tempo" }), races), "workout");
+  assert.equal(Core.runType(run({ name: "Afternoon Run | 5 x Strides" }), races), "easy");
+  assert.equal(Core.runType(run({ distance: 21000 }), races), "long");
+  assert.equal(Core.runType(run({ sport: "TrailRun" }), races), "easy");
+  assert.equal(Core.runType(run({ sport: "WeightTraining" }), races), "");
+});
+
+test("training is prepared with sport group and run type, and summed per Monday-based week", () => {
+  const list = Core.prepareTraining([
+    run({ date: "2026-12-07", distance: 10000, moving: 3600 }),
+    run({ date: "2026-12-06", distance: 30000, moving: 10800 }),
+    run({ date: "2026-11-30", sport: "HighIntensityIntervalTraining", distance: 0, moving: 1800 }),
+    run({ date: "2026-11-01", distance: 5000 })
+  ], [{ date: "2026-12-06" }]);
+  assert.deepEqual(list.map((a) => a.group + "/" + a.runType), ["Running/easy", "Running/race", "HYROX training/", "Running/easy"]);
+  assert.deepEqual(Core.weeklyVolume(list, 2, "2026-12-09"), [
+    { start: "2026-11-30", secs: 12600, km: 30, count: 2 },
+    { start: "2026-12-07", secs: 3600, km: 10, count: 1 }
+  ]);
+  const s = Core.trainingSummary(list);
+  assert.equal(s.longestRun.distance, 30000);
+  assert.deepEqual(Core.runTypeSplit(list).map((g) => g.type + ":" + g.count), ["easy:2", "race:1"]);
+});
+
+test("time ranges: Monday-based weeks, calendar months and stepping between them", () => {
+  assert.deepEqual(Core.rangeOf("week", "2026-12-09"), { from: "2026-12-07", to: "2026-12-13" });
+  assert.deepEqual(Core.rangeOf("week", "2026-12-07"), { from: "2026-12-07", to: "2026-12-13" });
+  assert.deepEqual(Core.rangeOf("month", "2026-02-15"), { from: "2026-02-01", to: "2026-02-28" });
+  assert.deepEqual(Core.rangeOf("month", "2026-12-31"), { from: "2026-12-01", to: "2026-12-31" });
+  assert.deepEqual(Core.rangeOf("all", "2026-12-11"), { from: "2026-06-12", to: "2026-12-11" });
+  assert.equal(Core.shiftAnchor("week", "2026-12-09", -1), "2026-12-06");
+  assert.equal(Core.shiftAnchor("month", "2026-12-09", -1), "2026-11-30");
+  assert.equal(Core.shiftAnchor("month", "2026-11-09", 1), "2026-12-01");
+});
+
+test("daily volume covers every day of the range", () => {
+  const days = Core.dailyVolume([run({ date: "2026-12-08", distance: 5000, moving: 1500 }), run({ date: "2026-12-20" })], "2026-12-07", "2026-12-09");
+  assert.deepEqual(days.map((d) => d.date + ":" + d.count), ["2026-12-07:0", "2026-12-08:1", "2026-12-09:0"]);
+  assert.equal(days[1].km, 5);
+});

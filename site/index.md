@@ -41,6 +41,7 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
 
   <nav class="pf-tiles" aria-label="Explore the site">
     <a class="pf-tile" href="/races/"><i class="fa-solid fa-map-location-dot"></i><strong>Races</strong><small>{{ race_posts.size }} races, routes and stats</small></a>
+    <a class="pf-tile" href="/training/"><i class="fa-solid fa-chart-column"></i><strong>Training</strong><small>Long runs, workouts and more</small></a>
     <a class="pf-tile" href="{{ calendar_url }}"><i class="fa-regular fa-calendar-check"></i><strong>Race calendar</strong><small>{% if next_race %}Next: {{ next_race.title }}{% else %}Plans and results{% endif %}</small></a>
     <a class="pf-tile" href="/activities/"><i class="fa-brands fa-strava"></i><strong>Activities</strong><small>{{ activities.first.name | default: "Latest from Strava" }}</small></a>
     <a class="pf-tile" href="/toots/"><i class="fa-brands fa-mastodon"></i><strong>Updates</strong><small>Latest from Mastodon</small></a>
@@ -65,8 +66,8 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
       </article>
       <article class="pf-panel">
         <header class="pf-panel__head"><h3>Race mix</h3></header>
-        <ul class="pf-mix" data-season-mix></ul>
-        <p class="pf-note">Races and km per type. A race can count in more than one type.</p>
+        <div class="pf-donut" data-season-mix></div>
+        <p class="pf-note">Races and km per type - tap one to see the races. A race can count in more than one type.</p>
       </article>
     </div>
 
@@ -120,7 +121,7 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
     </div>
 
     <article class="pf-panel pf-panel--sports">
-      <header class="pf-panel__head"><h3>Training split</h3><span class="pf-chip">Last 6 months</span></header>
+      <header class="pf-panel__head"><h3>Training split</h3><a class="pf-more" href="/training/">Last 6 months <i class="fa-solid fa-arrow-right"></i></a></header>
       <div class="pf-donut" data-sports></div>
     </article>
   </section>
