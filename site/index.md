@@ -27,6 +27,10 @@ race_map: true
         <i class="fa-solid fa-chart-line"></i> DUV
       </a>
     </div>
+    <div class="home-hero__cta">
+      <a class="btn btn-primary btn-sm mr-1" href="/endurance/"><i class="fa-solid fa-chart-column"></i> Endurance Dashboard</a>
+      <a class="btn btn-outline-secondary btn-sm" href="/race-intelligence/"><i class="fa-solid fa-flag-checkered"></i> Race Intelligence</a>
+    </div>
   </div>
   
   

@@ -1,0 +1,55 @@
+{%- comment -%}
+Emits all race + recent activity data as JSON for the Endurance Dashboard and Race Intelligence pages.
+Position/terrain are read from the race summary rows (Position|..; Type|..;) in each post.
+{%- endcomment -%}
+{%- assign _races = site.running | where_exp: "p", "p.tags contains 'race'" | sort: "race_date" | reverse -%}
+<script type="application/json" id="platform-data">{
+  "races": [
+  {%- for post in _races -%}
+    {%- include platform_row.html content=post.content label="Position" -%}
+    {%- assign _pos = row_value -%}
+    {%- include platform_row.html content=post.content label="Type" -%}
+    {%- assign _type = row_value -%}
+    {%- assign _folder = post.date | date: "%Y-%m-%d" -%}
+    {%- assign _dir = "/img_running/" | append: _folder | append: "/" -%}
+    {%- assign _imgs = site.static_files | where_exp: "f", "f.path contains _dir" -%}
+    {%- assign _results = post.race_results_official | default: "" | replace: "&amp;", "&" -%}
+    {%- assign _website = post.race_website | default: "" | replace: "&amp;", "&" -%}
+    {%- assign _strava = post.race_results_strava | default: "" | replace: "&amp;", "&" -%}
+    {
+      "title": {{ post.title | jsonify }},
+      "url": {{ post.url | jsonify }},
+      "date": {{ post.race_date | date: "%Y-%m-%d" | jsonify }},
+      "location": {{ post.race_location | default: "" | jsonify }},
+      "country": {{ post.race_country | default: "" | jsonify }},
+      "lat": {{ post.race_latitude | default: "" | jsonify }},
+      "lng": {{ post.race_longitude | default: "" | jsonify }},
+      "distance": {{ post.distance_km | default: 0 | jsonify }},
+      "elevation": {{ post.elevation_gain_m | default: "" | jsonify }},
+      "duration": {{ post.duration_formatted | default: "" | jsonify }},
+      "position": {{ _pos | jsonify }},
+      "type": {{ _type | jsonify }},
+      "tags": {{ post.tags | jsonify }},
+      "results": {{ _results | jsonify }},
+      "website": {{ _website | jsonify }},
+      "strava": {{ _strava | jsonify }},
+      "photos": [
+        {%- for img in _imgs limit: 12 -%}{{ img.path | jsonify }}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+      ]
+    }{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+  ],
+  "activities": [
+  {%- assign _acts = site.activities | where_exp: "a", "a.sport_type" -%}
+  {%- for a in _acts -%}
+    {
+      "date": {{ a.date | date: "%Y-%m-%d" | jsonify }},
+      "name": {{ a.name | jsonify }},
+      "sport": {{ a.sport_type | jsonify }},
+      "distance": {{ a.distance_m | default: 0 | jsonify }},
+      "elevation": {{ a.elevation_gain_m | default: 0 | jsonify }},
+      "moving": {{ a.moving_time_s | default: 0 | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+  ]
+}</script>

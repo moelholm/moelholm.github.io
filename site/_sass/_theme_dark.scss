@@ -1,0 +1,262 @@
+@import "variables";
+
+// Site-wide dark "athlete data platform" theme.
+// Imported last by every stylesheet entry so it wins over legacy light surfaces.
+
+html { color-scheme: dark; }
+
+body,
+#site-body,
+body .container {
+  background-color: $page-background-color;
+  color: $text-body;
+  font-family: $font-sans;
+}
+
+#site-body {
+  background-image:
+    radial-gradient(900px 420px at 12% -8%, rgba(16, 185, 129, 0.10), transparent 60%),
+    radial-gradient(700px 380px at 92% 0%, rgba(34, 184, 207, 0.07), transparent 60%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+body .container { background-color: transparent; }
+
+::selection { background: rgba(16, 185, 129, 0.35); color: #fff; }
+
+// Navigation + footer ---------------------------------------------------------
+.navbar.bg-dark,
+footer.bg-dark {
+  background: rgba(13, 21, 29, 0.92) !important;
+  border-bottom: 1px solid $border-color;
+  border-top: 0;
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+  &::before { display: none; }
+}
+
+footer.bg-dark {
+  border-bottom: 0;
+  border-top: 1px solid $border-color;
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+.navbar { padding: 0.55rem 1rem; }
+
+.navbar-dark .navbar-brand {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff !important;
+  &::after { content: ""; animation: none; }
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 0.62rem;
+    height: 0.62rem;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    background: $trail-green;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18), 0 0 14px rgba(16, 185, 129, 0.7);
+    vertical-align: 0.08em;
+  }
+}
+
+.navbar-dark .navbar-nav .nav-link {
+  color: $text-muted !important;
+  font-size: 0.9rem;
+  &::before { bottom: -9px; height: 2px; background: $trail-green; box-shadow: 0 0 10px rgba(16, 185, 129, 0.8); }
+  &:hover { color: #fff !important; transform: none; }
+}
+
+.navbar-dark .navbar-nav .nav-item.active > .nav-link { color: #fff !important; }
+
+.navbar-dark .dropdown-menu {
+  background: $surface-2;
+  border: 1px solid $border-strong;
+  border-radius: 12px;
+  box-shadow: $panel-shadow;
+  .dropdown-item { color: $text-body; border-radius: 8px; }
+  .dropdown-item:hover,
+  .dropdown-item:focus { background: $surface-3; color: #fff; }
+  .dropdown-item.active { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+  .dropdown-divider { border-top-color: $border-color; }
+}
+
+// Main surface ----------------------------------------------------------------
+.main-content {
+  font-family: $font-sans;
+  color: $text-body;
+  background: $surface-1;
+  border: 1px solid $border-color;
+  box-shadow: $panel-shadow;
+  border-radius: $panel-border-radius;
+  &::before { display: none; }
+
+  a { color: $content-link-color; }
+  a:hover, a:focus { color: #fff; text-decoration-color: rgba(16, 185, 129, 0.7); }
+  .result-badge--updated {
+    background: $surface-2 !important;
+    color: $text-muted !important;
+    border: 1px solid $border-color !important;
+  }
+}
+
+a, a:visited { color: $content-link-color; }
+a:hover, a:focus { color: #fff; text-decoration-color: rgba(16, 185, 129, 0.7); }
+a:focus-visible { outline: 2px solid rgba(16, 185, 129, 0.6); }
+
+h1, h2, h3, h4, h5, h6 { color: $heading-primary; font-weight: 700; letter-spacing: -0.015em; }
+h1 { border-bottom: 1px solid $border-color; }
+h2, h3, h4 { color: $heading-secondary; }
+p, li, dd { color: $text-body; }
+strong, b { color: #fff; }
+hr { border-color: $border-color; }
+small, .text-muted { color: $text-muted !important; }
+
+code {
+  background: $surface-2;
+  color: #7ee8c4;
+  padding: 0.1rem 0.35rem;
+  border-radius: 6px;
+  font-family: $font-mono;
+  font-size: 0.86em;
+}
+
+pre, pre code, .highlight pre {
+  background: #0a1218 !important;
+  color: #d6e2ec;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+}
+pre code { border: 0; padding: 0; }
+
+blockquote {
+  border-left: 3px solid $trail-green;
+  background: rgba(16, 185, 129, 0.06);
+  color: $text-body;
+  padding: 0.6rem 1rem;
+  border-radius: 0 10px 10px 0;
+}
+
+img { border-radius: 8px; }
+
+// Tables ----------------------------------------------------------------------
+table,
+.table {
+  color: $text-body;
+  th, td { border-color: $border-color !important; }
+  thead th { color: $text-muted; font-weight: 600; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.06em; }
+  tbody tr:hover { background: rgba(16, 185, 129, 0.04); }
+}
+
+// Cards / panels --------------------------------------------------------------
+.card,
+.home-grid__main > .card,
+.race-map,
+.table-card,
+.list-group-item {
+  background: $surface-2;
+  color: $text-body;
+  border: 1px solid $border-color;
+  border-radius: $panel-border-radius;
+  box-shadow: none;
+}
+.race-map { background: $surface-1; box-shadow: $panel-shadow; }
+.card-title, .card-header { color: $heading-primary; }
+.card-header, .card-footer { background: transparent; border-color: $border-color; }
+
+.table-card { transition: border-color 0.15s ease, transform 0.15s ease; }
+.table-card:hover { border-color: rgba(16, 185, 129, 0.55); transform: translateY(-1px); }
+.table-card hr, .home-card-sep, .front-list .blog-item, .blog-item { border-color: $border-color; }
+
+.post-nav { border-top-color: $border-color; }
+.post-nav__link { background: $surface-2; border-color: $border-color; &:hover { border-color: $trail-green; } }
+.post-nav__label { color: $text-muted; }
+
+.alert, .callout { background: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.35); color: #f5d28a; }
+
+// Forms -----------------------------------------------------------------------
+input, select, textarea,
+.form-control,
+.race-map__filters input,
+.race-map__filters select {
+  background: $surface-2;
+  color: $heading-primary;
+  border: 1px solid $border-strong;
+  border-radius: 10px;
+  &::placeholder { color: $text-muted; }
+  &:focus { border-color: $trail-green; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18); outline: none; background: $surface-2; color: #fff; }
+}
+option { background: $surface-2; color: $heading-primary; }
+input[type="range"] { background: transparent; accent-color: $trail-green; }
+label { color: $heading-secondary; }
+
+// Buttons ---------------------------------------------------------------------
+.btn { border-radius: 999px; font-weight: 600; }
+.btn-primary, .btn-success {
+  background: $trail-green; border-color: $trail-green; color: #04130e;
+  &:hover { background: #34d399; border-color: #34d399; color: #04130e; }
+}
+.btn-outline-primary, .btn-outline-secondary, .btn-light, .btn-secondary {
+  background: $surface-2; border: 1px solid $border-strong; color: $text-body;
+  &:hover { border-color: $trail-green; color: #fff; background: $surface-3; }
+}
+
+// Tags, chips, badges ---------------------------------------------------------
+.tag-badge {
+  background: rgba(16, 185, 129, 0.10) !important;
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(16, 185, 129, 0.28) !important;
+  &:hover { border-color: rgba(16, 185, 129, 0.6) !important; }
+}
+.tag { color: $text-muted; }
+
+.race-tag {
+  background: rgba(16, 185, 129, 0.10);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.28);
+  &.race-tag-trail { background: rgba(34, 197, 94, 0.14); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
+  &.race-tag-ultra { background: rgba(244, 63, 94, 0.14); color: #fda4af; border-color: rgba(244, 63, 94, 0.35); }
+  &.race-tag-half { background: rgba(34, 184, 207, 0.14); color: #7dd3fc; border-color: rgba(34, 184, 207, 0.35); }
+  &.race-tag-marathon { background: rgba(139, 92, 246, 0.16); color: #c4b5fd; border-color: rgba(139, 92, 246, 0.38); }
+  &.race-tag-backyard { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+}
+
+.engagement-badge,
+.result-badge {
+  background: rgba(16, 185, 129, 0.10) !important;
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(16, 185, 129, 0.28) !important;
+  box-shadow: none;
+}
+.result-badge--strava { background: rgba(252, 76, 2, 0.12) !important; color: #fdba74 !important; border-color: rgba(252, 76, 2, 0.35) !important; }
+.result-badge--utmb { background: rgba(59, 130, 246, 0.12) !important; color: #93c5fd !important; border-color: rgba(59, 130, 246, 0.35) !important; }
+.result-badge--itra { background: rgba(16, 185, 129, 0.12) !important; }
+.result-badge--stat { background: rgba(245, 158, 11, 0.12) !important; color: #fcd34d !important; border-color: rgba(245, 158, 11, 0.35) !important; }
+
+.race-status-pending { color: #3a4b59; }
+.race-date-prefix { color: $text-muted; }
+
+.media-thumb {
+  background: $surface-2;
+  border-color: $border-color;
+  box-shadow: none;
+}
+
+.home-race-metrics .metric,
+.home-hero .metric { background: $surface-2; border-color: $border-color; }
+
+// Race map --------------------------------------------------------------------
+.race-map__canvas { background: #0b141b; border: 1px solid $border-color; }
+.race-map__summary, .race-map__timeline-ends { color: $text-muted; }
+.race-map__legend-filter,
+.race-map__timeline-heading { color: $text-body; }
+.race-map__legend-filter[aria-pressed="true"] { background: $surface-3; border-color: $trail-green; }
+.leaflet-container { background: #0b141b; font-family: $font-sans; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: $surface-2; color: $text-body; }
+.leaflet-popup-content a { color: #6ee7b7; }
+
+// Skip link, footer links -----------------------------------------------------
+.skip-link { background: $trail-green; color: #04130e !important; }

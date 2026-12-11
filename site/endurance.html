@@ -1,0 +1,65 @@
+---
+layout: default
+title: Endurance Dashboard - moelholm.com
+description: My running journey in numbers - distance, time, personal records and race highlights by year.
+permalink: /endurance/
+wide: true
+stylesheets: ["/css/platform.css"]
+scripts: ["/js/platform.js"]
+---
+{% include platform_data.html %}
+
+<div class="pf" data-endurance>
+  <section class="pf-hero">
+    <div class="pf-hero__text">
+      <p class="pf-eyebrow"><span class="pf-dot"></span> Athlete data platform</p>
+      <h1 class="pf-title">Endurance Dashboard</h1>
+      <p class="pf-lead">My journey in numbers - from half marathons to 100 miles.</p>
+    </div>
+    <div class="pf-pills" role="group" aria-label="Select year" data-year-pills></div>
+  </section>
+
+  <section class="pf-kpis" data-kpis aria-live="polite"></section>
+
+  <section class="pf-grid pf-grid--chart">
+    <article class="pf-panel">
+      <header class="pf-panel__head">
+        <h2>Race volume</h2>
+        <div class="pf-seg" role="group" aria-label="Chart granularity">
+          <button type="button" class="is-active" data-chart-mode="months">Months</button>
+          <button type="button" data-chart-mode="years">Years</button>
+        </div>
+      </header>
+      <div class="pf-chart" data-volume-chart></div>
+      <p class="pf-note" data-chart-note></p>
+    </article>
+
+    <article class="pf-panel">
+      <header class="pf-panel__head"><h2>Race mix</h2><span class="pf-chip" data-mix-label></span></header>
+      <div class="pf-donut" data-mix></div>
+    </article>
+  </section>
+
+  <section class="pf-grid pf-grid--lists">
+    <article class="pf-panel">
+      <header class="pf-panel__head"><h2><i class="fa-solid fa-stopwatch"></i> Personal records</h2><span class="pf-chip">All time</span></header>
+      <div data-prs></div>
+    </article>
+    <article class="pf-panel">
+      <header class="pf-panel__head"><h2><i class="fa-solid fa-trophy"></i> Best performances</h2><span class="pf-chip" data-best-label></span></header>
+      <ol class="pf-best" data-best></ol>
+    </article>
+  </section>
+
+  <section class="pf-grid pf-grid--split">
+    <article class="pf-panel">
+      <header class="pf-panel__head"><h2>Training split</h2><span class="pf-chip">Latest Strava sync</span></header>
+      <div class="pf-donut" data-sports></div>
+    </article>
+    <article class="pf-panel pf-cta">
+      <h2>Dig into every race</h2>
+      <p>Filter by distance, terrain, country and year - and compare editions of the same race side by side.</p>
+      <a class="pf-btn pf-btn--primary" href="/race-intelligence/">Open Race Intelligence <i class="fa-solid fa-arrow-right"></i></a>
+    </article>
+  </section>
+</div>

@@ -1,0 +1,16 @@
+{%- comment -%}
+Reads a race summary row value (e.g. Position, Type) from a post body.
+Handles both the raw "Label|value;" markdown form and the already-rendered HTML table form.
+Usage: {% include platform_row.html content=post.content label="Position" %} -> {{ row_value }}
+{%- endcomment -%}
+{%- assign row_value = "" -%}
+{%- capture _raw_sep -%}{{ include.label }}|{%- endcapture -%}
+{%- capture _html_sep -%}{{ include.label }}</p>{%- endcapture -%}
+{%- assign _raw = include.content | split: _raw_sep -%}
+{%- assign _html = include.content | split: _html_sep -%}
+{%- if _html.size > 1 -%}
+  {%- assign _cell = _html[1] | split: "<p>" -%}
+  {%- if _cell.size > 1 -%}{%- assign row_value = _cell[1] | split: "</p>" | first | strip_html | strip_newlines | strip -%}{%- endif -%}
+{%- elsif _raw.size > 1 -%}
+  {%- assign row_value = _raw[1] | split: ";" | first | strip_html | strip_newlines | strip -%}
+{%- endif -%}
