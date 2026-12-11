@@ -1,1966 +1,2809 @@
 [
  {
+  "id": "21309061213",
+  "name": "Afternoon Run",
   "date": "2026-12-11",
+  "time": "14:31",
   "sport": "Run",
   "distance": 10301,
   "elevation": 18,
   "moving": 3570
  },
  {
+  "id": "21298457329",
+  "name": "Afternoon Run",
   "date": "2026-12-10",
-  "sport": "HybridRacing",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 2714
- },
- {
-  "date": "2026-12-10",
+  "time": "16:17",
   "sport": "Run",
   "distance": 5036,
   "elevation": 8,
   "moving": 1673
  },
  {
-  "date": "2026-12-09",
+  "id": "21293988756",
+  "name": "WODROX (HYROX Inspired Workout) \ud83c\udfc3\u200d\u2642\ufe0f\ud83c\udfcb\ufe0f",
+  "date": "2026-12-10",
+  "time": "07:12",
   "sport": "HybridRacing",
   "distance": 0,
   "elevation": 0,
-  "moving": 2930
+  "moving": 2714
  },
  {
+  "id": "21286692900",
+  "name": "Afternoon Run",
   "date": "2026-12-09",
+  "time": "15:42",
   "sport": "Run",
   "distance": 6208,
   "elevation": 10,
   "moving": 2251
  },
  {
+  "id": "21282180227",
+  "name": "WODROX (HYROX Inspired Workout) \ud83c\udfc3\u200d\u2642\ufe0f\ud83c\udfcb\ufe0f",
+  "date": "2026-12-09",
+  "time": "07:07",
+  "sport": "HybridRacing",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 2930
+ },
+ {
+  "id": "21274245267",
+  "name": "Afternoon Run | Tempo | 5K Progression Run",
   "date": "2026-12-08",
+  "time": "15:20",
   "sport": "Run",
   "distance": 8322,
   "elevation": 12,
   "moving": 2294
  },
  {
+  "id": "21262363192",
+  "name": "Afternoon Run @ Treadmill",
   "date": "2026-12-07",
-  "sport": "WeightTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 4005
- },
- {
-  "date": "2026-12-07",
+  "time": "16:46",
   "sport": "Run",
   "distance": 5041,
   "elevation": 0,
   "moving": 2035
  },
  {
+  "id": "21261986475",
+  "name": "Squat & Bench",
+  "date": "2026-12-07",
+  "time": "15:36",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 4005
+ },
+ {
+  "id": "21247711934",
+  "name": "Morning Trail Run with Kasper",
   "date": "2026-12-06",
+  "time": "08:47",
   "sport": "TrailRun",
   "distance": 23829,
   "elevation": 334,
   "moving": 9091
  },
  {
+  "id": "21236687369",
+  "name": "Compromised Running | 5 x 1K with 2 x 500m RowErg, 2 x 500m SkiErg",
   "date": "2026-12-05",
-  "sport": "Swim",
-  "distance": 600,
-  "elevation": 0,
-  "moving": 1596
- },
- {
-  "date": "2026-12-05",
+  "time": "12:29",
   "sport": "Run",
   "distance": 6163,
   "elevation": 0,
   "moving": 2330
  },
  {
-  "date": "2026-12-04",
-  "sport": "WeightTraining",
-  "distance": 0,
+  "id": "21235688045",
+  "name": "Lunch Swim",
+  "date": "2026-12-05",
+  "time": "11:27",
+  "sport": "Swim",
+  "distance": 600,
   "elevation": 0,
-  "moving": 4241
+  "moving": 1596
  },
  {
+  "id": "21227550151",
+  "name": "Afternoon Run @ Treadmill",
   "date": "2026-12-04",
-  "sport": "Workout",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 557
- },
- {
-  "date": "2026-12-04",
+  "time": "16:35",
   "sport": "Run",
   "distance": 5047,
   "elevation": 0,
   "moving": 2036
  },
  {
+  "id": "21227145699",
+  "name": "Farmers walk",
+  "date": "2026-12-04",
+  "time": "16:21",
+  "sport": "Workout",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 557
+ },
+ {
+  "id": "21227046035",
+  "name": "B) Deadlift & OHP",
+  "date": "2026-12-04",
+  "time": "15:09",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 4241
+ },
+ {
+  "id": "21216419624",
+  "name": "Afternoon Run",
   "date": "2026-12-03",
+  "time": "17:38",
   "sport": "Run",
   "distance": 6174,
   "elevation": 10,
   "moving": 1859
  },
  {
+  "id": "21202892085",
+  "name": "Afternoon Run",
   "date": "2026-12-02",
-  "sport": "HybridRacing",
-  "distance": 500,
-  "elevation": 0,
-  "moving": 2489
- },
- {
-  "date": "2026-12-02",
+  "time": "15:27",
   "sport": "Run",
   "distance": 6176,
   "elevation": 12,
   "moving": 2154
  },
  {
+  "id": "21198405994",
+  "name": "WODROX (HYROX Inspired Workout) \ud83c\udfc3\u200d\u2642\ufe0f\ud83c\udfcb\ufe0f",
+  "date": "2026-12-02",
+  "time": "07:13",
+  "sport": "HybridRacing",
+  "distance": 500,
+  "elevation": 0,
+  "moving": 2489
+ },
+ {
+  "id": "21190621698",
+  "name": "Afternoon Run",
   "date": "2026-12-01",
+  "time": "15:52",
   "sport": "Run",
   "distance": 12000,
   "elevation": 0,
   "moving": 4397
  },
  {
+  "id": "21178742143",
+  "name": "Afternoon Run @ Treadmill",
   "date": "2026-11-30",
-  "sport": "WeightTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 3983
- },
- {
-  "date": "2026-11-30",
+  "time": "17:32",
   "sport": "Run",
   "distance": 5050,
   "elevation": 0,
   "moving": 2015
  },
  {
+  "id": "21178312601",
+  "name": "A) Squat & Bench",
+  "date": "2026-11-30",
+  "time": "16:19",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 3983
+ },
+ {
+  "id": "21165011648",
+  "name": "Lunch Run | 6K Tempo",
   "date": "2026-11-29",
+  "time": "11:00",
   "sport": "Run",
   "distance": 22039,
   "elevation": 98,
   "moving": 6992
  },
  {
+  "id": "21154740732",
+  "name": "Afternoon Run",
   "date": "2026-11-28",
+  "time": "14:02",
   "sport": "Run",
   "distance": 15060,
   "elevation": 46,
   "moving": 5273
  },
  {
+  "id": "21143079149",
+  "name": "B) Deadlift & OHP",
   "date": "2026-11-27",
-  "sport": "Run",
-  "distance": 6280,
-  "elevation": 11,
-  "moving": 2326
- },
- {
-  "date": "2026-11-27",
+  "time": "13:40",
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
   "moving": 4895
  },
  {
+  "id": "21139295278",
+  "name": "L\u00f8b om morgenen",
+  "date": "2026-11-27",
+  "time": "05:26",
+  "sport": "Run",
+  "distance": 6280,
+  "elevation": 11,
+  "moving": 2326
+ },
+ {
+  "id": "21132894954",
+  "name": "Afternoon Run",
   "date": "2026-11-26",
+  "time": "15:44",
   "sport": "Run",
   "distance": 8112,
   "elevation": 13,
   "moving": 3087
  },
  {
+  "id": "21120720104",
+  "name": "Afternoon Run",
   "date": "2026-11-25",
-  "sport": "HybridRacing",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 3183
- },
- {
-  "date": "2026-11-25",
+  "time": "15:39",
   "sport": "Run",
   "distance": 6163,
   "elevation": 7,
   "moving": 2175
  },
  {
+  "id": "21116225586",
+  "name": "WODROX (HYROX Inspired Workout) \ud83c\udfc3\u200d\u2642\ufe0f\ud83c\udfcb\ufe0f",
+  "date": "2026-11-25",
+  "time": "07:00",
+  "sport": "HybridRacing",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 3183
+ },
+ {
+  "id": "21108672555",
+  "name": "Afternoon Run",
   "date": "2026-11-24",
+  "time": "15:48",
   "sport": "Run",
   "distance": 12199,
   "elevation": 15,
   "moving": 3563
  },
  {
+  "id": "21098006960",
+  "name": "Evening Run @ Treadmill",
   "date": "2026-11-23",
-  "sport": "WeightTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 3870
- },
- {
-  "date": "2026-11-23",
-  "sport": "Workout",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 484
- },
- {
-  "date": "2026-11-23",
+  "time": "18:57",
   "sport": "Run",
   "distance": 5010,
   "elevation": 0,
   "moving": 1916
  },
  {
+  "id": "21097490711",
+  "name": "Farmers walk",
+  "date": "2026-11-23",
+  "time": "18:43",
+  "sport": "Workout",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 484
+ },
+ {
+  "id": "21097324436",
+  "name": "A) Squat & Bench",
+  "date": "2026-11-23",
+  "time": "17:33",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 3870
+ },
+ {
+  "id": "21079934376",
+  "name": "Morning Run | \u27285000K in 2026 \u2728 | 2 x 5K Tempo with 1K recovery",
   "date": "2026-11-22",
+  "time": "08:18",
   "sport": "Run",
   "distance": 22025,
   "elevation": 26,
   "moving": 6544
  },
  {
+  "id": "21066846235",
+  "name": "Morning Run | Including Trail With Folmer \ud83e\udd73\ud83e\udd17\ud83e\udd29",
   "date": "2026-11-21",
+  "time": "07:26",
   "sport": "TrailRun",
   "distance": 17522,
   "elevation": 127,
   "moving": 6592
  },
  {
+  "id": "21060268981",
+  "name": "Afternoon Run | Treadmill",
   "date": "2026-11-20",
-  "sport": "WeightTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 4554
- },
- {
-  "date": "2026-11-20",
-  "sport": "HybridRacing",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 627
- },
- {
-  "date": "2026-11-20",
+  "time": "16:32",
   "sport": "Run",
   "distance": 5010,
   "elevation": 0,
   "moving": 2115
  },
  {
+  "id": "21059796365",
+  "name": "Hyrox Finisher | 10\u2019 EMOM",
+  "date": "2026-11-20",
+  "time": "16:13",
+  "sport": "HybridRacing",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 627
+ },
+ {
+  "id": "21059626080",
+  "name": "5x5 but not really (less volume)",
+  "date": "2026-11-20",
+  "time": "14:51",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 4554
+ },
+ {
+  "id": "21048212521",
+  "name": "Afternoon Run",
   "date": "2026-11-19",
+  "time": "15:55",
   "sport": "Run",
   "distance": 12140,
   "elevation": 13,
   "moving": 3727
  },
  {
+  "id": "21038081941",
+  "name": "Evening Run",
   "date": "2026-11-18",
-  "sport": "HybridRacing",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 3403
- },
- {
-  "date": "2026-11-18",
+  "time": "19:20",
   "sport": "Run",
   "distance": 6119,
   "elevation": 7,
   "moving": 2007
  },
  {
+  "id": "21030746443",
+  "name": "WODROX (HYROX Inspired Workout) \ud83c\udfc3\u200d\u2642\ufe0f\ud83c\udfcb\ufe0f",
+  "date": "2026-11-18",
+  "time": "07:03",
+  "sport": "HybridRacing",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 3403
+ },
+ {
+  "id": "21022960269",
+  "name": "Afternoon Run \ud83d\udd26",
   "date": "2026-11-17",
+  "time": "16:00",
   "sport": "Run",
   "distance": 12236,
   "elevation": 18,
   "moving": 3759
  },
  {
+  "id": "21011287013",
+  "name": "Evening Run",
   "date": "2026-11-16",
-  "sport": "WeightTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 2385
- },
- {
-  "date": "2026-11-16",
-  "sport": "WeightTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 2924
- },
- {
-  "date": "2026-11-16",
+  "time": "18:10",
   "sport": "Run",
   "distance": 5010,
   "elevation": 0,
   "moving": 1639
  },
  {
+  "id": "21010880958",
+  "name": "5x5",
+  "date": "2026-11-16",
+  "time": "17:16",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 2924
+ },
+ {
+  "id": "21005040272",
+  "name": "5x5",
+  "date": "2026-11-16",
+  "time": "06:39",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 2385
+ },
+ {
+  "id": "20994228349",
+  "name": "Morning Run | 3 x 3K Tempo with 1K Recovery",
   "date": "2026-11-15",
+  "time": "09:14",
   "sport": "Run",
   "distance": 22335,
   "elevation": 23,
   "moving": 6349
  },
  {
+  "id": "20982089357",
+  "name": "Lunch Run",
   "date": "2026-11-14",
-  "sport": "WeightTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 3419
- },
- {
-  "date": "2026-11-14",
-  "sport": "Workout",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 733
- },
- {
-  "date": "2026-11-14",
+  "time": "11:16",
   "sport": "Run",
   "distance": 5048,
   "elevation": 8,
   "moving": 1860
  },
  {
-  "date": "2026-11-13",
+  "id": "20981448829",
+  "name": "Strength Finisher",
+  "date": "2026-11-14",
+  "time": "10:52",
+  "sport": "Workout",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 733
+ },
+ {
+  "id": "20981144659",
+  "name": "5x5",
+  "date": "2026-11-14",
+  "time": "09:48",
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2703
+  "moving": 3419
  },
  {
+  "id": "20973413529",
+  "name": "Afternoon Run @ Treadmill",
   "date": "2026-11-13",
+  "time": "16:11",
   "sport": "Run",
   "distance": 5010,
   "elevation": 0,
   "moving": 2123
  },
  {
+  "id": "20972995020",
+  "name": "5x5",
+  "date": "2026-11-13",
+  "time": "15:23",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 2703
+ },
+ {
+  "id": "20961192867",
+  "name": "Afternoon Run | Tempo | Progression Tempo",
   "date": "2026-11-12",
+  "time": "15:58",
   "sport": "Run",
   "distance": 10248,
   "elevation": 24,
   "moving": 2946
  },
  {
+  "id": "20949360546",
+  "name": "Afternoon Run \ud83d\udd26",
   "date": "2026-11-11",
-  "sport": "HighIntensityIntervalTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 3301
- },
- {
-  "date": "2026-11-11",
+  "time": "17:29",
   "sport": "Run",
   "distance": 6090,
   "elevation": 8,
   "moving": 1927
  },
  {
-  "date": "2026-11-10",
-  "sport": "WeightTraining",
+  "id": "20942667957",
+  "name": "WODROX (HYROX Inspired Workout) \ud83c\udfc3\u200d\u2642\ufe0f\ud83c\udfcb\ufe0f",
+  "date": "2026-11-11",
+  "time": "07:02",
+  "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 3032
+  "moving": 3301
  },
  {
+  "id": "20934409924",
+  "name": "Afternoon Run | 5 x Strides",
   "date": "2026-11-10",
+  "time": "15:48",
   "sport": "Run",
   "distance": 6253,
   "elevation": 9,
   "moving": 2073
  },
  {
-  "date": "2026-11-09",
+  "id": "20929196825",
+  "name": "5x5",
+  "date": "2026-11-10",
+  "time": "06:48",
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2992
+  "moving": 3032
  },
  {
+  "id": "20921488483",
+  "name": "Afternoon Run",
   "date": "2026-11-09",
+  "time": "16:17",
   "sport": "Run",
   "distance": 5020,
   "elevation": 0,
   "moving": 1778
  },
  {
+  "id": "20921140729",
+  "name": "5x5",
+  "date": "2026-11-09",
+  "time": "15:24",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 2992
+ },
+ {
+  "id": "20908236772",
+  "name": "Lunch Run",
   "date": "2026-11-08",
+  "time": "12:43",
   "sport": "Run",
   "distance": 8320,
   "elevation": 12,
   "moving": 2736
  },
  {
+  "id": "20895548044",
+  "name": "Trollrun 2026 - 6 Hours",
   "date": "2026-11-07",
+  "time": "09:00",
   "sport": "Run",
   "distance": 68365,
   "elevation": 344,
   "moving": 21131
  },
  {
+  "id": "20884050445",
+  "name": "Afternoon Run @ Treadmill",
   "date": "2026-11-06",
-  "sport": "WeightTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 3734
- },
- {
-  "date": "2026-11-06",
+  "time": "16:19",
   "sport": "Run",
   "distance": 5000,
   "elevation": 0,
   "moving": 2143
  },
  {
-  "date": "2026-11-05",
+  "id": "20883607925",
+  "name": "5x5",
+  "date": "2026-11-06",
+  "time": "15:12",
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 3098
+  "moving": 3734
  },
  {
+  "id": "20871571568",
+  "name": "Afternoon Run",
   "date": "2026-11-05",
+  "time": "16:39",
   "sport": "Run",
   "distance": 5025,
   "elevation": 10,
   "moving": 1514
  },
  {
-  "date": "2026-11-04",
-  "sport": "HighIntensityIntervalTraining",
+  "id": "20871188698",
+  "name": "5x5",
+  "date": "2026-11-05",
+  "time": "15:40",
+  "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 3363
+  "moving": 3098
  },
  {
+  "id": "20857485277",
+  "name": "Afternoon Run",
   "date": "2026-11-04",
+  "time": "15:22",
   "sport": "Run",
   "distance": 5273,
   "elevation": 9,
   "moving": 1772
  },
  {
-  "date": "2026-11-03",
-  "sport": "WeightTraining",
+  "id": "20852638031",
+  "name": "WODROX (HYROX Inspired Workout) \ud83c\udfc3\u200d\u2642\ufe0f\ud83c\udfcb\ufe0f",
+  "date": "2026-11-04",
+  "time": "07:03",
+  "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2825
+  "moving": 3363
  },
  {
+  "id": "20843626085",
+  "name": "Afternoon Run @ Treadmill",
   "date": "2026-11-03",
+  "time": "15:22",
   "sport": "Run",
   "distance": 5000,
   "elevation": 0,
   "moving": 2033
  },
  {
-  "date": "2026-11-02",
+  "id": "20843195064",
+  "name": "5x5",
+  "date": "2026-11-03",
+  "time": "14:30",
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2566
+  "moving": 2825
  },
  {
+  "id": "20830791438",
+  "name": "Afternoon Run @ Treadmill",
   "date": "2026-11-02",
+  "time": "16:20",
   "sport": "Run",
   "distance": 5000,
   "elevation": 0,
   "moving": 2252
  },
  {
+  "id": "20830274056",
+  "name": "5x5",
+  "date": "2026-11-02",
+  "time": "15:28",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 2566
+ },
+ {
+  "id": "20812651871",
+  "name": "\ud83c\uddf8\ud83c\uddea Morning Run \u2615\ufe0f",
   "date": "2026-11-01",
+  "time": "07:48",
   "sport": "Run",
   "distance": 5248,
   "elevation": 30,
   "moving": 2190
  },
  {
+  "id": "20805831217",
+  "name": "\ud83c\uddf8\ud83c\uddea Kullamannen by UTMB 2026 - 50K",
   "date": "2026-10-31",
+  "time": "11:00",
   "sport": "TrailRun",
   "distance": 53082,
   "elevation": 848,
   "moving": 18815
  },
  {
+  "id": "20787293122",
+  "name": "\ud83c\uddf8\ud83c\uddea Hello, B\u00e5stad \ud83d\udc4b\ud83c\udffb",
   "date": "2026-10-30",
+  "time": "07:11",
   "sport": "Run",
   "distance": 5213,
   "elevation": 12,
   "moving": 2156
  },
  {
+  "id": "20774191489",
+  "name": "Morning Run",
   "date": "2026-10-29",
+  "time": "06:27",
   "sport": "Run",
   "distance": 5487,
   "elevation": 9,
   "moving": 2140
  },
  {
+  "id": "20766193293",
+  "name": "Afternoon Run",
   "date": "2026-10-28",
-  "sport": "HighIntensityIntervalTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 3327
- },
- {
-  "date": "2026-10-28",
+  "time": "15:40",
   "sport": "Run",
   "distance": 5792,
   "elevation": 8,
   "moving": 1974
  },
  {
+  "id": "20760937505",
+  "name": "WODROX (HYROX Inspired Workout) \ud83c\udfc3\u200d\u2642\ufe0f\ud83c\udfcb\ufe0f",
+  "date": "2026-10-28",
+  "time": "07:02",
+  "sport": "HighIntensityIntervalTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 3327
+ },
+ {
+  "id": "20751777706",
+  "name": "Afternoon Run \ud83c\udf42\ud83e\udebe",
   "date": "2026-10-27",
+  "time": "15:07",
   "sport": "Run",
   "distance": 5391,
   "elevation": 10,
   "moving": 1825
  },
  {
+  "id": "20739000475",
+  "name": "Afternoon Run",
   "date": "2026-10-26",
-  "sport": "WeightTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 4666
- },
- {
-  "date": "2026-10-26",
+  "time": "16:32",
   "sport": "Run",
   "distance": 5000,
   "elevation": 0,
   "moving": 1902
  },
  {
+  "id": "20738631638",
+  "name": "Afternoon Weight Training",
+  "date": "2026-10-26",
+  "time": "15:13",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 4666
+ },
+ {
+  "id": "20722752581",
+  "name": "Morning Trail Run with Kasper",
   "date": "2026-10-25",
+  "time": "08:08",
   "sport": "TrailRun",
   "distance": 22140,
   "elevation": 529,
   "moving": 9579
  },
  {
+  "id": "20708233513",
+  "name": "Morning Run",
   "date": "2026-10-24",
+  "time": "07:21",
   "sport": "Run",
   "distance": 13128,
   "elevation": 29,
   "moving": 4836
  },
  {
+  "id": "20701789412",
+  "name": "Compromised Running | 5 x 1K + 20 Wall Balls (6kg)",
   "date": "2026-10-23",
-  "sport": "WeightTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 4950
- },
- {
-  "date": "2026-10-23",
+  "time": "16:48",
   "sport": "Run",
   "distance": 5000,
   "elevation": 0,
   "moving": 2263
  },
  {
+  "id": "20701761172",
+  "name": "Afternoon Weight Training",
+  "date": "2026-10-23",
+  "time": "15:18",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 4950
+ },
+ {
+  "id": "20688823610",
+  "name": "Afternoon Run | Tempo | Progressive Tempo",
   "date": "2026-10-22",
+  "time": "15:25",
   "sport": "Run",
   "distance": 15017,
   "elevation": 30,
   "moving": 4525
  },
  {
+  "id": "20677236170",
+  "name": "Evening Run",
   "date": "2026-10-21",
-  "sport": "HighIntensityIntervalTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 2855
- },
- {
-  "date": "2026-10-21",
+  "time": "18:05",
   "sport": "Run",
   "distance": 7650,
   "elevation": 11,
   "moving": 2571
  },
  {
+  "id": "20670547077",
+  "name": "WODROX (HYROX Inspired Workout) \ud83c\udfc3\u200d\u2642\ufe0f\ud83c\udfcb\ufe0f",
+  "date": "2026-10-21",
+  "time": "07:05",
+  "sport": "HighIntensityIntervalTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 2855
+ },
+ {
+  "id": "20661802501",
+  "name": "Afternoon Run",
   "date": "2026-10-20",
+  "time": "15:33",
   "sport": "Run",
   "distance": 12391,
   "elevation": 42,
   "moving": 4412
  },
  {
+  "id": "20648130780",
+  "name": "Afternoon Run",
   "date": "2026-10-19",
-  "sport": "WeightTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 4925
- },
- {
-  "date": "2026-10-19",
+  "time": "16:32",
   "sport": "Run",
   "distance": 5036,
   "elevation": 12,
   "moving": 1625
  },
  {
+  "id": "20647760272",
+  "name": "Afternoon Weight Training",
+  "date": "2026-10-19",
+  "time": "15:04",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 4925
+ },
+ {
+  "id": "20633787251",
+  "name": "Lunch Run | Tempo | 3 x 2K with 1K recovery",
   "date": "2026-10-18",
+  "time": "11:24",
   "sport": "Run",
   "distance": 25253,
   "elevation": 104,
   "moving": 7820
  },
  {
+  "id": "20616494181",
+  "name": "Morning Run | GooOood Morning \u2615\ufe0f\ud83d\udd25",
   "date": "2026-10-17",
+  "time": "06:57",
   "sport": "Run",
   "distance": 12162,
   "elevation": 15,
   "moving": 4443
  },
  {
+  "id": "20609750781",
+  "name": "Afternoon Run",
   "date": "2026-10-16",
-  "sport": "WeightTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 4637
- },
- {
-  "date": "2026-10-16",
+  "time": "16:39",
   "sport": "Run",
   "distance": 5076,
   "elevation": 8,
   "moving": 1604
  },
  {
+  "id": "20609378684",
+  "name": "Afternoon Weight Training",
+  "date": "2026-10-16",
+  "time": "15:15",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 4637
+ },
+ {
+  "id": "20596621454",
+  "name": "Afternoon Run | Intervals | 4 x 800m with 150s Recovery",
   "date": "2026-10-15",
+  "time": "15:38",
   "sport": "Run",
   "distance": 14455,
   "elevation": 38,
   "moving": 4666
  },
  {
+  "id": "20582293199",
+  "name": "Afternoon Run",
   "date": "2026-10-14",
-  "sport": "HighIntensityIntervalTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 3571
- },
- {
-  "date": "2026-10-14",
+  "time": "15:32",
   "sport": "Run",
   "distance": 5042,
   "elevation": 9,
   "moving": 1764
  },
  {
+  "id": "20577468590",
+  "name": "WODROX (HYROX Inspired Workout) \ud83c\udfc3\u200d\u2642\ufe0f\ud83c\udfcb\ufe0f",
+  "date": "2026-10-14",
+  "time": "07:02",
+  "sport": "HighIntensityIntervalTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 3571
+ },
+ {
+  "id": "20567327561",
+  "name": "Afternoon Run | Birthday Run \ud83c\udde9\ud83c\uddf0 48 Years \ud83e\udd73",
   "date": "2026-10-13",
+  "time": "14:20",
   "sport": "Run",
   "distance": 5355,
   "elevation": 16,
   "moving": 1780
  },
  {
+  "id": "20555988460",
+  "name": "Afternoon Run",
   "date": "2026-10-12",
-  "sport": "WeightTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 5238
- },
- {
-  "date": "2026-10-12",
+  "time": "17:32",
   "sport": "Run",
   "distance": 5292,
   "elevation": 10,
   "moving": 1754
  },
  {
-  "date": "2026-10-11",
-  "sport": "Run",
-  "distance": 290,
-  "elevation": 7,
-  "moving": 103
+  "id": "20555469064",
+  "name": "Afternoon Weight Training",
+  "date": "2026-10-12",
+  "time": "16:00",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 5238
  },
  {
+  "id": "20539185905",
+  "name": "Lunch Run",
   "date": "2026-10-11",
-  "sport": "Run",
-  "distance": 21333,
-  "elevation": 70,
-  "moving": 5523
- },
- {
-  "date": "2026-10-11",
+  "time": "12:20",
   "sport": "Run",
   "distance": 264,
   "elevation": 0,
   "moving": 98
  },
  {
+  "id": "20539141555",
+  "name": "Morning Run | Tempo | Tempo Half",
+  "date": "2026-10-11",
+  "time": "10:47",
+  "sport": "Run",
+  "distance": 21333,
+  "elevation": 70,
+  "moving": 5523
+ },
+ {
+  "id": "20537530054",
+  "name": "Morning Run",
+  "date": "2026-10-11",
+  "time": "10:44",
+  "sport": "Run",
+  "distance": 290,
+  "elevation": 7,
+  "moving": 103
+ },
+ {
+  "id": "20529836647",
+  "name": "Afternoon Trail Run | Trail to Road | Progressive Run",
   "date": "2026-10-10",
+  "time": "16:23",
   "sport": "TrailRun",
   "distance": 12108,
   "elevation": 38,
   "moving": 3428
  },
  {
+  "id": "20516812888",
+  "name": "Afternoon Run",
   "date": "2026-10-09",
-  "sport": "Run",
-  "distance": 5953,
-  "elevation": 18,
-  "moving": 2995
- },
- {
-  "date": "2026-10-09",
-  "sport": "WeightTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 5444
- },
- {
-  "date": "2026-10-09",
+  "time": "17:14",
   "sport": "Run",
   "distance": 5428,
   "elevation": 7,
   "moving": 1810
  },
  {
+  "id": "20516405054",
+  "name": "Afternoon Weight Training",
+  "date": "2026-10-09",
+  "time": "15:37",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 5444
+ },
+ {
+  "id": "20513011327",
+  "name": "Lunch Run | Ran with my Son for the Schools Yearly Exercise Day \ud83d\udc4f\ud83c\udffb\ud83e\udd20",
+  "date": "2026-10-09",
+  "time": "11:02",
+  "sport": "Run",
+  "distance": 5953,
+  "elevation": 18,
+  "moving": 2995
+ },
+ {
+  "id": "20503392274",
+  "name": "Afternoon Run",
   "date": "2026-10-08",
+  "time": "15:18",
   "sport": "Run",
   "distance": 15070,
   "elevation": 41,
   "moving": 5451
  },
  {
+  "id": "20491219831",
+  "name": "Evening Run",
   "date": "2026-10-07",
-  "sport": "HighIntensityIntervalTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 2917
- },
- {
-  "date": "2026-10-07",
-  "sport": "WeightTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 2287
- },
- {
-  "date": "2026-10-07",
+  "time": "18:01",
   "sport": "Run",
   "distance": 5515,
   "elevation": 10,
   "moving": 2105
  },
  {
-  "date": "2026-10-06",
+  "id": "20489194416",
+  "name": "Afternoon Weight Training | \u2026. And: the rest \ud83d\ude02\ud83c\udfcb\ufe0f",
+  "date": "2026-10-07",
+  "time": "15:22",
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2840
+  "moving": 2287
  },
  {
+  "id": "20484389111",
+  "name": "WODROX (HYROX Inspired Workout) \ud83c\udfc3\u200d\u2642\ufe0f\ud83c\udfcb\ufe0f",
+  "date": "2026-10-07",
+  "time": "07:06",
+  "sport": "HighIntensityIntervalTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 2917
+ },
+ {
+  "id": "20476156522",
+  "name": "Afternoon Run",
   "date": "2026-10-06",
+  "time": "17:16",
   "sport": "Run",
   "distance": 7686,
   "elevation": 32,
   "moving": 2391
  },
  {
+  "id": "20474532132",
+  "name": "Afternoon Weight Training | First Half\u2026\ud83c\udfcb\ufe0f",
+  "date": "2026-10-06",
+  "time": "15:01",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 2840
+ },
+ {
+  "id": "20461247003",
+  "name": "Afternoon Run",
   "date": "2026-10-05",
+  "time": "16:06",
   "sport": "Run",
   "distance": 13234,
   "elevation": 37,
   "moving": 3772
  },
  {
+  "id": "20450088394",
+  "name": "Afternoon Run @ Treadmill",
   "date": "2026-10-04",
-  "sport": "Run",
-  "distance": 7000,
-  "elevation": 0,
-  "moving": 4731
- },
- {
-  "date": "2026-10-04",
+  "time": "17:20",
   "sport": "Run",
   "distance": 3006,
   "elevation": 0,
   "moving": 1422
  },
  {
-  "date": "2026-10-03",
-  "sport": "WeightTraining",
-  "distance": 0,
+  "id": "20449586141",
+  "name": "Afternoon Run | Compromised Running | 7 x 1K with 6 x Fitness stations",
+  "date": "2026-10-04",
+  "time": "15:53",
+  "sport": "Run",
+  "distance": 7000,
   "elevation": 0,
-  "moving": 5565
+  "moving": 4731
  },
  {
+  "id": "20432613541",
+  "name": "Afternoon Run",
   "date": "2026-10-03",
+  "time": "13:01",
   "sport": "Run",
   "distance": 15346,
   "elevation": 52,
   "moving": 5276
  },
  {
+  "id": "20430826340",
+  "name": "Morning Weight Training",
+  "date": "2026-10-03",
+  "time": "10:52",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 5565
+ },
+ {
+  "id": "20415365115",
+  "name": "Morning Run",
   "date": "2026-10-02",
+  "time": "05:51",
   "sport": "Run",
   "distance": 6677,
   "elevation": 11,
   "moving": 2015
  },
  {
+  "id": "20401883769",
+  "name": "Morning Run",
   "date": "2026-10-01",
+  "time": "05:40",
   "sport": "Run",
   "distance": 6638,
   "elevation": 15,
   "moving": 2208
  },
  {
+  "id": "20387914917",
+  "name": "Morning Run \ud83e\udd71\u2615\ufe0f",
   "date": "2026-09-30",
+  "time": "05:54",
   "sport": "Run",
   "distance": 6612,
   "elevation": 13,
   "moving": 2637
  },
  {
+  "id": "20382020705",
+  "name": "Evening Run | Hello Copenhagen",
   "date": "2026-09-29",
-  "sport": "HighIntensityIntervalTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 2873
- },
- {
-  "date": "2026-09-29",
+  "time": "19:17",
   "sport": "Run",
   "distance": 6648,
   "elevation": 10,
   "moving": 2014
  },
  {
-  "date": "2026-09-28",
-  "sport": "WeightTraining",
+  "id": "20373493704",
+  "name": "WOD\ud83c\udfcb\ufe0f",
+  "date": "2026-09-29",
+  "time": "07:03",
+  "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 4909
+  "moving": 2873
  },
  {
+  "id": "20365638088",
+  "name": "Afternoon Run @ Treadmill",
   "date": "2026-09-28",
+  "time": "17:07",
   "sport": "Run",
   "distance": 5020,
   "elevation": 0,
   "moving": 2227
  },
  {
+  "id": "20365152030",
+  "name": "Afternoon Weight Training",
+  "date": "2026-09-28",
+  "time": "15:41",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 4909
+ },
+ {
+  "id": "20350059056",
+  "name": "HCA Marathon",
   "date": "2026-09-27",
+  "time": "10:00",
   "sport": "Run",
   "distance": 42725,
   "elevation": 162,
   "moving": 12147
  },
  {
+  "id": "20332296293",
+  "name": "Morning Run",
   "date": "2026-09-26",
+  "time": "08:19",
   "sport": "Run",
   "distance": 7686,
   "elevation": 9,
   "moving": 2942
  },
  {
+  "id": "20324488844",
+  "name": "Afternoon Run",
   "date": "2026-09-25",
-  "sport": "HighIntensityIntervalTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 2933
- },
- {
-  "date": "2026-09-25",
+  "time": "15:28",
   "sport": "Run",
   "distance": 7660,
   "elevation": 13,
   "moving": 2754
  },
  {
-  "date": "2026-09-24",
-  "sport": "WeightTraining",
+  "id": "20319714683",
+  "name": "WOD",
+  "date": "2026-09-25",
+  "time": "07:04",
+  "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 4546
+  "moving": 2933
  },
  {
+  "id": "20311543231",
+  "name": "Afternoon Run",
   "date": "2026-09-24",
+  "time": "16:02",
   "sport": "Run",
   "distance": 7666,
   "elevation": 14,
   "moving": 2913
  },
  {
-  "date": "2026-09-23",
-  "sport": "HighIntensityIntervalTraining",
+  "id": "20306365876",
+  "name": "Morning Weight Training",
+  "date": "2026-09-24",
+  "time": "07:06",
+  "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 3159
+  "moving": 4546
  },
  {
+  "id": "20298876841",
+  "name": "Afternoon Run | Tempo | 3 x 1K w 90s Recovery",
   "date": "2026-09-23",
+  "time": "17:57",
   "sport": "Run",
   "distance": 8654,
   "elevation": 14,
   "moving": 2446
  },
  {
-  "date": "2026-09-22",
-  "sport": "WeightTraining",
+  "id": "20291894494",
+  "name": "WODROX (HYROX Inspired Workout) \ud83c\udfc3\u200d\u2642\ufe0f\ud83c\udfcb\ufe0f",
+  "date": "2026-09-23",
+  "time": "07:03",
+  "sport": "HighIntensityIntervalTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2515
+  "moving": 3159
  },
  {
+  "id": "20284605443",
+  "name": "Evening Run",
   "date": "2026-09-22",
+  "time": "18:18",
   "sport": "Run",
   "distance": 7681,
   "elevation": 11,
   "moving": 2691
  },
  {
-  "date": "2026-09-21",
+  "id": "20281813362",
+  "name": "Afternoon Weight Training | Lower",
+  "date": "2026-09-22",
+  "time": "14:52",
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2098
+  "moving": 2515
  },
  {
+  "id": "20263379913",
+  "name": "Morning Run @ Treadmill | 5 x Strides",
   "date": "2026-09-21",
+  "time": "07:35",
   "sport": "Run",
   "distance": 7500,
   "elevation": 0,
   "moving": 2613
  },
  {
+  "id": "20263092659",
+  "name": "Morning Weight Training | Upper",
+  "date": "2026-09-21",
+  "time": "06:59",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 2098
+ },
+ {
+  "id": "20253114150",
+  "name": "Compromised Running | 8 x 1K with 7 fitness stations",
   "date": "2026-09-20",
+  "time": "12:02",
   "sport": "Run",
   "distance": 8000,
   "elevation": 0,
   "moving": 3814
  },
  {
+  "id": "20243790409",
+  "name": "Afternoon Run",
   "date": "2026-09-19",
+  "time": "17:37",
   "sport": "Run",
   "distance": 8308,
   "elevation": 35,
   "moving": 2389
  },
  {
+  "id": "20227619919",
+  "name": "Afternoon Run",
   "date": "2026-09-18",
+  "time": "15:18",
   "sport": "Run",
   "distance": 7613,
   "elevation": 29,
   "moving": 2813
  },
  {
+  "id": "20215062154",
+  "name": "Afternoon Run",
   "date": "2026-09-17",
-  "sport": "WeightTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 2763
- },
- {
-  "date": "2026-09-17",
+  "time": "16:26",
   "sport": "Run",
   "distance": 7581,
   "elevation": 15,
   "moving": 2993
  },
  {
+  "id": "20214379275",
+  "name": "Afternoon Weight Training",
+  "date": "2026-09-17",
+  "time": "15:29",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 2763
+ },
+ {
+  "id": "20200369603",
+  "name": "Afternoon Run",
   "date": "2026-09-16",
+  "time": "15:25",
   "sport": "Run",
   "distance": 7684,
   "elevation": 18,
   "moving": 2603
  },
  {
+  "id": "20189546942",
+  "name": "Evening Run \ud83d\udd26",
   "date": "2026-09-15",
+  "time": "19:34",
   "sport": "Run",
   "distance": 7632,
   "elevation": 10,
   "moving": 3196
  },
  {
+  "id": "20171783256",
+  "name": "Treadmill Run",
   "date": "2026-09-14",
-  "sport": "WeightTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 1632
- },
- {
-  "date": "2026-09-14",
+  "time": "16:13",
   "sport": "Run",
   "distance": 7500,
   "elevation": 0,
   "moving": 3468
  },
  {
+  "id": "20171060833",
+  "name": "Afternoon Weight Training",
+  "date": "2026-09-14",
+  "time": "15:37",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 1632
+ },
+ {
+  "id": "20151971419",
+  "name": "Mors 100 Miles - 2026",
   "date": "2026-09-12",
+  "time": "09:29",
   "sport": "Run",
   "distance": 161740,
   "elevation": 1423,
   "moving": 62226
  },
  {
+  "id": "20125484930",
+  "name": "Morning Run",
   "date": "2026-09-11",
+  "time": "05:42",
   "sport": "Run",
   "distance": 7674,
   "elevation": 12,
   "moving": 2955
  },
  {
+  "id": "20119684780",
+  "name": "Evening Run",
   "date": "2026-09-10",
-  "sport": "Run",
-  "distance": 1694,
-  "elevation": 6,
-  "moving": 833
- },
- {
-  "date": "2026-09-10",
+  "time": "18:34",
   "sport": "Run",
   "distance": 7716,
   "elevation": 11,
   "moving": 2794
  },
  {
+  "id": "20118230306",
+  "name": "Hybel L\u00f8bet | 1 Mile",
+  "date": "2026-09-10",
+  "time": "17:17",
+  "sport": "Run",
+  "distance": 1694,
+  "elevation": 6,
+  "moving": 833
+ },
+ {
+  "id": "20103641782",
+  "name": "Afternoon Run",
   "date": "2026-09-09",
+  "time": "15:41",
   "sport": "Run",
   "distance": 10775,
   "elevation": 23,
   "moving": 3530
  },
  {
+  "id": "20088766881",
+  "name": "Afternoon Run",
   "date": "2026-09-08",
+  "time": "15:22",
   "sport": "Run",
   "distance": 10106,
   "elevation": 17,
   "moving": 3453
  },
  {
+  "id": "20075713867",
+  "name": "Afternoon Run",
   "date": "2026-09-07",
-  "sport": "WeightTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 3290
- },
- {
-  "date": "2026-09-07",
+  "time": "17:09",
   "sport": "Run",
   "distance": 8332,
   "elevation": 20,
   "moving": 3079
  },
  {
+  "id": "20074130153",
+  "name": "Afternoon Weight Training",
+  "date": "2026-09-07",
+  "time": "15:17",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 3290
+ },
+ {
+  "id": "20064500417",
+  "name": "Evening Run",
   "date": "2026-09-06",
+  "time": "18:02",
   "sport": "Run",
   "distance": 10645,
   "elevation": 19,
   "moving": 3508
  },
  {
+  "id": "20048352572",
+  "name": "Afternoon Run @ Treadmill",
   "date": "2026-09-05",
-  "sport": "WeightTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 3043
- },
- {
-  "date": "2026-09-05",
+  "time": "15:30",
   "sport": "Run",
   "distance": 8000,
   "elevation": 0,
   "moving": 3402
  },
  {
-  "date": "2026-09-04",
-  "sport": "HighIntensityIntervalTraining",
+  "id": "20046887328",
+  "name": "Afternoon Weight Training",
+  "date": "2026-09-05",
+  "time": "14:23",
+  "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
-  "moving": 2919
+  "moving": 3043
  },
  {
+  "id": "20034112517",
+  "name": "Afternoon Run \ud83c\udf27\ufe0f\ud83c\udf27\ufe0f\ud83d\udca6\ud83d\udca6",
   "date": "2026-09-04",
+  "time": "15:32",
   "sport": "Run",
   "distance": 8616,
   "elevation": 15,
   "moving": 2662
  },
  {
+  "id": "20029221262",
+  "name": "WOD \ud83c\udfcb\ufe0f",
+  "date": "2026-09-04",
+  "time": "07:02",
+  "sport": "HighIntensityIntervalTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 2919
+ },
+ {
+  "id": "20020776077",
+  "name": "Afternoon Run | 4,000 km Run in 2026 \ud83e\udd73\ud83d\ude80",
   "date": "2026-09-03",
+  "time": "15:13",
   "sport": "Run",
   "distance": 15184,
   "elevation": 49,
   "moving": 5169
  },
  {
+  "id": "20008925021",
+  "name": "Evening Run",
   "date": "2026-09-02",
-  "sport": "HighIntensityIntervalTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 3447
- },
- {
-  "date": "2026-09-02",
+  "time": "18:40",
   "sport": "Run",
   "distance": 10072,
   "elevation": 15,
   "moving": 3511
  },
  {
+  "id": "20000739050",
+  "name": "WODROX (HYROX Inspired Workout) \ud83c\udfc3\u200d\u2642\ufe0f\ud83c\udfcb\ufe0f",
+  "date": "2026-09-02",
+  "time": "07:01",
+  "sport": "HighIntensityIntervalTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 3447
+ },
+ {
+  "id": "19991378480",
+  "name": "Afternoon Run | Tempo | 2K + 2K + 1K",
   "date": "2026-09-01",
+  "time": "16:10",
   "sport": "Run",
   "distance": 10042,
   "elevation": 16,
   "moving": 2879
  },
  {
+  "id": "19976618980",
+  "name": "Afternoon Run",
   "date": "2026-08-31",
+  "time": "15:40",
   "sport": "Run",
   "distance": 7701,
   "elevation": 8,
   "moving": 2837
  },
  {
+  "id": "19967131133",
+  "name": "Evening Run",
   "date": "2026-08-30",
-  "sport": "Run",
-  "distance": 12041,
-  "elevation": 13,
-  "moving": 4323
- },
- {
-  "date": "2026-08-30",
-  "sport": "WeightTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 3117
- },
- {
-  "date": "2026-08-30",
-  "sport": "HighIntensityIntervalTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 1368
- },
- {
-  "date": "2026-08-30",
+  "time": "19:08",
   "sport": "Run",
   "distance": 6531,
   "elevation": 10,
   "moving": 2387
  },
  {
-  "date": "2026-08-29",
-  "sport": "Run",
-  "distance": 12035,
-  "elevation": 132,
-  "moving": 4470
+  "id": "19964041433",
+  "name": "Mini Hyrox Simulation\ud83c\udfcb\ufe0f\ud83c\udfc3\ud83c\udffd",
+  "date": "2026-08-30",
+  "time": "15:44",
+  "sport": "HighIntensityIntervalTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 1368
  },
  {
+  "id": "19963651840",
+  "name": "Afternoon Weight Training",
+  "date": "2026-08-30",
+  "time": "14:43",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 3117
+ },
+ {
+  "id": "19958859207",
+  "name": "Morning Run",
+  "date": "2026-08-30",
+  "time": "09:12",
+  "sport": "Run",
+  "distance": 12041,
+  "elevation": 13,
+  "moving": 4323
+ },
+ {
+  "id": "19953351187",
+  "name": "Evening Run",
   "date": "2026-08-29",
+  "time": "19:40",
   "sport": "Run",
   "distance": 8035,
   "elevation": 12,
   "moving": 2849
  },
  {
-  "date": "2026-08-28",
-  "sport": "HighIntensityIntervalTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 2837
+  "id": "19943946166",
+  "name": "Morning Run \ud83c\udf27\ufe0f\ud83c\udf27\ufe0f\ud83c\udf27\ufe0f\ud83c\udf27\ufe0f\ud83c\udf26\ufe0f",
+  "date": "2026-08-29",
+  "time": "06:14",
+  "sport": "Run",
+  "distance": 12035,
+  "elevation": 132,
+  "moving": 4470
  },
  {
+  "id": "19936460509",
+  "name": "Afternoon Run | Tempo | Progression Run",
   "date": "2026-08-28",
+  "time": "15:26",
   "sport": "Run",
   "distance": 8100,
   "elevation": 10,
   "moving": 2336
  },
  {
+  "id": "19931886489",
+  "name": "WOD \ud83c\udfcb\ufe0f",
+  "date": "2026-08-28",
+  "time": "07:02",
+  "sport": "HighIntensityIntervalTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 2837
+ },
+ {
+  "id": "19923786354",
+  "name": "Afternoon Run",
   "date": "2026-08-27",
+  "time": "15:54",
   "sport": "Run",
   "distance": 12135,
   "elevation": 85,
   "moving": 4264
  },
  {
+  "id": "19909949094",
+  "name": "Afternoon Run",
   "date": "2026-08-26",
-  "sport": "HighIntensityIntervalTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 3406
- },
- {
-  "date": "2026-08-26",
-  "sport": "Run",
-  "distance": 451,
-  "elevation": 1,
-  "moving": 148
- },
- {
-  "date": "2026-08-26",
-  "sport": "HighIntensityIntervalTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 3433
- },
- {
-  "date": "2026-08-26",
+  "time": "17:01",
   "sport": "Run",
   "distance": 8069,
   "elevation": 13,
   "moving": 2712
  },
  {
+  "id": "19909003476",
+  "name": "HYROX Simulation \ud83c\udfc3\ud83c\udffd\ud83c\udfcb\ufe0f",
+  "date": "2026-08-26",
+  "time": "15:35",
+  "sport": "HighIntensityIntervalTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 3433
+ },
+ {
+  "id": "19908121559",
+  "name": "Afternoon Run",
+  "date": "2026-08-26",
+  "time": "15:19",
+  "sport": "Run",
+  "distance": 451,
+  "elevation": 1,
+  "moving": 148
+ },
+ {
+  "id": "19903364462",
+  "name": "WODROX (HYROX Inspired Workout) \ud83c\udfc3\u200d\u2642\ufe0f\ud83c\udfcb\ufe0f",
+  "date": "2026-08-26",
+  "time": "07:02",
+  "sport": "HighIntensityIntervalTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 3406
+ },
+ {
+  "id": "19894040758",
+  "name": "Afternoon Run",
   "date": "2026-08-25",
+  "time": "15:47",
   "sport": "Run",
   "distance": 10031,
   "elevation": 16,
   "moving": 3579
  },
  {
+  "id": "19881535908",
+  "name": "Evening Run",
   "date": "2026-08-24",
+  "time": "18:21",
   "sport": "Run",
   "distance": 7704,
   "elevation": 11,
   "moving": 2783
  },
  {
+  "id": "19864053088",
+  "name": "\u00c5bybro 10 dages l\u00f8b | Day 2 | 36 Loops \ud83d\udd01",
   "date": "2026-08-23",
+  "time": "09:19",
   "sport": "Run",
   "distance": 51860,
   "elevation": 114,
   "moving": 17024
  },
  {
+  "id": "19849270367",
+  "name": "\u00c5bybro 10 dages l\u00f8b | Day 1 | 42 Loops \ud83d\udd01",
   "date": "2026-08-22",
+  "time": "08:14",
   "sport": "Run",
   "distance": 60380,
   "elevation": 128,
   "moving": 19092
  },
  {
+  "id": "19837966712",
+  "name": "Afternoon Run",
   "date": "2026-08-21",
-  "sport": "HighIntensityIntervalTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 2354
- },
- {
-  "date": "2026-08-21",
+  "time": "15:48",
   "sport": "Run",
   "distance": 7732,
   "elevation": 14,
   "moving": 2873
  },
  {
+  "id": "19832642995",
+  "name": "WOD \ud83c\udfcb\ufe0f",
+  "date": "2026-08-21",
+  "time": "07:16",
+  "sport": "HighIntensityIntervalTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 2354
+ },
+ {
+  "id": "19824253205",
+  "name": "Afternoon Run | Intervals | 3 x 600m",
   "date": "2026-08-20",
+  "time": "15:52",
   "sport": "Run",
   "distance": 7672,
   "elevation": 19,
   "moving": 2274
  },
  {
+  "id": "19811038322",
+  "name": "Afternoon Run",
   "date": "2026-08-19",
-  "sport": "HighIntensityIntervalTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 2750
- },
- {
-  "date": "2026-08-19",
+  "time": "16:37",
   "sport": "Run",
   "distance": 15035,
   "elevation": 40,
   "moving": 5284
  },
  {
+  "id": "19804184312",
+  "name": "WODROX (HYROX Inspired Workout) \ud83c\udfc3\u200d\u2642\ufe0f\ud83c\udfcb\ufe0f",
+  "date": "2026-08-19",
+  "time": "07:12",
+  "sport": "HighIntensityIntervalTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 2750
+ },
+ {
+  "id": "19795450655",
+  "name": "Afternoon Run | Home \ud83c\udfe1 Treadmill",
   "date": "2026-08-18",
+  "time": "14:25",
   "sport": "Run",
   "distance": 8000,
   "elevation": 0,
   "moving": 3373
  },
  {
+  "id": "19780028465",
+  "name": "Afternoon Run",
   "date": "2026-08-17",
-  "sport": "WeightTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 1980
- },
- {
-  "date": "2026-08-17",
+  "time": "15:02",
   "sport": "Run",
   "distance": 15081,
   "elevation": 47,
   "moving": 4501
  },
  {
+  "id": "19781253740",
+  "name": "Afternoon Weight Training | Lower @ Home \ud83c\udfe1",
+  "date": "2026-08-17",
+  "time": "15:00",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 1980
+ },
+ {
+  "id": "19761792872",
+  "name": "Morning Run with Bo",
   "date": "2026-08-16",
+  "time": "08:20",
   "sport": "Run",
   "distance": 13039,
   "elevation": 38,
   "moving": 4418
  },
  {
+  "id": "19746907743",
+  "name": "Morning Run | Happy Birthday \ud83c\udf81\ud83c\udf89 BabyOne aka Noah \ud83e\udd73\ud83d\ude80\u2764\ufe0f",
   "date": "2026-08-15",
+  "time": "05:38",
   "sport": "Run",
   "distance": 12254,
   "elevation": 29,
   "moving": 4670
  },
  {
+  "id": "19740408832",
+  "name": "Afternoon Run",
   "date": "2026-08-14",
-  "sport": "HighIntensityIntervalTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 3000
- },
- {
-  "date": "2026-08-14",
+  "time": "16:03",
   "sport": "Run",
   "distance": 15028,
   "elevation": 22,
   "moving": 4766
  },
  {
+  "id": "19734569563",
+  "name": "WOD \ud83c\udfcb\ufe0f\ud83e\udd75\ud83e\udd20\ud83d\udc4c\ud83c\udffb",
+  "date": "2026-08-14",
+  "time": "05:00",
+  "sport": "HighIntensityIntervalTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 3000
+ },
+ {
+  "id": "19726158826",
+  "name": "Afternoon Run",
   "date": "2026-08-13",
+  "time": "15:46",
   "sport": "Run",
   "distance": 7683,
   "elevation": 13,
   "moving": 2788
  },
  {
+  "id": "19714692598",
+  "name": "Afternoon Weight Training | Upper @ Home \ud83c\udfe1",
   "date": "2026-08-12",
-  "sport": "Run",
-  "distance": 15090,
-  "elevation": 21,
-  "moving": 3946
- },
- {
-  "date": "2026-08-12",
+  "time": "17:00",
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
   "moving": 2160
  },
  {
+  "id": "19712993045",
+  "name": "Afternoon Run",
+  "date": "2026-08-12",
+  "time": "16:46",
+  "sport": "Run",
+  "distance": 15090,
+  "elevation": 21,
+  "moving": 3946
+ },
+ {
+  "id": "19697045139",
+  "name": "Afternoon Run | Loops \ud83d\udd01",
   "date": "2026-08-11",
+  "time": "15:28",
   "sport": "Run",
   "distance": 15333,
   "elevation": 18,
   "moving": 4602
  },
  {
+  "id": "19681953569",
+  "name": "Afternoon Run",
   "date": "2026-08-10",
-  "sport": "WeightTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 4020
- },
- {
-  "date": "2026-08-10",
+  "time": "15:39",
   "sport": "Run",
   "distance": 7705,
   "elevation": 27,
   "moving": 2700
  },
  {
-  "date": "2026-08-09",
-  "sport": "Run",
-  "distance": 30069,
-  "elevation": 35,
-  "moving": 8593
+  "id": "19682928372",
+  "name": "Afternoon Weight Training",
+  "date": "2026-08-10",
+  "time": "14:30",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 4020
  },
  {
+  "id": "19672632863",
+  "name": "Evening Run",
   "date": "2026-08-09",
+  "time": "19:25",
   "sport": "Run",
   "distance": 12255,
   "elevation": 13,
   "moving": 4169
  },
  {
-  "date": "2026-08-08",
+  "id": "19664560346",
+  "name": "Morning Run | Long Run | 26K Progressive Long Run",
+  "date": "2026-08-09",
+  "time": "08:21",
   "sport": "Run",
-  "distance": 15232,
-  "elevation": 22,
-  "moving": 4460
+  "distance": 30069,
+  "elevation": 35,
+  "moving": 8593
  },
  {
+  "id": "19657996635",
+  "name": "Evening Run",
   "date": "2026-08-08",
+  "time": "18:44",
   "sport": "Run",
   "distance": 7436,
   "elevation": 10,
   "moving": 2602
  },
  {
+  "id": "19649415812",
+  "name": "Morning Run | Tempo | Rolling 400s | 8 x (400m faster + 400m cruising)",
+  "date": "2026-08-08",
+  "time": "07:26",
+  "sport": "Run",
+  "distance": 15232,
+  "elevation": 22,
+  "moving": 4460
+ },
+ {
+  "id": "19642257370",
+  "name": "Afternoon Run",
   "date": "2026-08-07",
+  "time": "16:09",
   "sport": "Run",
   "distance": 12639,
   "elevation": 61,
   "moving": 4349
  },
  {
+  "id": "19630537463",
+  "name": "Jump Rope | 250 Reps",
   "date": "2026-08-06",
-  "sport": "Run",
-  "distance": 15174,
-  "elevation": 60,
-  "moving": 5366
- },
- {
-  "date": "2026-08-06",
+  "time": "19:54",
   "sport": "Workout",
   "distance": 0,
   "elevation": 0,
   "moving": 241
  },
  {
-  "date": "2026-08-05",
-  "sport": "HighIntensityIntervalTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 2572
- },
- {
-  "date": "2026-08-05",
+  "id": "19628527941",
+  "name": "Afternoon Run",
+  "date": "2026-08-06",
+  "time": "15:55",
   "sport": "Run",
-  "distance": 8474,
-  "elevation": 32,
-  "moving": 2918
+  "distance": 15174,
+  "elevation": 60,
+  "moving": 5366
  },
  {
+  "id": "19617085859",
+  "name": "Jump Rope | 200 Reps",
   "date": "2026-08-05",
+  "time": "21:00",
   "sport": "Workout",
   "distance": 0,
   "elevation": 0,
   "moving": 199
  },
  {
-  "date": "2026-08-04",
+  "id": "19614111333",
+  "name": "Afternoon Run",
+  "date": "2026-08-05",
+  "time": "16:41",
   "sport": "Run",
-  "distance": 8529,
-  "elevation": 13,
-  "moving": 2969
+  "distance": 8474,
+  "elevation": 32,
+  "moving": 2918
  },
  {
-  "date": "2026-08-04",
-  "sport": "Run",
-  "distance": 7326,
-  "elevation": 11,
-  "moving": 2141
+  "id": "19607661009",
+  "name": "WODROX (HYROX Inspired Workout) \ud83c\udfc3\u200d\u2642\ufe0f\ud83c\udfcb\ufe0f",
+  "date": "2026-08-05",
+  "time": "07:12",
+  "sport": "HighIntensityIntervalTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 2572
  },
  {
+  "id": "19602551892",
+  "name": "Jump Rope | 265 Reps",
   "date": "2026-08-04",
+  "time": "21:27",
   "sport": "Workout",
   "distance": 0,
   "elevation": 0,
   "moving": 294
  },
  {
-  "date": "2026-08-03",
+  "id": "19601698841",
+  "name": "Evening Run | Short Progression Run \ud83c\udfc3\ud83c\udffd",
+  "date": "2026-08-04",
+  "time": "19:58",
   "sport": "Run",
-  "distance": 8400,
-  "elevation": 10,
-  "moving": 3006
+  "distance": 7326,
+  "elevation": 11,
+  "moving": 2141
  },
  {
+  "id": "19591747729",
+  "name": "Morning Run | Happy Birthday \ud83c\udf82 Wife \u2665\ufe0f\ud83e\udd17\ud83c\udf81",
+  "date": "2026-08-04",
+  "time": "05:17",
+  "sport": "Run",
+  "distance": 8529,
+  "elevation": 13,
+  "moving": 2969
+ },
+ {
+  "id": "19585989416",
+  "name": "Jump Rope | 300 Reps",
   "date": "2026-08-03",
+  "time": "19:39",
   "sport": "Workout",
   "distance": 0,
   "elevation": 0,
   "moving": 291
  },
  {
-  "date": "2026-08-02",
-  "sport": "TrailRun",
-  "distance": 18768,
-  "elevation": 351,
-  "moving": 7578
+  "id": "19584217751",
+  "name": "Afternoon Run | 3500+ kilometers for the year so far \ud83c\udfc3\ud83c\udffb\u200d\u2642\ufe0f\ud83e\udd73",
+  "date": "2026-08-03",
+  "time": "16:36",
+  "sport": "Run",
+  "distance": 8400,
+  "elevation": 10,
+  "moving": 3006
  },
  {
+  "id": "19572462236",
+  "name": "Afternoon Run",
   "date": "2026-08-02",
-  "sport": "WeightTraining",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 4200
- },
- {
-  "date": "2026-08-02",
-  "sport": "Workout",
-  "distance": 0,
-  "elevation": 0,
-  "moving": 212
- },
- {
-  "date": "2026-08-02",
+  "time": "17:11",
   "sport": "Run",
   "distance": 11765,
   "elevation": 17,
   "moving": 3577
  },
  {
-  "date": "2026-08-01",
-  "sport": "Run",
-  "distance": 10026,
-  "elevation": 12,
-  "moving": 3223
+  "id": "19569671867",
+  "name": "Jump Rope | 175 Reps \ud83e\udd75",
+  "date": "2026-08-02",
+  "time": "14:51",
+  "sport": "Workout",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 212
  },
  {
+  "id": "19571455660",
+  "name": "Afternoon Weight Training | Lower + Upper \ud83c\udfcb\ufe0f",
+  "date": "2026-08-02",
+  "time": "13:30",
+  "sport": "WeightTraining",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 4200
+ },
+ {
+  "id": "19565146865",
+  "name": "Morning Trail Run | With Kasper",
+  "date": "2026-08-02",
+  "time": "07:09",
+  "sport": "TrailRun",
+  "distance": 18768,
+  "elevation": 351,
+  "moving": 7578
+ },
+ {
+  "id": "19558501215",
+  "name": "Afternoon Run",
   "date": "2026-08-01",
+  "time": "17:06",
   "sport": "Run",
   "distance": 12315,
   "elevation": 39,
   "moving": 4422
  },
  {
+  "id": "19551591246",
+  "name": "Morning Run",
+  "date": "2026-08-01",
+  "time": "09:00",
+  "sport": "Run",
+  "distance": 10026,
+  "elevation": 12,
+  "moving": 3223
+ },
+ {
+  "id": "19543912246",
+  "name": "Afternoon Run | Intervals \ud83d\udc07 | 1K Repeats | 7 x 1K with 90s rest",
   "date": "2026-07-31",
+  "time": "16:03",
   "sport": "Run",
   "distance": 16034,
   "elevation": 17,
   "moving": 4615
  },
  {
+  "id": "19532695643",
+  "name": "Afternoon Weight Training | Lower @ Home \ud83c\udfe1",
   "date": "2026-07-30",
-  "sport": "Run",
-  "distance": 12114,
-  "elevation": 22,
-  "moving": 4042
- },
- {
-  "date": "2026-07-30",
+  "time": "17:30",
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
   "moving": 2640
  },
  {
-  "date": "2026-07-29",
-  "sport": "TrailRun",
-  "distance": 15180,
-  "elevation": 86,
-  "moving": 4972
+  "id": "19530210252",
+  "name": "Afternoon Run",
+  "date": "2026-07-30",
+  "time": "15:47",
+  "sport": "Run",
+  "distance": 12114,
+  "elevation": 22,
+  "moving": 4042
  },
  {
+  "id": "19519269958",
+  "name": "Weight Training | Upper @ Home \ud83c\udfe1",
   "date": "2026-07-29",
+  "time": "18:30",
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
   "moving": 1920
  },
  {
+  "id": "19516122930",
+  "name": "Afternoon Trail Run",
+  "date": "2026-07-29",
+  "time": "15:36",
+  "sport": "TrailRun",
+  "distance": 15180,
+  "elevation": 86,
+  "moving": 4972
+ },
+ {
+  "id": "19501378954",
+  "name": "Afternoon Run",
   "date": "2026-07-28",
+  "time": "15:41",
   "sport": "Run",
   "distance": 15103,
   "elevation": 33,
   "moving": 5087
  },
  {
+  "id": "19490537229",
+  "name": "Evening Weight Training | Upper Body @ Home \ud83c\udfe1",
   "date": "2026-07-27",
-  "sport": "Run",
-  "distance": 9449,
-  "elevation": 24,
-  "moving": 3225
- },
- {
-  "date": "2026-07-27",
+  "time": "18:30",
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
   "moving": 1860
  },
  {
+  "id": "19487325345",
+  "name": "Afternoon Run",
+  "date": "2026-07-27",
+  "time": "17:11",
+  "sport": "Run",
+  "distance": 9449,
+  "elevation": 24,
+  "moving": 3225
+ },
+ {
+  "id": "19471097284",
+  "name": "Morning Run | Long Run | Race Practice | 7K Faster + 15K EvenFaster",
   "date": "2026-07-26",
+  "time": "10:50",
   "sport": "Run",
   "distance": 31042,
   "elevation": 26,
   "moving": 8569
  },
  {
+  "id": "19453601774",
+  "name": "\ud83c\udde9\ud83c\uddea Morning Run | Hello Motten",
   "date": "2026-07-25",
+  "time": "06:16",
   "sport": "Run",
   "distance": 8034,
   "elevation": 82,
   "moving": 2564
  },
  {
+  "id": "19440900659",
+  "name": "\ud83c\uddee\ud83c\uddf9 Morning Run",
   "date": "2026-07-24",
+  "time": "06:18",
   "sport": "Run",
   "distance": 8117,
   "elevation": 51,
   "moving": 3058
  },
  {
+  "id": "19427231327",
+  "name": "\ud83c\uddee\ud83c\uddf9 Morning Run | Tempo | 1K Overs and Unders | 3 x (1K Over + 1K Under)",
   "date": "2026-07-23",
+  "time": "06:22",
   "sport": "Run",
   "distance": 15520,
   "elevation": 8,
   "moving": 4639
  },
  {
+  "id": "19412945334",
+  "name": "\ud83c\uddee\ud83c\uddf9 Morning Run | 3K Progression Run (Vacation Mode)",
   "date": "2026-07-22",
+  "time": "06:18",
   "sport": "Run",
   "distance": 15192,
   "elevation": 81,
   "moving": 5008
  },
  {
+  "id": "19397950897",
+  "name": "\ud83c\uddee\ud83c\uddf9 Morning Run",
   "date": "2026-07-21",
+  "time": "06:18",
   "sport": "Run",
   "distance": 11447,
   "elevation": 4,
   "moving": 4110
  },
  {
+  "id": "19463072349",
+  "name": "\ud83c\uddee\ud83c\uddf9 Afternoon Strength Training | Lower",
   "date": "2026-07-20",
-  "sport": "Run",
-  "distance": 15434,
-  "elevation": 35,
-  "moving": 5467
- },
- {
-  "date": "2026-07-20",
+  "time": "12:15",
   "sport": "WeightTraining",
   "distance": 0,
   "elevation": 0,
   "moving": 900
  },
  {
+  "id": "19384400381",
+  "name": "\ud83c\uddee\ud83c\uddf9 Morning Run \ud83c\udf27\ufe0f\u26c8\ufe0f",
+  "date": "2026-07-20",
+  "time": "06:15",
+  "sport": "Run",
+  "distance": 15434,
+  "elevation": 35,
+  "moving": 5467
+ },
+ {
+  "id": "19371165979",
+  "name": "\ud83c\uddee\ud83c\uddf9 Morning Run | Progressive Tempo Sets",
   "date": "2026-07-19",
+  "time": "06:16",
   "sport": "Run",
   "distance": 15625,
   "elevation": 10,
   "moving": 4496
  },
  {
+  "id": "19357997126",
+  "name": "\ud83c\uddee\ud83c\uddf9 Morning Run | Hello Lago di Garda",
   "date": "2026-07-18",
+  "time": "06:42",
   "sport": "Run",
   "distance": 15731,
   "elevation": 14,
   "moving": 5601
  },
  {
+  "id": "19345465139",
+  "name": "\ud83c\uddee\ud83c\uddf9 Morning Run | 3 x 2K Tempo \ud83e\uddd0\ud83e\udd75",
   "date": "2026-07-17",
+  "time": "06:21",
   "sport": "Run",
   "distance": 12272,
   "elevation": 123,
   "moving": 3925
  },
  {
+  "id": "19337473156",
+  "name": "\ud83c\uddee\ud83c\uddf9 Morning Hike | Trip to Funbob Toboggan / Monte Baranci",
   "date": "2026-07-16",
-  "sport": "TrailRun",
-  "distance": 14388,
-  "elevation": 982,
-  "moving": 8334
- },
- {
-  "date": "2026-07-16",
+  "time": "10:05",
   "sport": "Hike",
   "distance": 3302,
   "elevation": 186,
   "moving": 3300
  },
  {
-  "date": "2026-07-15",
-  "sport": "Hike",
-  "distance": 112,
-  "elevation": 0,
-  "moving": 164
+  "id": "19332388074",
+  "name": "\ud83c\uddee\ud83c\uddf9 Morning Trail Run | Fischleintal \u27a1\ufe0f Drei Zinnen\u26f0\ufe0f\ud83d\udc10",
+  "date": "2026-07-16",
+  "time": "05:48",
+  "sport": "TrailRun",
+  "distance": 14388,
+  "elevation": 982,
+  "moving": 8334
  },
  {
+  "id": "19322628857",
+  "name": "\ud83c\uddee\ud83c\uddf9 Afternoon Run | Hello Dobbiaco \ud83c\udfc3\ud83c\udffb\u200d\u2642\ufe0f",
   "date": "2026-07-15",
-  "sport": "Rowing",
-  "distance": 2027,
-  "elevation": 0,
-  "moving": 2555
- },
- {
-  "date": "2026-07-15",
-  "sport": "Hike",
-  "distance": 3704,
-  "elevation": 106,
-  "moving": 3806
- },
- {
-  "date": "2026-07-15",
+  "time": "13:03",
   "sport": "Run",
   "distance": 13504,
   "elevation": 129,
   "moving": 4921
  },
  {
+  "id": "19320326592",
+  "name": "\ud83c\uddee\ud83c\uddf9 Morning Hike | Around Lago di Braies",
+  "date": "2026-07-15",
+  "time": "09:52",
+  "sport": "Hike",
+  "distance": 3704,
+  "elevation": 106,
+  "moving": 3806
+ },
+ {
+  "id": "19320227210",
+  "name": "\ud83c\uddee\ud83c\uddf9 Morning Row | Lago di Braies",
+  "date": "2026-07-15",
+  "time": "09:03",
+  "sport": "Rowing",
+  "distance": 2027,
+  "elevation": 0,
+  "moving": 2555
+ },
+ {
+  "id": "19320226941",
+  "name": "\ud83c\uddee\ud83c\uddf9 Morning Hike Warmup \ud83d\ude00 | Lake Braies Lago di Braies",
+  "date": "2026-07-15",
+  "time": "08:47",
+  "sport": "Hike",
+  "distance": 112,
+  "elevation": 0,
+  "moving": 164
+ },
+ {
+  "id": "19304409003",
+  "name": "\ud83c\udde6\ud83c\uddf9 Morning Trail Run | Hello Gaisberg \ud83d\udc10",
   "date": "2026-07-14",
+  "time": "05:23",
   "sport": "TrailRun",
   "distance": 18433,
   "elevation": 956,
   "moving": 10082
  },
  {
+  "id": "19293257474",
+  "name": "\ud83c\udde6\ud83c\uddf9 Lunch Hike | Kapuzinerberg \u26f0\ufe0f\ud83e\udd7e",
   "date": "2026-07-13",
-  "sport": "TrailRun",
-  "distance": 10579,
-  "elevation": 326,
-  "moving": 4589
- },
- {
-  "date": "2026-07-13",
+  "time": "11:35",
   "sport": "Hike",
   "distance": 4579,
   "elevation": 194,
   "moving": 4726
  },
  {
-  "date": "2026-07-12",
+  "id": "19290514263",
+  "name": "\ud83c\udde6\ud83c\uddf9 Morning Trail Run",
+  "date": "2026-07-13",
+  "time": "07:11",
   "sport": "TrailRun",
-  "distance": 7953,
-  "elevation": 433,
-  "moving": 5158
+  "distance": 10579,
+  "elevation": 326,
+  "moving": 4589
  },
  {
+  "id": "19285017709",
+  "name": "\ud83c\udde6\ud83c\uddf9 Lunch Hike | Festung Hohensalzburg",
   "date": "2026-07-12",
+  "time": "12:26",
   "sport": "Hike",
   "distance": 2069,
   "elevation": 135,
   "moving": 2482
  },
  {
+  "id": "19277939618",
+  "name": "\ud83c\udde6\ud83c\uddf9 Morning Trail Run | 2 x Kapuzinerberg with Noah \u26f0\ufe0f",
+  "date": "2026-07-12",
+  "time": "07:05",
+  "sport": "TrailRun",
+  "distance": 7953,
+  "elevation": 433,
+  "moving": 5158
+ },
+ {
+  "id": "19263563606",
+  "name": "\ud83c\udde9\ud83c\uddea Morning Run | Hello Hannover \u2615\ufe0f\ud83e\udd73",
   "date": "2026-07-11",
+  "time": "06:02",
   "sport": "Run",
   "distance": 10229,
   "elevation": 8,
   "moving": 3134
  },
  {
+  "id": "19251304570",
+  "name": "Morning Run | GoooOod Morning \u2615\ufe0f\ud83e\udd20 | Vacation In a Few Hours \ud83e\udd73\ud83c\udfdd\ufe0f",
   "date": "2026-07-10",
+  "time": "05:36",
   "sport": "Run",
   "distance": 8050,
   "elevation": 8,
   "moving": 3218
  },
  {
+  "id": "19247382831",
+  "name": "Afternoon Run",
   "date": "2026-07-09",
+  "time": "17:51",
   "sport": "Run",
   "distance": 12111,
   "elevation": 22,
   "moving": 3743
  },
  {
+  "id": "19223684792",
+  "name": "GoooOoood Morning Run \ud83d\ude00 | \u2615\ufe0f\ud83e\udd63",
   "date": "2026-07-08",
+  "time": "05:49",
   "sport": "Run",
   "distance": 8101,
   "elevation": 11,
   "moving": 2971
  },
  {
+  "id": "19215820478",
+  "name": "Afternoon Run",
   "date": "2026-07-07",
+  "time": "15:40",
   "sport": "Run",
   "distance": 15032,
   "elevation": 92,
   "moving": 5076
  },
  {
+  "id": "19202206499",
+  "name": "Afternoon Run",
   "date": "2026-07-06",
+  "time": "16:29",
   "sport": "Run",
   "distance": 8031,
   "elevation": 14,
   "moving": 2832
  },
  {
+  "id": "19190878154",
+  "name": "Afternoon Trail Run",
   "date": "2026-07-05",
-  "sport": "Run",
-  "distance": 11032,
-  "elevation": 32,
-  "moving": 3985
- },
- {
-  "date": "2026-07-05",
+  "time": "15:47",
   "sport": "TrailRun",
   "distance": 11055,
   "elevation": 111,
   "moving": 4059
  },
  {
-  "date": "2026-07-04",
+  "id": "19184780741",
+  "name": "Morning Run \u2615\ufe0f\ud83c\udfc3\ud83c\udffb\u200d\u2642\ufe0f",
+  "date": "2026-07-05",
+  "time": "08:12",
   "sport": "Run",
-  "distance": 11311,
-  "elevation": 21,
-  "moving": 4231
+  "distance": 11032,
+  "elevation": 32,
+  "moving": 3985
  },
  {
+  "id": "19178593075",
+  "name": "Afternoon Run | Tempo | 10K ish | New Shoes: \u2728ASICS Magic Speed 5\u2728",
   "date": "2026-07-04",
+  "time": "17:09",
   "sport": "Run",
   "distance": 11234,
   "elevation": 16,
   "moving": 2873
  },
  {
+  "id": "19171643355",
+  "name": "Morning Run | \ud83c\udf25\ufe0f \u2615\ufe0f",
+  "date": "2026-07-04",
+  "time": "07:51",
+  "sport": "Run",
+  "distance": 11311,
+  "elevation": 21,
+  "moving": 4231
+ },
+ {
+  "id": "19164693712",
+  "name": "Afternoon Trail Run",
   "date": "2026-07-03",
+  "time": "16:09",
   "sport": "TrailRun",
   "distance": 12053,
   "elevation": 134,
   "moving": 4459
  },
  {
+  "id": "19153229615",
+  "name": "Afternoon Run",
   "date": "2026-07-02",
+  "time": "17:54",
   "sport": "Run",
   "distance": 15069,
   "elevation": 68,
   "moving": 5132
  },
  {
+  "id": "19142808591",
+  "name": "Night Run \ud83e\udd71",
   "date": "2026-07-01",
+  "time": "22:29",
   "sport": "Run",
   "distance": 8144,
   "elevation": 10,
   "moving": 2372
  },
  {
+  "id": "19124718012",
+  "name": "Afternoon Run | Intervals | 5 x 1K with 90s rest",
   "date": "2026-06-30",
+  "time": "15:31",
   "sport": "Run",
   "distance": 15172,
   "elevation": 14,
   "moving": 4830
  },
  {
+  "id": "19111503746",
+  "name": "Afternoon Run | 3000 Kilometers for the year so far \u2705\ud83e\udd73",
   "date": "2026-06-29",
+  "time": "16:24",
   "sport": "Run",
   "distance": 7588,
   "elevation": 16,
   "moving": 2765
  },
  {
+  "id": "19096501650",
+  "name": "Lunch Run",
   "date": "2026-06-28",
-  "sport": "Run",
-  "distance": 22044,
-  "elevation": 44,
-  "moving": 6199
- },
- {
-  "date": "2026-06-28",
+  "time": "12:15",
   "sport": "Run",
   "distance": 3606,
   "elevation": 8,
   "moving": 1187
  },
  {
+  "id": "19095743961",
+  "name": "Morning Run | 2 x 3K with 1K recovery | With my personal pacer \u2665\ufe0f\ud83d\ude00\u2600\ufe0f",
+  "date": "2026-06-28",
+  "time": "09:57",
+  "sport": "Run",
+  "distance": 22044,
+  "elevation": 44,
+  "moving": 6199
+ },
+ {
+  "id": "19081535775",
+  "name": "Morning Run",
   "date": "2026-06-27",
+  "time": "06:33",
   "sport": "Run",
   "distance": 22044,
   "elevation": 27,
   "moving": 8292
  },
  {
+  "id": "19075943155",
+  "name": "Evening Run \ud83e\udd75\u2600\ufe0f",
   "date": "2026-06-26",
+  "time": "18:08",
   "sport": "Run",
   "distance": 15027,
   "elevation": 22,
   "moving": 4109
  },
  {
+  "id": "19057420477",
+  "name": "Morning Run | With Brian & Mads",
   "date": "2026-06-25",
+  "time": "06:04",
   "sport": "Run",
   "distance": 7767,
   "elevation": 37,
   "moving": 2819
  },
  {
+  "id": "19050308735",
+  "name": "Afternoon Run | Seminar with LEGO",
   "date": "2026-06-24",
-  "sport": "Run",
-  "distance": 7733,
-  "elevation": 9,
-  "moving": 2849
- },
- {
-  "date": "2026-06-24",
+  "time": "16:08",
   "sport": "Run",
   "distance": 8809,
   "elevation": 8,
   "moving": 3107
  },
  {
+  "id": "19044254603",
+  "name": "Morning Run | GooooOooOood Morning \u2600\ufe0f\u2615\ufe0f",
+  "date": "2026-06-24",
+  "time": "05:18",
+  "sport": "Run",
+  "distance": 7733,
+  "elevation": 9,
+  "moving": 2849
+ },
+ {
+  "id": "19039169737",
+  "name": "Evening Run | Tempo | 2 x 2K with 1K recovery",
   "date": "2026-06-23",
+  "time": "19:18",
   "sport": "Run",
   "distance": 11191,
   "elevation": 14,
   "moving": 3532
  },
  {
+  "id": "19023521632",
+  "name": "Afternoon Run",
   "date": "2026-06-22",
+  "time": "16:14",
   "sport": "Run",
   "distance": 15039,
   "elevation": 27,
   "moving": 5149
  },
  {
+  "id": "19006219919",
+  "name": "Morning Run",
   "date": "2026-06-21",
+  "time": "07:51",
   "sport": "Run",
   "distance": 22449,
   "elevation": 56,
   "moving": 8061
  },
  {
+  "id": "18992978883",
+  "name": "Morning Run | 3 x 3K with 1K recovery",
   "date": "2026-06-20",
+  "time": "07:59",
   "sport": "Run",
   "distance": 22225,
   "elevation": 26,
   "moving": 7047
  },
  {
+  "id": "18984232230",
+  "name": "Afternoon Run",
   "date": "2026-06-19",
+  "time": "14:37",
   "sport": "Run",
   "distance": 7636,
   "elevation": 16,
   "moving": 2616
  },
  {
+  "id": "18972829212",
+  "name": "Afternoon Run | 4 x Strides",
   "date": "2026-06-18",
+  "time": "15:57",
   "sport": "TrailRun",
   "distance": 15525,
   "elevation": 58,
   "moving": 5569
  },
  {
+  "id": "18959411166",
+  "name": "Afternoon Run @ Home \ud83c\udfe1 Treadmill",
   "date": "2026-06-17",
+  "time": "14:52",
   "sport": "Run",
   "distance": 7500,
   "elevation": 0,
   "moving": 3023
  },
  {
+  "id": "18945916034",
+  "name": "Afternoon Run",
   "date": "2026-06-16",
+  "time": "18:05",
   "sport": "Run",
   "distance": 7577,
   "elevation": 10,
   "moving": 2656
  },
  {
+  "id": "18929815824",
+  "name": "Afternoon Run",
   "date": "2026-06-15",
+  "time": "15:44",
   "sport": "Run",
   "distance": 7598,
   "elevation": 19,
   "moving": 2648
  },
  {
+  "id": "18913869354",
+  "name": "Bestseller Aarhus City Half 2026",
   "date": "2026-06-14",
+  "time": "10:00",
   "sport": "Run",
   "distance": 21371,
   "elevation": 95,
   "moving": 5327
  },
  {
+  "id": "18901802768",
+  "name": "Lunch Run",
   "date": "2026-06-13",
+  "time": "12:24",
   "sport": "Run",
   "distance": 7534,
   "elevation": 16,
   "moving": 2679
  },
  {
+  "id": "18891844035",
+  "name": "Afternoon Run",
   "date": "2026-06-12",
+  "time": "16:34",
   "sport": "Run",
   "distance": 7794,
   "elevation": 17,
