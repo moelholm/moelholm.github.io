@@ -10,6 +10,7 @@
 <script src="https://unpkg.com/timeago.js@4.0.2/dist/timeago.min.js"></script>
 <script>
   function renderTimeAgo() {
+    if (!window.timeago) return; // CDN unavailable: keep the server-rendered date
     document.querySelectorAll('.timeago').forEach(node => {
       const datetime = node.getAttribute('datetime');
       if (!datetime) return;

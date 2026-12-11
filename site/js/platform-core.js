@@ -1,4 +1,4 @@
-// Pure data logic for the dashboard and race intelligence pages (no DOM access).
+// Pure data logic for the dashboard and races pages (no DOM access).
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory(require("./race-types.js"));
   else root.PlatformCore = factory(root.RaceTypes);
@@ -72,7 +72,6 @@
     r.rank = rank(r.position);
     r.relay = r.tags.indexOf("relay") > -1;
     r.types = RaceTypes.of(r);
-    r.terrain = r.types.indexOf("trail") > -1 ? "trail" : "road";
     r.paceKm = r.types.indexOf("marathon") > -1 ? MARATHON_KM : r.types.indexOf("halfmarathon") > -1 ? HALF_KM : r.distance;
     r.series = seriesKey(r.title);
     r.name = seriesName(r.title);

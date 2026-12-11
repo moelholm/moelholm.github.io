@@ -1,4 +1,4 @@
-// SVG chart rendering shared by the dashboard and race intelligence pages.
+// SVG chart rendering shared by the dashboard and races pages.
 (function () {
   "use strict";
 

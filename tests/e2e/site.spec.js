@@ -1,0 +1,62 @@
+const fs = require("fs");
+const path = require("path");
+const { test, expect } = require("./fixtures");
+
+const SITE = path.join(__dirname, "../../site/_site");
+const PAGES = ["/", "/races/", "/activities/", "/toots/", "/running/", "/tags.html", "/about.html",
+  "/race-calendar-2026/", "/race-calendar-2027/", "/blog/running/2025/09/16/race_mors_100_miles.html"];
+
+for (const url of PAGES) {
+  test(`${url} loads cleanly and fits the viewport`, async ({ page, problems }) => {
+    await page.goto(url);
+    await page.waitForLoadState("networkidle");
+    await expect(page.locator(".navbar")).toBeVisible();
+    expect(problems).toEqual([]);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+}
+
+for (const old of ["/race-map/", "/race-intelligence/", "/races-2026/"]) {
+  test(`${old} redirects to the races page`, async ({ page, problems }) => {
+    await page.goto(old);
+    await expect(page).toHaveURL(/\/races\/$/);
+    expect(problems).toEqual([]);
+  });
+}
+
+test("mobile menu opens from the toggler", async ({ page, problems, isMobile }) => {
+  test.skip(!isMobile, "toggler is only shown on small screens");
+  await page.goto("/");
+  await page.locator(".navbar-toggler").click();
+  await expect(page.locator("#navBar")).toBeVisible();
+  await expect(page.locator("#navBar a[href='/races/']")).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
+// Static check of every built page: root-relative links and assets must exist in the build output.
+test("internal links and assets resolve", async ({}, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "static check, run once");
+  const files = [];
+  (function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name.endsWith(".html")) files.push(full);
+    }
+  })(SITE);
+
+  const exists = (url) => {
+    const clean = decodeURIComponent(url.split(/[?#]/)[0]);
+    const target = path.join(SITE, clean);
+    return [target, target + ".html", path.join(target, "index.html")].some((f) => fs.existsSync(f) && fs.statSync(f).isFile());
+  };
+  const broken = new Set();
+  for (const file of files) {
+    const html = fs.readFileSync(file, "utf8");
+    for (const [, url] of html.matchAll(/(?:href|src)="(\/(?!\/)[^"]*)"/g)) {
+      if (!exists(url)) broken.add(`${url} (in ${path.relative(SITE, file)})`);
+    }
+  }
+  expect([...broken]).toEqual([]);
+});

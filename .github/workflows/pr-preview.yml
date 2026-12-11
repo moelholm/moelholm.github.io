@@ -43,8 +43,11 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-npm-netlify-cli-
       
+      - name: Install test dependencies
+        run: npm ci --no-audit --no-fund
+
       - name: Run JavaScript unit tests
-        run: node --test tests/
+        run: npm test
 
       - name: Build Jekyll site with drafts and future posts
         run: |
@@ -52,6 +55,19 @@ jobs:
           bundle exec jekyll build --drafts --future
         env:
           JEKYLL_ENV: preview
+
+      - name: Run end-to-end tests (mobile and desktop)
+        run: npm run test:e2e
+        env:
+          CI: true
+
+      - name: Upload e2e report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
       
       - name: Install Netlify CLI
         run: npm install -g netlify-cli --prefer-offline --no-audit --no-fund

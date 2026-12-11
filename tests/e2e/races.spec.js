@@ -1,0 +1,85 @@
+const { test, expect, platformData } = require("./fixtures");
+
+const list = (page) => page.locator("[data-list] .pf-item");
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/races/");
+  await expect(list(page).first()).toBeVisible();
+});
+
+test("lists every race and shows them clustered on the overview map", async ({ page, problems }) => {
+  const data = await platformData(page);
+  await expect(list(page)).toHaveCount(data.races.length);
+  await expect(page.locator("[data-summary]")).toHaveText(`${data.races.length} races`);
+  const overview = page.locator("[data-overview-map]");
+  await expect(overview.locator(".pf-cluster, .pf-marker").first()).toBeVisible();
+  // No route lines on the overview: routes belong to the race's own map.
+  await expect(overview.locator("path.leaflet-interactive")).toHaveCount(0);
+  expect(problems).toEqual([]);
+});
+
+test("year, type, search and country filters narrow list and stats", async ({ page, problems }) => {
+  const data = await platformData(page);
+  const year = data.races[0].date.slice(0, 4);
+  await page.locator(`[data-years] [data-value="${year}"]`).click();
+  await expect(list(page)).toHaveCount(data.races.filter((r) => r.date.startsWith(year)).length);
+  await expect(page.locator("[data-stats] .pf-stat").first()).toContainText(String(data.races.filter((r) => r.date.startsWith(year)).length));
+
+  await page.locator('[data-years] [data-value=""]').click();
+  await page.locator('[data-types] [data-value="ultra"]').click();
+  const ultras = await list(page).count();
+  expect(ultras).toBeGreaterThan(0);
+  expect(ultras).toBeLessThan(data.races.length);
+
+  await page.locator('[data-types] [data-value=""]').click();
+  await page.locator('[data-f="search"]').fill("mors");
+  await expect(list(page)).toHaveCount(data.races.filter((r) => /mors/i.test(r.title + r.location)).length);
+
+  await page.locator('[data-f="search"]').fill("");
+  await page.locator('[data-f="country"]').selectOption("Sweden");
+  await expect(list(page)).toHaveCount(data.races.filter((r) => r.country === "Sweden").length);
+  expect(problems).toEqual([]);
+});
+
+test("selecting a race shows details, route map and elevation profile", async ({ page, problems }) => {
+  const item = page.locator('[data-list] .pf-item[data-key="2025-race_mors_100_miles"]');
+  await item.click();
+  await expect(item).toHaveClass(/is-active/);
+  await expect(page).toHaveURL(/#2025-race_mors_100_miles$/);
+  const detail = page.locator("[data-detail]");
+  await expect(detail.locator("h2")).toHaveText("Mors 100 Miles - 2025");
+  await expect(detail.locator("[data-route-map] path.pf-route")).toHaveCount(1);
+  await expect(detail.locator(".pf-profile")).toBeVisible();
+  await expect(detail.locator(".pf-photos img").first()).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
+test("deep link opens a race and editions can be compared", async ({ page, problems }) => {
+  await page.goto("/races/#2025-race_mors_100_miles");
+  const detail = page.locator("[data-detail]");
+  await expect(detail.locator("h2")).toHaveText("Mors 100 Miles - 2025");
+  await expect(detail.locator(".pf-eds li")).toHaveCount(2);
+  await detail.locator("[data-compare-edition]").click();
+  const table = detail.locator("[data-compare] table");
+  await expect(table.locator("thead")).toContainText("Mors 100 Miles - 2026");
+  await expect(table.locator("tbody tr")).toHaveCount(6);
+  expect(problems).toEqual([]);
+});
+
+test("clicking a map marker selects that race", async ({ page, problems }) => {
+  await page.locator('[data-f="search"]').fill("mozart");
+  await page.locator("[data-overview-map] .pf-marker").click();
+  await expect(page).toHaveURL(/#2025-race_mozart/);
+  await expect(page.locator("[data-detail] h2")).toContainText("mozart 100");
+  await page.locator(".leaflet-popup [data-details]").click();
+  await expect(page.locator("[data-detail]")).toBeInViewport();
+  expect(problems).toEqual([]);
+});
+
+test("nearby races cluster and zoom apart", async ({ page, problems }) => {
+  const cluster = page.locator("[data-overview-map] .pf-cluster").first();
+  const before = await page.locator("[data-overview-map] .pf-marker").count();
+  await cluster.click();
+  await expect.poll(() => page.locator("[data-overview-map] .pf-marker").count()).toBeGreaterThan(before);
+  expect(problems).toEqual([]);
+});

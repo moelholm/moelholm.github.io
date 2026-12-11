@@ -6,6 +6,11 @@
 
 .site-container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 0.75rem; }
 @media (min-width: $bp-ipad-min) { .site-container { padding: 0 1.25rem; } }
+// Bootstrap's 15px row gutter is wider than the mobile container padding; match them to avoid sideways scroll.
+@media (max-width: $bp-ipad-min - 1) {
+  .site-container .row { margin-right: -0.75rem; margin-left: -0.75rem; }
+  .site-container .row > [class*="col"] { padding-right: 0.75rem; padding-left: 0.75rem; }
+}
 
 // Header ------------------------------------------------------------------------------
 .navbar.bg-dark {

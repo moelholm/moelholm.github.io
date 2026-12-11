@@ -17,7 +17,7 @@ Use this skill when validating changes to the site or its pull-request preview.
    bundle install
    bundle exec jekyll build --drafts --future
    ```
-   The workflow then deploys a Netlify preview and updates the PR comment with its URL.
+   Before the build it runs `npm ci && npm test` (unit tests in `tests/unit/`); after the build it runs `npm run test:e2e` (Playwright, mobile and desktop, against `site/_site` with CDN libraries served from `node_modules`, using the system Chrome). The workflow then deploys a Netlify preview and updates the PR comment with its URL.
 3. If a local Ruby version is incompatible with the locked gems, do not change `Gemfile.lock` just to make local validation pass. Prefer the PR action when the change is pushed. If immediate local build validation is useful, use an ephemeral Ruby 3.1 container, check `docker info` first, and mount the repository without changing dependency manifests.
 4. When a user has asked to publish changes to an existing PR, push the requested branch update and wait for its PR preview check. Use `gh pr checks <number> --watch`; if no checks are reported yet, inspect `gh run list --branch <branch>` and retry after the workflow appears.
 5. Report build or deployment success only after the relevant command or PR check has completed successfully. If a check fails or remains pending, state that plainly and include the failing or pending check.

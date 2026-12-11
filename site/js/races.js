@@ -209,11 +209,20 @@
   if (hasMaps) overview = RaceMaps.overview(mapEl, { popup: popup, onSelect: select });
   else mapEl.innerHTML = '<p class="pf-empty">Map unavailable.</p>';
 
-  var hash = decodeURIComponent(location.hash.slice(1));
-  var fromHash = races.filter(function (r) { return r.key === hash || r.slug === hash; })[0];
-  selected = fromHash || races[0] || null;
+  function fromHash() {
+    var hash = decodeURIComponent(location.hash.slice(1));
+    return races.filter(function (r) { return r.key === hash || r.slug === hash; })[0];
+  }
+
+  window.addEventListener("hashchange", function () {
+    var r = fromHash();
+    if (r && r !== selected) { select(r); scrollToDetail(); }
+  });
+
+  var linked = fromHash();
+  selected = linked || races[0] || null;
   refresh();
   renderDetail();
   if (overview && selected) overview.highlight(selected);
-  if (fromHash) scrollToDetail();
+  if (linked) scrollToDetail();
 })();

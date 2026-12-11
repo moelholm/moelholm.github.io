@@ -1,6 +1,6 @@
 {%- comment -%}
-Emits all race data and the six-month training base (_data/training.json, written by tools/strava_training.py) as JSON for the dashboard (home) and Race Intelligence pages.
-Route polylines and altitude profiles are only included with routes=true (Race Intelligence).
+Emits all race data and the six-month training base (_data/training.json, written by tools/strava_training.py) as JSON for the dashboard (home) and the races page.
+Route polylines and altitude profiles are only included with routes=true (races page).
 The finishing position is read from the race summary row (Position|..;) in each post.
 {%- endcomment -%}
 {%- assign _races = site.running | where_exp: "p", "p.tags contains 'race'" | sort: "race_date" | reverse -%}
@@ -9,7 +9,10 @@ The finishing position is read from the race summary row (Position|..;) in each 
   {%- for post in _races -%}
     {%- include platform_row.html content=post.content label="Position" -%}
     {%- assign _pos = row_value -%}
+    {%- comment -%} Photo folder as used by the post itself; older posts are named after the race date. {%- endcomment -%}
     {%- assign _folder = post.date | date: "%Y-%m-%d" -%}
+    {%- assign _parts = post.content | split: "/img_running/" -%}
+    {%- if _parts.size > 1 -%}{%- assign _folder = _parts[1] | split: "/" | first -%}{%- endif -%}
     {%- assign _dir = "/img_running/" | append: _folder | append: "/" -%}
     {%- assign _imgs = site.static_files | where_exp: "f", "f.path contains _dir" | where_exp: "f", "f.name != '.DS_Store'" | sort: "path" -%}
     {%- assign _results = post.race_results_official | default: "" | replace: "&amp;", "&" -%}
