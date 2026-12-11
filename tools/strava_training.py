@@ -58,6 +58,6 @@ def sync_training(token: str, repo_root: Path, log=print) -> int:
     entries = sorted((compact(a) for a in fetch_since(token, after) if is_training(a)), key=lambda e: (e["date"], e["time"]), reverse=True)
     target = repo_root / "site" / "_data" / "training.json"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(entries, indent=1) + "\n", encoding="utf-8")
+    target.write_text(json.dumps(entries, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     log(f"wrote {len(entries)} training activities")
     return len(entries)
