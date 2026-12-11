@@ -28,9 +28,9 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
 
 <div class="pf" data-dashboard>
   <section class="pf-hero pf-hero--photo" style="--hero-image: url('/img_running/frontpage.jpg')">
-    <p class="pf-eyebrow"><span class="pf-dot"></span> Athlete data platform</p>
+    <p class="pf-eyebrow"><span class="pf-dot"></span> My personal training platform</p>
     <h1 class="pf-title">Nicky Bass Mølholm</h1>
-    <p class="pf-lead">Trail and ultra runner. Race reports, race data and training - all in one place.</p>
+    <p class="pf-lead">Mostly running, a bit of everything else. My races, routes and training, all in one place.</p>
     <div class="pf-links">
       <a class="pf-chip-link pf-chip-link--strava" href="https://www.strava.com/athletes/89837533" target="_blank" rel="noopener"><i class="fa-brands fa-strava"></i> Strava</a>
       <a class="pf-chip-link pf-chip-link--utmb" href="https://utmb.world/en/runner/4879951.nicky.bassmolholm" target="_blank" rel="noopener"><i class="fa-solid fa-mountain"></i> UTMB</a>
