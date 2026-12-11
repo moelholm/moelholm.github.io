@@ -1,0 +1,73 @@
+@import "variables";
+
+// Compact feed cards (home/section_list.html, home/item_compact.html).
+
+.blog-item--compact {
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 0;
+  .home-post__title { font-size: 1.05rem; }
+}
+.home-post--compact .card-body { padding: 0.6rem 0.75rem; }
+
+.home-samples {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+  align-items: stretch;
+  > * { width: 100%; min-width: 0; height: 100%; }
+  .blog-item { margin-bottom: 0.6rem; padding-bottom: 0; border-bottom: 0; }
+  .card { width: 100%; height: 100%; }
+  .home-post { cursor: pointer; }
+  .home-post .card-body { display: flex; flex-direction: column; }
+  .home-post .card-body .text-right:last-child { margin-top: auto; }
+  .home-post .card-text, .home-post .home-post__title { overflow-wrap: anywhere; }
+  @media (min-width: $bp-desktop-min) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.home-post__title {
+  color: $link-color !important;
+  &:hover, &:focus { color: $link-hover-color !important; }
+}
+
+.home-sample-tags {
+  display: block;
+  margin-top: 0.25rem;
+  a, .race-tag, .tag { text-decoration: none; }
+  a:hover, a:focus, .race-tag:hover, .tag:hover { text-decoration: underline !important; }
+  .race-tags-inline { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; }
+}
+
+.emoji-badge { font-size: 0.95rem; line-height: 1; }
+.home-card-sep { margin: 0.08rem 0 0.12rem; border: 0; border-top: 1px solid $border-color; }
+
+.home-race-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "distance vert" "time time";
+  gap: 0.3rem 0.35rem;
+  margin: 0.4rem 0 0.5rem;
+  .metric {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    width: 100%;
+    min-height: 2rem;
+    padding: 0.22rem 0.4rem;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    background: $surface-1;
+    text-align: center;
+  }
+  .metric-icon { display: inline-flex; align-items: center; justify-content: center; width: 1rem; i { font-size: 0.9rem; line-height: 1; } }
+  .metric-value { display: inline-flex; align-items: center; color: $heading-secondary; font-weight: 700; line-height: 1; white-space: nowrap; }
+  .metric-value .unit { margin-left: 0.12rem; color: $text-muted; font-weight: 600; }
+  .metric--distance { grid-area: distance; .metric-icon { color: $link-color; } }
+  .metric--vert { grid-area: vert; .metric-icon { color: $accent-amber; } }
+  .metric--time { grid-area: time; .metric-icon { color: $accent-cyan; } }
+}
+
+.rss-link-block { text-align: right; }
+.rss-link { color: $link-color; &:hover { color: $link-hover-color; text-decoration: none; } }
+.rss-link--float { float: right; margin: 0.15rem 0 0.35rem 0.6rem; line-height: 1; }

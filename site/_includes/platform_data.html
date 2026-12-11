@@ -1,6 +1,6 @@
 {%- comment -%}
-Emits all race + recent activity data as JSON for the Endurance Dashboard and Race Intelligence pages.
-Position/terrain are read from the race summary rows (Position|..; Type|..;) in each post.
+Emits all race and recent activity data as JSON for the dashboard (home) and Race Intelligence pages.
+The finishing position is read from the race summary row (Position|..;) in each post.
 {%- endcomment -%}
 {%- assign _races = site.running | where_exp: "p", "p.tags contains 'race'" | sort: "race_date" | reverse -%}
 <script type="application/json" id="platform-data">{
@@ -8,8 +8,6 @@ Position/terrain are read from the race summary rows (Position|..; Type|..;) in 
   {%- for post in _races -%}
     {%- include platform_row.html content=post.content label="Position" -%}
     {%- assign _pos = row_value -%}
-    {%- include platform_row.html content=post.content label="Type" -%}
-    {%- assign _type = row_value -%}
     {%- assign _folder = post.date | date: "%Y-%m-%d" -%}
     {%- assign _dir = "/img_running/" | append: _folder | append: "/" -%}
     {%- assign _imgs = site.static_files | where_exp: "f", "f.path contains _dir" -%}
@@ -18,6 +16,7 @@ Position/terrain are read from the race summary rows (Position|..; Type|..;) in 
     {%- assign _strava = post.race_results_strava | default: "" | replace: "&amp;", "&" -%}
     {
       "title": {{ post.title | jsonify }},
+      "slug": {{ post.slug | jsonify }},
       "url": {{ post.url | jsonify }},
       "date": {{ post.race_date | date: "%Y-%m-%d" | jsonify }},
       "location": {{ post.race_location | default: "" | jsonify }},
@@ -28,7 +27,6 @@ Position/terrain are read from the race summary rows (Position|..; Type|..;) in 
       "elevation": {{ post.elevation_gain_m | default: "" | jsonify }},
       "duration": {{ post.duration_formatted | default: "" | jsonify }},
       "position": {{ _pos | jsonify }},
-      "type": {{ _type | jsonify }},
       "tags": {{ post.tags | jsonify }},
       "results": {{ _results | jsonify }},
       "website": {{ _website | jsonify }},

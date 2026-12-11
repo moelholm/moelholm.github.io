@@ -1,0 +1,97 @@
+// SVG chart rendering shared by the dashboard and race intelligence pages.
+(function () {
+  "use strict";
+
+  var PALETTE = ["#10b981", "#22b8cf", "#8b5cf6", "#f59e0b", "#f43f5e", "#64748b"];
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function smoothPath(points) {
+    if (points.length < 2) return "";
+    var d = "M" + points[0][0] + "," + points[0][1];
+    for (var i = 1; i < points.length; i++) {
+      var mid = (points[i - 1][0] + points[i][0]) / 2;
+      d += " C" + mid + "," + points[i - 1][1] + " " + mid + "," + points[i][1] + " " + points[i][0] + "," + points[i][1];
+    }
+    return d;
+  }
+
+  function niceStep(max) {
+    return max <= 100 ? 25 : max <= 250 ? 50 : max <= 600 ? 100 : 250;
+  }
+
+  // points: [{label, value, detail}]; the chart is drawn at the host's real width so text never scales.
+  function bars(host, points, unit) {
+    var W = Math.max(host.clientWidth, 260), H = 220, L = 36, B = 26, T = 12, R = 6;
+    var max = Math.max.apply(null, points.map(function (p) { return p.value; }).concat([1]));
+    var step = niceStep(max), top = Math.ceil(max / step) * step;
+    var iw = W - L - R, ih = H - T - B, slot = iw / points.length;
+    var svg = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(unit) + ' chart">' +
+      '<defs><linearGradient id="pf-bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10b981" stop-opacity=".95"/>' +
+      '<stop offset="1" stop-color="#10b981" stop-opacity=".25"/></linearGradient></defs>';
+    for (var g = 0; g <= top; g += step) {
+      var y = T + ih - (g / top) * ih;
+      svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" class="pf-grid-line"/>' +
+        '<text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end" class="pf-axis">' + g + "</text>";
+    }
+    var line = [];
+    points.forEach(function (p, i) {
+      var h = (p.value / top) * ih, w = Math.min(slot * 0.62, 38), x = L + i * slot + (slot - w) / 2, barTop = T + ih - h;
+      svg += '<rect class="pf-bar" tabindex="0" x="' + x + '" y="' + barTop + '" width="' + w + '" height="' + Math.max(h, p.value ? 2 : 0) +
+        '" rx="4" fill="url(#pf-bar)" data-i="' + i + '"/>' +
+        '<text x="' + (x + w / 2) + '" y="' + (H - 7) + '" text-anchor="middle" class="pf-axis">' + esc(p.label) + "</text>";
+      line.push([x + w / 2, Math.min(barTop, T + ih - 1)]);
+    });
+    svg += '<path d="' + smoothPath(line) + '" class="pf-line"/></svg>';
+    host.innerHTML = svg + '<div class="pf-tip" hidden></div>';
+
+    var tip = host.querySelector(".pf-tip");
+    host.querySelectorAll(".pf-bar").forEach(function (bar) {
+      function show() {
+        var p = points[bar.getAttribute("data-i")], rect = bar.getBoundingClientRect(), hostRect = host.getBoundingClientRect();
+        tip.innerHTML = "<strong>" + esc(p.label) + " · " + PlatformCore.fmt(p.value) + " " + esc(unit) + "</strong>" +
+          (p.detail ? "<br><span>" + esc(p.detail) + "</span>" : "");
+        tip.hidden = false;
+        tip.style.left = Math.min(Math.max(rect.left - hostRect.left + rect.width / 2, 80), hostRect.width - 80) + "px";
+        tip.style.top = Math.max(rect.top - hostRect.top - 8, 0) + "px";
+      }
+      ["mouseenter", "focus", "click"].forEach(function (name) { bar.addEventListener(name, show); });
+      ["mouseleave", "blur"].forEach(function (name) { bar.addEventListener(name, function () { tip.hidden = true; }); });
+    });
+  }
+
+  // parts: [{label, value, sub}]
+  function donut(parts, centerTop, centerBottom) {
+    var total = parts.reduce(function (sum, p) { return sum + p.value; }, 0);
+    if (!total) return '<p class="pf-empty">No data yet.</p>';
+    var R = 54, C = 2 * Math.PI * R, offset = 0, arcs = "";
+    parts.forEach(function (p, i) {
+      var len = Math.max((p.value / total) * C - 2, 0);
+      arcs += '<circle r="' + R + '" cx="70" cy="70" fill="none" stroke="' + PALETTE[i % PALETTE.length] + '" stroke-width="16" stroke-dasharray="' +
+        len + " " + (C - len) + '" stroke-dashoffset="' + (-offset) + '" transform="rotate(-90 70 70)"/>';
+      offset += (p.value / total) * C;
+    });
+    var legend = parts.map(function (p, i) {
+      return '<li><i style="background:' + PALETTE[i % PALETTE.length] + '"></i><span><strong>' + esc(p.label) + " · " +
+        Math.round((p.value / total) * 100) + "%</strong><small>" + esc(p.sub) + "</small></span></li>";
+    }).join("");
+    return '<svg viewBox="0 0 140 140" class="pf-donut__svg" role="img" aria-label="' + esc(centerTop + " " + centerBottom) + '">' + arcs +
+      '<text x="70" y="68" text-anchor="middle" class="pf-donut__num">' + esc(centerTop) + "</text>" +
+      '<text x="70" y="86" text-anchor="middle" class="pf-donut__cap">' + esc(centerBottom) + "</text></svg>" +
+      '<ul class="pf-legend">' + legend + "</ul>";
+  }
+
+  // Re-run `render` when the container width changes (rotation, window resize).
+  function onResize(host, render) {
+    var width = host.clientWidth;
+    window.addEventListener("resize", function () {
+      if (host.clientWidth !== width) { width = host.clientWidth; render(); }
+    });
+  }
+
+  window.PlatformCharts = { esc: esc, bars: bars, donut: donut, onResize: onResize };
+})();

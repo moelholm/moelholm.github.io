@@ -42,29 +42,14 @@
   <script defer src="https://rawcdn.githack.com/nextapps-de/spotlight/0.7.8/dist/spotlight.bundle.js"></script>
 </head>
 
-<body id="site-body"{% if page.wide %} class="page-wide"{% endif %}>
+<body id="site-body">
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <div class="container">
+  <div class="site-container">
     {% include header.html %}
-    <div class="row">
-      <div class="col-sm-12">
-        <main id="main-content" class="main-content rounded">
-          {% if page.wide %}
-          {{ content }}
-          {% else %}
-          <div class="row">
-            <div class="col-md-2">
-            </div>
-            <div class="col-md-8">
-              {{ content }}
-            </div>
-            <div class="col-md-2">
-            </div>
-          </div>
-          {% endif %}
-        </main>
-      </div>
-    </div>
+    <main id="main-content" class="site-main{% if page.narrow or page.layout == 'post' %} site-main--narrow{% endif %}">
+      {% if page.heading %}{% include page_head.html %}{% endif %}
+      {{ content }}
+    </main>
 
     {% include footer.html %}
   </div>
@@ -83,6 +68,7 @@
   {% endif %}
   {% if page.race_map %}
   <script defer src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script defer src="/js/race-types.js"></script>
   <script defer src="/js/race-map.js"></script>
   {% endif %}
   {% for js in page.scripts %}

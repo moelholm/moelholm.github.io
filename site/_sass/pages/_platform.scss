@@ -1,32 +1,16 @@
 @import "variables";
 
-// Endurance Dashboard + Race Intelligence
-
-.page-wide .main-content {
-  animation: none;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  padding: 0.5rem 0.25rem;
-  margin: 0.5rem 0;
-}
+// Dashboard (home) and Race Intelligence components. Mobile first: base rules are for phones,
+// min-width media queries scale up.
 
 .pf {
-  font-family: $font-sans;
   color: $text-body;
 
-  h1, h2, h3 { border: 0; margin: 0; }
+  h1, h2, h3 { border: 0; margin: 0; padding: 0; }
   a { text-decoration: none; }
 }
 
-.pf-eyebrow {
-  margin: 0 0 0.5rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: $text-muted;
-}
+// Building blocks ---------------------------------------------------------------
 .pf-dot {
   display: inline-block;
   width: 0.5rem;
@@ -36,28 +20,27 @@
   background: $trail-green;
   box-shadow: 0 0 10px rgba(16, 185, 129, 0.9);
 }
-.pf-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.05; color: #fff; padding: 0; }
-.pf-title--sm { font-size: 1.7rem; }
-.pf-lead { margin: 0.6rem 0 0; color: $text-muted; font-size: 1rem; }
 
 .pf-panel {
-  background: linear-gradient(180deg, $surface-2 0%, $surface-1 100%);
+  min-width: 0;
+  padding: 1rem;
   border: 1px solid $border-color;
   border-radius: $panel-border-radius;
-  padding: 1.1rem 1.25rem;
+  background: linear-gradient(180deg, $surface-2 0%, $surface-1 100%);
   box-shadow: $panel-shadow;
-  min-width: 0;
-  h2, h3 { font-size: 1.02rem; font-weight: 700; color: #fff; }
-  h3 { font-size: 0.95rem; margin-bottom: 0.7rem; }
+  h3 { margin-bottom: 0.7rem; font-size: 0.95rem; font-weight: 700; color: #fff; }
+  @media (min-width: $bp-ipad-min) { padding: 1.1rem 1.25rem; }
 }
 .pf-panel__head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-bottom: 0.9rem;
-  i { color: $trail-green; margin-right: 0.35rem; }
+  margin-bottom: 0.8rem;
+  h3 { margin: 0; }
+  i { margin-right: 0.35rem; color: $trail-green; }
 }
+.pf-more { color: $text-muted; font-size: 0.8rem; white-space: nowrap; &:hover { color: #fff; } }
 
 .pf-chip {
   padding: 0.2rem 0.65rem;
@@ -69,178 +52,9 @@
   white-space: nowrap;
 }
 
-// Hero ------------------------------------------------------------------------
-.pf-hero {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.25rem;
-  padding: 2rem 1.75rem;
-  margin-bottom: 1.25rem;
-  overflow: hidden;
-  border: 1px solid $border-color;
-  border-radius: 18px;
-  background:
-    radial-gradient(520px 220px at 85% 0%, rgba(16, 185, 129, 0.22), transparent 70%),
-    linear-gradient(135deg, #0f1b24 0%, #0b131a 100%);
-  &::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 90px;
-    background: linear-gradient(180deg, transparent, rgba(16, 185, 129, 0.08));
-    clip-path: polygon(0 80%, 8% 55%, 16% 70%, 27% 35%, 38% 62%, 49% 25%, 60% 58%, 72% 30%, 83% 60%, 92% 45%, 100% 70%, 100% 100%, 0 100%);
-    pointer-events: none;
-  }
-}
-
-.pf-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; position: relative; z-index: 1; }
-.pf-pill {
-  padding: 0.4rem 1rem;
-  border: 1px solid $border-strong;
-  border-radius: 999px;
-  background: rgba(20, 31, 41, 0.8);
-  color: $text-body;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  &:hover { border-color: $trail-green; color: #fff; }
-  &.is-active { background: $trail-green; border-color: $trail-green; color: #04130e; box-shadow: 0 0 18px rgba(16, 185, 129, 0.35); }
-}
-
-// KPIs ------------------------------------------------------------------------
-.pf-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
-.pf-kpi {
-  background: linear-gradient(180deg, $surface-2 0%, $surface-1 100%);
-  border: 1px solid $border-color;
-  border-radius: $panel-border-radius;
-  padding: 1.1rem 1.25rem;
-  p { margin: 0; }
-}
-.pf-kpi__label { color: $text-muted; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; i { color: $trail-green; margin-right: 0.35rem; } }
-.pf-kpi__value { margin-top: 0.5rem !important; font-family: $font-mono; font-size: 1.9rem; font-weight: 700; color: #fff; line-height: 1.1; }
-.pf-kpi__sub { margin-top: 0.35rem !important; color: $text-muted; font-size: 0.82rem; }
-.pf-delta--up { color: #34d399; font-weight: 600; }
-.pf-delta--down { color: #fb7185; font-weight: 600; }
-
-// Grids -----------------------------------------------------------------------
-.pf-grid { display: grid; gap: 1rem; margin-bottom: 1.25rem; grid-template-columns: 1fr; }
-@media (min-width: $bp-desktop-min) {
-  .pf-grid--chart { grid-template-columns: 2fr 1fr; }
-  .pf-grid--lists, .pf-grid--split { grid-template-columns: 1fr 1fr; }
-}
-
-// Segmented control -----------------------------------------------------------
-.pf-seg {
-  display: inline-flex;
-  padding: 0.2rem;
-  border: 1px solid $border-color;
-  border-radius: 999px;
-  background: $surface-1;
-  button {
-    padding: 0.2rem 0.8rem;
-    border: 0;
-    border-radius: 999px;
-    background: transparent;
-    color: $text-muted;
-    font: inherit;
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
-    &.is-active { background: $trail-green; color: #04130e; }
-  }
-}
-
-// Charts ----------------------------------------------------------------------
-.pf-chart { position: relative; svg { width: 100%; height: 260px; display: block; } }
-.pf-grid-line { stroke: $border-color; stroke-width: 1; stroke-dasharray: 3 4; }
-.pf-axis { fill: $text-muted; font-size: 11px; font-family: $font-sans; }
-.pf-line { fill: none; stroke: $accent-cyan; stroke-width: 2.2; stroke-linejoin: round; opacity: 0.85; pointer-events: none; }
-.pf-bar { transition: filter 0.15s ease; &:hover { filter: brightness(1.35); } }
-.pf-tip {
-  position: absolute;
-  transform: translate(-50%, -100%);
-  padding: 0.45rem 0.7rem;
-  background: #0b131a;
-  border: 1px solid $border-strong;
-  border-radius: 10px;
-  font-size: 0.8rem;
-  color: #fff;
-  pointer-events: none;
-  white-space: nowrap;
-  max-width: 260px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  span { color: $text-muted; }
-}
 .pf-note { margin: 0.6rem 0 0; color: $text-muted; font-size: 0.8rem; }
-.pf-empty { color: $text-muted; padding: 0.5rem 0; }
+.pf-empty { padding: 0.5rem 0; color: $text-muted; }
 
-.pf-donut {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1.25rem;
-}
-.pf-donut__svg { width: 170px; height: 170px; flex: none; }
-.pf-donut__num { fill: #fff; font-size: 20px; font-weight: 700; font-family: $font-mono; }
-.pf-donut__cap { fill: $text-muted; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; }
-.pf-legend {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.6rem;
-  li { display: flex; gap: 0.6rem; align-items: flex-start; }
-  i { width: 0.6rem; height: 0.6rem; margin-top: 0.35rem; border-radius: 50%; flex: none; }
-  strong { display: block; color: #fff; font-size: 0.88rem; }
-  small { color: $text-muted; font-size: 0.76rem; }
-}
-
-// Records & performances ------------------------------------------------------
-.pf-pr {
-  display: grid;
-  grid-template-columns: 8.5rem 6.5rem 1fr;
-  gap: 0.75rem;
-  align-items: center;
-  padding: 0.7rem 0;
-  border-bottom: 1px solid $border-color;
-  &:last-child { border-bottom: 0; }
-}
-.pf-pr__label { color: #fff; font-weight: 600; }
-.pf-pr__value {
-  padding: 0.2rem 0.5rem;
-  border-radius: 6px;
-  background: rgba(16, 185, 129, 0.12);
-  color: #6ee7b7;
-  font-family: $font-mono;
-  text-align: center;
-}
-.pf-pr__where { color: $text-body; small { display: block; color: $text-muted; } &:hover { color: #fff; } }
-@media (max-width: $bp-phone-max) { .pf-pr { grid-template-columns: 1fr auto; .pf-pr__where { grid-column: 1 / -1; } } }
-
-.pf-best {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  li { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.65rem 0; border-bottom: 1px solid $border-color; &:last-child { border: 0; } }
-  a { display: block; color: $text-body; strong { display: block; color: #fff; } span { color: $text-muted; font-size: 0.82rem; } &:hover strong { color: #6ee7b7; } }
-}
-
-.pf-cta {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.75rem;
-  background: radial-gradient(420px 200px at 100% 0%, rgba(16, 185, 129, 0.18), transparent 70%), $surface-1;
-  p { margin: 0; color: $text-muted; }
-}
-
-// Buttons ---------------------------------------------------------------------
 .pf-btn {
   display: inline-flex;
   align-items: center;
@@ -255,22 +69,292 @@
   font-weight: 600;
   cursor: pointer;
   align-self: flex-start;
-  transition: all 0.15s ease;
-  &:hover { border-color: $trail-green; background: $surface-3; color: #fff !important; text-decoration: none !important; }
+  transition: border-color 0.15s ease, background 0.15s ease;
+  &:hover { border-color: $trail-green; background: $surface-3; color: #fff !important; }
 }
 .pf-btn--primary { background: $trail-green; border-color: $trail-green; color: #04130e !important; &:hover { background: #34d399; color: #04130e !important; } }
 
-// Race Intelligence -----------------------------------------------------------
-.pf-ri { display: grid; grid-template-columns: 1fr; gap: 1.25rem; align-items: start; }
-@media (min-width: $bp-desktop-min) { .pf-ri { grid-template-columns: 360px 1fr; } .pf-side { position: sticky; top: 0.75rem; } }
+// Hero (home) -------------------------------------------------------------------
+.pf-hero {
+  position: relative;
+  padding: 1.5rem 1.1rem;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border: 1px solid $border-color;
+  border-radius: 18px;
+  background:
+    radial-gradient(520px 220px at 85% 0%, rgba(16, 185, 129, 0.22), transparent 70%),
+    linear-gradient(135deg, #0f1b24 0%, #0b131a 100%);
+  &--photo {
+    background:
+      linear-gradient(180deg, rgba(10, 16, 23, 0.55) 0%, rgba(10, 16, 23, 0.94) 75%),
+      var(--hero-image) center 25% / cover;
+    padding-top: 9rem;
+  }
+  @media (min-width: $bp-ipad-min) {
+    padding: 2.25rem 2rem;
+    &--photo {
+      padding-top: 2.25rem;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background:
+        linear-gradient(90deg, rgba(10, 16, 23, 0.96) 30%, rgba(10, 16, 23, 0.25) 100%),
+        var(--hero-image) center 25% / cover;
+    }
+  }
+}
+.pf-title { font-size: clamp(1.9rem, 6vw, 3rem); font-weight: 800; line-height: 1.05; color: #fff; }
+.pf-lead { margin: 0.6rem 0 0; max-width: 34rem; color: $text-body; }
+.pf-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.pf-chip-link {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid $border-strong;
+  border-radius: 999px;
+  background: rgba(15, 24, 32, 0.8);
+  color: $text-body;
+  font-size: 0.82rem;
+  font-weight: 600;
+  &:hover { color: #fff; border-color: $trail-green; }
+  &--strava { color: #fdba74; border-color: rgba(252, 76, 2, 0.4); }
+  &--utmb { color: #93c5fd; border-color: rgba(59, 130, 246, 0.4); }
+  &--itra { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4); }
+  &--duv { color: #fcd34d; border-color: rgba(245, 158, 11, 0.4); }
+}
 
+// Explore tiles -------------------------------------------------------------------
+.pf-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+  @media (min-width: $bp-ipad-min) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+  @media (min-width: $bp-wide-min) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+.pf-tile {
+  display: grid;
+  gap: 0.2rem;
+  align-content: start;
+  min-width: 0;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid $border-color;
+  border-radius: 14px;
+  background: $surface-2;
+  color: $text-body;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+  &:hover { border-color: $trail-green; transform: translateY(-1px); color: #fff; }
+  i { color: $trail-green; font-size: 1.1rem; margin-bottom: 0.2rem; }
+  strong { color: #fff; font-size: 0.92rem; }
+  small { color: $text-muted; font-size: 0.76rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+// Sections: season (year dependent), all time, latest ---------------------------------
+.pf-section { margin-bottom: 2rem; }
+.pf-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid $border-color;
+  h2 { font-size: 1.5rem; font-weight: 800; color: #fff; }
+}
+.pf-range { color: $text-muted; font-size: 0.9rem; font-weight: 500; }
+.pf-scope {
+  display: inline-block;
+  margin: 0 0 0.3rem;
+  padding: 0.12rem 0.6rem;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  &--season { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.1); }
+  &--total { color: #c4b5fd; border-color: rgba(139, 92, 246, 0.45); background: rgba(139, 92, 246, 0.1); }
+  &--latest { color: #7dd3fc; border-color: rgba(34, 184, 207, 0.45); background: rgba(34, 184, 207, 0.1); }
+}
+
+.pf-pills {
+  display: flex;
+  gap: 0.4rem;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.2rem;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+.pf-pill {
+  flex: none;
+  padding: 0.35rem 0.95rem;
+  border: 1px solid $border-strong;
+  border-radius: 999px;
+  background: $surface-2;
+  color: $text-body;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  &:hover { border-color: $trail-green; color: #fff; }
+  &.is-active { background: $trail-green; border-color: $trail-green; color: #04130e; box-shadow: 0 0 18px rgba(16, 185, 129, 0.35); }
+}
+
+.pf-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+  @media (min-width: $bp-desktop-min) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+}
+.pf-kpi {
+  min-width: 0;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid $border-color;
+  border-radius: $panel-border-radius;
+  background: linear-gradient(180deg, $surface-2 0%, $surface-1 100%);
+  p { margin: 0; }
+}
+.pf-kpi__label { color: $text-muted; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; i { margin-right: 0.3rem; color: $trail-green; } }
+.pf-kpi__value { margin-top: 0.4rem !important; font-family: $font-mono; font-size: 1.45rem; font-weight: 700; line-height: 1.1; color: #fff; @media (min-width: $bp-ipad-min) { font-size: 1.9rem; } }
+.pf-kpi__sub { margin-top: 0.3rem !important; color: $text-muted; font-size: 0.78rem; }
+.pf-delta--up { color: #34d399; font-weight: 600; }
+.pf-delta--down { color: #fb7185; font-weight: 600; }
+
+.pf-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+  @media (min-width: $bp-desktop-min) {
+    grid-template-columns: 2fr 1fr;
+    &--even { grid-template-columns: 1fr 1fr; }
+  }
+}
+
+// Charts --------------------------------------------------------------------------------
+.pf-chart { position: relative; svg { display: block; max-width: 100%; } }
+.pf-grid-line { stroke: $border-color; stroke-width: 1; stroke-dasharray: 3 4; }
+.pf-axis { fill: $text-muted; font-size: 10px; font-family: $font-sans; }
+.pf-line { fill: none; stroke: $accent-cyan; stroke-width: 2.2; stroke-linejoin: round; opacity: 0.85; pointer-events: none; }
+.pf-bar { transition: filter 0.15s ease; outline: none; &:hover, &:focus { filter: brightness(1.35); } }
+.pf-tip {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  max-width: 240px;
+  padding: 0.45rem 0.7rem;
+  overflow: hidden;
+  border: 1px solid $border-strong;
+  border-radius: 10px;
+  background: #0b131a;
+  color: #fff;
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  span { color: $text-muted; }
+}
+
+.pf-donut { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.25rem; }
+.pf-donut__svg { flex: none; width: 160px; height: 160px; }
+.pf-donut__num { fill: #fff; font-size: 20px; font-weight: 700; font-family: $font-mono; }
+.pf-donut__cap { fill: $text-muted; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; }
+.pf-legend {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li { display: flex; gap: 0.6rem; align-items: flex-start; }
+  i { flex: none; width: 0.6rem; height: 0.6rem; margin-top: 0.35rem; border-radius: 50%; }
+  strong { display: block; color: #fff; font-size: 0.88rem; }
+  small { color: $text-muted; font-size: 0.76rem; }
+}
+
+// Race mix, records, performances, race list -----------------------------------------------
+.pf-mix {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.2rem 0.6rem; align-items: center; font-size: 0.85rem; }
+  .pf-mix__label { color: #fff; font-weight: 600; }
+  .pf-mix__value { grid-column: 2; color: $text-muted; font-size: 0.76rem; }
+}
+.pf-mix__bar { height: 6px; border-radius: 3px; background: $surface-3; i { display: block; height: 100%; border-radius: 3px; background: $trail-green; } }
+
+.pf-pr {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.1rem 0.75rem;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid $border-color;
+  &:last-child { border-bottom: 0; }
+  &:hover .pf-pr__where { color: #fff; }
+  @media (min-width: $bp-ipad-min) { grid-template-columns: 9rem 7rem 1fr; gap: 0.75rem; }
+}
+.pf-pr__label { color: #fff; font-weight: 600; }
+.pf-pr__value { padding: 0.2rem 0.5rem; border-radius: 6px; background: rgba(16, 185, 129, 0.12); color: #6ee7b7; font-family: $font-mono; text-align: center; }
+.pf-pr__where {
+  grid-column: 1 / -1;
+  color: $text-body;
+  small { display: block; color: $text-muted; }
+  @media (min-width: $bp-ipad-min) { grid-column: auto; }
+}
+
+.pf-best, .pf-racelist { margin: 0; padding: 0; list-style: none; }
+.pf-best li, .pf-racelist li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid $border-color; &:last-child { border: 0; } }
+.pf-best a { display: block; min-width: 0; color: $text-body; strong { display: block; color: #fff; } span { color: $text-muted; font-size: 0.82rem; } &:hover strong { color: #6ee7b7; } }
+.pf-racerow__main {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  gap: 0 0.5rem;
+  flex: 1;
+  min-width: 0;
+  color: $text-body;
+  strong { color: #fff; }
+  small { grid-column: 2; color: $text-muted; }
+  &:hover strong { color: #6ee7b7; }
+}
+.pf-racerow__date { grid-row: span 2; color: $text-muted; font-family: $font-mono; font-size: 0.8rem; padding-top: 0.15rem; }
+.pf-racerow__report { color: $text-muted; padding: 0.4rem; &:hover { color: $trail-green; } }
+.pf-racelist { max-height: 22rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: $border-strong transparent; }
+
+// Latest feeds (reuses the existing home cards) ---------------------------------------------
+.pf-feeds {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+  > .card { margin: 0; }
+  @media (min-width: $bp-desktop-min) { grid-template-columns: 1fr 1fr; }
+}
+
+// Race Intelligence ------------------------------------------------------------------------------
+.pf-ri {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  @media (min-width: 900px) { grid-template-columns: 340px minmax(0, 1fr); }
+}
 .pf-side {
-  padding: 1.25rem;
-  background: $surface-1;
+  min-width: 0;
+  padding: 0.9rem;
   border: 1px solid $border-color;
   border-radius: 16px;
+  background: $surface-1;
+  @media (min-width: 900px) { position: sticky; top: 4.5rem; }
 }
-.pf-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 1.1rem 0 0.8rem; }
+.pf-filterbox {
+  summary { cursor: pointer; color: #fff; font-weight: 700; list-style: none; &::-webkit-details-marker { display: none; } &::after { content: " ▾"; color: $text-muted; } }
+  @media (min-width: 900px) { summary { pointer-events: none; &::after { content: ""; } } }
+}
+.pf-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0.8rem 0; }
 .pf-field {
   display: grid;
   gap: 0.25rem;
@@ -280,22 +364,22 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  input, select { width: 100%; padding: 0.45rem 0.6rem; font-size: 0.88rem; text-transform: none; letter-spacing: 0; }
+  input, select { width: 100%; padding: 0.45rem 0.6rem; font-size: 0.88rem; letter-spacing: 0; text-transform: none; }
+  &--full { grid-column: 1 / -1; }
 }
-.pf-field--full { grid-column: 1 / -1; }
 .pf-summary { margin: 0 0 0.6rem; color: $text-muted; font-size: 0.82rem; }
 
 .pf-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
   display: grid;
   gap: 0.5rem;
-  max-height: 640px;
+  max-height: 22rem;
+  margin: 0;
+  padding: 0 0.2rem 0 0;
   overflow-y: auto;
-  padding-right: 0.2rem;
+  list-style: none;
   scrollbar-width: thin;
   scrollbar-color: $border-strong transparent;
+  @media (min-width: 900px) { max-height: calc(100vh - 14rem); }
 }
 .pf-item {
   display: flex;
@@ -307,8 +391,8 @@
   border-radius: 12px;
   background: $surface-2;
   color: $text-body;
-  text-align: left;
   font: inherit;
+  text-align: left;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
   &:hover { border-color: $border-strong; background: $surface-3; }
@@ -316,70 +400,72 @@
   &.is-compare { border-color: $accent-cyan; }
 }
 .pf-item__body { flex: 1; min-width: 0; strong { display: block; color: #fff; font-size: 0.88rem; line-height: 1.25; } small { color: $text-muted; font-size: 0.74rem; } }
-.pf-thumb {
-  flex: none;
-  width: 56px;
-  height: 56px;
-  overflow: hidden;
-  border-radius: 10px;
-  background: $surface-3;
-  img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; display: block; }
-}
+.pf-thumb { flex: none; width: 52px; height: 52px; overflow: hidden; border-radius: 10px; background: $surface-3; img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; } }
 .pf-thumb__ph { display: grid; place-items: center; width: 100%; height: 100%; color: $text-muted; }
 
 .pf-tag {
   display: inline-block;
   padding: 0.2rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.08);
   color: $text-body;
   font-size: 0.74rem;
   font-weight: 600;
   white-space: nowrap;
+  // Same colours as the race tags and race map legend.
+  &--trail { background: rgba(34, 197, 94, 0.14); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
+  &--ultra { background: rgba(244, 63, 94, 0.14); color: #fda4af; border-color: rgba(244, 63, 94, 0.35); }
+  &--halfmarathon { background: rgba(34, 184, 207, 0.14); color: #7dd3fc; border-color: rgba(34, 184, 207, 0.35); }
+  &--marathon { background: rgba(139, 92, 246, 0.16); color: #c4b5fd; border-color: rgba(139, 92, 246, 0.38); }
+  &--backyard { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
 }
-.pf-tag--ultra { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4); }
-.pf-tag--marathon { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border-color: rgba(59, 130, 246, 0.4); }
-.pf-tag--half { background: rgba(34, 184, 207, 0.18); color: #67e8f9; border-color: rgba(34, 184, 207, 0.4); }
-.pf-tag--trail { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border-color: rgba(245, 158, 11, 0.4); }
-.pf-tag--timed { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; border-color: rgba(139, 92, 246, 0.4); }
 
-.pf-detail { display: grid; gap: 1rem; min-width: 0; }
+.pf-detail { display: grid; gap: 0.8rem; min-width: 0; }
 .pf-hero-card {
-  padding: 2.2rem 1.75rem 1.5rem;
-  min-height: 190px;
-  border: 1px solid $border-color;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #12202a, #0b131a) center / cover;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 800; color: #fff; }
+  min-height: 170px;
+  padding: 1.25rem 1.1rem;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #12202a, #0b131a) center / cover;
+  h2 { font-size: clamp(1.4rem, 4vw, 2.2rem); font-weight: 800; color: #fff; }
 }
 .pf-meta { margin: 0.5rem 0 0.8rem; color: $text-body; i { color: $trail-green; } }
 .pf-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 
-.pf-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; }
+.pf-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  @media (min-width: $bp-ipad-min) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 .pf-stat {
-  padding: 0.9rem 1rem;
+  padding: 0.8rem 0.9rem;
   border: 1px solid $border-color;
   border-radius: 14px;
   background: linear-gradient(180deg, $surface-2, $surface-1);
-  span { display: block; color: $text-muted; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-  strong { display: block; margin-top: 0.3rem; font-family: $font-mono; font-size: 1.35rem; color: #fff; }
+  span { display: block; color: $text-muted; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  strong { display: block; margin-top: 0.3rem; font-family: $font-mono; font-size: 1.2rem; color: #fff; }
   small { color: $text-muted; }
 }
 
-.pf-detail-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
-@media (min-width: $bp-ipad-min) { .pf-detail-grid { grid-template-columns: 1.2fr 1fr; } }
-.pf-map { height: 260px; border-radius: 10px; overflow: hidden; border: 1px solid $border-color; }
+.pf-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+  @media (min-width: $bp-ipad-min) { grid-template-columns: 1.2fr 1fr; }
+}
+.pf-map { height: 240px; overflow: hidden; border: 1px solid $border-color; border-radius: 10px; }
 
 .pf-eds {
-  list-style: none;
-  margin: 0 0 0.6rem;
-  padding: 0;
   display: grid;
   gap: 0.4rem;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
   button {
     display: grid;
     grid-template-columns: 3rem 1fr;
@@ -403,19 +489,20 @@
 
 .pf-photos {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
-  img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; cursor: pointer; transition: transform 0.15s ease; &:hover { transform: scale(1.02); } }
+  @media (min-width: $bp-ipad-min) { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; cursor: pointer; }
 }
-
 .pf-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
+.pf-tablewrap { overflow-x: auto; }
 .pf-compare {
   .pf-field { max-width: 420px; margin-bottom: 0.8rem; }
-  table { width: 100%; font-size: 0.88rem; }
+  table { width: 100%; min-width: 30rem; font-size: 0.88rem; }
   th, td { padding: 0.55rem 0.6rem; border-bottom: 1px solid $border-color; }
-  tbody th { color: $text-muted; font-weight: 600; text-transform: none; letter-spacing: 0; font-size: 0.85rem; }
+  tbody th { color: $text-muted; font-weight: 600; font-size: 0.85rem; text-transform: none; letter-spacing: 0; }
+  thead th { color: #fff; font-size: 0.85rem; text-transform: none; letter-spacing: 0; }
   td { font-family: $font-mono; color: #fff; }
-  thead th { color: #fff; text-transform: none; letter-spacing: 0; font-size: 0.85rem; }
   .pf-win-a td:nth-child(2), .pf-win-b td:nth-child(3) { color: #34d399; font-weight: 700; }
 }

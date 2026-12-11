@@ -3,29 +3,26 @@ layout: default
 title: Race Intelligence - moelholm.com
 description: A searchable database of every race I have run - results, pace, photos, maps and edition comparisons.
 permalink: /race-intelligence/
-wide: true
+eyebrow: Race database
+heading: Race Intelligence
+lead: Every race I have run - filter, explore and compare editions side by side.
 leaflet: true
 stylesheets: ["/css/platform.css"]
-scripts: ["/js/platform.js"]
+scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js", "/js/race-intelligence.js"]
 ---
 {% include platform_data.html %}
 
 <div class="pf pf-ri" data-race-intel>
   <aside class="pf-side">
-    <header>
-      <p class="pf-eyebrow"><span class="pf-dot"></span> Athlete data platform</p>
-      <h1 class="pf-title pf-title--sm">Race Intelligence</h1>
-      <p class="pf-lead">Explore all my races - with data, maps and key insights.</p>
-    </header>
-
-    <div class="pf-filters">
-      <label class="pf-field pf-field--full">Search <input type="search" data-f="search" placeholder="Race or city"></label>
-      <label class="pf-field">Distance <select data-f="distance"><option value="">All</option></select></label>
-      <label class="pf-field">Terrain <select data-f="terrain"><option value="">All</option></select></label>
-      <label class="pf-field">Country <select data-f="country"><option value="">All</option></select></label>
-      <label class="pf-field">Year <select data-f="year"><option value="">All</option></select></label>
-    </div>
-
+    <details class="pf-filterbox" data-filterbox>
+      <summary>Filters</summary>
+      <div class="pf-filters">
+        <label class="pf-field pf-field--full">Search <input type="search" data-f="search" placeholder="Race or city"></label>
+        <label class="pf-field">Type <select data-f="type"><option value="">All</option></select></label>
+        <label class="pf-field">Year <select data-f="year"><option value="">All</option></select></label>
+        <label class="pf-field pf-field--full">Country <select data-f="country"><option value="">All</option></select></label>
+      </div>
+    </details>
     <p class="pf-summary" data-summary aria-live="polite"></p>
     <ul class="pf-list" data-list></ul>
   </aside>

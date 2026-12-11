@@ -1,5 +1,5 @@
 {%- comment -%}
-Reads a race summary row value (e.g. Position, Type) from a post body.
+Reads a race summary row value (e.g. Position) from a post body.
 Handles both the raw "Label|value;" markdown form and the already-rendered HTML table form.
 Usage: {% include platform_row.html content=post.content label="Position" %} -> {{ row_value }}
 {%- endcomment -%}

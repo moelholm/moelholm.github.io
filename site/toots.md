@@ -3,10 +3,11 @@ layout: default
 title: Updates - moelholm.com
 permalink: /toots/
 stylesheets: ["/css/toots.css"]
+eyebrow: Mastodon
+heading: Updates
+lead: My latest updates from Mastodon (similar to X, Bluesky, Threads, etc).
 ---
 
-# Updates · Running
-Below are my latest updates from Mastodon (similar to X, Bluesky, Threads, etc).
 
 {% assign entries = site.toots | where_exp: 't', 't.is_meta != true' | sort: 'date' | reverse %}
 {% if entries and entries.size > 0 %}

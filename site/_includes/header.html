@@ -8,8 +8,8 @@
     {%- assign _u = page.url -%}
     {%- assign _races_urls = "/race-map/,/races/,/races-2026/,/race-calendar-2026/,/race-calendar-2027/" | split: "," -%}
     <ul class="navbar-nav mr-auto mt-2 mt-lg-0">
-      <li class="nav-item{% if _u == '/endurance/' %} active{% endif %}">
-        <a class="nav-link" href="/endurance/"{% if _u == '/endurance/' %} aria-current="page"{% endif %}>dashboard</a>
+      <li class="nav-item{% if _u == '/' %} active{% endif %}">
+        <a class="nav-link" href="/"{% if _u == '/' %} aria-current="page"{% endif %}>dashboard</a>
       </li>
       <li class="nav-item{% if _u == '/race-intelligence/' %} active{% endif %}">
         <a class="nav-link" href="/race-intelligence/"{% if _u == '/race-intelligence/' %} aria-current="page"{% endif %}>race intelligence</a>

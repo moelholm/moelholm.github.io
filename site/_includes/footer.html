@@ -1,5 +1,4 @@
-<footer class="bg-dark">
-  &nbsp;
+<footer class="site-footer">
   <a href="https://github.com/moelholm" title="GitHub" aria-label="GitHub" class="fab fa-github" style="color: #fff;" target="_blank" rel="noopener me"></a>
   <a href="https://fosstodon.org/@moelholm" title="Mastodon" aria-label="Mastodon" class="fab fa-mastodon" style="color: #6364ff;" target="_blank" rel="noopener me"></a>
   <a href="https://bsky.app/profile/moelholm.com" title="Bluesky" aria-label="Bluesky" class="fa-brands fa-bluesky" style="color: #1185fe;" target="_blank" rel="noopener me"></a>
@@ -11,24 +10,16 @@
 <script src="https://unpkg.com/timeago.js@4.0.2/dist/timeago.min.js"></script>
 <script>
   function renderTimeAgo() {
-    const nodes = document.querySelectorAll('.timeago');
-    nodes.forEach(node => {
+    document.querySelectorAll('.timeago').forEach(node => {
       const datetime = node.getAttribute('datetime');
       if (!datetime) return;
-      
       const date = new Date(datetime);
-      const relativeTime = timeago.format(datetime);
-      
-      // Format as "2025-sep-07"
-      const year = date.getFullYear();
       const month = date.toLocaleDateString('en', { month: 'short' }).toLowerCase();
       const day = String(date.getDate()).padStart(2, '0');
-      const formattedDate = `${year}-${month}-${day}`;
-      
-      node.textContent = `${relativeTime} | ${formattedDate}`;
+      node.textContent = `${timeago.format(datetime)} | ${date.getFullYear()}-${month}-${day}`;
     });
   }
-  
+
   document.addEventListener('DOMContentLoaded', renderTimeAgo);
   if (document.readyState !== 'loading') renderTimeAgo();
 </script>

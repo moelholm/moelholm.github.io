@@ -1,83 +1,128 @@
 ---
 layout: default
 title: moelholm.com
-stylesheets:
-  - /css/home.css
-  - /css/race_map.css
-race_map: true
+description: Nicky Bass Mølholm - trail and ultra runner. Race reports, race data and training in one place.
+stylesheets: ["/css/platform.css"]
+scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js", "/js/dashboard.js"]
 ---
+{% include platform_data.html %}
 
-<!-- Hero / intro -->
-<section class="home-hero">
-  <img src="/img_running/frontpage.jpg" data-src="/img_running/frontpage.jpg" alt="Me and Casper at UTMB CCC 2024" class="spotlight home-hero__img" loading="lazy" />
-  <div class="home-hero__text">
-    <h1>Running++</h1>
-    <p>I'm Nicky Bass Mølholm. I share my running experiences, race reports and training notes here.</p>
-    <div class="external-race-links post-metadata mb-2">
-      <a class="badge result-badge result-badge--strava mr-1" href="https://www.strava.com/athletes/89837533" target="_new" rel="noopener">
-        <i class="fa-brands fa-strava"></i> Strava
-      </a>
-      <a class="badge result-badge result-badge--utmb mr-1" href="https://utmb.world/en/runner/4879951.nicky.bassmolholm" target="_new" rel="noopener">
-        <i class="fa-solid fa-mountain"></i> UTMB
-      </a>
-      <a class="badge result-badge result-badge--itra mr-1" href="https://itra.run/RunnerSpace/m%C3%B8lholm.nicky.4633878" target="_new" rel="noopener">
-        <i class="fa-solid fa-shield"></i> ITRA
-      </a>
-      <a class="badge result-badge result-badge--duv mr-1" href="https://statistik.d-u-v.org/getresultperson.php?runner=2012387" target="_new" rel="noopener">
-        <i class="fa-solid fa-chart-line"></i> DUV
-      </a>
+{%- comment -%}Everything below is computed at build time.{%- endcomment -%}
+{%- assign current_year = site.time | date: "%Y" -%}
+{%- assign next_year = current_year | plus: 1 -%}
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+{%- assign empty_races = '' | split: '' -%}
+{%- assign current_calendar_name = 'race_calendar_' | append: current_year | append: '.md' -%}
+{%- assign next_calendar_name = 'race_calendar_' | append: next_year | append: '.md' -%}
+{%- assign current_calendar = site.pages | where: "name", current_calendar_name | first -%}
+{%- assign next_calendar = site.pages | where: "name", next_calendar_name | first -%}
+{%- assign merged_races = current_calendar.races | default: empty_races | concat: next_calendar.races | default: empty_races -%}
+{%- assign upcoming_races = merged_races | where: "status", "pending" | where_exp: "race", "race.date >= today" | sort: "date" -%}
+{%- assign next_race = upcoming_races | first -%}
+{%- assign upcoming_year = next_race.date | date: "%Y" | default: current_year -%}
+{%- assign calendar_url = '/race-calendar-' | append: upcoming_year | append: '/' -%}
+{%- assign race_posts = site.running | where_exp: 'p', 'p.tags contains "race"' -%}
+{%- assign posts = site.running | sort: 'date' | reverse -%}
+{%- assign activities = site.activities | where_exp: 'a', 'a.is_meta != true' | sort: 'date' | reverse -%}
+{%- assign updates = site.toots | where_exp: 't', 't.is_meta != true' | sort: 'date' | reverse -%}
+
+<div class="pf" data-dashboard>
+  <section class="pf-hero pf-hero--photo" style="--hero-image: url('/img_running/frontpage.jpg')">
+    <p class="pf-eyebrow"><span class="pf-dot"></span> Athlete data platform</p>
+    <h1 class="pf-title">Nicky Bass Mølholm</h1>
+    <p class="pf-lead">Trail and ultra runner. Race reports, race data and training - all in one place.</p>
+    <div class="pf-links">
+      <a class="pf-chip-link pf-chip-link--strava" href="https://www.strava.com/athletes/89837533" target="_blank" rel="noopener"><i class="fa-brands fa-strava"></i> Strava</a>
+      <a class="pf-chip-link pf-chip-link--utmb" href="https://utmb.world/en/runner/4879951.nicky.bassmolholm" target="_blank" rel="noopener"><i class="fa-solid fa-mountain"></i> UTMB</a>
+      <a class="pf-chip-link pf-chip-link--itra" href="https://itra.run/RunnerSpace/m%C3%B8lholm.nicky.4633878" target="_blank" rel="noopener"><i class="fa-solid fa-shield"></i> ITRA</a>
+      <a class="pf-chip-link pf-chip-link--duv" href="https://statistik.d-u-v.org/getresultperson.php?runner=2012387" target="_blank" rel="noopener"><i class="fa-solid fa-chart-line"></i> DUV</a>
     </div>
-    <div class="home-hero__cta">
-      <a class="btn btn-primary btn-sm mr-1" href="/endurance/"><i class="fa-solid fa-chart-column"></i> Endurance Dashboard</a>
-      <a class="btn btn-outline-secondary btn-sm" href="/race-intelligence/"><i class="fa-solid fa-flag-checkered"></i> Race Intelligence</a>
-    </div>
-  </div>
-  
-  
-</section>
+  </section>
 
-<!-- Main: latest posts + sidebar -->
-<section class="home-grid">
-  <div class="home-grid__main">
-  {% include race_map.html %}
+  <nav class="pf-tiles" aria-label="Explore the site">
+    <a class="pf-tile" href="/race-intelligence/"><i class="fa-solid fa-magnifying-glass-chart"></i><strong>Race Intelligence</strong><small>{{ race_posts.size }} races to explore</small></a>
+    <a class="pf-tile" href="/race-map/"><i class="fa-solid fa-map-location-dot"></i><strong>Race map</strong><small>Every start on a map</small></a>
+    <a class="pf-tile" href="{{ calendar_url }}"><i class="fa-regular fa-calendar-check"></i><strong>Race calendar</strong><small>{% if next_race %}Next: {{ next_race.title }}{% else %}Plans and results{% endif %}</small></a>
+    <a class="pf-tile" href="/activities/"><i class="fa-brands fa-strava"></i><strong>Activities</strong><small>{{ activities.first.name | default: "Latest from Strava" }}</small></a>
+    <a class="pf-tile" href="/toots/"><i class="fa-brands fa-mastodon"></i><strong>Updates</strong><small>Latest from Mastodon</small></a>
+    <a class="pf-tile" href="/running/"><i class="fa-solid fa-book-open"></i><strong>Posts</strong><small>{{ posts.size }} race reports and notes</small></a>
+  </nav>
 
-  {% comment %}Get upcoming races by joining current + next year calendars and filtering future races{% endcomment %}
-  {% assign current_year = site.time | date: "%Y" %}
-  {% assign next_year = current_year | plus: 1 %}
-  {% assign today = site.time | date: "%Y-%m-%d" %}
-  {% assign empty_races = '' | split: '' %}
-  {% assign current_calendar_name = 'race_calendar_' | append: current_year | append: '.md' %}
-  {% assign next_calendar_name = 'race_calendar_' | append: next_year | append: '.md' %}
-  {% assign current_calendar = site.pages | where: "name", current_calendar_name | first %}
-  {% assign next_calendar = site.pages | where: "name", next_calendar_name | first %}
-  {% assign current_races = current_calendar.races | default: empty_races %}
-  {% assign next_races = next_calendar.races | default: empty_races %}
-  {% assign merged_races = current_races | concat: next_races %}
-  {% assign upcoming_races = merged_races | where: "status", "pending" | where_exp: "race", "race.date >= today" | sort: "date" %}
-  {% assign upcoming_race_year = upcoming_races | map: "date" | first | date: "%Y" | default: current_year %}
-  {% assign upcoming_more_url = '/race-calendar-' | append: upcoming_race_year | append: '/' %}
-  {% include home/section_list.html title='Upcoming Races' emoji='🏁' items=upcoming_races limit=2 kind='upcoming_races' more_url=upcoming_more_url grid='home-samples--two' %}
-
-  {% assign activities = site.activities | where_exp: 'a', 'a.is_meta != true' | sort: 'date' | reverse %}
-  {% include home/section_list.html title='Activities' emoji='🏃' items=activities limit=2 kind='activities' more_url='/activities/' grid='home-samples--two' %}
-
-  {% assign entries = site.toots | where_exp: 't', 't.is_meta != true' | sort: 'date' | reverse %}
-  {% include home/section_list.html title='Updates' emoji='🐘' items=entries limit=2 kind='toots' more_url='/toots/' grid='home-samples--two' %}
-  </div>
-
-  <div class="home-grid__main">
-    {% assign latest = site.running | sort: 'date' | reverse %}
-    {% include home/section_list.html title='Posts' emoji='📖' items=latest limit=2 kind='running' more_url='/running/' %}
-
-  {% assign race_posts = site.running | where_exp: 'p','p.tags contains "race"' | sort: 'date' | reverse %}
-  {% include home/section_list.html title='Previous Races' emoji='🏁' items=race_posts limit=2 kind='previous_races' more_url='/races-2026/' grid='home-samples--two' %}
-
-  <div class="card position-relative">
-      <div class="card-body">
-  <h5 class="mb-2 d-flex align-items-center gap-1">About <span class="emoji-badge ml-1">👤</span></h5>
-  <p>I run a lot these days. In fact it may be borderline crazy to most folks; I am primarily a trail and ultra runner. Trail runs are just everything besides normal road running. Ultra running is...</p>
-  <div class="text-right"><a class="btn btn-sm stretched-link" href="/about">More</a></div>
+  <section class="pf-section" aria-labelledby="season-heading">
+    <header class="pf-section__head">
+      <div>
+        <p class="pf-scope pf-scope--season">Season</p>
+        <h2 id="season-heading" data-season-title></h2>
       </div>
+      <div class="pf-pills" role="group" aria-label="Select season" data-year-pills></div>
+    </header>
+
+    <div class="pf-kpis" data-season-kpis aria-live="polite"></div>
+
+    <div class="pf-grid">
+      <article class="pf-panel pf-panel--wide">
+        <header class="pf-panel__head"><h3>Race distance per month</h3></header>
+        <div class="pf-chart" data-season-chart></div>
+      </article>
+      <article class="pf-panel">
+        <header class="pf-panel__head"><h3>Race mix</h3></header>
+        <ul class="pf-mix" data-season-mix></ul>
+        <p class="pf-note">Races and km per type. A race can count in more than one type.</p>
+      </article>
     </div>
-  </div>
-</section>
+
+    <div class="pf-grid pf-grid--even">
+      <article class="pf-panel">
+        <header class="pf-panel__head"><h3><i class="fa-solid fa-trophy"></i> Best performances</h3></header>
+        <ol class="pf-best" data-best></ol>
+      </article>
+      <article class="pf-panel">
+        <header class="pf-panel__head"><h3><i class="fa-solid fa-flag-checkered"></i> Races</h3><a class="pf-more" href="/race-intelligence/">Explore all <i class="fa-solid fa-arrow-right"></i></a></header>
+        <ul class="pf-racelist" data-season-races></ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="pf-section" aria-labelledby="total-heading">
+    <header class="pf-section__head">
+      <div>
+        <p class="pf-scope pf-scope--total">All time</p>
+        <h2 id="total-heading">Career <span class="pf-range" data-total-range></span></h2>
+      </div>
+    </header>
+
+    <div class="pf-kpis" data-total-kpis></div>
+
+    <div class="pf-grid pf-grid--even">
+      <article class="pf-panel">
+        <header class="pf-panel__head"><h3>Race distance per year</h3></header>
+        <div class="pf-chart" data-year-chart></div>
+      </article>
+      <article class="pf-panel">
+        <header class="pf-panel__head"><h3><i class="fa-solid fa-stopwatch"></i> Personal records</h3></header>
+        <div data-prs></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="pf-section" aria-labelledby="latest-heading">
+    <header class="pf-section__head">
+      <div>
+        <p class="pf-scope pf-scope--latest">Latest</p>
+        <h2 id="latest-heading">Training, updates and plans</h2>
+      </div>
+    </header>
+
+    <div class="pf-feeds">
+      {% include home/section_list.html title='Upcoming Races' emoji='🏁' items=upcoming_races limit=3 kind='upcoming_races' more_url=calendar_url %}
+      {% include home/section_list.html title='Activities' emoji='🏃' items=activities limit=3 kind='activities' more_url='/activities/' %}
+      {% include home/section_list.html title='Updates' emoji='🐘' items=updates limit=3 kind='toots' more_url='/toots/' %}
+      {% include home/section_list.html title='Posts' emoji='📖' items=posts limit=3 kind='running' more_url='/running/' %}
+    </div>
+
+    <article class="pf-panel pf-panel--sports">
+      <header class="pf-panel__head"><h3>Training split</h3><span class="pf-chip">Latest Strava sync</span></header>
+      <div class="pf-donut" data-sports></div>
+    </article>
+  </section>
+</div>

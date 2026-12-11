@@ -3,10 +3,11 @@ layout: default
 title: Activities - moelholm.com
 permalink: /activities/
 stylesheets: ["/css/activities.css"]
+eyebrow: Strava
+heading: Activities
+lead: My latest activities from Strava.
 ---
 
-# Activities · Strava
-Below are my latest activities from Strava.
 
 {% assign entries = site.activities | where_exp: 'a', 'a.is_meta != true' | sort: 'date' | reverse %}
 {% if entries and entries.size > 0 %}

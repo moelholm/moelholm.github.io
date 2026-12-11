@@ -1,17 +1,7 @@
 (function () {
   "use strict";
 
-  function raceTypes(race) {
-    var types = [];
-    var isTrail = race.tags.includes("trailrunning");
-    if (race.tags.includes("backyard-ultra")) types.push("backyard");
-    if (isTrail) types.push("trail");
-    if (race.tags.includes("ultrarunning") || Number(race.distance) >= 50) types.push("ultra");
-    if (race.tags.includes("halfmarathon")) types.push("halfmarathon");
-    if (race.tags.includes("marathon")) types.push("marathon");
-    if (!isTrail) types.push("road");
-    return types;
-  }
+  var raceTypes = RaceTypes.of;
 
   function markerTypes(race) {
     var types = raceTypes(race).filter(function (type) { return type !== "road"; });
@@ -21,14 +11,7 @@
   function addOption(select, value) {
     var option = document.createElement("option");
     option.value = value;
-    option.textContent = {
-      backyard: "Backyard",
-      halfmarathon: "Half marathon",
-      marathon: "Marathon",
-      road: "Road",
-      trail: "Trail",
-      ultra: "Ultra"
-    }[value] || value;
+    option.textContent = RaceTypes.LABELS[value] || value;
     select.appendChild(option);
   }
 

@@ -43,6 +43,9 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-npm-netlify-cli-
       
+      - name: Run JavaScript unit tests
+        run: node --test tests/
+
       - name: Build Jekyll site with drafts and future posts
         run: |
           cd site

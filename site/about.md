@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Nicky Moelholm
+narrow: true
 ---
 
 # About
