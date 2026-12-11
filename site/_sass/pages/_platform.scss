@@ -543,22 +543,48 @@ $run-type-colors: (easy: #10b981, long: #22b8cf, workout: #f59e0b, race: #f43f5e
   .pf-arc--run-#{$type} { stroke: $color; }
   .pf-tag--run-#{$type} { background: rgba($color, 0.14); color: mix(#fff, $color, 45%); border-color: rgba($color, 0.35); }
 }
-.pf-sessions { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
-.pf-session {
+.pf-list--flat { max-height: none; overflow: visible; @media (min-width: 900px) { max-height: none; } }
+.pf-thumb--date {
   display: grid;
-  grid-template-columns: 3.2rem minmax(0, 1fr) auto;
-  gap: 0.2rem 0.7rem;
-  align-items: center;
-  padding: 0.6rem 0.75rem;
-  border: 1px solid $border-color;
-  border-radius: 12px;
-  background: $surface-2;
-  color: $text-body;
-  &:hover, &:focus-visible { border-color: $trail-green; text-decoration: none; color: $text-body; }
-  strong { display: block; overflow: hidden; color: #fff; font-size: 0.88rem; text-overflow: ellipsis; white-space: nowrap; }
-  small { color: $text-muted; font-size: 0.74rem; }
+  place-content: center;
+  color: $text-muted;
+  font-family: $font-mono;
+  font-size: 0.62rem;
+  line-height: 1.15;
+  text-align: center;
+  text-transform: uppercase;
+  b { color: #fff; font-size: 1.05rem; }
 }
-.pf-session__date { color: $text-muted; font-family: $font-mono; font-size: 0.74rem; line-height: 1.2; }
+.pf-item__side { display: grid; flex: none; justify-items: end; gap: 0.25rem; }
+.pf-engage { display: flex; gap: 0.6rem; color: $text-muted; font-size: 0.72rem; white-space: nowrap; i { margin-right: 0.15rem; } }
+.pf-modal {
+  width: min(680px, calc(100vw - 1.5rem));
+  max-height: calc(100vh - 2rem);
+  padding: 1.2rem;
+  overflow-y: auto;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  background: $surface-1;
+  color: $text-body;
+  &::backdrop { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(3px); }
+  h2 { margin: 0.2rem 2.5rem 0.6rem 0; color: #fff; font-size: 1.25rem; }
+  .pf-stats, .pf-photos, .pf-activity-text, .pf-actions { margin-top: 1rem; }
+  .pf-photos img { cursor: zoom-in; }
+}
+.pf-modal__close {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid $border-color;
+  border-radius: 999px;
+  background: $surface-2;
+  color: #fff;
+  cursor: pointer;
+  &:hover { border-color: $trail-green; }
+}
+.pf-activity-text { color: $text-body; font-size: 0.88rem; white-space: normal; }
 .pf-more-btn { display: block; margin: 0.8rem auto 0; }
 .pf-timebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
 .pf-stepper {

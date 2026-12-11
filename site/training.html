@@ -1,15 +1,15 @@
 ---
 layout: default
 title: Training - moelholm.com
-description: My training from the last six months on Strava - by week, month or all six months, with sports, run types and a daily heatmap.
+description: Every training session from the last six months on Strava - by week, month or all six months, with sports, run types, a daily heatmap, photos and kudos.
 permalink: /training/
-eyebrow: Strava · last 6 months
+eyebrow: Training log
 heading: Training
-lead: What the races are built on. Step through weeks and months, pick a sport, and see how my running splits into easy runs, long runs, workouts and races.
+lead: Every session from the last six months on Strava. Step through weeks and months, pick a sport or run type, and tap a session for photos, kudos and the Strava activity.
 stylesheets: ["/css/platform.css"]
 scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js", "/js/training.js"]
 ---
-{% include platform_data.html %}
+{% include platform_data.html details=true %}
 
 <div class="pf" data-training>
   <div class="pf-filterbar">
@@ -51,9 +51,14 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
       <div class="pf-donut" data-sport-split></div>
     </article>
     <article class="pf-panel">
-      <header class="pf-panel__head"><h3 data-summary aria-live="polite">Sessions</h3><a class="pf-more" href="/activities/">All activities <i class="fa-solid fa-arrow-right"></i></a></header>
-      <ul class="pf-sessions" data-sessions></ul>
+      <header class="pf-panel__head"><h3 data-summary aria-live="polite">Sessions</h3><a class="pf-more" href="/races/">Races <i class="fa-solid fa-arrow-right"></i></a></header>
+      <ul class="pf-list pf-list--flat" data-sessions></ul>
       <button type="button" class="pf-btn pf-more-btn" data-show-more hidden>Show more</button>
     </article>
   </div>
+
+  <dialog class="pf-modal" data-activity-dialog aria-label="Training session">
+    <button type="button" class="pf-modal__close" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <div data-activity-body></div>
+  </dialog>
 </div>

@@ -116,5 +116,10 @@
     });
   }
 
-  window.PlatformCharts = { esc: esc, bars: bars, donut: donut, profile: profile, onResize: onResize };
+  // Key figure tile shared by the races and training pages; callers escape data in value and sub.
+  function stat(label, value, sub) {
+    return '<div class="pf-stat"><span>' + label + "</span><strong>" + value + "</strong>" + (sub ? "<small>" + sub + "</small>" : "") + "</div>";
+  }
+
+  window.PlatformCharts = { esc: esc, stat: stat, bars: bars, donut: donut, profile: profile, onResize: onResize };
 })();

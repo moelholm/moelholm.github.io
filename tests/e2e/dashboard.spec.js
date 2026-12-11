@@ -52,11 +52,11 @@ test("the training split jumps to that sport on the training page", async ({ pag
   expect(problems).toEqual([]);
 });
 
-test("latest activities open the matching entry", async ({ page, problems }) => {
+test("latest training opens the session on the training page", async ({ page, problems }) => {
   await page.goto("/");
-  const activity = page.locator(".pf-latest a[href^='/activities/#']").first();
-  const anchor = (await activity.getAttribute("href")).split("#")[1];
+  const activity = page.locator(".pf-latest a[href^='/training/?activity=']").first();
+  const name = await activity.locator("strong").textContent();
   await activity.click();
-  await expect(page.locator(`#${anchor}`)).toBeVisible();
+  await expect(page.locator("[data-activity-dialog] h2")).toHaveText(name);
   expect(problems).toEqual([]);
 });

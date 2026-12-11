@@ -6,7 +6,7 @@
   var dataEl = document.getElementById("platform-data");
   if (!root || !dataEl) return;
 
-  var C = PlatformCore, esc = PlatformCharts.esc, fmt = C.fmt, km = C.km;
+  var C = PlatformCore, esc = PlatformCharts.esc, stat = PlatformCharts.stat, fmt = C.fmt, km = C.km;
   var races = C.prepareRaces(JSON.parse(dataEl.textContent).races);
   var query = new URLSearchParams(location.search);
   var filters = { search: "", type: query.get("type") || "", country: query.get("country") || "", year: query.get("year") || "" };
@@ -21,9 +21,6 @@
   function tag(type) { return '<span class="pf-tag pf-tag--' + type + '">' + esc(RaceTypes.LABELS[type]) + "</span>"; }
   function longDate(iso) {
     return new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
-  }
-  function stat(label, value, sub) {
-    return '<div class="pf-stat"><span>' + label + "</span><strong>" + value + "</strong>" + (sub ? "<small>" + sub + "</small>" : "") + "</div>";
   }
 
   // Filters ---------------------------------------------------------------------------------------

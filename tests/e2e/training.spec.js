@@ -1,6 +1,6 @@
 const { test, expect, platformData } = require("./fixtures");
 
-const sessions = (page) => page.locator("[data-sessions] .pf-session");
+const sessions = (page) => page.locator("[data-sessions] .pf-item");
 
 test("filters by sport and run type", async ({ page, problems }) => {
   await page.goto("/training/");
@@ -64,5 +64,33 @@ test("unknown view or date in the address falls back to the six-month view", asy
   await expect(page.locator('[data-views] [data-value="all"]')).toHaveClass(/is-active/);
   await expect(page.locator("[data-stats] img")).toHaveCount(0);
   expect(await page.evaluate(() => window.__pwn)).toBeUndefined();
+  expect(problems).toEqual([]);
+});
+
+test("a session opens in a dialog with kudos, lazy photos and the Strava link", async ({ page, problems }) => {
+  await page.goto("/training/");
+  const data = await platformData(page);
+  const withPhotos = data.activities.find((a) => a.photos.length);
+  await expect(page.locator("[data-activity-dialog] img")).toHaveCount(0);
+
+  await page.goto(`/training/?activity=${withPhotos.id}`);
+  const dialog = page.locator("[data-activity-dialog]");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator(".pf-stat", { hasText: "Kudos" })).toContainText(String(withPhotos.kudos));
+  await expect(dialog.locator(".pf-photos img")).toHaveCount(withPhotos.photos.length);
+  await expect(dialog.locator(`a[href="https://www.strava.com/activities/${withPhotos.id}"]`)).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(page).not.toHaveURL(/activity=/);
+
+  await sessions(page).first().click();
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(/activity=\d+/);
+  expect(problems).toEqual([]);
+});
+
+test("ignores a non-numeric activity in the URL", async ({ page, problems }) => {
+  await page.goto("/training/?activity=<img>");
+  await expect(page.locator("[data-activity-dialog]")).toBeHidden();
   expect(problems).toEqual([]);
 });

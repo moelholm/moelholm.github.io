@@ -1,7 +1,7 @@
 """Rolling six-month training base for the dashboard.
 
 Writes site/_data/training.json: one compact entry per Strava activity of the last
-TRAINING_DAYS days, used by the dashboard and the paginated activities page. Rides (commuting) and walks are not training and are left out.
+TRAINING_DAYS days, used by the dashboard and the training page. Rides (commuting) and walks are not training and are left out.
 Photos are linked straight from Strava's CDN. They are cached between runs and at most PHOTO_FETCHES_PER_RUN
 activities are looked up per run, so the hourly sync stays well inside Strava's rate limit.
 """
@@ -40,6 +40,7 @@ def compact(activity: Dict[str, Any]) -> Dict[str, Any]:
         "elevation": round(activity.get("total_elevation_gain") or 0),
         "moving": int(activity.get("moving_time") or 0),
         "workout": int(activity.get("workout_type") or 0),  # runs: 1 race, 2 long run, 3 workout
+        "kudos": int(activity.get("kudos_count") or 0),
     }
 
 

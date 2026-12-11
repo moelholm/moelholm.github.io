@@ -3,7 +3,7 @@ const path = require("path");
 const { test, expect } = require("./fixtures");
 
 const SITE = path.join(__dirname, "../../site/_site");
-const PAGES = ["/", "/races/", "/training/", "/activities/", "/toots/", "/running/", "/tags.html", "/about.html",
+const PAGES = ["/", "/races/", "/training/", "/toots/", "/running/", "/tags.html", "/about.html",
   "/race-calendar-2026/", "/race-calendar-2027/", "/blog/running/2025/09/16/race_mors_100_miles.html"];
 
 for (const url of PAGES) {
@@ -17,10 +17,10 @@ for (const url of PAGES) {
   });
 }
 
-for (const old of ["/race-map/", "/race-intelligence/", "/races-2026/"]) {
-  test(`${old} redirects to the races page`, async ({ page, problems }) => {
+for (const [old, target] of [["/race-map/", "/races/"], ["/race-intelligence/", "/races/"], ["/races-2026/", "/races/"], ["/activities/", "/training/"]]) {
+  test(`${old} redirects to ${target}`, async ({ page, problems }) => {
     await page.goto(old);
-    await expect(page).toHaveURL(/\/races\/$/);
+    await expect(page).toHaveURL(new RegExp(`${target}$`));
     expect(problems).toEqual([]);
   });
 }

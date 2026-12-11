@@ -23,7 +23,6 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
 {%- assign calendar_url = '/race-calendar-' | append: upcoming_year | append: '/' -%}
 {%- assign race_posts = site.running | where_exp: 'p', 'p.tags contains "race"' -%}
 {%- assign posts = site.running | sort: 'date' | reverse -%}
-{%- assign activities = site.activities | where_exp: 'a', 'a.is_meta != true' | sort: 'date' | reverse -%}
 {%- assign updates = site.toots | where_exp: 't', 't.is_meta != true' | sort: 'date' | reverse -%}
 
 <div class="pf" data-dashboard>
@@ -41,9 +40,9 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
 
   <nav class="pf-tiles" aria-label="Explore the site">
     <a class="pf-tile" href="/races/"><i class="fa-solid fa-map-location-dot"></i><strong>Races</strong><small>{{ race_posts.size }} races, routes and stats</small></a>
-    <a class="pf-tile" href="/training/"><i class="fa-solid fa-chart-column"></i><strong>Training</strong><small>Long runs, workouts and more</small></a>
+    <a class="pf-tile" href="/training/"><i class="fa-solid fa-chart-column"></i><strong>Training</strong><small>{{ site.data.training.size }} sessions, photos and kudos</small></a>
     <a class="pf-tile" href="{{ calendar_url }}"><i class="fa-regular fa-calendar-check"></i><strong>Race calendar</strong><small>{% if next_race %}Next: {{ next_race.title }}{% else %}Plans and results{% endif %}</small></a>
-    <a class="pf-tile" href="/activities/"><i class="fa-brands fa-strava"></i><strong>Activities</strong><small>{{ site.data.training.size }} sessions, last 6 months</small></a>
+    <a class="pf-tile" href="/tags.html"><i class="fa-solid fa-tags"></i><strong>Tags</strong><small>Posts by race type and topic</small></a>
     <a class="pf-tile" href="/toots/"><i class="fa-brands fa-mastodon"></i><strong>Updates</strong><small>Latest from Mastodon</small></a>
     <a class="pf-tile" href="/running/"><i class="fa-solid fa-book-open"></i><strong>Posts</strong><small>{{ posts.size }} race reports and notes</small></a>
   </nav>
@@ -119,11 +118,11 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
         <div class="pf-donut" data-sports></div>
       </article>
       <article class="pf-panel">
-        <header class="pf-panel__head"><h3><i class="fa-brands fa-strava"></i> Activities</h3><a class="pf-more" href="/activities/">All activities <i class="fa-solid fa-arrow-right"></i></a></header>
+        <header class="pf-panel__head"><h3><i class="fa-brands fa-strava"></i> Latest training</h3><a class="pf-more" href="/training/">Training log <i class="fa-solid fa-arrow-right"></i></a></header>
         <ul class="pf-racelist pf-racelist--flat">
           {%- for t in site.data.training limit: 5 -%}
           {%- assign sport = t.sport | replace: "WeightTraining", "Strength" | replace: "TrailRun", "Trail run" | replace: "VirtualRun", "Treadmill" | replace: "HighIntensityIntervalTraining", "HYROX training" | replace: "HybridRacing", "HYROX training" -%}
-          <li class="pf-racerow"><a class="pf-racerow__main" href="/activities/#activities-{{ t.id }}"><span class="pf-racerow__date">{{ t.date | date: "%b %-d" }}</span><strong>{{ t.name | default: sport }}</strong><small>{{ sport }}{% if t.distance > 0 %} · {{ t.distance | divided_by: 1000.0 | round: 1 }} km{% endif %} · {{ t.moving | divided_by: 60 }} min</small></a></li>
+          <li class="pf-racerow"><a class="pf-racerow__main" href="/training/?activity={{ t.id }}"><span class="pf-racerow__date">{{ t.date | date: "%b %-d" }}</span><strong>{{ t.name | default: sport }}</strong><small>{{ sport }}{% if t.distance > 0 %} · {{ t.distance | divided_by: 1000.0 | round: 1 }} km{% endif %} · {{ t.moving | divided_by: 60 }} min{% if t.kudos > 0 %} · <i class="fa-solid fa-thumbs-up"></i> {{ t.kudos }}{% endif %}</small></a></li>
           {%- endfor -%}
         </ul>
       </article>

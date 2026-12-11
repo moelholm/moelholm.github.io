@@ -1,6 +1,6 @@
 {%- comment -%}
-Emits all race data and the six-month training base (_data/training.json, written by tools/strava_training.py) as JSON for the dashboard (home) and the races page.
-Route polylines and altitude profiles are only included with routes=true (races page).
+Emits all race data and the six-month training base (_data/training.json, written by tools/strava_training.py) as JSON for the dashboard (home), the races page and the training page.
+Route polylines and altitude profiles are only included with routes=true (races page); activity descriptions and photos with details=true (training page).
 The finishing position is read from the race summary row (Position|..;) in each post.
 {%- endcomment -%}
 {%- assign _races = site.running | where_exp: "p", "p.tags contains 'race'" | sort: "race_date" | reverse -%}
@@ -59,7 +59,9 @@ The finishing position is read from the race summary row (Position|..;) in each 
   {%- endfor -%}
   ],
   "activities": [
+  {%- if include.details -%}{%- assign _rich = site.activities | where_exp: "x", "x.is_meta != true" -%}{%- endif -%}
   {%- for a in site.data.training -%}
+    {%- if include.details -%}{%- assign _url = "https://www.strava.com/activities/" | append: a.id -%}{%- assign _act = _rich | where: "remote_url", _url | first -%}{%- endif -%}
     {
       "id": {{ a.id | jsonify }},
       "name": {{ a.name | jsonify }},
@@ -68,7 +70,20 @@ The finishing position is read from the race summary row (Position|..;) in each 
       "workout": {{ a.workout | default: 0 | jsonify }},
       "distance": {{ a.distance | jsonify }},
       "elevation": {{ a.elevation | jsonify }},
-      "moving": {{ a.moving | jsonify }}
+      "moving": {{ a.moving | jsonify }},
+      "kudos": {{ a.kudos | default: _act.kudos_count | default: 0 | jsonify }}
+      {%- if include.details -%},
+      {%- comment -%} The latest activities also exist in the activities collection with a description and local photos. {%- endcomment -%}
+      {%- assign _desc = _act.description | default: _act.content | default: "" | strip_html | strip -%}
+      "text": {{ _desc | jsonify }},
+      "photos": [
+        {%- if _act.media and _act.media.size > 0 -%}
+          {%- for m in _act.media -%}{"thumb": {{ m.thumb | default: m.url | jsonify }}, "url": {{ m.url | jsonify }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+        {%- else -%}
+          {%- for u in a.photos -%}{"thumb": {{ u | jsonify }}, "url": {{ u | jsonify }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+        {%- endif -%}
+      ]
+      {%- endif %}
     }{% unless forloop.last %},{% endunless %}
   {%- endfor -%}
   ]

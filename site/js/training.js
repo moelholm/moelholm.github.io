@@ -1,4 +1,4 @@
-// Training page: six months of Strava training by week, month or all six months, filtered by sport and run type.
+// Training page: six months of Strava training by week, month or all six months, filtered by sport and run type; each session opens in a dialog.
 (function () {
   "use strict";
 
@@ -6,7 +6,7 @@
   var dataEl = document.getElementById("platform-data");
   if (!root || !dataEl) return;
 
-  var C = PlatformCore, esc = PlatformCharts.esc, fmt = C.fmt;
+  var C = PlatformCore, esc = PlatformCharts.esc, stat = PlatformCharts.stat, fmt = C.fmt;
   var DATA = JSON.parse(dataEl.textContent);
   var all = C.prepareTraining(DATA.activities, DATA.races);
   var VIEWS = [["week", "Week"], ["month", "Month"], ["all", "6 months"]];
@@ -18,16 +18,14 @@
   function $(selector) { return root.querySelector(selector); }
   function hours(secs) { return fmt(secs / 3600, 1) + " h"; }
   function day(iso, opts) { return new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", Object.assign({ timeZone: "UTC" }, opts)); }
-  function stat(label, value, sub) {
-    return '<div class="pf-stat"><span>' + label + "</span><strong>" + value + "</strong>" + (sub ? "<small>" + sub + "</small>" : "") + "</div>";
-  }
 
   // State <-> address, so every view can be linked to and the browser's back button works.
   function fromQuery(search) {
     var q = new URLSearchParams(search);
     var view = VIEWS.some(function (v) { return v[0] === q.get("view"); }) ? q.get("view") : "all";
     var date = /^\d{4}-\d{2}-\d{2}$/.test(q.get("date") || "") ? q.get("date") : today;
-    state = { view: view, anchor: date, sport: q.get("sport") || "", runType: q.get("type") || "", shown: PAGE };
+    var activity = /^\d+$/.test(q.get("activity") || "") ? q.get("activity") : "";
+    state = { view: view, anchor: date, sport: q.get("sport") || "", runType: q.get("type") || "", activity: activity, shown: PAGE };
     if (state.runType) state.sport = "Running";
     if (state.view === "all") state.anchor = today;
   }
@@ -36,6 +34,7 @@
     if (s.view !== "all") { q.set("view", s.view); q.set("date", s.anchor); }
     if (s.sport) q.set("sport", s.sport);
     if (s.runType) q.set("type", s.runType);
+    if (s.activity) q.set("activity", s.activity);
     var text = q.toString();
     return text ? "?" + text : location.pathname;
   }
@@ -144,14 +143,46 @@
     $("[data-heatmap]").innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Training per day, last six months">' + svg + "</svg>";
   }
 
+  function facts(a) {
+    var list = [C.clock(a.moving)];
+    if (a.distance) list.unshift(C.km(Math.round(a.km * 10) / 10));
+    if (a.runType && a.distance) list.push(C.pace(a.moving, a.km));
+    return list;
+  }
+  function typeTag(a) {
+    return a.runType ? '<span class="pf-tag pf-tag--run-' + a.runType + '">' + C.RUN_TYPES[a.runType] + "</span>" : '<span class="pf-tag">' + esc(a.group) + "</span>";
+  }
+  function engagement(a) {
+    var n = (a.photos || []).length;
+    return (a.kudos ? '<span title="Kudos"><i class="fa-solid fa-thumbs-up"></i> ' + a.kudos + "</span>" : "") +
+      (n ? '<span title="Photos"><i class="fa-solid fa-camera"></i> ' + n + "</span>" : "");
+  }
+
+  // Same row as the races list: a square (here the date), the name with key facts, and the type.
   function session(a) {
-    var tag = a.runType ? '<span class="pf-tag pf-tag--run-' + a.runType + '">' + C.RUN_TYPES[a.runType] + "</span>" : '<span class="pf-tag">' + esc(a.group) + "</span>";
-    var facts = [C.clock(a.moving)];
-    if (a.distance) facts.unshift(C.km(Math.round(a.km * 10) / 10));
-    if (a.runType && a.distance) facts.push(C.pace(a.moving, a.km));
-    return '<li><a class="pf-session" href="https://www.strava.com/activities/' + esc(a.id) + '" target="_blank" rel="noopener">' +
-      '<span class="pf-session__date">' + day(a.date, { weekday: "short" }) + "<br>" + day(a.date, { day: "numeric", month: "short" }) + "</span><span><strong>" +
-      esc(a.name || a.group) + "</strong><small>" + facts.join(" · ") + "</small></span>" + tag + "</a></li>";
+    return '<li><button type="button" class="pf-item" data-activity="' + esc(a.id) + '"><span class="pf-thumb pf-thumb--date">' + day(a.date, { weekday: "short" }) +
+      "<b>" + day(a.date, { day: "numeric" }) + "</b>" + day(a.date, { month: "short" }) + '</span><span class="pf-item__body"><strong>' + esc(a.name || a.group) +
+      "</strong><small>" + facts(a).join(" · ") + '</small></span><span class="pf-item__side">' + typeTag(a) + '<span class="pf-engage">' + engagement(a) + "</span></span></button></li>";
+  }
+
+  // Details open in a dialog; photos are only requested when it opens.
+  function openActivity(id) {
+    var a = all.filter(function (x) { return x.id === id; })[0], dialog = root.querySelector("[data-activity-dialog]");
+    if (!a || !dialog) return;
+    state.activity = id;
+    history.replaceState(null, "", query({}));
+    var photos = (a.photos || []).map(function (p) {
+      return '<a href="' + esc(p.url) + '" target="_blank" rel="noopener"><img src="' + esc(p.thumb) + '" alt="Photo from ' + esc(a.name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>';
+    }).join("");
+    dialog.querySelector("[data-activity-body]").innerHTML =
+      '<p class="pf-meta">' + day(a.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + (a.time ? " · " + esc(a.time) : "") + "</p>" +
+      "<h2>" + esc(a.name || a.group) + '</h2><div class="pf-tags">' + typeTag(a) + "</div>" +
+      '<div class="pf-stats">' + stat("Time", C.clock(a.moving)) + stat("Distance", a.distance ? C.km(Math.round(a.km * 10) / 10) : "-", a.runType && a.distance ? C.pace(a.moving, a.km) : "") +
+      stat("Climbing", a.elevation ? fmt(a.elevation) + " m" : "-") + stat("Kudos", fmt(a.kudos || 0)) + "</div>" +
+      (a.text ? '<p class="pf-activity-text">' + esc(a.text).replace(/\n+/g, "<br>") + "</p>" : "") +
+      (photos ? '<div class="pf-photos">' + photos + "</div>" : "") +
+      '<div class="pf-actions"><a class="pf-btn pf-btn--primary" href="https://www.strava.com/activities/' + esc(a.id) + '" target="_blank" rel="noopener"><i class="fa-brands fa-strava"></i> Open on Strava</a></div>';
+    if (!dialog.open) dialog.showModal();
   }
 
   function renderSessions(list) {
@@ -193,6 +224,9 @@
     }
     var step = e.target.closest("[data-step]");
     if (step) { update({ anchor: C.shiftAnchor(state.view, state.anchor, Number(step.getAttribute("data-step"))) }); return; }
+    var row = e.target.closest("[data-activity]");
+    if (row) { openActivity(row.getAttribute("data-activity")); return; }
+    if (e.target.closest("[data-close]") || e.target.matches("[data-activity-dialog]")) { root.querySelector("[data-activity-dialog]").close(); return; }
     var cell = e.target.closest("[data-day]");
     if (cell) { update({ view: "week", anchor: cell.getAttribute("data-day") }); return; }
     // Chart and legend links inside the page re-render in place.
@@ -201,7 +235,10 @@
     if (e.target.closest("[data-show-more]")) { state.shown += PAGE; renderSessions(current().period.filter(matches)); }
   });
 
+  root.querySelector("[data-activity-dialog]").addEventListener("close", function () { state.activity = ""; history.replaceState(null, "", query({})); });
+
   fromQuery(location.search);
   render();
+  if (state.activity) openActivity(state.activity);
   PlatformCharts.onResize($("[data-volume]"), function () { var c = current(); renderVolume(c.r, c.period.filter(matches)); });
 })();
