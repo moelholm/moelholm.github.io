@@ -6,6 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   {% include seo.html %}
+  {% if page.redirect_to %}<meta http-equiv="refresh" content="0; url={{ page.redirect_to }}">{% endif %}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <!-- Bootstrap CSS -->
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
@@ -19,10 +20,8 @@
   <link rel="stylesheet" href="{{ css }}">
     {% endfor %}
   {% endif %}
-  {% if page.race_map or page.leaflet %}
+  {% if page.leaflet %}
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
   {% endif %}
   {% if site.google_analytics and jekyll.environment == 'production' %}
   {% include analytics.html %}
@@ -63,13 +62,8 @@
   <script defer src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
     integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
     crossorigin="anonymous"></script>
-  {% if page.race_map or page.leaflet %}
+  {% if page.leaflet %}
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  {% endif %}
-  {% if page.race_map %}
-  <script defer src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-  <script defer src="/js/race-types.js"></script>
-  <script defer src="/js/race-map.js"></script>
   {% endif %}
   {% for js in page.scripts %}
   <script defer src="{{ js }}"></script>

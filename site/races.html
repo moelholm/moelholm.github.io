@@ -1,14 +1,35 @@
 ---
 layout: default
-title: Races 2025 - moelholm.com
+title: Races - moelholm.com
+description: Every race I have run - filter by year, type and country, explore routes on the map and compare editions.
 permalink: /races/
-stylesheets: ["/css/races.css", "/css/race_map.css"]
-race_map: true
-eyebrow: Races
-heading: Races 2025
+eyebrow: Race database
+heading: Races
+lead: Every race I have run. Tap a year or a type, pick a race on the map or in the list, and compare editions side by side.
+leaflet: true
+stylesheets: ["/css/platform.css"]
+scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js", "/js/races.js"]
 ---
+{% include platform_data.html routes=true %}
 
+<div class="pf" data-races>
+  <div class="pf-filterbar">
+    <div class="pf-pills" data-years role="group" aria-label="Year"></div>
+    <div class="pf-pills" data-types role="group" aria-label="Race type"></div>
+    <div class="pf-filters">
+      <label class="pf-field">Search <input type="search" data-f="search" placeholder="Race or city"></label>
+      <label class="pf-field">Country <select data-f="country"><option value="">All</option></select></label>
+    </div>
+  </div>
 
-{% include race_map.html year="2025" %}
+  <div class="pf-stats pf-stats--wide" data-stats aria-live="polite"></div>
+  <div class="pf-map pf-map--overview" data-map></div>
 
-{% include race_calendar.html year="2025" %}
+  <div class="pf-ri">
+    <aside class="pf-side">
+      <p class="pf-summary" data-summary aria-live="polite"></p>
+      <ul class="pf-list" data-list></ul>
+    </aside>
+    <section class="pf-detail" data-detail aria-live="polite"></section>
+  </div>
+</div>

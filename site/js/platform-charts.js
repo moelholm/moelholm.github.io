@@ -85,6 +85,19 @@
       '<ul class="pf-legend">' + legend + "</ul>";
   }
 
+  // Elevation profile as a text-free area chart (stretches with the container); min and max are shown in HTML.
+  function profile(altitudes) {
+    var min = Math.min.apply(null, altitudes), max = Math.max.apply(null, altitudes), span = Math.max(max - min, 1);
+    var W = 300, H = 80;
+    var pts = altitudes.map(function (a, i) {
+      return [(i / (altitudes.length - 1) * W).toFixed(1), (H - 4 - (a - min) / span * (H - 8)).toFixed(1)].join(",");
+    });
+    return '<svg class="pf-profile" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" role="img" aria-label="Elevation profile">' +
+      '<polygon points="0,' + H + " " + pts.join(" ") + " " + W + "," + H + '" fill="rgba(16,185,129,.25)"/>' +
+      '<polyline points="' + pts.join(" ") + '" fill="none" stroke="#10b981" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>' +
+      '<div class="pf-profile__range"><span>Low ' + Math.round(min) + " m</span><span>High " + Math.round(max) + " m</span></div>";
+  }
+
   // Re-run `render` when the container width changes (rotation, window resize).
   function onResize(host, render) {
     var width = host.clientWidth;
@@ -93,5 +106,5 @@
     });
   }
 
-  window.PlatformCharts = { esc: esc, bars: bars, donut: donut, onResize: onResize };
+  window.PlatformCharts = { esc: esc, bars: bars, donut: donut, profile: profile, onResize: onResize };
 })();

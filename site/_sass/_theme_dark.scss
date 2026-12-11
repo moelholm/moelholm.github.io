@@ -4,8 +4,7 @@
 
 .table-card { transition: border-color 0.15s ease, transform 0.15s ease; }
 .table-card:hover { border-color: rgba(16, 185, 129, 0.55); transform: translateY(-1px); }
-.table-card, .race-map { border: 1px solid $border-color; border-radius: $panel-border-radius; background: $surface-2; color: $text-body; box-shadow: none; }
-.race-map { background: $surface-1; box-shadow: $panel-shadow; }
+.table-card { border: 1px solid $border-color; border-radius: $panel-border-radius; background: $surface-2; color: $text-body; box-shadow: none; }
 
 .tag-badge {
   background: rgba(16, 185, 129, 0.10) !important;
@@ -36,8 +35,3 @@
 .race-date-prefix { color: $text-muted; }
 .media-thumb { background: $surface-2; border-color: $border-color; box-shadow: none; }
 
-.race-map__filters input, .race-map__filters select { background: $surface-2; color: $heading-primary; border: 1px solid $border-strong; border-radius: 10px; }
-.race-map__canvas { background: #0b141b; border: 1px solid $border-color; }
-.race-map__summary, .race-map__timeline-ends { color: $text-muted; }
-.race-map__legend-filter, .race-map__timeline-heading { color: $text-body; }
-.race-map__legend-filter[aria-pressed="true"] { background: $surface-3; border-color: $trail-green; }

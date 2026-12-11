@@ -2,7 +2,8 @@
 layout: default
 title: Activities - moelholm.com
 permalink: /activities/
-stylesheets: ["/css/activities.css"]
+stylesheets: ["/css/activities.css", "/css/platform.css"]
+scripts: ["/js/paginate.js"]
 eyebrow: Strava
 heading: Activities
 lead: My latest activities from Strava.
@@ -11,7 +12,7 @@ lead: My latest activities from Strava.
 
 {% assign entries = site.activities | where_exp: 'a', 'a.is_meta != true' | sort: 'date' | reverse %}
 {% if entries and entries.size > 0 %}
-<div class="row list-cards">
+<div class="row list-cards" data-paginate="5">
 	{% for act in entries %}
 		{% assign anchor_id = 'activities-' | append: act.id %}
 		{% assign external_href = act.remote_url | default: act.url %}

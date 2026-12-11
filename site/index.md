@@ -40,8 +40,7 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
   </section>
 
   <nav class="pf-tiles" aria-label="Explore the site">
-    <a class="pf-tile" href="/race-intelligence/"><i class="fa-solid fa-magnifying-glass-chart"></i><strong>Race Intelligence</strong><small>{{ race_posts.size }} races to explore</small></a>
-    <a class="pf-tile" href="/race-map/"><i class="fa-solid fa-map-location-dot"></i><strong>Race map</strong><small>Every start on a map</small></a>
+    <a class="pf-tile" href="/races/"><i class="fa-solid fa-map-location-dot"></i><strong>Races</strong><small>{{ race_posts.size }} races, routes and stats</small></a>
     <a class="pf-tile" href="{{ calendar_url }}"><i class="fa-regular fa-calendar-check"></i><strong>Race calendar</strong><small>{% if next_race %}Next: {{ next_race.title }}{% else %}Plans and results{% endif %}</small></a>
     <a class="pf-tile" href="/activities/"><i class="fa-brands fa-strava"></i><strong>Activities</strong><small>{{ activities.first.name | default: "Latest from Strava" }}</small></a>
     <a class="pf-tile" href="/toots/"><i class="fa-brands fa-mastodon"></i><strong>Updates</strong><small>Latest from Mastodon</small></a>
@@ -77,7 +76,7 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
         <ol class="pf-best" data-best></ol>
       </article>
       <article class="pf-panel">
-        <header class="pf-panel__head"><h3><i class="fa-solid fa-flag-checkered"></i> Races</h3><a class="pf-more" href="/race-intelligence/">Explore all <i class="fa-solid fa-arrow-right"></i></a></header>
+        <header class="pf-panel__head"><h3><i class="fa-solid fa-flag-checkered"></i> Races</h3><a class="pf-more" href="/races/">Explore all <i class="fa-solid fa-arrow-right"></i></a></header>
         <ul class="pf-racelist" data-season-races></ul>
       </article>
     </div>
@@ -121,7 +120,7 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
     </div>
 
     <article class="pf-panel pf-panel--sports">
-      <header class="pf-panel__head"><h3>Training split</h3><span class="pf-chip">Latest Strava sync</span></header>
+      <header class="pf-panel__head"><h3>Training split</h3><span class="pf-chip">Last 6 months</span></header>
       <div class="pf-donut" data-sports></div>
     </article>
   </section>

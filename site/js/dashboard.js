@@ -11,7 +11,7 @@
   var races = C.prepareRaces(DATA.races);
   var years = C.years(races);
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  var INTEL = "/race-intelligence/#";
+  var INTEL = "/races/#";
   var state = { year: years[0] };
 
   function $(selector) { return root.querySelector(selector); }

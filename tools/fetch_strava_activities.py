@@ -42,6 +42,7 @@ from PIL import Image
 from urllib.parse import urlparse
 
 from strava_routes import sync_routes
+from strava_training import sync_training
 from collection_utils import (
     debug as util_debug,
     iso_utc,
@@ -272,6 +273,7 @@ def main() -> int:
     debug(f"Prepared {writer.produced} activity files")
     writer.finalize()
     sync_routes(token, repo_root, debug)
+    sync_training(token, repo_root, debug)
     return 0
 
 

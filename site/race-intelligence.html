@@ -1,31 +1,6 @@
 ---
 layout: default
-title: Race Intelligence - moelholm.com
-description: A searchable database of every race I have run - results, pace, photos, maps and edition comparisons.
+title: Races - moelholm.com
 permalink: /race-intelligence/
-eyebrow: Race database
-heading: Race Intelligence
-lead: Every race I have run - filter, explore and compare editions side by side.
-leaflet: true
-stylesheets: ["/css/platform.css"]
-scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js", "/js/race-intelligence.js"]
+redirect_to: /races/
 ---
-{% include platform_data.html routes=true %}
-
-<div class="pf pf-ri" data-race-intel>
-  <aside class="pf-side">
-    <details class="pf-filterbox" data-filterbox>
-      <summary>Filters</summary>
-      <div class="pf-filters">
-        <label class="pf-field pf-field--full">Search <input type="search" data-f="search" placeholder="Race or city"></label>
-        <label class="pf-field">Type <select data-f="type"><option value="">All</option></select></label>
-        <label class="pf-field">Year <select data-f="year"><option value="">All</option></select></label>
-        <label class="pf-field pf-field--full">Country <select data-f="country"><option value="">All</option></select></label>
-      </div>
-    </details>
-    <p class="pf-summary" data-summary aria-live="polite"></p>
-    <ul class="pf-list" data-list></ul>
-  </aside>
-
-  <section class="pf-detail" data-detail aria-live="polite"></section>
-</div>
