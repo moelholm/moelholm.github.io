@@ -86,7 +86,7 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
     <header class="pf-section__head">
       <div>
         <p class="pf-scope pf-scope--total">All time</p>
-        <h2 id="total-heading">Career <span class="pf-range" data-total-range></span></h2>
+        <h2 id="total-heading">Every race so far <span class="pf-range" data-total-range></span></h2>
       </div>
     </header>
 

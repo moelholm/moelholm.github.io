@@ -1,4 +1,5 @@
-// Single definition of the race types used across the site (race map, race intelligence, dashboard).
+// Single definition of the race types used across the site (races page and dashboard).
+// Their colours live in the $race-type-colors map in _sass/pages/_platform.scss.
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
   else root.RaceTypes = factory();
@@ -28,5 +29,10 @@
     return types;
   }
 
-  return { LABELS: LABELS, of: of };
+  // The one type used for a race's marker and badge: "road" only when nothing more specific applies.
+  function primary(types) {
+    return types.filter(function (t) { return t !== "road"; })[0] || "road";
+  }
+
+  return { LABELS: LABELS, of: of, primary: primary };
 });

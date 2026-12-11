@@ -1,0 +1,17 @@
+{
+  "name": "moelholm-site-tests",
+  "private": true,
+  "description": "Unit and end-to-end tests for the Jekyll site in site/. Library versions mirror the CDN links in site/_layouts/default.html so e2e runs offline.",
+  "scripts": {
+    "test": "node --test tests/unit/",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1",
+    "bootstrap": "4.3.1",
+    "jquery": "3.3.1",
+    "leaflet": "1.9.4",
+    "leaflet.markercluster": "1.5.3",
+    "popper.js": "1.14.7"
+  }
+}

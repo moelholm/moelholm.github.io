@@ -1,7 +1,7 @@
 """Rolling six-month training base for the dashboard.
 
 Writes site/_data/training.json: one compact entry per Strava activity of the last
-TRAINING_DAYS days. Rides (commuting) and walks are not training and are left out.
+TRAINING_DAYS days, used by the dashboard and the paginated activities page. Rides (commuting) and walks are not training and are left out.
 """
 from __future__ import annotations
 
@@ -24,8 +24,12 @@ def is_training(activity: Dict[str, Any]) -> bool:
 
 
 def compact(activity: Dict[str, Any]) -> Dict[str, Any]:
+    start = str(activity.get("start_date_local") or activity.get("start_date"))
     return {
-        "date": str(activity.get("start_date_local") or activity.get("start_date"))[:10],
+        "id": str(activity.get("id")),
+        "name": str(activity.get("name") or ""),
+        "date": start[:10],
+        "time": start[11:16],
         "sport": str(activity.get("sport_type") or activity.get("type")),
         "distance": round(activity.get("distance") or 0),
         "elevation": round(activity.get("total_elevation_gain") or 0),
@@ -51,7 +55,7 @@ def fetch_since(token: str, after: int) -> List[Dict[str, Any]]:
 
 def sync_training(token: str, repo_root: Path, log=print) -> int:
     after = int(time.time()) - TRAINING_DAYS * 86400
-    entries = sorted((compact(a) for a in fetch_since(token, after) if is_training(a)), key=lambda e: e["date"], reverse=True)
+    entries = sorted((compact(a) for a in fetch_since(token, after) if is_training(a)), key=lambda e: (e["date"], e["time"]), reverse=True)
     target = repo_root / "site" / "_data" / "training.json"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(entries, indent=1) + "\n", encoding="utf-8")

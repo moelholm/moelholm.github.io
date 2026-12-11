@@ -22,6 +22,7 @@
   {% endif %}
   {% if page.leaflet %}
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
   {% endif %}
   {% if site.google_analytics and jekyll.environment == 'production' %}
   {% include analytics.html %}
@@ -64,6 +65,7 @@
     crossorigin="anonymous"></script>
   {% if page.leaflet %}
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script defer src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   {% endif %}
   {% for js in page.scripts %}
   <script defer src="{{ js }}"></script>

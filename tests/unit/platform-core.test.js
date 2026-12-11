@@ -1,7 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const RaceTypes = require("../site/js/race-types.js");
-const Core = require("../site/js/platform-core.js");
+const RaceTypes = require("../../site/js/race-types.js");
+const Core = require("../../site/js/platform-core.js");
 
 function race(overrides) {
   return Object.assign({
@@ -16,6 +16,12 @@ test("race types follow the site's tag rules", () => {
   assert.deepEqual(RaceTypes.of({ tags: ["trailrunning"], distance: 53 }), ["trail", "ultra"]);
   assert.deepEqual(RaceTypes.of({ tags: ["backyard-ultra", "trailrunning"], distance: 60 }), ["backyard", "trail", "ultra"]);
   assert.deepEqual(RaceTypes.of({ tags: ["marathon"], distance: 42.2 }), ["marathon", "road"]);
+});
+
+test("the primary race type prefers anything more specific than road", () => {
+  assert.equal(RaceTypes.primary(["marathon", "road"]), "marathon");
+  assert.equal(RaceTypes.primary(["backyard", "trail", "ultra"]), "backyard");
+  assert.equal(RaceTypes.primary(["road"]), "road");
 });
 
 test("formats durations, clocks and paces", () => {
@@ -111,13 +117,15 @@ test("best performances rank by finishing percentile and skip relays", () => {
   assert.equal(Core.topPercent(best[0]), 5);
 });
 
-test("sport split groups strength workouts and sorts by time", () => {
+test("sport split groups strength workouts and HYROX/HIIT and sorts by time", () => {
   const split = Core.sportSplit([
     { sport: "Run", moving: 1000, distance: 5000 },
     { sport: "WeightTraining", moving: 3000, distance: 0 },
-    { sport: "Workout", moving: 600, distance: 0 }
+    { sport: "Workout", moving: 600, distance: 0 },
+    { sport: "HybridRacing", moving: 500, distance: 0 },
+    { sport: "HighIntensityIntervalTraining", moving: 400, distance: 0 }
   ]);
-  assert.deepEqual(split.map((g) => [g.label, g.secs, g.count]), [["Strength", 3600, 2], ["Running", 1000, 1]]);
+  assert.deepEqual(split.map((g) => [g.label, g.secs, g.count]), [["Strength", 3600, 2], ["Running", 1000, 1], ["HYROX training", 900, 2]]);
 });
 
 test("decodePolyline decodes the reference encoded polyline", () => {

@@ -334,7 +334,10 @@
   @media (min-width: $bp-desktop-min) { grid-template-columns: 1fr 1fr; }
 }
 
-// Race Intelligence ------------------------------------------------------------------------------
+// Race type colours: tags, chip swatches and map markers.
+$race-type-colors: (trail: #22c55e, ultra: #f43f5e, halfmarathon: #22b8cf, marathon: #8b5cf6, backyard: #f59e0b, road: #94a3b8);
+
+// Races ------------------------------------------------------------------------------
 .pf-ri {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -408,12 +411,9 @@
   font-size: 0.74rem;
   font-weight: 600;
   white-space: nowrap;
-  // Same colours as the race tags and race map legend.
-  &--trail { background: rgba(34, 197, 94, 0.14); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
-  &--ultra { background: rgba(244, 63, 94, 0.14); color: #fda4af; border-color: rgba(244, 63, 94, 0.35); }
-  &--halfmarathon { background: rgba(34, 184, 207, 0.14); color: #7dd3fc; border-color: rgba(34, 184, 207, 0.35); }
-  &--marathon { background: rgba(139, 92, 246, 0.16); color: #c4b5fd; border-color: rgba(139, 92, 246, 0.38); }
-  &--backyard { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+  @each $type, $color in $race-type-colors {
+    &--#{$type} { background: rgba($color, 0.14); color: mix(#fff, $color, 45%); border-color: rgba($color, 0.35); }
+  }
 }
 
 .pf-detail { display: grid; gap: 0.8rem; min-width: 0; }
@@ -509,10 +509,35 @@
   gap: 0.4rem;
   margin: 1rem 0;
   .pf-pill { min-width: 2.4rem; padding: 0.4rem 0.7rem; &:disabled { opacity: 0.35; cursor: default; } }
+  .pf-pager__gap { align-self: center; color: $text-muted; }
 }
 .pf-filterbar { display: grid; gap: 0.6rem; margin-bottom: 0.8rem; .pf-filters { margin: 0; } }
 .pf-stats--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0.8rem; @media (min-width: $bp-ipad-min) { grid-template-columns: repeat(3, minmax(0, 1fr)); } @media (min-width: 1100px) { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .pf-map--overview { height: 260px; margin-bottom: 1rem; @media (min-width: $bp-ipad-min) { height: 380px; } }
 .pf-profile { display: block; width: 100%; height: 110px; }
 .pf-profile__range { display: flex; justify-content: space-between; color: $text-muted; font-size: 0.74rem; }
-.pf-dot { display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.4rem; border-radius: 50%; vertical-align: 0.05rem; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.4); }
+
+// Type swatches: chip legend and map markers share the same colours.
+.pf-swatch, .pf-marker { display: inline-block; border-radius: 50%; box-shadow: 0 0 0 2px #0b141b; }
+.pf-swatch { width: 0.6rem; height: 0.6rem; margin-right: 0.4rem; vertical-align: 0.05rem; }
+.pf-marker { cursor: pointer; transition: box-shadow 0.15s; }
+.pf-marker.is-active { box-shadow: 0 0 0 3px #fff, 0 0 14px rgba(255, 255, 255, 0.6); z-index: 1000 !important; }
+@each $type, $color in $race-type-colors {
+  .pf-swatch--#{$type}, .pf-marker--#{$type} { background: $color; }
+}
+.pf-map--route { height: 240px; margin-bottom: 0.8rem; @media (min-width: $bp-ipad-min) { height: 300px; } }
+.pf-route { stroke: #10b981; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.pf-route__start, .pf-route__finish { stroke: #fff; stroke-width: 2; fill-opacity: 1; }
+.pf-route__start { fill: #10b981; }
+.pf-route__finish { fill: #f43f5e; }
+.pf-cluster {
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(16, 185, 129, 0.9);
+  border-radius: 50%;
+  background: rgba(11, 20, 27, 0.9);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+}

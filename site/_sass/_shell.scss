@@ -98,7 +98,9 @@
 }
 
 // Dark map tiles (OSM) so both maps match the theme --------------------------------------
-.leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9) saturate(0.7); }
+// Filter each opaque tile, not the pane: filtering the pane inverts the transparent seams between
+// tiles into bright cross lines.
+.leaflet-tile { filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9) saturate(0.7); }
 .leaflet-container { background: #0b141b; font-family: $font-sans; }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: $surface-2; color: $text-body; }
 .leaflet-popup-content a { color: #6ee7b7; }

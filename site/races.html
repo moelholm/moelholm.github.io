@@ -8,7 +8,7 @@ heading: Races
 lead: Every race I have run. Tap a year or a type, pick a race on the map or in the list, and compare editions side by side.
 leaflet: true
 stylesheets: ["/css/platform.css"]
-scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js", "/js/races.js"]
+scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js", "/js/race-maps.js", "/js/races.js"]
 ---
 {% include platform_data.html routes=true %}
 
@@ -23,7 +23,7 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
   </div>
 
   <div class="pf-stats pf-stats--wide" data-stats aria-live="polite"></div>
-  <div class="pf-map pf-map--overview" data-map></div>
+  <div class="pf-map pf-map--overview" data-overview-map aria-label="Map of all races"></div>
 
   <div class="pf-ri">
     <aside class="pf-side">

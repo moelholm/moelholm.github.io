@@ -3,3 +3,13 @@
 @import "components/engagement_badge";
 @import "components/media_grid";
 @import "theme_dark";
+
+.activity-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  color: $text-muted;
+  i { margin-right: 0.25rem; opacity: 0.8; }
+}
