@@ -1,5 +1,6 @@
 {%- comment -%}
 Emits all race and recent activity data as JSON for the dashboard (home) and Race Intelligence pages.
+Route polylines are only included with routes=true (Race Intelligence).
 The finishing position is read from the race summary row (Position|..;) in each post.
 {%- endcomment -%}
 {%- assign _races = site.running | where_exp: "p", "p.tags contains 'race'" | sort: "race_date" | reverse -%}
@@ -31,6 +32,7 @@ The finishing position is read from the race summary row (Position|..;) in each 
       "results": {{ _results | jsonify }},
       "website": {{ _website | jsonify }},
       "strava": {{ _strava | jsonify }},
+      "route": {%- if include.routes -%}{%- assign _sid = _strava | split: "/activities/" | last | split: "/" | first -%}{{ site.data.routes[_sid].polyline | default: "" | jsonify }}{%- else -%}""{%- endif -%},
       "photos": [
         {%- for img in _imgs limit: 12 -%}{{ img.path | jsonify }}{% unless forloop.last %},{% endunless %}{%- endfor -%}
       ]

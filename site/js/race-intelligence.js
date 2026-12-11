@@ -129,7 +129,14 @@
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors', maxZoom: 18
     }).addTo(map);
-    L.circleMarker(point, { radius: 9, color: "#10b981", weight: 3, fillColor: "#10b981", fillOpacity: 0.35 }).addTo(map);
+    var route = C.decodePolyline(r.route || "");
+    if (route.length > 1) {
+      var line = L.polyline(route, { color: "#10b981", weight: 4, opacity: 0.9 }).addTo(map);
+      L.circleMarker(route[0], { radius: 5, color: "#fff", weight: 2, fillColor: "#10b981", fillOpacity: 1 }).addTo(map);
+      map.fitBounds(line.getBounds(), { padding: [20, 20] });
+    } else {
+      L.circleMarker(point, { radius: 9, color: "#10b981", weight: 3, fillColor: "#10b981", fillOpacity: 0.35 }).addTo(map);
+    }
   }
 
   function compareHtml(a) {

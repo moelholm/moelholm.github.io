@@ -41,6 +41,7 @@ from io import BytesIO
 from PIL import Image
 from urllib.parse import urlparse
 
+from strava_routes import sync_routes
 from collection_utils import (
     debug as util_debug,
     iso_utc,
@@ -270,6 +271,7 @@ def main() -> int:
     write_meta_file(writer)
     debug(f"Prepared {writer.produced} activity files")
     writer.finalize()
+    sync_routes(token, repo_root, debug)
     return 0
 
 

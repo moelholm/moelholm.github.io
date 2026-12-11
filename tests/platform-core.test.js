@@ -111,3 +111,9 @@ test("sport split groups strength workouts and sorts by time", () => {
   ]);
   assert.deepEqual(split.map((g) => [g.label, g.secs, g.count]), [["Strength", 3600, 2], ["Running", 1000, 1]]);
 });
+
+test("decodePolyline decodes the reference encoded polyline", () => {
+  const pts = Core.decodePolyline("_p~iF~ps|U_ulLnnqC_mqNvxq`@");
+  assert.deepEqual(pts, [[38.5, -120.2], [40.7, -120.95], [43.252, -126.453]]);
+  assert.deepEqual(Core.decodePolyline(""), []);
+});

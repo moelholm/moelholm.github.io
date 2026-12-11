@@ -168,10 +168,25 @@
     return races.filter(function (r) { return r.series === race.series; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
   }
 
+  // Google encoded polyline (precision 5) -> [[lat, lng], ...]
+  function decodePolyline(encoded) {
+    var points = [], i = 0, lat = 0, lng = 0;
+    function next() {
+      var shift = 0, result = 0, b;
+      do { b = encoded.charCodeAt(i++) - 63; result |= (b & 31) << shift; shift += 5; } while (b >= 32);
+      return result & 1 ? ~(result >> 1) : result >> 1;
+    }
+    while (i < (encoded || "").length) {
+      lat += next(); lng += next();
+      points.push([lat / 1e5, lng / 1e5]);
+    }
+    return points;
+  }
+
   return {
     HALF_KM: HALF_KM, MARATHON_KM: MARATHON_KM,
     num: num, fmt: fmt, km: km, seconds: seconds, clock: clock, pace: pace, rank: rank, topPercent: topPercent,
-    seriesKey: seriesKey, seriesName: seriesName,
+    seriesKey: seriesKey, seriesName: seriesName, decodePolyline: decodePolyline,
     prepareRaces: prepareRaces, years: years, inYear: inYear, summarize: summarize,
     monthlyVolume: monthlyVolume, yearlyVolume: yearlyVolume, mix: mix,
     personalRecords: personalRecords, bestPerformances: bestPerformances, sportSplit: sportSplit, editionsOf: editionsOf
