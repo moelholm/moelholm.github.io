@@ -185,3 +185,13 @@ test("daily volume covers every day of the range", () => {
   assert.deepEqual(days.map((d) => d.date + ":" + d.count), ["2026-12-07:0", "2026-12-08:1", "2026-12-09:0"]);
   assert.equal(days[1].km, 5);
 });
+
+test("historical navigation clamps anchors and includes empty calendar months", () => {
+  const today = "2026-03-08";
+  assert.equal(Core.trainingAnchor("2024-12-20", today), "2025-01-01");
+  assert.equal(Core.trainingAnchor("2026-02-31", today), today);
+  assert.equal(Core.trainingAnchor("2030-07-01", today), today);
+  assert.deepEqual(Core.rangeOf("history", today), { from: "2025-01-01", to: today });
+  const rows = Core.monthlyTraining(["2024-12-31", "2025-01-01", "2025-03-05", "2025-03-09"].map(date => run({ date })), "2025-01-01", "2025-03-08");
+  assert.deepEqual(rows.map(m => [m.start, m.count, m.km]), [["2025-01-01", 1, 8], ["2025-02-01", 0, 0], ["2025-03-01", 1, 8]]);
+});

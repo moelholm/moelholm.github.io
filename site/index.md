@@ -5,7 +5,7 @@ description: Nicky Bass Mølholm - trail and ultra runner. Race reports, race da
 stylesheets: ["/css/platform.css"]
 scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js", "/js/dashboard.js"]
 ---
-{% include platform_data.html %}
+{% include platform_data.html training=true %}
 
 {%- comment -%}Everything below is computed at build time.{%- endcomment -%}
 {%- assign current_year = site.time | date: "%Y" -%}
@@ -40,7 +40,7 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
 
   <nav class="pf-tiles" aria-label="Explore the site">
     <a class="pf-tile" href="/races/"><i class="fa-solid fa-map-location-dot"></i><strong>Races</strong><small>{{ race_posts.size }} races, routes and stats</small></a>
-    <a class="pf-tile" href="/training/"><i class="fa-solid fa-chart-column"></i><strong>Training</strong><small>{{ site.data.training.size }} sessions, photos and kudos</small></a>
+    <a class="pf-tile" href="/training/"><i class="fa-solid fa-chart-column"></i><strong>Training</strong><small>{{ site.data.training.size }} sessions in the last six months</small></a>
     <a class="pf-tile" href="{{ calendar_url }}"><i class="fa-regular fa-calendar-check"></i><strong>Race calendar</strong><small>{% if next_race %}Next: {{ next_race.title }}{% else %}Plans and results{% endif %}</small></a>
     <a class="pf-tile" href="/tags.html"><i class="fa-solid fa-tags"></i><strong>Tags</strong><small>Posts by race type and topic</small></a>
     <a class="pf-tile" href="/toots/"><i class="fa-brands fa-mastodon"></i><strong>Updates</strong><small>Latest from Mastodon</small></a>

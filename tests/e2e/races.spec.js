@@ -66,6 +66,45 @@ test("deep link opens a race and editions can be compared", async ({ page, probl
   expect(problems).toEqual([]);
 });
 
+test("the profile, draggable route marker and GPX use the same recorded points", async ({ page, problems }) => {
+  const key = "2025-race_mors_100_miles";
+  const route = await page.evaluate(() => {
+    const r = JSON.parse(document.querySelector("#platform-data").textContent).races.find(r => r.slug === "race_mors_100_miles" && r.date.startsWith("2025"));
+    return PlatformCore.decodePolyline(r.route);
+  });
+  const points = [0, Math.floor(route.length / 2), route.length - 1].map((j, i) => [...route[j], i * 1200, 5 + i, i * 600]);
+  await page.route("**/sample-track.json", r => r.fulfill({ json: { start: "2025-09-06T08:00:00Z", zone: "Europe/Copenhagen", points } }));
+  await page.route("**/races/?track-test", async r => {
+    const res = await r.fetch();
+    const html = (await res.text()).replace(/(<script[^>]*id="platform-data"[^>]*>)([\s\S]*?)(<\/script>)/, (_, a, json, b) => {
+      const data = JSON.parse(json);
+      data.races.filter(r => r.slug === "race_mors_100_miles" && r.date.startsWith("2025")).forEach(r => { r.trackUrl = "/sample-track.json"; });
+      return a + JSON.stringify(data) + b;
+    });
+    await r.fulfill({ response: res, body: html });
+  });
+  await page.goto(`/races/?track-test#${key}`);
+  const profile = page.locator("svg:has([data-profile-dot])");
+  await profile.scrollIntoViewIfNeeded();
+  await profile.click();
+  const readout = page.locator("[data-track-readout]");
+  await expect(readout).toContainText("1.20 km · 0:10:00 elapsed · 6 m elevation");
+  await expect(readout).toContainText("10:10:00");
+  await expect(page.locator("[data-profile-dot]")).toHaveAttribute("cx", "150");
+  const marker = page.locator(".pf-track-dot"), start = page.locator(".pf-route__start");
+  await marker.dragTo(start);
+  await expect(readout).toContainText("0.00 km");
+  await expect(page.locator("[data-profile-dot]")).toHaveAttribute("cx", "0");
+  const pending = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download GPX" }).click();
+  const file = await pending;
+  expect(file.suggestedFilename()).toBe(key + ".gpx");
+  const xml = require("node:fs").readFileSync(await file.path(), "utf8");
+  expect(xml.match(/<trkpt /g)).toHaveLength(points.length);
+  expect(xml).toContain("<ele>7</ele><time>2025-09-06T08:20:00.000Z</time>");
+  expect(problems).toEqual([]);
+});
+
 test("clicking a map marker selects that race", async ({ page, problems }) => {
   await page.locator('[data-f="search"]').fill("mozart");
   await page.locator("[data-overview-map] .pf-marker").click();

@@ -105,6 +105,24 @@ Both are stored under `blog_collections/_activities` and `blog_collections/_toot
 * **Draft Management:** Uses Jekyll's built-in `published: false` support
 * **Likes / Applause:** Uses Cloudflare Worker + D1 (`tools/cloudflare-likes/`)
 
+=== Race tracks
+
+The Strava sync caches each race's map in `site/_data/routes/`. Up to ten missing track files are backfilled per run. Selecting a race loads only its `site/assets/race-tracks/<activity-id>.json`: at most 2,000 GPS samples, including the start and finish. Distance, elevation and elapsed time use the same stream indices; clock times use the activity start and time zone. Missing timestamps are not estimated from average pace.
+
+The map marker, elevation chart and keyboard slider select the same sample. GPX exports that sampled track, with elevation and UTC timestamps where recorded. Older geometry-only routes can still be exported without inventing timestamps or attaching an unaligned elevation series.
+
+=== Training history
+
+The Strava sync keeps the latest 183 calendar days in `site/_data/training.json`.
+On its first run it pages back to January 1, 2025 (activity-local dates), storing older summaries in `site/_data/training_history.json`.
+The archive's `through` date records the completed backfill, including days with no sessions. Later syncs refresh the recent period and any gap since the last run; they don't repeatedly fetch earlier years.
+Historical edits or deletions require a fresh backfill (remove the generated archive before running the fetch).
+Photo lookups only cover recent sessions with changed photo counts, at most 30 per training sync. Archived sessions retain previously cached photo links.
+
+Home embeds only the recent sport, distance and moving time needed for its training split. Races embeds no training sessions.
+Training initially shows six months; choosing *Since Jan 2025*, opening an older session link, or browsing an older week/month loads `/training/history.json` on demand.
+The history chart links each month to its sessions. Views and filters can be shared via their URLs, for example `/training/?view=month&date=2025-01-01&sport=Running`.
+
 === Photos
 
 For the running blogs; 600x600 jpg square format. Converted and downscaled automatically with the Python script in `tools/convert_heic_photos.py`.

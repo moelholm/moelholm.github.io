@@ -100,8 +100,8 @@
 
   function routePanel(r) {
     var profile = r.altitude.length > 2 ? PlatformCharts.profile(r.altitude) : '<p class="pf-note">No elevation profile for this race yet.</p>';
-    var map = hasMaps && RaceMaps.located(r) ? '<div class="pf-map pf-map--route" data-route-map aria-label="Route map"></div>' : '<p class="pf-note">No route or location for this race.</p>';
-    return '<div class="pf-panel"><h3>' + (r.route ? "Route" : "Location") + "</h3>" + map + "<h3>Elevation</h3>" + profile + "</div>";
+    var map = hasMaps && (r.route || RaceMaps.located(r)) ? '<div class="pf-map pf-map--route" data-route-map aria-label="Route map"></div>' : '<p class="pf-note">Route map unavailable.</p>';
+    return '<div class="pf-panel" data-route-panel><h3>' + (r.route ? "Route" : "Location") + "</h3>" + map + "<h3>Elevation</h3><div data-route-profile>" + profile + "</div></div>";
   }
 
   function editionsPanel(r) {
@@ -158,6 +158,7 @@
     host.innerHTML = html;
     var routeEl = $("[data-route-map]");
     if (routeEl) routeMap = RaceMaps.route(routeEl, r);
+    if (r.route) RaceTrack.mount($("[data-route-panel]"), routeMap, r);
   }
 
   function scrollToDetail() { $("[data-detail]").scrollIntoView({ behavior: "smooth", block: "start" }); }

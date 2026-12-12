@@ -198,8 +198,16 @@
   function addDays(iso, n) { return isoDate(new Date(Date.parse(iso + "T00:00:00Z") + n * 86400000)); }
   function weekday(iso) { return (new Date(iso + "T00:00:00Z").getUTCDay() + 6) % 7; }  // Monday = 0
 
-  // The week (Monday-Sunday), calendar month or six months around `anchor`.
+  var TRAINING_START = "2025-01-01";
+  function trainingAnchor(iso, today) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return today;
+    var ms = Date.parse(iso + "T00:00:00Z");
+    if (!Number.isFinite(ms) || isoDate(new Date(ms)) !== iso) return today;
+    return iso < TRAINING_START ? TRAINING_START : iso > today ? today : iso;
+  }
+
   function rangeOf(view, anchor) {
+    if (view === "history") return { from: TRAINING_START, to: anchor };
     if (view === "week") { var from = addDays(anchor, -weekday(anchor)); return { from: from, to: addDays(from, 6) }; }
     if (view === "month") {
       var first = anchor.slice(0, 8) + "01";
@@ -222,6 +230,21 @@
       if (day) { day.secs += a.moving; day.km += a.distance / 1000; day.count++; }
     });
     return days;
+  }
+
+  function monthlyTraining(list, from, to) {
+    var months = {}, rows = [];
+    for (var d = from.slice(0, 7) + "-01"; d <= to; d = addDays(d, 31).slice(0, 7) + "-01") {
+      var row = { start: d, secs: 0, km: 0, count: 0 };
+      months[d.slice(0, 7)] = row;
+      rows.push(row);
+    }
+    list.forEach(function (a) {
+      if (a.date < from || a.date > to) return;
+      var month = months[a.date.slice(0, 7)];
+      month.secs += a.moving; month.km += a.distance / 1000; month.count++;
+    });
+    return rows;
   }
 
   // Totals per Monday-based week, oldest first, for the `weeks` weeks up to and including `today`.
@@ -286,6 +309,7 @@
     personalRecords: personalRecords, bestPerformances: bestPerformances, sportSplit: sportSplit, editionsOf: editionsOf,
     RUN_TYPES: RUN_TYPES, sportLabel: sportLabel, runType: runType, prepareTraining: prepareTraining,
     weeklyVolume: weeklyVolume, trainingSummary: trainingSummary, runTypeSplit: runTypeSplit,
+    TRAINING_START: TRAINING_START, trainingAnchor: trainingAnchor, monthlyTraining: monthlyTraining,
     addDays: addDays, weekday: weekday, rangeOf: rangeOf, shiftAnchor: shiftAnchor, dailyVolume: dailyVolume
   };
 });

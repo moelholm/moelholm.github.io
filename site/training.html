@@ -1,11 +1,11 @@
 ---
 layout: default
 title: Training - moelholm.com
-description: Every training session from the last six months on Strava - by week, month or all six months, with sports, run types, a daily heatmap, photos and kudos.
+description: Browse Strava training since January 2025 by week, month or across the full history, with sports, run types, photos and kudos.
 permalink: /training/
 eyebrow: Training log
 heading: Training
-lead: Every session from the last six months on Strava. Step through weeks and months, pick a sport or run type, and tap a session for photos, kudos and the Strava activity.
+lead: Start with the last six months, or explore my training since January 2025. Pick a sport or run type, then tap a session for details.
 stylesheets: ["/css/platform.css"]
 scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js", "/js/training.js"]
 ---
@@ -25,6 +25,8 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
     <div class="pf-pills" data-run-types role="group" aria-label="Run type"></div>
   </div>
 
+  <p data-history-status role="status" hidden></p>
+  <div data-training-results>
   <div class="pf-stats pf-stats--wide" data-stats aria-live="polite"></div>
 
   <div class="pf-grid">
@@ -40,7 +42,7 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
   </div>
 
   <article class="pf-panel pf-heatpanel">
-    <header class="pf-panel__head"><h3>Every day, six months</h3><span class="pf-heat-legend" aria-hidden="true">Less <i class="pf-heat--0"></i><i class="pf-heat--1"></i><i class="pf-heat--2"></i><i class="pf-heat--3"></i><i class="pf-heat--4"></i> More</span></header>
+    <header class="pf-panel__head"><h3 data-heat-title>Every day, six months</h3><span class="pf-heat-legend" aria-hidden="true">Less <i class="pf-heat--0"></i><i class="pf-heat--1"></i><i class="pf-heat--2"></i><i class="pf-heat--3"></i><i class="pf-heat--4"></i> More</span></header>
     <div class="pf-heatmap" data-heatmap></div>
     <p class="pf-note">Tap a day to see its week.</p>
   </article>
@@ -57,6 +59,7 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
     </article>
   </div>
 
+  </div>
   <dialog class="pf-modal" data-activity-dialog aria-label="Training session">
     <button type="button" class="pf-modal__close" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
     <div data-activity-body></div>

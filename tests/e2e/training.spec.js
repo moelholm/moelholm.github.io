@@ -2,13 +2,22 @@ const { test, expect, platformData } = require("./fixtures");
 
 const sessions = (page) => page.locator("[data-sessions] .pf-item");
 
+test.beforeEach(async ({ page }) => {
+  const latest = require("../../site/_data/training.json")[0].date;
+  await page.clock.setFixedTime(new Date(latest + "T12:00:00Z"));
+});
+
 test("filters by sport and run type", async ({ page, problems }) => {
   await page.goto("/training/");
   const data = await platformData(page);
-  await expect(page.locator("[data-summary]")).toHaveText(`${data.activities.length} sessions`);
+  const recent = await page.evaluate(rows => {
+    const r = PlatformCore.rangeOf("all", new Date().toISOString().slice(0, 10));
+    return rows.filter(a => a.date >= r.from && a.date <= r.to).length;
+  }, data.activities);
+  await expect(page.locator("[data-summary]")).toHaveText(`${recent} sessions`);
   await expect(sessions(page)).toHaveCount(25);
   await page.locator("[data-show-more]").click();
-  await expect(sessions(page)).toHaveCount(Math.min(50, data.activities.length));
+  await expect(sessions(page)).toHaveCount(Math.min(50, recent));
 
   await page.locator('[data-sports] [data-value="Strength"]').click();
   await expect(page.locator("[data-run-types]")).toBeHidden();
@@ -102,5 +111,53 @@ test("a session opens in a dialog with kudos, lazy photos and the Strava link", 
 test("ignores a non-numeric activity in the URL", async ({ page, problems }) => {
   await page.goto("/training/?activity=<img>");
   await expect(page.locator("[data-activity-dialog]")).toBeHidden();
+  expect(problems).toEqual([]);
+});
+
+test("loads history only on demand and drills into the first month and week", async ({ page, problems }) => {
+  const archive = require("../../site/_data/training_history.json").activities;
+  const old = archive[archive.length - 1];
+  let requests = 0;
+  page.on("request", req => {
+    if (new URL(req.url()).pathname === "/training/history.json") requests++;
+  });
+  await page.goto("/");
+  expect((await platformData(page)).activities[0]).not.toHaveProperty("name");
+  await page.goto("/races/");
+  expect((await platformData(page)).activities).toHaveLength(0);
+  await page.goto("/training/");
+  const recent = (await platformData(page)).activities.length;
+  await expect(sessions(page).first()).toBeVisible();
+  expect(requests).toBe(0);
+  await page.getByRole("button", { name: "Since Jan 2025" }).click();
+  await expect(page).toHaveURL(/view=history/);
+  await expect(page.locator("[data-summary]")).toHaveText(`${recent + archive.length} sessions`);
+  await expect(page.locator("[data-volume-title]")).toHaveText("Hours per month");
+  await expect(sessions(page)).toHaveCount(25);
+  expect(requests).toBe(1);
+  await page.locator("[data-volume] .pf-bar").first().click();
+  await expect(page).toHaveURL(/view=month&date=2025-01-01/);
+  await expect(page.locator('[data-step="-1"]')).toBeDisabled();
+  const january = archive.filter(a => a.date.startsWith("2025-01")).length;
+  await expect(sessions(page)).toHaveCount(Math.min(25, january));
+  await page.locator('[data-day="2025-01-01"]').click();
+  await expect(page).toHaveURL(/view=week&date=2025-01-01/);
+  await expect(page.locator('[data-step="-1"]')).toBeDisabled();
+  await page.locator(`[data-activity="${old.id}"]`).click();
+  await expect(page.locator("[data-activity-dialog] h2")).toHaveText(old.name);
+  await page.goto(`/training/?activity=${old.id}`);
+  await expect(page.locator("[data-activity-dialog] h2")).toHaveText(old.name);
+  expect(problems).toEqual([]);
+});
+
+test("historical fetch failures can be retried without losing the selected range", async ({ page, problems }) => {
+  let requests = 0;
+  await page.route("**/training/history.json", route => ++requests === 1 ? route.abort() : route.fulfill({ json: [] }));
+  await page.goto("/training/?view=month&date=2025-01-03");
+  await expect(page.locator("[data-training-results]")).toBeHidden();
+  await page.getByRole("button", { name: "Retry" }).click();
+  await expect(page.locator("[data-range-label]")).toHaveText("January 2025");
+  await expect(page.locator("[data-summary]")).toHaveText("0 sessions");
+  expect(requests).toBe(2);
   expect(problems).toEqual([]);
 });
