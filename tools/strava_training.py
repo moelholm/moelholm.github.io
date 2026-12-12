@@ -5,6 +5,7 @@ import json
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List
+from urllib.parse import urlsplit
 
 import requests
 if __package__:
@@ -44,24 +45,41 @@ def compact(activity: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
-def photo_urls(items: Any) -> List[str]:
-    """Strava photo objects -> CDN urls, without placeholders."""
-    urls: List[str] = []
-    for item in items if isinstance(items, list) else []:
-        sizes = item.get("urls") if is_public(item) else None
+def photo_renditions(items: Any, aid: str, max_size: int | None = None):
+    """Keep public photo attachments from the requested activity, never image bytes."""
+    if not isinstance(items, list):
+        raise ValueError("Unexpected Strava photo response")
+    for item in items:
+        if not isinstance(item, dict) or item.get("private", False) is not False or item.get("hidden", False) is not False:
+            continue
+        if "activity_id" in item and str(item["activity_id"]) != aid:
+            continue
+        if "activity_visibility" in item and item["activity_visibility"] != "everyone":
+            continue
+        if "visibility" in item:
+            if not is_public(item):
+                continue
+        elif str(item.get("activity_id")) != aid or item.get("activity_visibility") != "everyone":
+            continue
+        sizes = item.get("urls")
         if not isinstance(sizes, dict) or not sizes:
             continue
-        url = sizes[max(sizes, key=lambda k: int(k) if str(k).isdigit() else 0)]
-        if isinstance(url, str) and url.startswith("https://") and "placeholder-photo" not in url:
-            urls.append(url)
-    return urls[:PHOTO_MAX]
+        keys = [k for k in sizes if str(k).isdigit() and (max_size is None or 0 < int(k) <= max_size)]
+        if not keys:
+            continue
+        url = sizes[max(keys, key=int)]
+        if not isinstance(url, str) or not url.startswith("https://"):
+            continue
+        host = urlsplit(url).hostname or ""
+        if host.endswith((".cloudfront.net", ".strava.com")) and "placeholder-photo" not in url:
+            yield item.get("unique_id") or item.get("id"), url
 
 
 def fetch_photos(headers: Dict[str, str], act_id: str) -> List[str] | None:
     """None when Strava refuses (e.g. rate limited) so the caller can stop asking."""
     r = requests.get(f"{API_BASE}/activities/{act_id}/photos", headers=headers, timeout=30,
                      params={"size": PHOTO_SIZE, "photo_sources": "true"})
-    return photo_urls(r.json()) if r.status_code == 200 else None
+    return [url for _, url in photo_renditions(r.json(), act_id)][:PHOTO_MAX] if r.status_code == 200 else None
 
 
 def add_photos(token: str, activities: List[Dict[str, Any]], entries: List[Dict[str, Any]],

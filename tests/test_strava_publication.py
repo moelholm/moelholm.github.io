@@ -1,11 +1,9 @@
 import json
 import unittest
-from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
-from PIL import Image
 from tools.collection_utils import replace_paths
 from tools import fetch_strava_activities as sync
 from tools.strava_publication import is_public
@@ -33,17 +31,16 @@ class PublicationTest(unittest.TestCase):
                   "sport_type": "Run", "total_photo_count": 1, "name": 'Quoted "run"'}
         rows = [public, {**public, "id": 2, "visibility": "followers_only"}, {"id": 3, "private": False},
                 {**public, "id": 4, "visibility": None}]
-        image = BytesIO()
-        Image.new("RGB", (10, 10)).save(image, "JPEG")
-        allowed_url = "https://example.test/public.jpeg"
+        allowed_url = "https://dgtzuqphqg23d.cloudfront.net/photos/public.jpeg"
         def get(url, **kw):
-            if url.endswith("/photos"):
-                return Mock(json=lambda: [{"visibility": "everyone", "urls": {"500": allowed_url}},
-                                          {"urls": {"500": "https://example.test/unverified"}},
-                                          {"visibility": "only_me", "urls": {"500": "https://example.test/private"}}])
-            self.assertEqual(url, allowed_url)
-            self.assertNotIn("headers", kw)
-            return Mock(status_code=200, content=image.getvalue())
+            self.assertTrue(url.endswith("/1/photos"), "Importer must not download CDN image bytes")
+            size = kw["params"]["size"]
+            photo = {"unique_id": "matched", "activity_id": 1, "activity_visibility": "everyone",
+                     "urls": {str(size): allowed_url + f"?size={size}"}}
+            unmatched = {**photo, "unique_id": f"unmatched-{size}"}
+            return Mock(json=lambda: [unmatched, photo, {**photo, "activity_id": 2}, {**photo, "hidden": True},
+                                      {**photo, "visibility": "only_me"}, {**photo, "activity_visibility": None},
+                                      {"urls": photo["urls"]}])
 
         with (TemporaryDirectory(dir=".") as work, patch.object(sync, "fetch_since", return_value=rows) as listing,
               patch.object(sync, "fetch_activity_detail", return_value=public) as detail,
@@ -55,21 +52,25 @@ class PublicationTest(unittest.TestCase):
             sync.sync("test", root)
             self.assertEqual([c.args[1] for c in detail.call_args_list], ["1"])
             assets = root / "site/assets/activities_media"
-            self.assertTrue((assets / "1/large_1.jpg").is_file())
+            self.assertFalse(list(assets.rglob("*.jpg")))
             entries = root / "site/blog_collections/_activities"
-            self.assertIn("large_1.jpg", (entries / "2026-12-10-1.md").read_text())
+            entry = entries / "2026-12-10-1.md"
+            original = entry.read_text()
+            media = json.loads(next(line[7:] for line in original.splitlines() if line.startswith("media: ")))
+            self.assertEqual(media, [{"thumb": allowed_url + "?size=400", "url": allowed_url + "?size=5000",
+                                      "alt": public["name"]}])
             # Failure must not be interpreted as a complete empty snapshot.
             listing.side_effect = RuntimeError("listing failed")
             with self.assertRaises(RuntimeError):
                 sync.sync("test", root)
-            self.assertTrue((assets / "1/large_1.jpg").is_file())
+            self.assertEqual(entry.read_text(), original)
             listing.side_effect = None
             detail.return_value = {"id": 1, "visibility": "only_me"}
             fetch.reset_mock()
             with patch.object(sync, "sync_routes", side_effect=RuntimeError("GPX service unavailable")):
                 with self.assertRaises(RuntimeError):
                     sync.sync("test", root)
-            self.assertTrue((assets / "1/large_1.jpg").is_file())
+            self.assertEqual(entry.read_text(), original)
             sync.sync("test", root)
             self.assertFalse(list(assets.rglob("*.jpg")))
             self.assertEqual([p.name for p in entries.glob("*.md")], ["meta.md"])
