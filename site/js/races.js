@@ -26,6 +26,10 @@
   function placeText(r) { return r.rank ? "#" + r.rank.place + " / " + fmt(r.rank.total) : "N/A"; }
   function pacePerKm(r) { return r.secs / (r.paceKm || 1); }
   function raceTime(r) { return r.secs ? C.clock(r.secs) : "-"; }
+  function recordedTime(r) {
+    var secs = r.official && r.recorded ? C.seconds(r.recorded.duration) : 0;
+    return secs && secs !== r.secs ? "Strava " + C.clock(secs) : "";
+  }
   function tag(type) { return '<span class="pf-tag pf-tag--' + type + '">' + esc(RaceTypes.LABELS[type]) + "</span>"; }
   function longDate(iso) {
     return new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
@@ -159,7 +163,7 @@
     var html = '<article class="pf-hero-card"' + cover + "><h2>" + esc(r.title) + '</h2><p class="pf-meta"><i class="fa-regular fa-calendar"></i> ' + longDate(r.date) +
       (r.location ? ' · <i class="fa-solid fa-location-dot"></i> ' + esc(r.location) + (r.country ? ", " + esc(r.country) : "") : "") + '</p><div class="pf-tags">' +
       r.types.map(tag).join("") + "</div></article>" +
-      '<div class="pf-stats">' + stat("Time", raceTime(r)) + stat("Position", esc(placeText(r)), r.rank ? "top " + C.topPercent(r) + "%" : "") +
+      '<div class="pf-stats">' + stat("Time", raceTime(r), recordedTime(r)) + stat("Position", esc(placeText(r)), r.rank ? "top " + C.topPercent(r) + "%" : "") +
       stat("Avg pace", esc(C.pace(r.secs, r.paceKm)), km(r.distance)) +
       stat("Climbing", r.elevation ? fmt(r.elevation) + " m" : "-", r.elevation ? fmt(r.elevation / r.distance, 1) + " m/km" : "") + "</div>" +
       '<div class="pf-detail-grid">' + routePanel(r) + editionsPanel(r) + "</div>";

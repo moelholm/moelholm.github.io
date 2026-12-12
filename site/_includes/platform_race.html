@@ -1,7 +1,8 @@
 {%- comment -%}
 One race for platform_data.html. The race activity (include.activity, from _data/races.json) is the primary source;
-the race report (include.post) only fills in what the source does not have: position, place, results and website
-links, the edition series and the link to the report itself. Photos and race types always come from the activity.
+the race report (include.post) adds what the source does not have: position, place, results and website links, the
+edition series and the link to the report itself. A report's official time (duration_formatted) and distance
+(distance_km) override the recorded GPS values; "recorded" keeps the activity's own values. Photos always come from the activity.
 {%- endcomment -%}
 {%- assign _s = include.activity -%}
 {%- assign _post = include.post -%}
@@ -9,11 +10,13 @@ links, the edition series and the link to the report itself. Photos and race typ
 {%- if _post -%}{%- include platform_row.html content=_post.content label="Position" -%}{%- assign _pos = row_value -%}{%- endif -%}
 {%- assign _sid = _s.id | append: "" -%}
 {%- assign _strava = _s.url -%}
-{%- assign _km = _s.distance | divided_by: 1000.0 -%}
+{%- assign _gps_km = _s.distance | divided_by: 1000.0 -%}
+{%- assign _km = _post.distance_km | default: _gps_km -%}
 {%- assign _h = _s.elapsed | divided_by: 3600 -%}
 {%- assign _m = _s.elapsed | modulo: 3600 | divided_by: 60 -%}
 {%- assign _sec = _s.elapsed | modulo: 60 -%}
-{%- capture _duration -%}{% if _s.elapsed > 0 %}{{ _h }}h{{ _m }}m{{ _sec }}s{% endif %}{%- endcapture -%}
+{%- capture _gps_duration -%}{% if _s.elapsed > 0 %}{{ _h }}h{{ _m }}m{{ _sec }}s{% endif %}{%- endcapture -%}
+{%- assign _duration = _post.duration_formatted | default: _gps_duration -%}
 {%- assign _lname = _s.name | downcase -%}
 {%- comment -%} Half and full marathon are road distances; GPS puts trail marathons a little over 43 km, so ultra starts at 45 km.
 A relay is the one race type the activity cannot tell; the report may add it. {%- endcomment -%}
@@ -34,6 +37,8 @@ A relay is the one race type the activity cannot tell; the report may add it. {%
   "distance": {{ _km | round: 2 | jsonify }},
   "elevation": {{ _s.elevation | jsonify }},
   "duration": {{ _duration | jsonify }},
+  "official": {% if _post.duration_formatted or _post.distance_km %}true{% else %}false{% endif %},
+  "recorded": {"distance": {{ _gps_km | round: 2 | jsonify }}, "duration": {{ _gps_duration | jsonify }}},
   "position": {{ _pos | jsonify }},
   "tags": {{ _tags | jsonify }},
   "results": {{ _post.race_results_official | default: "" | replace: "&amp;", "&" | jsonify }},

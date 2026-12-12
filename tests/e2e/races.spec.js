@@ -72,7 +72,10 @@ test("deep link opens a race and editions can be compared", async ({ page, probl
   const table = detail.locator("[data-compare] table");
   await expect(table.locator("thead")).toContainText("Mors 100 Miles - 2026");
   await expect(table.locator("tbody tr")).toHaveCount(6);
-  await expect(table.getByRole("row", { name: /Time 18:16:09 17:48:02/ })).toHaveClass("pf-win-b");
+  await expect(table.getByRole("row", { name: /Time 18:11:00 17:47:18/ })).toHaveClass("pf-win-b");
+  // The report's official time wins; the Strava recording stays visible next to it.
+  await expect(detail.locator(".pf-stat").filter({ hasText: "Time" }).first()).toContainText("18:11:00");
+  await expect(detail.locator(".pf-stat").filter({ hasText: "Time" }).first()).toContainText("Strava 18:16:09");
   expect(problems).toEqual([]);
 });
 
@@ -87,7 +90,7 @@ test("races without a shared race_series are not editions", async ({ page }) => 
 test("backyard editions reward time on course and keep comparison above photos", async ({ page }) => {
   await page.goto("/races/#2026-race_wayout_backyard_ultra");
   await page.locator("[data-compare-edition]").click();
-  await expect(page.getByRole("row", { name: "Time on course 21:00:29 19:47:24" })).toHaveClass("pf-win-a");
+  await expect(page.getByRole("row", { name: "Time on course 21:00:00 20:00:00" })).toHaveClass("pf-win-a");
   await expect(page.locator(".pf-actions + [data-compare] + .pf-panel .pf-photos")).toBeVisible();
 });
 

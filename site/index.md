@@ -21,7 +21,6 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
 {%- assign next_race = upcoming_races | first -%}
 {%- assign upcoming_year = next_race.date | date: "%Y" | default: current_year -%}
 {%- assign calendar_url = '/race-calendar-' | append: upcoming_year | append: '/' -%}
-{%- assign race_posts = site.running | where_exp: 'p', 'p.tags contains "race"' -%}
 {%- assign posts = site.running | sort: 'date' | reverse -%}
 {%- assign updates = site.toots | where_exp: 't', 't.is_meta != true' | sort: 'date' | reverse -%}
 
@@ -47,7 +46,7 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
   </section>
 
   <nav class="pf-tiles" aria-label="Explore the site">
-    <a class="pf-tile" href="/races/"><i class="fa-solid fa-map-location-dot"></i><strong>Races</strong><small>{{ race_posts.size }} races, routes and stats</small></a>
+    <a class="pf-tile" href="/races/"><i class="fa-solid fa-map-location-dot"></i><strong>Races</strong><small>{{ site.data.races.size }} races, routes and stats</small></a>
     <a class="pf-tile" href="/training/"><i class="fa-solid fa-chart-column"></i><strong>Training</strong><small>{{ site.data.training.size }} sessions in the last six months</small></a>
     <a class="pf-tile" href="{{ calendar_url }}"><i class="fa-regular fa-calendar-check"></i><strong>Race calendar</strong><small>{% if next_race %}Next: {{ next_race.title }}{% else %}Plans and results{% endif %}</small></a>
     <a class="pf-tile" href="/tags.html"><i class="fa-solid fa-tags"></i><strong>Tags</strong><small>Posts by race type and topic</small></a>
