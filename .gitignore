@@ -17,6 +17,10 @@ __pycache__/
 *.pyc
 *.pyo
 
+# Publication staging and rollback data must never enter a commit.
+/.strava-sync-*/
+/.collection-backup-*/
+
 # Local env for fetch-toots.sh
 .env.local
 

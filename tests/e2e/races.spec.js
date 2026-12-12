@@ -1,4 +1,5 @@
 const { test, expect, platformData } = require("./fixtures");
+const { useStravaFixture } = require("./strava-fixture");
 
 const list = (page) => page.locator("[data-list] .pf-item");
 
@@ -17,6 +18,13 @@ test("lists every race and shows them clustered on the overview map", async ({ p
   // No route lines on the overview: routes belong to the race's own map.
   await expect(overview.locator("path.leaflet-interactive")).toHaveCount(0);
   expect(problems).toEqual([]);
+});
+
+test("offscreen race covers load when the list scrolls to them", async ({ page }) => {
+  const last = page.locator("[data-list] img").last();
+  expect(await last.getAttribute("src")).toBeNull();
+  await last.scrollIntoViewIfNeeded();
+  await expect.poll(() => last.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
 });
 
 test("year, type, search and country filters narrow list and stats", async ({ page, problems }) => {
@@ -42,15 +50,14 @@ test("year, type, search and country filters narrow list and stats", async ({ pa
   expect(problems).toEqual([]);
 });
 
-test("selecting a race shows details, route map and elevation profile", async ({ page, problems }) => {
+test("selecting a race shows its details, location and photos without requiring GPS", async ({ page, problems }) => {
   const item = page.locator('[data-list] .pf-item[data-key="2025-race_mors_100_miles"]');
   await item.click();
   await expect(item).toHaveClass(/is-active/);
   await expect(page).toHaveURL(/#2025-race_mors_100_miles$/);
   const detail = page.locator("[data-detail]");
   await expect(detail.locator("h2")).toHaveText("Mors 100 Miles - 2025");
-  await expect(detail.locator("[data-route-map] path.pf-route")).toHaveCount(1);
-  await expect(detail.locator(".pf-profile")).toBeVisible();
+  await expect(detail.locator("[data-route-map]")).toBeVisible();
   await expect(detail.locator(".pf-photos img").first()).toBeVisible();
   expect(problems).toEqual([]);
 });
@@ -68,19 +75,10 @@ test("deep link opens a race and editions can be compared", async ({ page, probl
 });
 
 test("the profile, draggable route marker and GPX use the same recorded points", async ({ page, problems }) => {
-  const key = "2025-race_mors_100_miles";
-  const points = [[56.8, 8.8, 0, 5, 0], [56.81, 8.81, 1200, 6, 600], [56.82, 8.8, 2400, 7, 1200]];
-  await page.route("**/sample-track.json", r => r.fulfill({ json: { start: "2025-09-06T08:00:00Z", zone: "Europe/Copenhagen", points } }));
-  await page.route("**/races/?track-test", async r => {
-    const res = await r.fetch();
-    const html = (await res.text()).replace(/(<script[^>]*id="platform-data"[^>]*>)([\s\S]*?)(<\/script>)/, (_, a, json, b) => {
-      const data = JSON.parse(json);
-      data.races.filter(r => r.slug === "race_mors_100_miles" && r.date.startsWith("2025")).forEach(r => { r.trackUrl = "/sample-track.json"; });
-      return a + JSON.stringify(data) + b;
-    });
-    await r.fulfill({ response: res, body: html });
-  });
-  await page.goto(`/races/?track-test#${key}`);
+  const key = "2025-synthetic";
+  await useStravaFixture(page);
+  await page.goto(`/races/?synthetic#${key}`);
+  await expect(page.locator("[data-route-map] path.pf-route")).toHaveCount(1);
   const profile = page.locator("svg:has([data-profile-dot])");
   await profile.scrollIntoViewIfNeeded();
   await profile.click();
@@ -97,8 +95,22 @@ test("the profile, draggable route marker and GPX use the same recorded points",
   const file = await pending;
   expect(file.suggestedFilename()).toBe(key + ".gpx");
   const xml = require("node:fs").readFileSync(await file.path(), "utf8");
-  expect(xml.match(/<trkpt /g)).toHaveLength(points.length);
+  expect(xml.match(/<trkpt /g)).toHaveLength(3);
   expect(xml).toContain("<ele>7</ele><time>2025-09-06T08:20:00.000Z</time>");
+  expect(problems).toEqual([]);
+});
+
+test("the public GPX remains downloadable without Leaflet or recorded distances", async ({ page, problems }) => {
+  await useStravaFixture(page);
+  await page.route(/unpkg\.com\/leaflet[^/]*\/dist\/[^/]*\.js$/, route => route.abort());
+  await page.route("**/assets/race-tracks/980001.json", route => route.fulfill({ json: {
+    points: [[55, 10, null, null, null], [55.01, 10, null, null, null]]
+  } }));
+  await page.goto("/races/?no-tiles#2025-synthetic");
+  await expect(page.locator("[data-overview-map]")).toContainText("Map unavailable");
+  const file = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download GPX" }).click();
+  expect((await file).suggestedFilename()).toBe("2025-synthetic.gpx");
   expect(problems).toEqual([]);
 });
 

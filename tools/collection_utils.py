@@ -18,6 +18,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import shutil
 import sys
 from typing import Optional, Iterable, List, Dict, Any
@@ -106,33 +107,44 @@ class AtomicDirWriter:
             self.assets_tmp_dir.mkdir(parents=True, exist_ok=True)
         debug(self.namespace, f"Prepared temp directories for {self.collection_name}")
 
-    def finalize(self):
-        # Only replace if something was created
-        if self._produced <= 0:
+    def finalize(self, *, allow_empty: bool = False):
+        # A caller may explicitly authorize an empty, successfully fetched snapshot.
+        if self._produced <= 0 and not allow_empty:
             debug(self.namespace, f"No items produced for {self.collection_name}; skipping atomic swap")
             if self.tmp_dir.exists():
                 shutil.rmtree(self.tmp_dir)
             if self.assets_tmp_dir and self.assets_tmp_dir.exists():
                 shutil.rmtree(self.assets_tmp_dir)
             return
-        # Swap collection
-        if self.final_dir.exists():
-            shutil.rmtree(self.final_dir)
-        self.tmp_dir.rename(self.final_dir)
-        # Swap assets if present
+        replacements = [(self.tmp_dir, self.final_dir)]
         if self.assets_tmp_dir and self.assets_final_dir:
-            backup = self.assets_root / f"{self.assets_subdir}.backup"
-            if backup.exists():
-                shutil.rmtree(backup)
-            if self.assets_final_dir.exists():
-                self.assets_final_dir.rename(backup)
-            self.assets_tmp_dir.rename(self.assets_final_dir)
-            if backup.exists():
-                shutil.rmtree(backup)
+            replacements.append((self.assets_tmp_dir, self.assets_final_dir))
+        with TemporaryDirectory(dir=self.site_root.parent, prefix=".collection-backup-") as backup:
+            replace_paths(replacements, Path(backup))
         debug(self.namespace, f"Wrote {self._produced} items to {self.final_dir}")
 
     def meta_path(self) -> Path:
         return self.tmp_dir / "meta.md"
+
+
+def replace_paths(replacements, backup_root: Path):
+    """Replace staged outputs together, with rollback outside the public site on rename failure."""
+    replaced = []
+    try:
+        for i, (fresh, dest) in enumerate(replacements):
+            backup = backup_root / f"previous-{i}"
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            if dest.exists():
+                dest.rename(backup)
+            replaced.append((dest, fresh, backup))
+            fresh.rename(dest)
+    except Exception:
+        for dest, fresh, backup in reversed(replaced):
+            if dest.exists():
+                dest.rename(fresh)
+            if backup.exists():
+                backup.rename(dest)
+        raise
 
 
 def write_meta_file(writer: AtomicDirWriter):

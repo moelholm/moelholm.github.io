@@ -1,0 +1,65 @@
+// Render the real Liquid templates with synthetic inputs, OUTSIDE both site/ and the deploy artifact.
+const fs = require("node:fs");
+const path = require("node:path");
+const { execFileSync } = require("node:child_process");
+const repo = path.resolve(__dirname, "../..");
+const cache = path.join(repo, "node_modules/.cache/strava-e2e");
+const today = "2026-12-12", through = "2026-06-12", gpsId = "980001";
+const photo = "/img/2016-10-15-gherkin-tests.png";
+const date = (from, days) => new Date(Date.parse(from) + days * 864e5).toISOString().slice(0, 10);
+const row = (id, day, i) => ({
+  visibility: "everyone", id: String(id + i), name: `Synthetic test session ${id + i}`, date: day, time: "07:00",
+  sport: ["Run", "WeightTraining", "HighIntensityIntervalTraining", "HybridRacing"][i % 4],
+  workout: i % 4 === 0 ? (i % 8 ? 2 : 3) : 0, distance: 5200, moving: 2000, elevation: 40, kudos: 7
+});
+const recent = Array.from({ length: 60 }, (_, i) => row(910000, date(today, -i), i));
+const archive = Array.from({ length: 35 }, (_, i) => row(920000, date("2025-01-01", i), i)).reverse();
+
+function setup() {
+  fs.mkdirSync(cache, { recursive: true });
+  const work = fs.mkdtempSync(path.join(cache, "run-"));
+  const source = path.join(work, "source"), build = path.join(work, "build");
+  process.env.STRAVA_E2E_BUILD = build;
+  fs.mkdirSync(source, { recursive: true });
+  for (const file of ["_includes", "_layouts", "_config.yml", "index.md", "races.html", "training.html", "training-history.json",
+    "race_calendar_2026.md", "race_calendar_2027.md"]) {
+    fs.cpSync(path.join(repo, "site", file), path.join(source, file), { recursive: true });
+  }
+  function write(file, content) {
+    const target = path.join(source, file);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, typeof content === "string" ? content : JSON.stringify(content));
+  }
+  const legacy = { ...recent[0], id: "999999", visibility: undefined, name: "unverified-legacy-sentinel" };
+  write("_data/training.json", [legacy, ...recent]);
+  write("_data/training_history.json", { through, activities: [legacy, ...archive] });
+  write("blog_collections/_activities/2026-12-12-session.md",
+    `---\nvisibility: everyone\nremote_url: https://www.strava.com/activities/910000\nmedia: [{"url":"${photo}"}]\n---\n`);
+  write("blog_collections/_running/2025-09-06-synthetic.md",
+    `---\ntitle: Synthetic race\nrace_date: 2025-09-06\ntags: [race]\nrace_latitude: 56.8\nrace_longitude: 8.8\ndistance_km: 2.4\nrace_results_strava: https://www.strava.com/activities/${gpsId}/overview\n---\n`);
+  write("_data/public_race_tracks.json", [gpsId]);
+  write(`_data/routes/${gpsId}.json`, { track: true, public_gpx: true });
+  write(`assets/race-tracks/${gpsId}.json`, { start: "2025-09-06T08:00:00Z", zone: "Europe/Copenhagen",
+    points: [[56.8, 8.8, 0, 5, 0], [56.81, 8.81, 1200, 6, 600], [56.82, 8.8, 2400, 7, 1200]] });
+  const [cmd, ...args] = (process.env.TEST_JEKYLL || "bundle exec jekyll").split(/\s+/);
+  execFileSync(cmd, [...args, "build", "--source", source, "--config", path.join(source, "_config.yml"),
+    "--destination", build, "--drafts", "--future"], { cwd: path.join(repo, "site"), stdio: "inherit" });
+  for (const file of ["index.html", "training/index.html", "training/history.json"]) {
+    if (fs.readFileSync(path.join(build, file), "utf8").includes(legacy.name)) throw Error("Rendered an unverified activity");
+  }
+  return () => fs.rmSync(work, { recursive: true, force: true });
+}
+
+async function useStravaFixture(page) {
+  // Only test browser responses are replaced. Static assets come from the normal preview build.
+  await page.route(url => url.hostname === "localhost" && ["/", "/training/", "/races/", "/training/history.json", `/assets/race-tracks/${gpsId}.json`].includes(url.pathname),
+    route => {
+      const { pathname } = new URL(route.request().url());
+      return route.fulfill({ path: path.join(process.env.STRAVA_E2E_BUILD, pathname, pathname.endsWith("/") ? "index.html" : "") });
+    });
+}
+
+module.exports = setup;
+module.exports.useStravaFixture = useStravaFixture;
+module.exports.archive = archive;
+module.exports.today = today;

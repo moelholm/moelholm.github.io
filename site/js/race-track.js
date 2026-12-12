@@ -22,7 +22,12 @@
     var positions = points.map(function (p) { return [p[0], p[1]]; });
     var distances = points.map(function (p, i) {
       if (p[2] != null) total = p[2];
-      else if (i) total += L.latLng(positions[i - 1]).distanceTo(positions[i]);
+      else if (i) {
+        var rad = Math.PI / 180, last = positions[i - 1];
+        var a = Math.sin((p[0] - last[0]) * rad / 2) ** 2 +
+          Math.cos(last[0] * rad) * Math.cos(p[0] * rad) * Math.sin((p[1] - last[1]) * rad / 2) ** 2;
+        total += 12742000 * Math.asin(Math.min(1, Math.sqrt(a)));
+      }
       return total;
     });
     var profile = panel.querySelector("[data-route-profile]"), svg, dot, vertices;

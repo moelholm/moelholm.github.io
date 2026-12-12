@@ -13,6 +13,13 @@
   var selected = null, compareWith = null, comparing = false;
   var hasMaps = Boolean(window.L && L.markerClusterGroup);
   var overview = null, routeMap = null;
+  var thumbnails = window.IntersectionObserver && new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.src = entry.target.dataset.thumb;
+      thumbnails.unobserve(entry.target);
+    });
+  });
 
   function $(selector) { return root.querySelector(selector); }
   function byKey(key) { return races.filter(function (r) { return r.key === key; })[0]; }
@@ -66,13 +73,15 @@
   }
 
   function renderList(list) {
+    if (thumbnails) thumbnails.disconnect();
     $("[data-summary]").textContent = list.length + (list.length === 1 ? " race" : " races");
     $("[data-list]").innerHTML = list.map(function (r) {
-      var thumb = r.cover ? '<img src="' + esc(r.cover) + '" alt="" loading="lazy" decoding="async">' : '<span class="pf-thumb__ph"><i class="fa-solid fa-person-running"></i></span>';
+      var thumb = r.cover ? '<img ' + (thumbnails ? 'data-thumb' : 'src') + '="' + esc(r.cover) + '" alt="" loading="lazy" decoding="async">' : '<span class="pf-thumb__ph"><i class="fa-solid fa-person-running"></i></span>';
       return '<li><button type="button" class="pf-item' + (selected === r ? " is-active" : "") + (comparing && compareWith === r ? " is-compare" : "") +
         '" data-key="' + esc(r.key) + '"><span class="pf-thumb">' + thumb + '</span><span class="pf-item__body"><strong>' + esc(r.title) + "</strong><small>" +
         km(r.distance) + " · " + esc(r.duration || "-") + (r.rank ? " · #" + r.rank.place : "") + "</small></span>" + tag(RaceTypes.primary(r.types)) + "</button></li>";
     }).join("") || '<li class="pf-empty">No races match these filters.</li>';
+    if (thumbnails) $("[data-list]").querySelectorAll("[data-thumb]").forEach(function (img) { thumbnails.observe(img); });
   }
 
   function popup(r) {

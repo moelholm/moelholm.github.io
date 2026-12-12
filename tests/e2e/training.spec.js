@@ -1,10 +1,11 @@
 const { test, expect, platformData } = require("./fixtures");
+const { useStravaFixture, archive, today } = require("./strava-fixture");
 
 const sessions = (page) => page.locator("[data-sessions] .pf-item");
 
 test.beforeEach(async ({ page }) => {
-  const { through } = require("../../site/_data/training_history.json");
-  await page.clock.setFixedTime(new Date(Date.parse(through + "T12:00:00Z") + 183 * 864e5));
+  await useStravaFixture(page);
+  await page.clock.setFixedTime(new Date(today + "T12:00:00Z"));
 });
 
 test("filters by sport and run type", async ({ page, problems }) => {
@@ -115,7 +116,6 @@ test("ignores a non-numeric activity in the URL", async ({ page, problems }) => 
 });
 
 test("loads history only on demand and drills into the first month and week", async ({ page, problems }) => {
-  const archive = require("../../site/_data/training_history.json").activities;
   const old = archive[archive.length - 1];
   let requests = 0;
   page.on("request", req => {

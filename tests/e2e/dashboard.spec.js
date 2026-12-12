@@ -1,4 +1,5 @@
 const { test, expect, platformData } = require("./fixtures");
+const { useStravaFixture } = require("./strava-fixture");
 
 test("year pills switch the season and race rows open the race on the races page", async ({ page, problems }) => {
   await page.goto("/");
@@ -22,7 +23,9 @@ test("year pills switch the season and race rows open the race on the races page
 });
 
 test("training split lists HIIT together with HYROX", async ({ page, problems }) => {
+  await useStravaFixture(page);
   await page.goto("/");
+  await expect(page.locator("[data-sports]")).toContainText("HYROX");
   await expect(page.locator("[data-sports]")).not.toContainText("HighIntensityIntervalTraining");
   await expect(page.locator("[data-sports]")).not.toContainText("HybridRacing");
   expect(problems).toEqual([]);
@@ -45,6 +48,8 @@ test("season figures and the race mix jump to the matching races", async ({ page
 });
 
 test("the training split jumps to that sport on the training page", async ({ page, problems }) => {
+  await useStravaFixture(page);
+  await page.clock.setFixedTime(new Date("2026-12-12T12:00:00Z"));
   await page.goto("/");
   await page.locator("[data-sports] .pf-legend a", { hasText: "Running" }).click();
   await expect(page).toHaveURL(/\/training\/\?sport=Running/);
@@ -53,6 +58,7 @@ test("the training split jumps to that sport on the training page", async ({ pag
 });
 
 test("latest training opens the session on the training page", async ({ page, problems }) => {
+  await useStravaFixture(page);
   await page.goto("/");
   const activity = page.locator(".pf-latest a[href^='/training/?activity=']").first();
   const name = await activity.locator("strong").textContent();

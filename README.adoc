@@ -4,6 +4,14 @@ Web site for www.moelholm.com.
 
 == Setup for Cloud
 
+=== Security boundaries
+
+* Production fetches run from `master` only. Restrict the AWS role's OIDC trust policy to the exact `repo:<owner>/<repo>:ref:refs/heads/master` subject and `sts.amazonaws.com` audience (not a repository wildcard); allow only the SSM parameter operations required. Enforce review for workflow and fetch-tool changes via branch protection. Workflow `if` checks alone cannot protect credentials from modified workflow files.
+* PR builds run without deployment secrets. A separate `workflow_run` on the default branch publishes only a tested static ZIP, without checking out or executing any PR code. Before enabling publication, configure a `netlify-preview` environment restricted to the protected `master` branch, with `PREVIEW_SITE_ID` and `PREVIEW_AUTH_TOKEN` for a dedicated non-production Netlify site/account. Revoke the old repository-level deployment token and remove its secrets. The trusted publisher first becomes active when installed on the default branch.
+* Review published copies separately when withdrawing content: Git history, Netlify previews, GitHub artifacts and third-party caches are not erased by a new commit. Delete affected deployments, contact the host about cached or historical copies where necessary, and rotate any credentials that may have been exposed.
+* Deploy the updated Cloudflare Worker and its Cron Trigger to enable periodic removal of rate-limit identifiers. Confirm operation in the target environment; a successful Jekyll preview does not deploy the Worker or change IAM policies.
+* For manual SSM updates, restrict the `ssm-maintenance` environment to `master` and require administrator approval. Configure `SSM_PARAMETER_VALUE` there, not as a repository secret or dispatch input. Use a separate environment-scoped `AWS_ROLE_ARN_MOELHOLM_WWW` that trusts `repo:<owner>/<repo>:environment:ssm-maintenance` and can update only the intended parameter. Remove the staged value after rotation.
+
 To connect to an AWS account
 
     aws configure sso --no-browser
@@ -100,26 +108,28 @@ This site uses Jekyll 3.10.0 with GitHub Pages. The build process is fully autom
 * **Collections:** Running and software engineering posts are organized as Jekyll collections
 * **Automated Collections:**
 ** Activities (Strava) fetched via `tools/fetch_strava_activities.py` (latest activities, description + media thumbnails)
-** Updates (Mastodon toots) fetched via `tools/fetch_toots.py` (tag-filtered statuses with media)
+** Updates (Mastodon toots) fetched via `tools/fetch_toots.py` from the public, unauthenticated account endpoint. Only explicitly public, non-boosted statuses by the configured account are imported. Plain text and HTTPS links (including attachment links) are stored as data, not Markdown; no remote media bytes are cached. All configured tag requests must succeed before replacement, including an empty result.
+** The legacy Mastodon cache had no visibility attestations and was withdrawn, not grandfathered. Discard old pending refreshes and repopulate only from the updated importer. Removing files from the current revision and rebuilding the site does not remove copies from Git history, existing preview deployments, forks, or third-party caches.
 Both are stored under `blog_collections/_activities` and `blog_collections/_toots` respectively and surfaced on the front page (Activities shown before Updates) using a shared section include.
 * **Draft Management:** Uses Jekyll's built-in `published: false` support
 * **Likes / Applause:** Uses Cloudflare Worker + D1 (`tools/cloudflare-likes/`)
 
 === Race tracks
 
-The Strava sync caches each race's map in `site/_data/routes/`. Up to ten missing track files are backfilled per run. Selecting a race loads only its `site/assets/race-tracks/<activity-id>.json`: at most 2,000 GPS samples, including the start and finish. Distance, elevation and elapsed time use the same stream indices; clock times use the activity start and time zone. Missing timestamps are not estimated from average pace.
+Linking Strava in a race report does not publish GPS. To opt in to republication and GPX download for one race, add its activity ID as a quoted string to `site/_data/public_race_tracks.json`. The list starts empty. Every sync checks the activity's current public audience and requests its GPX as a signed-out visitor. A login prompt, unavailable export, missing audience or discontinuous track yields no track. In particular, if Strava requires login to export, an opt-in alone will not enable GPS. Never substitute owner-visible streams or polylines. Remove the ID and run the sync to remove its static track.
 
-The map marker, elevation chart and keyboard slider select the same sample. GPX exports that sampled track, with elevation and UTC timestamps where recorded. Older geometry-only routes can still be exported without inventing timestamps or attaching an unaligned elevation series.
+Selecting an eligible race loads only its `site/assets/race-tracks/<activity-id>.json`: at most 2,000 samples from the publicly available segment. The map marker, elevation chart and keyboard slider select the same sample. GPX exports only those points, with elevation and UTC timestamps where recorded; nothing is filled in from a private source.
 
 The race list does not embed an extra polyline for races with sampled tracks. The map and profile draw from the selected track; a failed track request can be retried without leaving the race.
 
 === Training history
 
 The Strava sync keeps the latest 183 calendar days in `site/_data/training.json`.
-On its first run it pages back to January 1, 2025 (activity-local dates), storing older summaries in `site/_data/training_history.json`.
-The archive's `through` date records the completed backfill, including days with no sessions. Later syncs refresh the recent period and any gap since the last run; they don't repeatedly fetch earlier years.
-Historical edits or deletions require a fresh backfill (remove the generated archive before running the fetch).
-Photo lookups only cover recent sessions with changed photo counts, at most 30 per training sync. Archived sessions retain previously cached photo links.
+Every sync exhausts the activity listing and rebuilds the archive from January 1, 2025 (activity-local dates). An explicit `visibility: everyone` is required; `private: false` is not sufficient. The archive's `through` date records the completed backfill, including days with no sessions. No previously cached record or photo URL is grandfathered in.
+
+Recent detail and photo requests are made only for eligible activities. A recent detail must also confirm the public audience. Only photos with an explicitly public audience are copied or linked; if Strava omits photo visibility, no photo is published. Older sessions have no photos. A successful empty snapshot removes old entries and assets. A failed listing is not an authoritative empty snapshot.
+
+These are public Git files as well as website assets. Withholding unverified legacy snapshots removes them from new builds, not from Git history, open branches, previously deployed previews, forks, caches or downloads. For prior exposure, review those copies and request removal or history cleanup separately.
 
 Home embeds only the recent sport, distance and moving time needed for its training split. Races embeds no training sessions.
 Training initially shows six months. The same previous/next controls navigate weeks, months, six-month periods and years back to January 2025. Older periods and session links load `/training/history.json` automatically, without a separate archive view.

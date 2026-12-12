@@ -23,7 +23,7 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
 {%- assign calendar_url = '/race-calendar-' | append: upcoming_year | append: '/' -%}
 {%- assign race_posts = site.running | where_exp: 'p', 'p.tags contains "race"' -%}
 {%- assign posts = site.running | sort: 'date' | reverse -%}
-{%- assign updates = site.toots | where_exp: 't', 't.is_meta != true' | sort: 'date' | reverse -%}
+{%- assign updates = site.toots | where: "visibility", "public" | sort: 'date' | reverse -%}
 
 <div class="pf" data-dashboard>
   <section class="pf-hero pf-hero--photo" style="--hero-image: url('/img_running/frontpage.jpg')">
@@ -120,9 +120,12 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
       <article class="pf-panel">
         <header class="pf-panel__head"><h3><i class="fa-brands fa-strava"></i> Latest training</h3><a class="pf-more" href="/training/">Training log <i class="fa-solid fa-arrow-right"></i></a></header>
         <ul class="pf-racelist pf-racelist--flat">
-          {%- for t in site.data.training limit: 5 -%}
+          {%- assign public_training = site.data.training | where: "visibility", "everyone" -%}
+          {%- for t in public_training limit: 5 -%}
           {%- assign sport = t.sport | replace: "WeightTraining", "Strength" | replace: "TrailRun", "Trail run" | replace: "VirtualRun", "Treadmill" | replace: "HighIntensityIntervalTraining", "HYROX training" | replace: "HybridRacing", "HYROX training" -%}
           <li class="pf-racerow"><a class="pf-racerow__main" href="/training/?activity={{ t.id | url_encode }}"><span class="pf-racerow__date">{{ t.date | date: "%b %-d" }}</span><strong>{{ t.name | default: sport | escape }}</strong><small>{{ sport | escape }}{% if t.distance > 0 %} · {{ t.distance | divided_by: 1000.0 | round: 1 }} km{% endif %} · {{ t.moving | divided_by: 60 }} min{% if t.kudos > 0 %} · <i class="fa-solid fa-thumbs-up"></i> {{ t.kudos }}{% endif %}</small></a></li>
+          {%- else -%}
+          <li class="pf-empty">No public sessions available.</li>
           {%- endfor -%}
         </ul>
       </article>
@@ -148,7 +151,8 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
         <header class="pf-panel__head"><h3><i class="fa-brands fa-mastodon"></i> Updates</h3><a class="pf-more" href="/toots/">All updates <i class="fa-solid fa-arrow-right"></i></a></header>
         <ul class="pf-racelist pf-racelist--flat">
           {%- for u in updates limit: 3 -%}
-          <li class="pf-racerow"><a class="pf-racerow__main" href="/toots/#toot-{{ u.id }}"><span class="pf-racerow__date">{{ u.date | date: "%b %-d" }}</span><strong>{{ u.content | strip_html | truncatewords: 12 }}</strong><small>{{ u.content | strip_html | truncatewords: 40 | split: " " | slice: 12, 28 | join: " " }}</small></a></li>
+          {%- assign words = u.text | split: " " -%}
+          <li class="pf-racerow"><a class="pf-racerow__main" href="/toots/#toot-{{ u.status_id | escape }}"><span class="pf-racerow__date">{{ u.date | date: "%b %-d" }}</span><strong>{{ words | slice: 0, 12 | join: " " | escape }}</strong><small>{{ words | slice: 12, 28 | join: " " | escape }}</small></a></li>
           {%- endfor -%}
         </ul>
       </article>

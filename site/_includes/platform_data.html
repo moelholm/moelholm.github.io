@@ -54,10 +54,13 @@ The finishing position is read from the race summary row (Position|..;) in each 
       "results": {{ _results | jsonify }},
       "website": {{ _website | jsonify }},
       "strava": {{ _strava | jsonify }},
-{%- if include.routes -%}{%- assign _sid = _strava | split: "/activities/" | last | split: "/" | first -%}{%- assign _route = site.data.routes[_sid] -%}{%- endif %}
-      "route": {% if _route.track %}""{% else %}{{ _route.polyline | default: "" | jsonify }}{% endif %},
-      {% if include.routes and _route.track %}"trackUrl": "/assets/race-tracks/{{ _sid }}.json",{% endif %}
-      "altitude": {{ _route.altitude | default: "" | jsonify }},
+      "route": "",
+      {%- if include.routes -%}
+      {%- assign _sid = _strava | split: "/activities/" | last | split: "/" | first -%}
+      {%- assign _route = site.data.routes[_sid] -%}
+      {% if site.data.public_race_tracks contains _sid and _route.public_gpx == true %}"trackUrl": "/assets/race-tracks/{{ _sid }}.json",{% endif %}
+      {%- endif -%}
+      "altitude": "",
       "photos": [
         {%- for img in _photos limit: 24 -%}{{ img | uri_escape | jsonify }}{% unless forloop.last %},{% endunless %}{%- endfor -%}
       ]
@@ -69,8 +72,9 @@ The finishing position is read from the race summary row (Position|..;) in each 
   {%- endif -%}
   "activities": [
   {%- if include.details or include.training -%}
-  {%- if include.details -%}{%- assign _rich = site.activities | where_exp: "x", "x.is_meta != true" -%}{%- endif -%}
-  {%- for a in site.data.training -%}
+  {%- if include.details -%}{%- assign _rich = site.activities | where: "visibility", "everyone" -%}{%- endif -%}
+  {%- assign _public_training = site.data.training | where: "visibility", "everyone" -%}
+  {%- for a in _public_training -%}
     {%- if include.details -%}
     {%- assign _url = "https://www.strava.com/activities/" | append: a.id -%}{%- assign _act = _rich | where: "remote_url", _url | first -%}
     {"id":{{ a.id | jsonify }},"name":{{ a.name | jsonify }},"date":{{ a.date | jsonify }},"time":{{ a.time | jsonify }},

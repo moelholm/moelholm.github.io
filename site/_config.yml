@@ -2,7 +2,6 @@ name: moelholm.com
 title: moelholm.com
 url: https://moelholm.com
 description: Blog by Nicky Bass Moelholm
-google_analytics: UA-7400692-1
 markdown: kramdown
 kramdown:
   highlighter: rouge

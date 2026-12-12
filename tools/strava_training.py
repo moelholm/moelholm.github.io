@@ -7,6 +7,10 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 import requests
+if __package__:
+    from .strava_publication import activity_id, is_public
+else:
+    from strava_publication import activity_id, is_public
 
 API_BASE = "https://www.strava.com/api/v3"
 TRAINING_DAYS = 183
@@ -26,7 +30,8 @@ def is_training(activity: Dict[str, Any]) -> bool:
 def compact(activity: Dict[str, Any]) -> Dict[str, Any]:
     start = str(activity.get("start_date_local") or activity.get("start_date"))
     return {
-        "id": str(activity.get("id")),
+        "id": activity_id(activity),
+        "visibility": "everyone",
         "name": str(activity.get("name") or ""),
         "date": start[:10],
         "time": start[11:16],
@@ -43,7 +48,7 @@ def photo_urls(items: Any) -> List[str]:
     """Strava photo objects -> CDN urls, without placeholders."""
     urls: List[str] = []
     for item in items if isinstance(items, list) else []:
-        sizes = item.get("urls") if isinstance(item, dict) else None
+        sizes = item.get("urls") if is_public(item) else None
         if not isinstance(sizes, dict) or not sizes:
             continue
         url = sizes[max(sizes, key=lambda k: int(k) if str(k).isdigit() else 0)]
@@ -60,17 +65,14 @@ def fetch_photos(headers: Dict[str, str], act_id: str) -> List[str] | None:
 
 
 def add_photos(token: str, activities: List[Dict[str, Any]], entries: List[Dict[str, Any]],
-               cached: Dict[str, Dict[str, Any]], log=print) -> None:
-    """Attach photos to entries; reuse cached ones while the activity's photo count is unchanged."""
+               recent_ids: set[str], log=print) -> None:
+    """Only attach freshly verified photos. The recent collection supplies its own media."""
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/json"}
     counts = {str(a.get("id")): int(a.get("total_photo_count") or 0) for a in activities}
     budget = PHOTO_FETCHES_PER_RUN
     for e in entries:
-        count, old = counts.get(e["id"], 0), cached.get(e["id"]) or {}
-        if not count:
-            continue
-        if old.get("photo_count") == count:
-            e["photos"], e["photo_count"] = old.get("photos", []), count
+        count = counts.get(e["id"], 0)
+        if not count or e["id"] in recent_ids:
             continue
         if budget <= 0:
             continue
@@ -80,48 +82,49 @@ def add_photos(token: str, activities: List[Dict[str, Any]], entries: List[Dict[
             log("photo lookup refused by Strava; the rest waits for the next run")
             budget = 0
             continue
-        e["photos"], e["photo_count"] = urls, count
+        e["photos"], e["photo_count"] = urls, len(urls)
 
 
 def fetch_since(token: str, after: int) -> List[Dict[str, Any]]:
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/json"}
     items: List[Dict[str, Any]] = []
+    seen = set()
+    before = int(datetime.now(timezone.utc).timestamp()) + 1
     page = 1
     while True:
         r = requests.get(f"{API_BASE}/athlete/activities", headers=headers, timeout=30,
-                         params={"after": after, "per_page": PER_PAGE, "page": page})
+                         params={"after": after, "before": before, "per_page": PER_PAGE, "page": page})
         if r.status_code != 200:
-            raise RuntimeError(f"activities returned {r.status_code}: {r.text[:200]}")
+            raise RuntimeError(f"activities returned {r.status_code}")
         batch = r.json()
-        items.extend(batch)
-        if len(batch) < PER_PAGE:
+        if not isinstance(batch, list) or not all(isinstance(a, dict) for a in batch):
+            raise RuntimeError("Unexpected Strava activity page")
+        if not batch:
             return items
+        for a in batch:
+            aid = activity_id(a)
+            if aid in seen:
+                raise RuntimeError("Activity listing changed during pagination; retry the sync")
+            seen.add(aid)
+            if is_public(a):
+                items.append(a)
         page += 1
 
 
-def sync_training(token: str, repo_root: Path, log=print, *, today: date | None = None) -> int:
+def sync_training(token: str, repo_root: Path, log=print, *, today: date | None = None,
+                  activities=None, recent_ids=frozenset()) -> int:
     today = today or datetime.now(timezone.utc).date()
     recent_from = max(HISTORY_START, today - timedelta(days=TRAINING_DAYS - 1))
     target = repo_root / "site" / "_data" / "training.json"
     archive = target.with_name("training_history.json")
-    history = json.loads(archive.read_text(encoding="utf-8")) if archive.exists() else {}
-    # Once backfilled, refresh the rolling feed plus anything newly crossing into history.
-    start = min(recent_from, date.fromisoformat(history["through"]) + timedelta(days=1)) if history else HISTORY_START
-    # Strava compares UTC instants; the training log uses the activity's local calendar day.
-    after = int(datetime.combine(start - timedelta(days=1), datetime.min.time(), timezone.utc).timestamp())
-    activities = [a for a in fetch_since(token, after) if is_training(a)]
+    if activities is None:
+        after = int(datetime.combine(HISTORY_START - timedelta(days=1), datetime.min.time(), timezone.utc).timestamp())
+        activities = fetch_since(token, after)
+    activities = [a for a in activities if is_public(a) and is_training(a)]
     ordered = sorted((compact(a) for a in activities), key=lambda e: (e["date"], e["time"]), reverse=True)
     entries = [e for e in ordered if e["date"] >= recent_from.isoformat()]
-    cached = {e["id"]: e for e in json.loads(target.read_text(encoding="utf-8"))} if target.exists() else {}
-    add_photos(token, activities, entries, cached, log)
-    older = [e for e in ordered if start.isoformat() <= e["date"] < recent_from.isoformat()]
-    for e in older:
-        old = cached.get(e["id"], {})
-        if old.get("photos"):
-            e["photos"] = old["photos"]
-    # Keep untouched history; the overlap before `start` only handles time zones.
-    fresh_ids = {e["id"] for e in ordered if e["date"] >= start.isoformat()}
-    older.extend(e for e in history.get("activities", []) if e["date"] < start.isoformat() and e["id"] not in fresh_ids)
+    add_photos(token, activities, entries, recent_ids, log)
+    older = [e for e in ordered if HISTORY_START.isoformat() <= e["date"] < recent_from.isoformat()]
     archive_data = {"through": (recent_from - timedelta(days=1)).isoformat(), "activities": older}
     target.parent.mkdir(parents=True, exist_ok=True)
     archive.write_text(json.dumps(archive_data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")

@@ -1,46 +1,36 @@
 name: PR Preview Cleanup
-
 on:
-  pull_request:
-    branches: [ master ]
+  pull_request_target:
+    branches: [master]
     types: [closed]
 
-permissions:
-  contents: read
-  pull-requests: write
+permissions: {}
 
 jobs:
   cleanup-preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    environment: netlify-preview
+    concurrency: preview-publish-${{ github.event.pull_request.number }}
+    timeout-minutes: 10
     steps:
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Install Netlify CLI
-        run: npm install -g netlify-cli@27.29.0 --no-audit --no-fund
-      
-      - name: Delete Netlify deployment
-        run: |
-          PR_ALIAS="pr-${{ github.event.pull_request.number }}"
-          echo "Deleting deployments for PR: $PR_ALIAS"
-          
-          set -euo pipefail
-          # List all site deployments
-          DEPLOYS=$(netlify api listSiteDeploys \
-            --data="$(jq -n --arg site_id "$NETLIFY_SITE_ID" '{site_id: $site_id}')")
-          
-          # Find and delete all deployments matching this PR alias
-          echo "$DEPLOYS" | jq -r --arg alias "$PR_ALIAS" \
-            '.[] | select(.name == $alias or (.deploy_ssl_url | contains("://" + $alias + "--"))) | .id' | \
-          while read -r deploy_id; do
-            if [ -n "$deploy_id" ]; then
-              echo "Deleting deployment: $deploy_id"
-              netlify api deleteSiteDeploy \
-                --data="$(jq -n --arg site_id "$NETLIFY_SITE_ID" --arg deploy_id "$deploy_id" '{site_id: $site_id, deploy_id: $deploy_id}')"
-            fi
-          done
-          
-          echo "Cleanup complete"
+      - name: Delete draft deployments for the closed PR
         env:
-          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          ALIAS: pr-${{ github.event.pull_request.number }}
+          SITE_ID: ${{ secrets.PREVIEW_SITE_ID }}
+          TOKEN: ${{ secrets.PREVIEW_AUTH_TOKEN }}
+        run: |
+          set -euo pipefail
+          : "${SITE_ID:?Set PREVIEW_SITE_ID}" "${TOKEN:?Set PREVIEW_AUTH_TOKEN}"
+          api=https://api.netlify.com/api/v1
+          ids="$RUNNER_TEMP/preview-ids"
+          # Collect IDs before deleting; deletions would shift page boundaries.
+          for ((page=1;;page++)); do
+            batch=$(curl -fsS --max-time 30 -H "Authorization: Bearer $TOKEN" "$api/sites/$SITE_ID/deploys?per_page=100&page=$page")
+            jq -r --arg alias "$ALIAS" '.[] | select(.title == $alias and .branch == $alias and .published_at == null) | .id' <<< "$batch" >> "$ids"
+            if [[ $(jq -e 'length' <<< "$batch") -lt 100 ]]; then break; fi
+          done
+          while IFS= read -r id; do
+            [[ "$id" =~ ^[a-zA-Z0-9-]+$ ]]
+            curl -fsS --max-time 30 -o /dev/null -X DELETE -H "Authorization: Bearer $TOKEN" "$api/deploys/$id"
+          done < "$ids"
