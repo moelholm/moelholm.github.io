@@ -37,6 +37,7 @@ class TrainingSyncTest(unittest.TestCase):
         rows = [{"id": i + 1, "start_date_local": day + "T06:00:00Z", "sport_type": "Run",
                  "total_photo_count": 1, "visibility": "everyone"}
                 for i, day in enumerate(["2024-12-31", "2025-01-01", "2025-02-01", "2026-12-11", "2026-12-12"])]
+        rows[0].update(sport_type="Ride", commute=True)
         with TemporaryDirectory(dir=".") as work, patch.object(training, "fetch_photos") as photos:
             root = Path(work)
             data = root / "site/_data"
@@ -54,7 +55,8 @@ class TrainingSyncTest(unittest.TestCase):
                 self.assertEqual(manifest["by_id"], {r["id"]: r["date"][:7] for r in old})
                 return json.loads((data / "training.json").read_text()), old
             recent, old = sync(rows)
-            self.assertEqual([e["id"] for e in old], ["3", "2"])
+            self.assertEqual([e["id"] for e in old], ["3", "2", "1"])
+            self.assertTrue(old[-1]["non_training"])
             self.assertTrue(all(e["photos"] == photos.return_value for e in old))
             self.assertEqual([e["id"] for e in recent], ["5", "4"])
             photos.reset_mock()

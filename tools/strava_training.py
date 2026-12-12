@@ -1,4 +1,4 @@
-"""Fetch training since January 2025, keeping the rolling dashboard feed separate from history."""
+"""Keep a rolling training feed and monthly activity history from the full Strava listing."""
 from __future__ import annotations
 
 import json
@@ -15,7 +15,6 @@ else:
 
 API_BASE = "https://www.strava.com/api/v3"
 TRAINING_DAYS = 183
-HISTORY_START = date(2025, 1, 1)
 PER_PAGE = 200
 EXCLUDED = ("Walk", "Handcycle", "Velomobile")
 PHOTO_FETCHES_PER_RUN = 30
@@ -31,6 +30,7 @@ def compact(activity: Dict[str, Any]) -> Dict[str, Any]:
     return {
         "id": activity_id(activity),
         "visibility": "everyone",
+        "non_training": not is_training(activity),
         "name": str(activity.get("name") or ""),
         "date": start[:10],
         "time": start[11:16],
@@ -124,7 +124,7 @@ def add_photos(token, activities, entries, recent_ids, previous_site, race_ids, 
             continue
         old = prior.get(e["id"], {})
         count = with_photos[e["id"]]["total_photo_count"]
-        if old.get("source_photo_count") == count and old["photos_checked"] >= (today - timedelta(days=2)).isoformat():
+        if old.get("source_photo_count") == count:
             e.update({k: old[k] for k in ("photos", "photos_checked", "source_photo_count")})
         if e.get("photos_checked") != today.isoformat():
             queue.append(e)
@@ -169,17 +169,17 @@ def fetch_since(token: str, after: int) -> List[Dict[str, Any]]:
 def sync_training(token: str, repo_root: Path, log=print, *, today: date | None = None,
                   activities=None, recent_ids=frozenset(), previous_site=None, race_ids=frozenset()) -> int:
     today = today or datetime.now(timezone.utc).date()
-    recent_from = max(HISTORY_START, today - timedelta(days=TRAINING_DAYS - 1))
+    recent_from = today - timedelta(days=TRAINING_DAYS - 1)
     target = repo_root / "site" / "_data" / "training.json"
     archive = target.with_name("training_history.json")
     if activities is None:
-        after = int(datetime.combine(HISTORY_START - timedelta(days=1), datetime.min.time(), timezone.utc).timestamp())
-        activities = fetch_since(token, after)
-    activities = [a for a in activities if is_public(a) and is_training(a)]
+        activities = fetch_since(token, 0)
+    activities = [a for a in activities if is_public(a)]
     ordered = sorted((compact(a) for a in activities), key=lambda e: (e["date"], e["time"]), reverse=True)
     entries = [e for e in ordered if e["date"] >= recent_from.isoformat()]
-    older = [e for e in ordered if HISTORY_START.isoformat() <= e["date"] < recent_from.isoformat()]
-    add_photos(token, activities, entries + older, recent_ids, previous_site, race_ids, today, log)
+    older = [e for e in ordered if e["date"] < recent_from.isoformat()]
+    # Recent collection media is joined by Liquid only for the rolling feed.
+    add_photos(token, activities, entries + older, recent_ids & {e["id"] for e in entries}, previous_site, race_ids, today, log)
     months = {}
     for row in older:
         month = date.fromisoformat(row["date"]).strftime("%Y-%m")
