@@ -40,7 +40,7 @@
         <a class="nav-link" href="/tags">tags</a>
       </li>
       <li class="nav-item{% if _u == '/about.html' or _u == '/about/' %} active{% endif %}">
-        <a class="nav-link" href="/about">about</a>
+        <a class="nav-link" href="/about.html"{% if _u == '/about.html' or _u == '/about/' %} aria-current="page"{% endif %}>about</a>
       </li>
     </ul>
   </div>
