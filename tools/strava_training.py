@@ -113,7 +113,7 @@ def add_photos(token, activities, entries, recent_ids, previous_site, race_ids, 
             continue
         old = prior.get(e["id"], {})
         count = with_photos[e["id"]]["total_photo_count"]
-        if old.get("source_photo_count") == count:
+        if old.get("source_photo_count") == count and "photos" in old:
             e.update({k: old[k] for k in ("photos", "photos_checked", "source_photo_count")})
         if e.get("photos_checked") != today.isoformat():
             queue.append(e)
@@ -129,7 +129,8 @@ def add_photos(token, activities, entries, recent_ids, previous_site, race_ids, 
             break
         except ValueError:
             # One unreadable photo response must not block every other gallery; publish none for it.
-            e.pop("photos", None)
+            for key in ("photos", "photos_checked", "source_photo_count"):
+                e.pop(key, None)
             skipped += 1
             continue
         e.update(photos=photos, photos_checked=today.isoformat(), source_photo_count=with_photos[e["id"]]["total_photo_count"])
