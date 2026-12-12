@@ -25,6 +25,15 @@ for (const url of PAGES) {
   });
 }
 
+for (const url of ["/toots/", "/404.html", "/software_engineering.html"]) {
+  test(`${url} uses the shared page header`, async ({ page }) => {
+    await page.goto(url);
+    await expect(page.locator(".page-head__eyebrow")).toBeVisible();
+    await expect(page.locator("h1.page-head__title")).toHaveCount(1);
+    await expect(page.locator("main h1")).toHaveCount(1);
+  });
+}
+
 test("About centers the terrier portrait and aligns the desktop photo row", async ({ page, isMobile }) => {
   await page.goto("/about.html");
   const galleries = page.locator(".pf-about-intro .pf-photos");
