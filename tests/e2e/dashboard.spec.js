@@ -69,7 +69,7 @@ test("latest training opens the session on the training page", async ({ page, pr
   expect(problems).toEqual([]);
 });
 
-test("the hero shows the whole cover photo as a card, not only its cropped top", async ({ page, problems }) => {
+test("the hero shows the whole cover photo as a card that opens in the photo viewer", async ({ page, problems }) => {
   await page.goto("/");
   const img = page.locator(".pf-hero-photo img");
   await expect(img).toBeVisible();
@@ -80,5 +80,12 @@ test("the hero shows the whole cover photo as a card, not only its cropped top",
   const hero = await page.locator(".pf-hero").boundingBox();
   const card = await page.locator(".pf-hero-photo").boundingBox();
   expect(card.y + card.height).toBeLessThanOrEqual(hero.y + hero.height + 1);
+
+  await img.click();
+  const viewer = page.locator("#spotlight");
+  await expect(viewer).toBeVisible();
+  await expect(viewer.locator("img").first()).toHaveAttribute("src", /\/img_running\/frontpage\.jpg$/);
+  await viewer.locator(".spl-close").click();
+  await expect(viewer).toBeHidden();
   expect(problems).toEqual([]);
 });

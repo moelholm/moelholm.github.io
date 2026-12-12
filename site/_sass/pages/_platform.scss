@@ -115,7 +115,9 @@
   border-radius: 14px;
   background: #0b131a;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(16, 185, 129, 0.08);
-  img { display: block; width: 100%; height: auto; }
+  a { display: block; cursor: zoom-in; }
+  img { display: block; width: 100%; height: auto; transition: transform 0.3s ease; }
+  a:hover img, a:focus-visible img { transform: scale(1.03); }
   figcaption {
     padding: 0.45rem 0.7rem;
     color: $text-body;

@@ -28,7 +28,9 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
 <div class="pf" data-dashboard>
   <section class="pf-hero pf-hero--photo" style="--hero-image: url('/img_running/frontpage.jpg')">
     <figure class="pf-hero-photo">
-      <img src="/img_running/frontpage.jpg" alt="Crossing the UTMB CCC 2024 finish line in Chamonix" width="666" height="1000">
+      <a class="spotlight" href="/img_running/frontpage.jpg" data-description="UTMB CCC 2024 · Chamonix" aria-label="Open the full photo">
+        <img src="/img_running/frontpage.jpg" alt="Crossing the UTMB CCC 2024 finish line in Chamonix" width="666" height="1000">
+      </a>
       <figcaption><i class="fa-solid fa-flag-checkered"></i> UTMB CCC 2024 · Chamonix</figcaption>
     </figure>
     <div class="pf-hero-text">
