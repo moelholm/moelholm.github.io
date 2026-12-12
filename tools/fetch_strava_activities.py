@@ -25,7 +25,7 @@ else:
 
 LIMIT = int(os.environ.get("STRAVA_LIMIT", "10"))
 OUTPUTS = ("blog_collections/_activities", "assets/activities_media", "_data/training.json",
-           "_data/training_history.json", "training/history", "assets/race-tracks", "_data/routes")
+           "_data/training_history.json", "_data/races.json", "training/history", "assets/race-tracks", "_data/routes")
 
 
 def fetch_activity_detail(token, aid):
@@ -66,7 +66,7 @@ def write_activity(token, writer, activity):
 def sync(token, root):
     # Exhaust pagination even across short pages. The same fresh audience snapshot
     # governs recent entries, archive reconciliation and all GPS lookups.
-    activities = [a for a in fetch_since(token, 0) if is_public(a)]
+    activities = [a for a in fetch_since(token, 0, print) if is_public(a)]
     with TemporaryDirectory(dir=root, prefix=".strava-sync-") as work:
         stage = Path(work)
         writer = AtomicDirWriter("strava", "_activities", stage / "site", "activities_media")
@@ -88,8 +88,8 @@ def sync(token, root):
         writer.finalize(allow_empty=True)
         approved = [a for a in activities if activity_id(a) not in denied]
         sync_routes(root, approved, token, output_root=stage)
-        sync_training(token, stage, activities=approved, recent_ids=recent, previous_site=root / "site",
-                      race_ids=race_activity_ids(root / "site"))
+        sync_training(token, stage, activities=approved, previous_site=root / "site",
+                      race_ids=race_activity_ids(approved))
         for directory in ("assets/activities_media", "assets/race-tracks", "_data/routes"):
             (stage / "site" / directory / ".gitkeep").touch()
         replace_paths([(stage / "site" / p, root / "site" / p) for p in OUTPUTS], stage)

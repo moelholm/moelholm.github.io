@@ -13,7 +13,7 @@ GPX = b'''<gpx xmlns="http://www.topografix.com/GPX/1/1"><trk><trkseg>
 
 
 class RoutesTest(unittest.TestCase):
-    def test_all_public_race_links_are_fetched_and_every_file_reconciles(self):
+    def test_only_public_strava_races_are_fetched_and_every_file_reconciles(self):
         with (TemporaryDirectory(dir=".") as work, patch.object(routes, "public_track") as fetch,
               patch.object(routes, "owner_track", return_value=None),
               patch.object(routes, "altitude_profile", return_value=[4, 6, 8]) as profile):
@@ -27,18 +27,29 @@ class RoutesTest(unittest.TestCase):
             ids = ["1", "2", "3", "4", "5"]
             for i, suffix in zip(ids, ("", "/overview", "/", "/overview/", "")):
                 (posts / f"{i}.md").write_text(f'---\nrace_results_strava: "https://www.strava.com/activities/{i}{suffix}"\n---\n')
-            activities = [{"id": i, "visibility": "everyone", "timezone": "(GMT+01:00) Europe/Copenhagen"} for i in ids[:4]]
-            activities.append({"id": 5, "visibility": "only_me"})
+            activities = [{"id": i, "visibility": "everyone", "workout_type": 1,
+                           "timezone": "(GMT+01:00) Europe/Copenhagen"} for i in ids[:4]]
+            activities.append({"id": 5, "visibility": "only_me", "workout_type": 1})
+            # The Strava race flag decides; a report link alone (8) adds nothing.
+            activities += [{"id": 6, "visibility": "everyone", "workout_type": 1},
+                           {"id": 7, "visibility": "only_me", "workout_type": 1},
+                           {"id": 8, "visibility": "everyone", "workout_type": 0}]
+            (posts / "8.md").write_text('---\nrace_results_strava: "https://www.strava.com/activities/8"\n---\n')
             fetch.side_effect = lambda aid: routes.track_from_public_gpx(GPX) if aid != "3" else None
             routes.sync_routes(root, activities, "test")
-            self.assertEqual([c.args[0] for c in fetch.call_args_list], ids[:4])
-            self.assertEqual(sorted(p.stem for p in tracks.glob("*.json")), ["1", "2", "4"])
-            self.assertEqual(sorted(p.stem for p in target.glob("*.json")), ids[:4])
+            self.assertEqual([c.args[0] for c in fetch.call_args_list], ids[:4] + ["6"])
+            self.assertEqual(sorted(p.stem for p in tracks.glob("*.json")), ["1", "2", "4", "6"])
+            self.assertEqual(sorted(p.stem for p in target.glob("*.json")), ids[:4] + ["6"])
             self.assertEqual(json.loads((target / "3.json").read_text())["altitude"], [4, 6, 8])
             profile.assert_called_once_with("test", "3")
             track = json.loads((tracks / "2.json").read_text())
             self.assertEqual(track["points"], [[55, 11, None, 4, 0], [55.1, 11.1, None, 8, 180]])
             self.assertEqual(track["zone"], "Europe/Copenhagen")
+            # An activity edited upstream (here: cropped) gets its track fetched again; the others are reused.
+            fetch.reset_mock()
+            activities[1]["distance"] = 4200
+            routes.sync_routes(root, activities, "test")
+            self.assertEqual([c.args[0] for c in fetch.call_args_list], ["2", "3"])
             routes.sync_routes(root, [], "test")
             self.assertFalse(any(tracks.glob("*.json")))
 
