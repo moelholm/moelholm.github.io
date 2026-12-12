@@ -1,4 +1,7 @@
-name: PR Preview (Netlify)
+# When a PR opens or changes, build and test its site without Netlify credentials.
+# On success, publish-preview.yml picks up this run's static-preview artifact.
+# pr-preview-cleanup.yml removes the Netlify preview when the PR closes or merges.
+name: "PR preview 1 · Build and test the site"
 
 on:
   pull_request:
@@ -7,17 +10,21 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
-  deployments: write
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
-  deploy-preview:
+  build-preview:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout PR branch
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
       
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
@@ -31,81 +38,56 @@ jobs:
           bundle install
 
       - name: Setup Node.js
+        if: hashFiles('package-lock.json') != ''
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
+          cache: npm
 
-      - name: Cache npm packages
-        uses: actions/cache@v4
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-npm-netlify-cli-v1
-          restore-keys: |
-            ${{ runner.os }}-npm-netlify-cli-
+      - name: Test external data sync and Mastodon rendering
+        env:
+          TEST_JEKYLL: bundle exec jekyll
+        run: |
+          python -m venv "$RUNNER_TEMP/strava-tests"
+          "$RUNNER_TEMP/strava-tests/bin/pip" install 'requests>=2.31,<3' Pillow
+          "$RUNNER_TEMP/strava-tests/bin/python" -m unittest discover -s tests -p 'test_*.py'
       
+      - name: Install test dependencies
+        if: hashFiles('package-lock.json') != ''
+        run: npm ci --no-audit --no-fund
+
+      - name: Run JavaScript unit tests
+        if: hashFiles('package-lock.json') != ''
+        run: npm test
+
       - name: Build Jekyll site with drafts and future posts
         run: |
           cd site
           bundle exec jekyll build --drafts --future
         env:
           JEKYLL_ENV: preview
-      
-      - name: Install Netlify CLI
-        run: npm install -g netlify-cli --prefer-offline --no-audit --no-fund
-      
-      - name: Deploy to Netlify
-        id: netlify-deploy
-        run: |
-          netlify deploy \
-            --dir=site/_site \
-            --site=${{ secrets.NETLIFY_SITE_ID }} \
-            --auth=${{ secrets.NETLIFY_AUTH_TOKEN }} \
-            --alias=pr-${{ github.event.pull_request.number }} \
-            --message="PR #${{ github.event.pull_request.number }} - ${{ github.event.pull_request.title }}" \
-            --json > deploy-output.json
-          
-          echo "deploy-url=$(jq -r '.deploy_url' deploy-output.json)" >> $GITHUB_OUTPUT
-        timeout-minutes: 5
-      
-      - name: Comment PR with preview URL
-        uses: actions/github-script@v7
+
+      - name: Run end-to-end tests (mobile and desktop)
+        if: hashFiles('package-lock.json') != ''
+        run: npm run test:e2e
+        env:
+          CI: true
+
+      - name: Upload e2e report
+        if: failure() && hashFiles('playwright-report/index.html') != ''
+        uses: actions/upload-artifact@v4
         with:
-          script: |
-            const deployUrl = '${{ steps.netlify-deploy.outputs.deploy-url }}';
-            const comment = `
-            ### 🚀 Netlify Preview Deployment
-            
-            ✅ Preview URL: ${deployUrl}
-            
-            📝 PR #${{ github.event.pull_request.number }} - ${{ github.event.pull_request.title }}
-            `;
-            
-            // Find existing comment
-            const { data: comments } = await github.rest.issues.listComments({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-            });
-            
-            const botComment = comments.find(c => 
-              c.user.type === 'Bot' && c.body.includes('Netlify Preview Deployment')
-            );
-            
-            if (botComment) {
-              // Update existing comment
-              await github.rest.issues.updateComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                comment_id: botComment.id,
-                body: comment
-              });
-            } else {
-              // Create new comment
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                body: comment
-              });
-            }
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+      
+      - name: Package static preview
+        run: cd site/_site && zip -q -r "$RUNNER_TEMP/preview.zip" .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: static-preview
+          path: ${{ runner.temp }}/preview.zip
+          if-no-files-found: error
+          retention-days: 1
 
