@@ -11,7 +11,7 @@
   "elevation": 18,
   "moving": 2926,
   "workout": 3,
-  "kudos": 2
+  "kudos": 3
  },
  {
   "id": "21318805351",
@@ -253,7 +253,27 @@
   "elevation": 0,
   "moving": 2930,
   "workout": 0,
-  "kudos": 4
+  "kudos": 4,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/m_dlzKEfbrnRbS_0v2k8Vz7gsCzaxPvj6gGS7wlSuig-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/m_dlzKEfbrnRbS_0v2k8Vz7gsCzaxPvj6gGS7wlSuig-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/n_Bpz7Ar7xJov7zwaBLGzxRCMt1z9bVnSiU2Q6Wz_6c-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/n_Bpz7Ar7xJov7zwaBLGzxRCMt1z9bVnSiU2Q6Wz_6c-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/t6b_JBruwOw-j6b7Mn_19k6rhx7bKpiyTXpF5LymbN4-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/t6b_JBruwOw-j6b7Mn_19k6rhx7bKpiyTXpF5LymbN4-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/cHI2uSBOcrRR3_xSy_fyo3iKDlgvfzhc-bW-2WF76mo-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/cHI2uSBOcrRR3_xSy_fyo3iKDlgvfzhc-bW-2WF76mo-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 4
  },
  {
   "id": "21281801075",
@@ -281,7 +301,23 @@
   "elevation": 12,
   "moving": 2294,
   "workout": 3,
-  "kudos": 7
+  "kudos": 7,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/sEwVDFUIg32kxMcae0eZUeTQec1THtjKt2Updio0Zjc-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/sEwVDFUIg32kxMcae0eZUeTQec1THtjKt2Updio0Zjc-2048x1537.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Iu5G3J4JvuB5FA_obOsi1AJojz85xlKIjjzeEYEhziw-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Iu5G3J4JvuB5FA_obOsi1AJojz85xlKIjjzeEYEhziw-2048x1537.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/rCDu9wf2UgYI0ROjSYr-YUGUQK3MOS6ZDl0MQUFy-_g-512x438.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/rCDu9wf2UgYI0ROjSYr-YUGUQK3MOS6ZDl0MQUFy-_g-2048x1754.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 3
  },
  {
   "id": "21273787887",
@@ -337,7 +373,15 @@
   "elevation": 0,
   "moving": 2035,
   "workout": 0,
-  "kudos": 2
+  "kudos": 2,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/ceHjimh1URi8wbWp5CbJCJB01HuYUGXnCqVpKeqKa1s-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/ceHjimh1URi8wbWp5CbJCJB01HuYUGXnCqVpKeqKa1s-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "21261986475",
@@ -351,7 +395,23 @@
   "elevation": 0,
   "moving": 4005,
   "workout": 30,
-  "kudos": 1
+  "kudos": 1,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/SvLGB5NKPYSrkzZ-N7xYM_WsRGTQ8xDmoPgNH8KohNA-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/SvLGB5NKPYSrkzZ-N7xYM_WsRGTQ8xDmoPgNH8KohNA-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/BotILZhXJIwXKAFp-G65M0lt74UgbeCCMn4HyoiPbmY-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/BotILZhXJIwXKAFp-G65M0lt74UgbeCCMn4HyoiPbmY-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/0HNFw7LeRVAkXy2vj_i3ug-1ncBVgKkrWVD3d9HTqAc-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/0HNFw7LeRVAkXy2vj_i3ug-1ncBVgKkrWVD3d9HTqAc-2048x1365.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 3
  },
  {
   "id": "21257111999",
@@ -379,7 +439,63 @@
   "elevation": 334,
   "moving": 9091,
   "workout": 0,
-  "kudos": 10
+  "kudos": 10,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/_4chd_RtNDpzDwfjGr9wS1poiVW1hqSELasZdvgceSY-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/_4chd_RtNDpzDwfjGr9wS1poiVW1hqSELasZdvgceSY-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/z5S4u30GNsu01XDZ8eqiIWGvIigOvjkSTOiKMi-jg8M-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/z5S4u30GNsu01XDZ8eqiIWGvIigOvjkSTOiKMi-jg8M-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/r4aI3cCImjxnKELCdQT6L1tUPdOo-wI6Zhqy5tJbZ_Q-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/r4aI3cCImjxnKELCdQT6L1tUPdOo-wI6Zhqy5tJbZ_Q-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/u1NR1-JRwDW9ZIXbHCcLVrpkfA2uI3mTDtrmNcZyAec-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/u1NR1-JRwDW9ZIXbHCcLVrpkfA2uI3mTDtrmNcZyAec-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/b_D1lSQLE2VHRTed1qUM853tUFxt7yn-bZEstmAfk-s-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/b_D1lSQLE2VHRTed1qUM853tUFxt7yn-bZEstmAfk-s-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/pEPhQRLtl9ktDWAtdVFhPdYpW4ZkYOleIbdzFFTLO7U-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/pEPhQRLtl9ktDWAtdVFhPdYpW4ZkYOleIbdzFFTLO7U-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/LDhoec5YPFREmGRUrGHQfy-nZKg9_wlzlfN-NBWPP_A-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/LDhoec5YPFREmGRUrGHQfy-nZKg9_wlzlfN-NBWPP_A-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/N-Q12aWfiAp90lJLOMdRAUVFkb5tVvI1bYC85UURWV4-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/N-Q12aWfiAp90lJLOMdRAUVFkb5tVvI1bYC85UURWV4-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/KTp0uoGyMSXoqETsiPAzIiWiVbYfhUtLizvfXcFQamM-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/KTp0uoGyMSXoqETsiPAzIiWiVbYfhUtLizvfXcFQamM-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/n3b3KN39ec1pTp48qLPIJR8dD3MP59BqiEQA36lqAcU-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/n3b3KN39ec1pTp48qLPIJR8dD3MP59BqiEQA36lqAcU-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/HiKsfjFggQIX1jDnzmTUVSrZJPpw3BK0vyNcV0kuMgs-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/HiKsfjFggQIX1jDnzmTUVSrZJPpw3BK0vyNcV0kuMgs-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/qQK_6DjrHW7lB2yRqOXUEOnHpPqBrWHabYRUkOi2sJ0-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/qQK_6DjrHW7lB2yRqOXUEOnHpPqBrWHabYRUkOi2sJ0-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/ZXW40Uv8evvWUboNjWVIf1a2gD4SjRCqLMGo2XB_NbY-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/ZXW40Uv8evvWUboNjWVIf1a2gD4SjRCqLMGo2XB_NbY-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 13
  },
  {
   "id": "21236687369",
@@ -393,7 +509,27 @@
   "elevation": 0,
   "moving": 2330,
   "workout": 0,
-  "kudos": 6
+  "kudos": 6,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/jY5RRj8DW_jtLyhmPGB0Tdduf-LhnxO_HUEd5QIvQm0-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/jY5RRj8DW_jtLyhmPGB0Tdduf-LhnxO_HUEd5QIvQm0-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/teGql53B7MBmpsNsb6A_6efK3AcYz6qI_0UovsIWVaA-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/teGql53B7MBmpsNsb6A_6efK3AcYz6qI_0UovsIWVaA-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/6kyY5uAayw6aK2T9ren5jcza4XZ0WNUbpBnCOx0cqwY-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/6kyY5uAayw6aK2T9ren5jcza4XZ0WNUbpBnCOx0cqwY-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/lxU6XleN6mJAbJktFJyg1E5Ju_DtW9YDNlZYG9OuCXI-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/lxU6XleN6mJAbJktFJyg1E5Ju_DtW9YDNlZYG9OuCXI-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 4
  },
  {
   "id": "21235688045",
@@ -435,7 +571,15 @@
   "elevation": 0,
   "moving": 2036,
   "workout": 0,
-  "kudos": 7
+  "kudos": 7,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/_ClxZq425LEeXS1ik6uUKcbFnU183rCWQ2mMOswhTK4-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/_ClxZq425LEeXS1ik6uUKcbFnU183rCWQ2mMOswhTK4-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "21227145699",
@@ -449,7 +593,15 @@
   "elevation": 0,
   "moving": 557,
   "workout": 0,
-  "kudos": 3
+  "kudos": 3,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Erq5o7YAeje4I_dnA5gSFP22XYuU1lLybUoMRqR10xA-512x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Erq5o7YAeje4I_dnA5gSFP22XYuU1lLybUoMRqR10xA-2048x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "21227046035",
@@ -463,7 +615,19 @@
   "elevation": 0,
   "moving": 4241,
   "workout": 30,
-  "kudos": 3
+  "kudos": 3,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/_MC9gWXEKeFpX84MRhwLNVer5k6pUr-8g3PsTxD3onw-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/_MC9gWXEKeFpX84MRhwLNVer5k6pUr-8g3PsTxD3onw-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/9oWWhb39G6XcZtRB26M1QbND7lCEFRK8qCI_Z5avecE-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/9oWWhb39G6XcZtRB26M1QbND7lCEFRK8qCI_Z5avecE-2048x1365.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "21222365309",
@@ -477,7 +641,15 @@
   "elevation": 11,
   "moving": 718,
   "workout": 10,
-  "kudos": 1
+  "kudos": 1,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/WYhJVUd1KfL4ufVOqidmlS_cpNmtZb7-O3nL9GCpNoQ-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/WYhJVUd1KfL4ufVOqidmlS_cpNmtZb7-O3nL9GCpNoQ-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "21216419624",
@@ -491,7 +663,15 @@
   "elevation": 10,
   "moving": 1859,
   "workout": 0,
-  "kudos": 6
+  "kudos": 6,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/GP5Gchlce4xoWkn1HJw7M0U6rjrVRR1W0y1GmXKY_M8-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/GP5Gchlce4xoWkn1HJw7M0U6rjrVRR1W0y1GmXKY_M8-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "21202892085",
@@ -533,7 +713,15 @@
   "elevation": 0,
   "moving": 2489,
   "workout": 0,
-  "kudos": 2
+  "kudos": 2,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/XuPFyBmbahmAlT5ie7ATyTIKQYg8uSHGpoW-_VQMnn0-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/XuPFyBmbahmAlT5ie7ATyTIKQYg8uSHGpoW-_VQMnn0-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "21198406107",
@@ -561,7 +749,27 @@
   "elevation": 0,
   "moving": 4397,
   "workout": 0,
-  "kudos": 11
+  "kudos": 11,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Mj0q1Li3Hx3JvbwLMZD86x1FbCJvMCjMlY32WsL-5CA-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Mj0q1Li3Hx3JvbwLMZD86x1FbCJvMCjMlY32WsL-5CA-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/ZzIhbNrpxCTnfysOJKt2utrM9DOiGFfvcsFgk_lP724-236x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/ZzIhbNrpxCTnfysOJKt2utrM9DOiGFfvcsFgk_lP724-945x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/ooXyZNdVcfCHIZYgh1WGfhCAw9Q2V-RWSRraeYCBmKY-236x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/ooXyZNdVcfCHIZYgh1WGfhCAw9Q2V-RWSRraeYCBmKY-944x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/dYnizkdSKkF7PsUAWUV1LkJgSrscDb4Vmv_3rjwqtsQ-236x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/dYnizkdSKkF7PsUAWUV1LkJgSrscDb4Vmv_3rjwqtsQ-945x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 4
  },
  {
   "id": "21189669925",
@@ -617,7 +825,15 @@
   "elevation": 0,
   "moving": 2015,
   "workout": 0,
-  "kudos": 7
+  "kudos": 7,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/z-Swr3_qP-WDO2BcxmCUUP0PtB3b3x832ORXmrIDL5c-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/z-Swr3_qP-WDO2BcxmCUUP0PtB3b3x832ORXmrIDL5c-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "21178312601",
@@ -631,7 +847,31 @@
   "elevation": 0,
   "moving": 3983,
   "workout": 30,
-  "kudos": 4
+  "kudos": 4,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/2-13AcjWgFGJoyeSU-1uNaGg43uQADoOiHVzHjVCDjs-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/2-13AcjWgFGJoyeSU-1uNaGg43uQADoOiHVzHjVCDjs-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/lRN4EweVCtSn77S8CjJBAYe-wrWY6WVqP-EhFJgNmHc-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/lRN4EweVCtSn77S8CjJBAYe-wrWY6WVqP-EhFJgNmHc-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/_nWdz8-Yti1Ig1yYJNv-QmIPirMsIvrJoysN-BsHyMc-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/_nWdz8-Yti1Ig1yYJNv-QmIPirMsIvrJoysN-BsHyMc-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/ETfHcUJHPxvzR5Gwmt5YuGMeklNsGmFdvHioyUGuQcA-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/ETfHcUJHPxvzR5Gwmt5YuGMeklNsGmFdvHioyUGuQcA-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/lynDhUA0S0DtnRA_NjEr1EqLqsr4qpeVc1T2fpv0vXI-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/lynDhUA0S0DtnRA_NjEr1EqLqsr4qpeVc1T2fpv0vXI-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 5
  },
  {
   "id": "21177581891",
@@ -673,7 +913,19 @@
   "elevation": 98,
   "moving": 6992,
   "workout": 2,
-  "kudos": 13
+  "kudos": 13,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/CWIxWgLBFt55leQx2Y9iumQiEh-5NI66D1-7pDRUV3o-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/CWIxWgLBFt55leQx2Y9iumQiEh-5NI66D1-7pDRUV3o-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/c430AdCJXQoA6mJ0VkqAAzO7N6gUDTwEP6Zp9QxIJVk-512x464.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/c430AdCJXQoA6mJ0VkqAAzO7N6gUDTwEP6Zp9QxIJVk-2048x1857.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "21154740732",
@@ -715,7 +967,27 @@
   "elevation": 0,
   "moving": 4895,
   "workout": 30,
-  "kudos": 7
+  "kudos": 7,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Hk5sEy7vnoGRb7AaWaXSF9j7UJFvurBidYqcaIxi5J8-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Hk5sEy7vnoGRb7AaWaXSF9j7UJFvurBidYqcaIxi5J8-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/9jeZtwIvqXO1Cd3djvqi0RsJsm_c1n7IKtJ3TH59L9w-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/9jeZtwIvqXO1Cd3djvqi0RsJsm_c1n7IKtJ3TH59L9w-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/i6bcFDN42-b6zdsaXGzyCTvfjofWilQZjG8tyPIekGc-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/i6bcFDN42-b6zdsaXGzyCTvfjofWilQZjG8tyPIekGc-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/11uJf4ex723DXfAWWNne31PmXCoKsaK7gJTzWYwy6mc-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/11uJf4ex723DXfAWWNne31PmXCoKsaK7gJTzWYwy6mc-2048x1365.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 4
  },
  {
   "id": "21139570592",
@@ -757,7 +1029,15 @@
   "elevation": 13,
   "moving": 3087,
   "workout": 0,
-  "kudos": 9
+  "kudos": 9,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/cfYAIsJLOwvPjAD450HYmKzcaedOVG2ChCRAetY4uCE-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/cfYAIsJLOwvPjAD450HYmKzcaedOVG2ChCRAetY4uCE-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "21132132009",
@@ -813,7 +1093,23 @@
   "elevation": 0,
   "moving": 3183,
   "workout": 0,
-  "kudos": 5
+  "kudos": 5,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/XMM8l_9eMkJohzAfG8nxYbWthAWSrA-3KxAVchy-blU-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/XMM8l_9eMkJohzAfG8nxYbWthAWSrA-3KxAVchy-blU-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/ZaagKVHbiWsxO2FnoQ6HiPheF3diC4Ov_uEBmalGbKU-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/ZaagKVHbiWsxO2FnoQ6HiPheF3diC4Ov_uEBmalGbKU-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/QNR0fSt6MKhpYx0EgsrojtQ44evusGqghBvHHL37k6s-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/QNR0fSt6MKhpYx0EgsrojtQ44evusGqghBvHHL37k6s-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 3
  },
  {
   "id": "21108672555",
@@ -827,7 +1123,15 @@
   "elevation": 15,
   "moving": 3563,
   "workout": 0,
-  "kudos": 13
+  "kudos": 13,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/CS3svR9j2nQQHeEO3G0y6NszXKxvcey32n5xqmlLUJA-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/CS3svR9j2nQQHeEO3G0y6NszXKxvcey32n5xqmlLUJA-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "21098006960",
@@ -841,7 +1145,15 @@
   "elevation": 0,
   "moving": 1916,
   "workout": 0,
-  "kudos": 9
+  "kudos": 9,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/YMQwD4fEI7EKbloDuNJgIzPXbTLZOEEU8QuKmvP2e10-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/YMQwD4fEI7EKbloDuNJgIzPXbTLZOEEU8QuKmvP2e10-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "21097490711",
@@ -855,7 +1167,15 @@
   "elevation": 0,
   "moving": 484,
   "workout": 0,
-  "kudos": 3
+  "kudos": 3,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/6bfb1WMd_oDOqT20Oqhem7jac_ehGiWXj5VyRVyci6E-512x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/6bfb1WMd_oDOqT20Oqhem7jac_ehGiWXj5VyRVyci6E-2048x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "21097324436",
@@ -869,7 +1189,19 @@
   "elevation": 0,
   "moving": 3870,
   "workout": 30,
-  "kudos": 3
+  "kudos": 3,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/OhY08PmJi0Nm3hVYT_l3d1ve89p9vX1DYmtsGbINm90-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/OhY08PmJi0Nm3hVYT_l3d1ve89p9vX1DYmtsGbINm90-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/RXj3T9kd-OSpP3TZIAFgSMSnkKCWdhN7gykFfaRv81k-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/RXj3T9kd-OSpP3TZIAFgSMSnkKCWdhN7gykFfaRv81k-2048x1365.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "21079934376",
@@ -883,7 +1215,23 @@
   "elevation": 26,
   "moving": 6544,
   "workout": 2,
-  "kudos": 13
+  "kudos": 13,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/ZuAciX04B7TRyrhl-iTVObR52rpRdHrsCOj06r8u5Vg-512x378.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/ZuAciX04B7TRyrhl-iTVObR52rpRdHrsCOj06r8u5Vg-2048x1515.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/smSOVeBjtfxHms-cJrRWwUQNdwzuvDessfIvNacARZY-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/smSOVeBjtfxHms-cJrRWwUQNdwzuvDessfIvNacARZY-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Eo_x9nsGsBizsPCgOTYfYrqmsRWq2bdp-fqkXBV6xYk-512x442.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Eo_x9nsGsBizsPCgOTYfYrqmsRWq2bdp-fqkXBV6xYk-2048x1768.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 3
  },
  {
   "id": "21066846235",
@@ -897,7 +1245,35 @@
   "elevation": 127,
   "moving": 6592,
   "workout": 0,
-  "kudos": 15
+  "kudos": 15,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/HGFdYgZXwuohWPrYef6H19WhEnhtP3lVilzmoPDRNQo-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/HGFdYgZXwuohWPrYef6H19WhEnhtP3lVilzmoPDRNQo-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/CoTaVEyUFXtbagGdhipLa4QEZaMi7HidORQ2WDgxK5w-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/CoTaVEyUFXtbagGdhipLa4QEZaMi7HidORQ2WDgxK5w-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/LhhrvoSa4KERVwAEI0aT0XaneKDYCKdK2VxdsDK48E0-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/LhhrvoSa4KERVwAEI0aT0XaneKDYCKdK2VxdsDK48E0-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/FhUh4VdbjPnIy1cg8V5wfpX8Vod3wPSbL20xRZKarY8-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/FhUh4VdbjPnIy1cg8V5wfpX8Vod3wPSbL20xRZKarY8-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/lxu1yfTegfhNna16b17LLlc1zHuJ4j2vCmDDP762ClA-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/lxu1yfTegfhNna16b17LLlc1zHuJ4j2vCmDDP762ClA-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/gAwz8HKgR4DRi9vIHg07_lzJuBsOpRshKQEY8zfnu6Y-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/gAwz8HKgR4DRi9vIHg07_lzJuBsOpRshKQEY8zfnu6Y-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 6
  },
  {
   "id": "21060875806",
@@ -925,7 +1301,19 @@
   "elevation": 0,
   "moving": 2115,
   "workout": 0,
-  "kudos": 8
+  "kudos": 8,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/dbPaZUfSxZ5gbRZzhic6txEBPi4QcZO63CMLp-GGIW4-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/dbPaZUfSxZ5gbRZzhic6txEBPi4QcZO63CMLp-GGIW4-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/5LPee_VQFY7aTr5A5BoPzjhErIFTUQ1M2r8OPM9O3Oc-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/5LPee_VQFY7aTr5A5BoPzjhErIFTUQ1M2r8OPM9O3Oc-1536x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "21059796365",
@@ -939,7 +1327,15 @@
   "elevation": 0,
   "moving": 627,
   "workout": 0,
-  "kudos": 6
+  "kudos": 6,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/fwlhncqlvhPRFxiQnNcKYEfpgaEKLMx-bZ8B1wZpbtg-382x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/fwlhncqlvhPRFxiQnNcKYEfpgaEKLMx-bZ8B1wZpbtg-1529x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "21059626080",
@@ -953,7 +1349,27 @@
   "elevation": 0,
   "moving": 4554,
   "workout": 30,
-  "kudos": 6
+  "kudos": 6,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/IJbx4VPwafMawRIER2HI611yE7hTc2vzb2TLoQC3p6I-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/IJbx4VPwafMawRIER2HI611yE7hTc2vzb2TLoQC3p6I-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/xqbzpBOkrpcPKeOoyTDSIHk9givgJpSCZ0jInY-TLFQ-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/xqbzpBOkrpcPKeOoyTDSIHk9givgJpSCZ0jInY-TLFQ-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/qgT-lImm7D5Xy-g4nZH6gv5OVjDVEr1-Y8el-tgEFv8-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/qgT-lImm7D5Xy-g4nZH6gv5OVjDVEr1-Y8el-tgEFv8-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/sVBW4OqEdlx6KC3U-KElMVuNWFrjmkPE7HRq5IoeoC4-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/sVBW4OqEdlx6KC3U-KElMVuNWFrjmkPE7HRq5IoeoC4-2048x1365.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 4
  },
  {
   "id": "21054828875",
@@ -981,7 +1397,15 @@
   "elevation": 13,
   "moving": 3727,
   "workout": 0,
-  "kudos": 9
+  "kudos": 9,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/xx_BVi1qplDmvrlQaql560z3d61js1JdbXj3tJc9PwM-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/xx_BVi1qplDmvrlQaql560z3d61js1JdbXj3tJc9PwM-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "21038081941",
@@ -1023,7 +1447,23 @@
   "elevation": 0,
   "moving": 3403,
   "workout": 0,
-  "kudos": 6
+  "kudos": 6,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/pjZ-gbApNf1kjFqT86KvuaRnvm_ICpeZWgmYdY6C6l4-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/pjZ-gbApNf1kjFqT86KvuaRnvm_ICpeZWgmYdY6C6l4-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Tc0tqHgffeI9WnHAvDrZXLOHn9lklMfxGtYDO-1xRV4-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Tc0tqHgffeI9WnHAvDrZXLOHn9lklMfxGtYDO-1xRV4-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/kQtFiGazF4x6yAnE0MhG9V4nJUDJSKdPUqhcQF40DJI-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/kQtFiGazF4x6yAnE0MhG9V4nJUDJSKdPUqhcQF40DJI-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 3
  },
  {
   "id": "21030328067",
@@ -1093,7 +1533,15 @@
   "elevation": 0,
   "moving": 1639,
   "workout": 0,
-  "kudos": 5
+  "kudos": 5,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/wpmYwKmzJJOE5OIxoj_joQz3REGmEchms4ktAUy0Yd4-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/wpmYwKmzJJOE5OIxoj_joQz3REGmEchms4ktAUy0Yd4-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "21010880958",
@@ -1107,7 +1555,23 @@
   "elevation": 0,
   "moving": 2924,
   "workout": 30,
-  "kudos": 3
+  "kudos": 3,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/8KeVmVCBFHAEUnMEJB_zZcUr7vtt8sNr4uktekpw7HU-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/8KeVmVCBFHAEUnMEJB_zZcUr7vtt8sNr4uktekpw7HU-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/TZz4ZVnEry6k5fCn3h8x5YzzfLgRnkFFGL40SIP11eI-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/TZz4ZVnEry6k5fCn3h8x5YzzfLgRnkFFGL40SIP11eI-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/hSCYGro1Y6jLZ-gpSRAlUREJC_gleh6N8aXUp6hKeMM-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/hSCYGro1Y6jLZ-gpSRAlUREJC_gleh6N8aXUp6hKeMM-2048x1365.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 3
  },
  {
   "id": "21005040272",
@@ -1121,7 +1585,19 @@
   "elevation": 0,
   "moving": 2385,
   "workout": 30,
-  "kudos": 4
+  "kudos": 4,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/RkWpplMVmpjIpskvAIBFQ1vWTdiYS8nShi8pL7YLBi8-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/RkWpplMVmpjIpskvAIBFQ1vWTdiYS8nShi8pL7YLBi8-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/IP4XFLoqfGcQJTl96Rs4HCstsAbyol9GKho6eYx0xlQ-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/IP4XFLoqfGcQJTl96Rs4HCstsAbyol9GKho6eYx0xlQ-2048x1365.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20994228349",
@@ -1135,7 +1611,19 @@
   "elevation": 23,
   "moving": 6349,
   "workout": 2,
-  "kudos": 13
+  "kudos": 13,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/0uZEawUSKAoZuXyJ2yYHFAKZ5i9jRRJ3dMAsRIr2pdc-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/0uZEawUSKAoZuXyJ2yYHFAKZ5i9jRRJ3dMAsRIr2pdc-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/w-tnyDfgBf7R8RPjHjO1Ik8t4gE4LDCD-YHVDMAS3Oo-512x451.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/w-tnyDfgBf7R8RPjHjO1Ik8t4gE4LDCD-YHVDMAS3Oo-2048x1807.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20982697686",
@@ -1163,7 +1651,19 @@
   "elevation": 8,
   "moving": 1860,
   "workout": 0,
-  "kudos": 9
+  "kudos": 9,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/4nDZLNz9s7UsYRam56MzeD7Urbw7P35zoIqN4lSeoaQ-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/4nDZLNz9s7UsYRam56MzeD7Urbw7P35zoIqN4lSeoaQ-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/rUdEXBCuA5C1ZlIu4eWo3sdT6WJMQSeSsjLkJlhtras-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/rUdEXBCuA5C1ZlIu4eWo3sdT6WJMQSeSsjLkJlhtras-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20981448829",
@@ -1177,7 +1677,15 @@
   "elevation": 0,
   "moving": 733,
   "workout": 0,
-  "kudos": 7
+  "kudos": 7,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/B7VMrVJSrVCgyhSsGjAysT8tA7DqT34AxqzZHH-mKQA-512x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/B7VMrVJSrVCgyhSsGjAysT8tA7DqT34AxqzZHH-mKQA-2048x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20981144659",
@@ -1191,7 +1699,23 @@
   "elevation": 0,
   "moving": 3419,
   "workout": 30,
-  "kudos": 4
+  "kudos": 4,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/jqO1JLC9HYGk65cXTTUvlAGQeH5UXTnO24hXvbZuNe4-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/jqO1JLC9HYGk65cXTTUvlAGQeH5UXTnO24hXvbZuNe4-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/_W1ZD_YWGGtPt7HuYwrBpDg1Yyn2xO4IlLNDtuDdTnQ-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/_W1ZD_YWGGtPt7HuYwrBpDg1Yyn2xO4IlLNDtuDdTnQ-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/l3Fz3-lwL-wEXrO1i1eW0p9zeMs0hpDYh4EvSzQjZ50-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/l3Fz3-lwL-wEXrO1i1eW0p9zeMs0hpDYh4EvSzQjZ50-2048x1365.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 3
  },
  {
   "id": "20982139691",
@@ -1233,7 +1757,15 @@
   "elevation": 0,
   "moving": 2123,
   "workout": 0,
-  "kudos": 7
+  "kudos": 7,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/GdPjhHSfN5wuCJPMVX-MG2hfxAwCBnzdVWgPTB-RvMA-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/GdPjhHSfN5wuCJPMVX-MG2hfxAwCBnzdVWgPTB-RvMA-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20972995020",
@@ -1247,7 +1779,23 @@
   "elevation": 0,
   "moving": 2703,
   "workout": 30,
-  "kudos": 5
+  "kudos": 5,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/XkSWxzPVMZXELD5ls8BB7b9G2gt4GQe9PC9kTTag_FA-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/XkSWxzPVMZXELD5ls8BB7b9G2gt4GQe9PC9kTTag_FA-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/fQJrKrCd79HdtYrNTagjJ2baMYiPSfcAL-U0oKVyyQo-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/fQJrKrCd79HdtYrNTagjJ2baMYiPSfcAL-U0oKVyyQo-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/jki9ISv4IC_eXaQMBxTVzF_czTrtQrcLaE4X6dsOK2o-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/jki9ISv4IC_eXaQMBxTVzF_czTrtQrcLaE4X6dsOK2o-2048x1365.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 3
  },
  {
   "id": "20968121585",
@@ -1261,7 +1809,15 @@
   "elevation": 7,
   "moving": 544,
   "workout": 10,
-  "kudos": 0
+  "kudos": 0,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/MsVo8wHYaKuKyWskfsgzuHEkKSJOG2U5xzVHgqGaxlQ-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/MsVo8wHYaKuKyWskfsgzuHEkKSJOG2U5xzVHgqGaxlQ-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20961192867",
@@ -1289,7 +1845,15 @@
   "elevation": 8,
   "moving": 1927,
   "workout": 0,
-  "kudos": 8
+  "kudos": 8,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/bJVp-yIMZISEdngj9NUeYvmaq2LouF9G9OE-279WuBM-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/bJVp-yIMZISEdngj9NUeYvmaq2LouF9G9OE-279WuBM-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20947425738",
@@ -1317,7 +1881,15 @@
   "elevation": 0,
   "moving": 3301,
   "workout": 0,
-  "kudos": 8
+  "kudos": 8,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/FUHIVG_Y_qezqGkKjq--EJGKruPYOxKNOvJMII13H2I-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/FUHIVG_Y_qezqGkKjq--EJGKruPYOxKNOvJMII13H2I-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20942217896",
@@ -1331,7 +1903,15 @@
   "elevation": 8,
   "moving": 530,
   "workout": 10,
-  "kudos": 1
+  "kudos": 1,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/kHHZwVFCRmfc0wuMKT75ahIRH_X_eVoSr6cPqSRehd0-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/kHHZwVFCRmfc0wuMKT75ahIRH_X_eVoSr6cPqSRehd0-1536x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20934409924",
@@ -1345,7 +1925,15 @@
   "elevation": 9,
   "moving": 2073,
   "workout": 0,
-  "kudos": 10
+  "kudos": 10,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/6YVrl00515kT5HbWm8YLEhNce59qjxh2aN_kwXaIemY-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/6YVrl00515kT5HbWm8YLEhNce59qjxh2aN_kwXaIemY-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20933768739",
@@ -1373,7 +1961,27 @@
   "elevation": 0,
   "moving": 3032,
   "workout": 30,
-  "kudos": 6
+  "kudos": 6,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/5hLiwd7Scg1Ku3ldoBg2af_RoAwu17_uSA1QLy3LrxY-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/5hLiwd7Scg1Ku3ldoBg2af_RoAwu17_uSA1QLy3LrxY-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/1mFNdB7fKaAUiOewJTpRZLLC2v1177W-BaNM3d7HtNY-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/1mFNdB7fKaAUiOewJTpRZLLC2v1177W-BaNM3d7HtNY-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/nRWAPXnP0pRRoBRWjcBtPLQKmrbjdSQAQWBRzvhik0g-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/nRWAPXnP0pRRoBRWjcBtPLQKmrbjdSQAQWBRzvhik0g-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/gRTqK-1ylNpI5OmgMBzX8if3J0qP_iN-n5VY94EhiF8-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/gRTqK-1ylNpI5OmgMBzX8if3J0qP_iN-n5VY94EhiF8-2048x1365.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 4
  },
  {
   "id": "20928864961",
@@ -1415,7 +2023,15 @@
   "elevation": 0,
   "moving": 1778,
   "workout": 0,
-  "kudos": 5
+  "kudos": 5,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Ot4jNMGRLyNaWRBZdoC1uGDDKvGuinsSdYG7OEFBdPA-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Ot4jNMGRLyNaWRBZdoC1uGDDKvGuinsSdYG7OEFBdPA-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20921140729",
@@ -1429,7 +2045,23 @@
   "elevation": 0,
   "moving": 2992,
   "workout": 30,
-  "kudos": 4
+  "kudos": 4,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Jz2MERau7A5Lvbi2yPojecPEB517-k6TS1BEOl8KJLg-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Jz2MERau7A5Lvbi2yPojecPEB517-k6TS1BEOl8KJLg-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/4JFzd8nPYnIrlaIMjninDBXwPpxynQt-ob_XeYCS6o4-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/4JFzd8nPYnIrlaIMjninDBXwPpxynQt-ob_XeYCS6o4-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/oqnk_0mfhpphOsdItxjtf-vXLqZzvNyaV730zAqhVpo-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/oqnk_0mfhpphOsdItxjtf-vXLqZzvNyaV730zAqhVpo-2048x1365.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 3
  },
  {
   "id": "20916371122",
@@ -1457,7 +2089,19 @@
   "elevation": 12,
   "moving": 2736,
   "workout": 0,
-  "kudos": 10
+  "kudos": 10,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Bj4dtwd1jzGKCCFedADHVKlexziCe9m6Isjdc1xg4KE-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Bj4dtwd1jzGKCCFedADHVKlexziCe9m6Isjdc1xg4KE-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/RfzVcuockLq99Drf8urkkOcEPKg3j2klwpwaxwRN23A-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/RfzVcuockLq99Drf8urkkOcEPKg3j2klwpwaxwRN23A-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20895548044",
@@ -1559,7 +2203,15 @@
   "elevation": 0,
   "moving": 2143,
   "workout": 0,
-  "kudos": 10
+  "kudos": 10,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/_oxmkWzO-nah1Fxxs4Nhsf4Lc8V2N1zCCotsnVQwnpA-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/_oxmkWzO-nah1Fxxs4Nhsf4Lc8V2N1zCCotsnVQwnpA-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20883607925",
@@ -1573,7 +2225,27 @@
   "elevation": 0,
   "moving": 3734,
   "workout": 30,
-  "kudos": 6
+  "kudos": 6,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/MGFqpsOKDFgN3780JcBRRY8Wc7XUZuxazfOfsZBXEuU-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/MGFqpsOKDFgN3780JcBRRY8Wc7XUZuxazfOfsZBXEuU-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/UyqBgoet9bXg3oq6YAMK5R51TCySEq8iDpiQ5XsVuQA-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/UyqBgoet9bXg3oq6YAMK5R51TCySEq8iDpiQ5XsVuQA-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/oHCc-8jtBVG90AUNC4nRSpbLeVmBWeCR7C6xbGe7i3s-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/oHCc-8jtBVG90AUNC4nRSpbLeVmBWeCR7C6xbGe7i3s-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/N5Az70tRmcsnz0BISKaCSoOGTrQIYnZOllmHNBOPOTw-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/N5Az70tRmcsnz0BISKaCSoOGTrQIYnZOllmHNBOPOTw-2048x1365.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 4
  },
  {
   "id": "20878676283",
@@ -1615,7 +2287,15 @@
   "elevation": 10,
   "moving": 1514,
   "workout": 0,
-  "kudos": 9
+  "kudos": 9,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/tFAvYkBhm4flU9zwXRsh4wTMPZu7pUF_F5WIVrUvdng-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/tFAvYkBhm4flU9zwXRsh4wTMPZu7pUF_F5WIVrUvdng-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20871188698",
@@ -1629,7 +2309,23 @@
   "elevation": 0,
   "moving": 3098,
   "workout": 30,
-  "kudos": 5
+  "kudos": 5,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Cl27nuhEeX_Pv3sGW0CIhSPGrvfIK38VpRMOqtNxIkA-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Cl27nuhEeX_Pv3sGW0CIhSPGrvfIK38VpRMOqtNxIkA-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/OVXmMLFDtmbS71r0t4a3iz4GyMJd8vB6EMxsOZXhmuo-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/OVXmMLFDtmbS71r0t4a3iz4GyMJd8vB6EMxsOZXhmuo-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/xqjSbCmvGtVgtx0LA6t9I--TZbmD5GS44qDp6Pw_YMI-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/xqjSbCmvGtVgtx0LA6t9I--TZbmD5GS44qDp6Pw_YMI-2048x1365.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 3
  },
  {
   "id": "20865679793",
@@ -1643,7 +2339,15 @@
   "elevation": 6,
   "moving": 509,
   "workout": 10,
-  "kudos": 4
+  "kudos": 4,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/o_Lr2-qTClRIp91eRAJfgTzjo6YrMBnlPgb9SpTuRGM-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/o_Lr2-qTClRIp91eRAJfgTzjo6YrMBnlPgb9SpTuRGM-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20857809020",
@@ -1671,7 +2375,19 @@
   "elevation": 9,
   "moving": 1772,
   "workout": 0,
-  "kudos": 12
+  "kudos": 12,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Ow37pGskjNxzT2_Xuq50VFI0eLY00sMzTDvX8Pi8sBA-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Ow37pGskjNxzT2_Xuq50VFI0eLY00sMzTDvX8Pi8sBA-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/IykafrjeqlL-rzaf-rxsxhSwKZ6qz-cb9TSjerCQAn8-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/IykafrjeqlL-rzaf-rxsxhSwKZ6qz-cb9TSjerCQAn8-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20852638031",
@@ -1685,7 +2401,23 @@
   "elevation": 0,
   "moving": 3363,
   "workout": 0,
-  "kudos": 5
+  "kudos": 5,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/02e72DHJs3_tGHwQK_Q59yu0jNLxl8SxvxAKv-qtlOU-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/02e72DHJs3_tGHwQK_Q59yu0jNLxl8SxvxAKv-qtlOU-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/qOTFUN_eOZjNkF_mKq38rrqh2KDbc85YoDiv1hHXudc-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/qOTFUN_eOZjNkF_mKq38rrqh2KDbc85YoDiv1hHXudc-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/ary7gQag4_gSl17MoKMbVjsYdFHA6s6KmdXvVgchmuM-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/ary7gQag4_gSl17MoKMbVjsYdFHA6s6KmdXvVgchmuM-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 3
  },
  {
   "id": "20852169613",
@@ -1727,7 +2459,15 @@
   "elevation": 0,
   "moving": 2033,
   "workout": 0,
-  "kudos": 9
+  "kudos": 9,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/FsEoOUCgJmO6N6rSmoc0smAnNJ3ORmU9mVahsLTnuOc-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/FsEoOUCgJmO6N6rSmoc0smAnNJ3ORmU9mVahsLTnuOc-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20843195064",
@@ -1741,7 +2481,23 @@
   "elevation": 0,
   "moving": 2825,
   "workout": 30,
-  "kudos": 8
+  "kudos": 8,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/NVKfFXqmmNupAFGy6GczlAlYnS6WaTjFQn6r2p4wwSY-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/NVKfFXqmmNupAFGy6GczlAlYnS6WaTjFQn6r2p4wwSY-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/78gAwt1i3JaoEJKW5s4iQgNqIJ_wdAM87K2K5GACIqw-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/78gAwt1i3JaoEJKW5s4iQgNqIJ_wdAM87K2K5GACIqw-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/lqITt2XmyHL6agqK2vDbIENsP5S_69Z-M5MWr36kSoM-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/lqITt2XmyHL6agqK2vDbIENsP5S_69Z-M5MWr36kSoM-2048x1365.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 3
  },
  {
   "id": "20843204433",
@@ -1783,7 +2539,19 @@
   "elevation": 0,
   "moving": 2252,
   "workout": 0,
-  "kudos": 8
+  "kudos": 8,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/01J95JazPoQHoRwX-1QwJoAd41hocJ5YfI1Zc5QswnI-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/01J95JazPoQHoRwX-1QwJoAd41hocJ5YfI1Zc5QswnI-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/rEco5VNOerxfGooLJ_vEu2nJSfZTc3j3sRsxYUv0SqQ-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/rEco5VNOerxfGooLJ_vEu2nJSfZTc3j3sRsxYUv0SqQ-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20830274056",
@@ -1797,7 +2565,19 @@
   "elevation": 0,
   "moving": 2566,
   "workout": 30,
-  "kudos": 5
+  "kudos": 5,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/HcQlKjsUEKcFiUwnvIecfSvs2Yh-hsig_frDWKkrJOM-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/HcQlKjsUEKcFiUwnvIecfSvs2Yh-hsig_frDWKkrJOM-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/tK7OPGf6IrQKLmgAjgsuSNuSWMl2t-__I4vEayu0E_Q-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/tK7OPGf6IrQKLmgAjgsuSNuSWMl2t-__I4vEayu0E_Q-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20825230917",
@@ -1825,7 +2605,35 @@
   "elevation": 30,
   "moving": 2190,
   "workout": 0,
-  "kudos": 12
+  "kudos": 12,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/MxEQBV8cjGMDTeg9VByHmH-DbzDiBozYjNHRgCa9Uq0-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/MxEQBV8cjGMDTeg9VByHmH-DbzDiBozYjNHRgCa9Uq0-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/TiTn96uPpqqzmp9ZFmtcS7cDXzu7zAPPiIeYj2TjpFE-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/TiTn96uPpqqzmp9ZFmtcS7cDXzu7zAPPiIeYj2TjpFE-2048x1537.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/rBgKOjgKhxxinzWcm6E8AuPyqb2YqoSfkY2Muh8Sadk-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/rBgKOjgKhxxinzWcm6E8AuPyqb2YqoSfkY2Muh8Sadk-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/uHxoi1ZNpOcQYoQr6jlqkf75oshx-L12vceNwng4g0g-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/uHxoi1ZNpOcQYoQr6jlqkf75oshx-L12vceNwng4g0g-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/LvggLsepLY4SBrQulj2U4-1XdAOAv2A06hjOdmVAqdY-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/LvggLsepLY4SBrQulj2U4-1XdAOAv2A06hjOdmVAqdY-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/B2LsHKRoe0l13Fc8RRFpKqr01Cny3kJF-SN7v1IilzA-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/B2LsHKRoe0l13Fc8RRFpKqr01Cny3kJF-SN7v1IilzA-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 6
  },
  {
   "id": "20805831217",
@@ -1989,7 +2797,39 @@
   "elevation": 12,
   "moving": 2156,
   "workout": 0,
-  "kudos": 11
+  "kudos": 11,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/QfgjmqraFeZnW9AEtZEDkslvRLwQZKP4rFss7FTGmDY-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/QfgjmqraFeZnW9AEtZEDkslvRLwQZKP4rFss7FTGmDY-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/e_nu7bJgvl4UDcZqB3_RhT_RfyMrkx9K9APbQlP36PM-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/e_nu7bJgvl4UDcZqB3_RhT_RfyMrkx9K9APbQlP36PM-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/ieHmzxq-04PX1NKsHS16uFptyUSnS1TzyuUFjEsd_DA-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/ieHmzxq-04PX1NKsHS16uFptyUSnS1TzyuUFjEsd_DA-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/FhWpkCZmcYA11Hwq3OP2L_TpVWqKDyC8JoVOLVGN3zA-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/FhWpkCZmcYA11Hwq3OP2L_TpVWqKDyC8JoVOLVGN3zA-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/yOYiJhWN_PCEqUCJp79K7GhoNYVs0BLUGNBr9ukvmMI-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/yOYiJhWN_PCEqUCJp79K7GhoNYVs0BLUGNBr9ukvmMI-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/cA6HwRiwaqTLJeDQL_i5REDySPmz0Vk1mpRpAL2PKk0-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/cA6HwRiwaqTLJeDQL_i5REDySPmz0Vk1mpRpAL2PKk0-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/4NCLocnTRCqO3K_sSKMuC1IzbG9toaJoliqiyzKRGX8-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/4NCLocnTRCqO3K_sSKMuC1IzbG9toaJoliqiyzKRGX8-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 7
  },
  {
   "id": "20774191489",
@@ -2003,7 +2843,15 @@
   "elevation": 9,
   "moving": 2140,
   "workout": 0,
-  "kudos": 8
+  "kudos": 8,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/QtIi5524aFeeBn1tEgLe2czzg5KVE6YoOD5wHFFRlVY-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/QtIi5524aFeeBn1tEgLe2czzg5KVE6YoOD5wHFFRlVY-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20766193293",
@@ -2017,7 +2865,19 @@
   "elevation": 8,
   "moving": 1974,
   "workout": 0,
-  "kudos": 7
+  "kudos": 7,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/v8Kq9ARisodrPBUitsnWDydEwlU2bkl-fOqP16z6oyA-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/v8Kq9ARisodrPBUitsnWDydEwlU2bkl-fOqP16z6oyA-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/sPp3Bgq90-3GGqmHhz-bmCqQb1IcxAr9phsTUixTDZw-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/sPp3Bgq90-3GGqmHhz-bmCqQb1IcxAr9phsTUixTDZw-1536x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20765458379",
@@ -2059,7 +2919,19 @@
   "elevation": 0,
   "moving": 3327,
   "workout": 0,
-  "kudos": 5
+  "kudos": 5,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/4EunPRuH_JXpfPgRkRnAlo7D1orFwivA02S5HPnMb-Q-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/4EunPRuH_JXpfPgRkRnAlo7D1orFwivA02S5HPnMb-Q-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/xMazzzgI5SM-jAKNCUkw9Y4p11sGzwxx-F_koKBAqgg-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/xMazzzgI5SM-jAKNCUkw9Y4p11sGzwxx-F_koKBAqgg-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20760491921",
@@ -2101,7 +2973,19 @@
   "elevation": 10,
   "moving": 1825,
   "workout": 0,
-  "kudos": 7
+  "kudos": 7,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/kGGAKdnrlryu0dzSMCtLbha2mTM1mLqMAFy9ps1d1lU-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/kGGAKdnrlryu0dzSMCtLbha2mTM1mLqMAFy9ps1d1lU-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/vFx2pgFViTILbrQQXY6OhdWQpNDdnDidW6fmlUuqrTs-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/vFx2pgFViTILbrQQXY6OhdWQpNDdnDidW6fmlUuqrTs-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20746308667",
@@ -2143,7 +3027,15 @@
   "elevation": 0,
   "moving": 1902,
   "workout": 0,
-  "kudos": 7
+  "kudos": 7,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/BPPvI4NyCRGmHhNgIkyxyvCk3yobJIeJ3PYveyCqLQI-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/BPPvI4NyCRGmHhNgIkyxyvCk3yobJIeJ3PYveyCqLQI-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20738631638",
@@ -2157,7 +3049,27 @@
   "elevation": 0,
   "moving": 4666,
   "workout": 30,
-  "kudos": 6
+  "kudos": 6,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/g6S_OJAhLfom9swuxfvHhY5Zq4mTyJ5cv5J2DhOhyOs-512x427.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/g6S_OJAhLfom9swuxfvHhY5Zq4mTyJ5cv5J2DhOhyOs-2048x1710.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/fV4pUqmFKqxtdWRITDblcikkS5HqiKubCTreeQL9hJc-413x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/fV4pUqmFKqxtdWRITDblcikkS5HqiKubCTreeQL9hJc-1655x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/j266obbXZbWOsfKjvXpnh2swZeEC_BBJQXSAQJ8W8No-403x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/j266obbXZbWOsfKjvXpnh2swZeEC_BBJQXSAQJ8W8No-1615x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/YBCG5t47KN2zqoO-I248YyuRK_RkbTWRZiWwgOYoytA-393x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/YBCG5t47KN2zqoO-I248YyuRK_RkbTWRZiWwgOYoytA-1573x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 4
  },
  {
   "id": "20733405626",
@@ -2185,7 +3097,51 @@
   "elevation": 529,
   "moving": 9579,
   "workout": 0,
-  "kudos": 16
+  "kudos": 16,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/MZI0AectjGxz5T396zZqilCvadC8r8j5yPj5UepjeoM-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/MZI0AectjGxz5T396zZqilCvadC8r8j5yPj5UepjeoM-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/qnEM5iAkQkFNw8Vz2Cl3x2iD779en2pydeXPIhInxKw-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/qnEM5iAkQkFNw8Vz2Cl3x2iD779en2pydeXPIhInxKw-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/e9XztvIsKIE5XsBjqoEMqSGhYBcXcHwGlCmkiUf4-7E-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/e9XztvIsKIE5XsBjqoEMqSGhYBcXcHwGlCmkiUf4-7E-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/OGSZxLPeUI1z-JuYtmh8lSYptc7No4VgGMupk1qwnTg-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/OGSZxLPeUI1z-JuYtmh8lSYptc7No4VgGMupk1qwnTg-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/IKIng9caKcGlIV6PTFiv0Z-oaTEL46FhcVvR2UDBZ2Y-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/IKIng9caKcGlIV6PTFiv0Z-oaTEL46FhcVvR2UDBZ2Y-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/lPic77qCtTkEDSmgN2GEZ_UvummuebzaSLaV6ALe1xk-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/lPic77qCtTkEDSmgN2GEZ_UvummuebzaSLaV6ALe1xk-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/97a8tmDU7QznwqfXblneApri5SmiMVJ6FBH6Sauc-aw-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/97a8tmDU7QznwqfXblneApri5SmiMVJ6FBH6Sauc-aw-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/NlNjSRLrI0nPqoWNZrf4EMJULwrxhjr19fdTFWt5uko-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/NlNjSRLrI0nPqoWNZrf4EMJULwrxhjr19fdTFWt5uko-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/388AjYpRg5AqRbKAjrMRZ4FwbGXkTY68FLHbsT1ifJM-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/388AjYpRg5AqRbKAjrMRZ4FwbGXkTY68FLHbsT1ifJM-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/dCil3TPwwsteScuAERBwwoUkHObKa0G4zT_XxhiiBwE-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/dCil3TPwwsteScuAERBwwoUkHObKa0G4zT_XxhiiBwE-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 10
  },
  {
   "id": "20708233513",
@@ -2199,7 +3155,15 @@
   "elevation": 29,
   "moving": 4836,
   "workout": 0,
-  "kudos": 9
+  "kudos": 9,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/o4iAZ0TMPIJ92_aS-gDEPr58aXo60DuMvp635T7kNpw-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/o4iAZ0TMPIJ92_aS-gDEPr58aXo60DuMvp635T7kNpw-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20702244261",
@@ -2227,7 +3191,15 @@
   "elevation": 0,
   "moving": 2263,
   "workout": 0,
-  "kudos": 9
+  "kudos": 9,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/LnjUS9vMcfY__z5lfpme-LISc_JNc5scA4qohxIS8M4-322x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/LnjUS9vMcfY__z5lfpme-LISc_JNc5scA4qohxIS8M4-1288x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20701761172",
@@ -2241,7 +3213,27 @@
   "elevation": 0,
   "moving": 4950,
   "workout": 30,
-  "kudos": 5
+  "kudos": 5,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/C5ighFgbuhneVTPlw-z5joHO4KNP1RjE66mCQi6IWB4-512x409.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/C5ighFgbuhneVTPlw-z5joHO4KNP1RjE66mCQi6IWB4-2048x1637.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/aSuTXgX-tKQnWdLBgRgL8czx1ohqMgeu5fpgEKcxHu8-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/aSuTXgX-tKQnWdLBgRgL8czx1ohqMgeu5fpgEKcxHu8-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/QwwedCukWHFR1Yc591ImfsQRrQF54yp8gei3BrR9YYo-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/QwwedCukWHFR1Yc591ImfsQRrQF54yp8gei3BrR9YYo-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/kNoNATOZji1JUYKbMPzvOBhHWpB3_lrp8X7YkPDCG_0-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/kNoNATOZji1JUYKbMPzvOBhHWpB3_lrp8X7YkPDCG_0-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 4
  },
  {
   "id": "20701761312",
@@ -2269,7 +3261,27 @@
   "elevation": 30,
   "moving": 4525,
   "workout": 3,
-  "kudos": 11
+  "kudos": 11,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/g54TNbn9k7m7FSrp87ilYgyeCBKDoDMkXsUiH-Y1N-g-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/g54TNbn9k7m7FSrp87ilYgyeCBKDoDMkXsUiH-Y1N-g-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/3iqi9XcbPAKbhPgSPZoHeIhEmBpMzrJph5Jv3p1M6KI-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/3iqi9XcbPAKbhPgSPZoHeIhEmBpMzrJph5Jv3p1M6KI-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/rKjf0nwEp2xJMas5xXllKL5YL0PMCj3DwM9cmBFsjuo-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/rKjf0nwEp2xJMas5xXllKL5YL0PMCj3DwM9cmBFsjuo-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/pq2Sr3DoCwznmrNMoOX2nc1-mA6ph1WvgntDlfxKydc-512x448.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/pq2Sr3DoCwznmrNMoOX2nc1-mA6ph1WvgntDlfxKydc-2048x1792.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 4
  },
  {
   "id": "20687897927",
@@ -2339,7 +3351,19 @@
   "elevation": 0,
   "moving": 2855,
   "workout": 0,
-  "kudos": 3
+  "kudos": 3,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/2RQSfBpKA8Xr6EjQwLkRqmgz91pCVx_STOI79ssgoAc-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/2RQSfBpKA8Xr6EjQwLkRqmgz91pCVx_STOI79ssgoAc-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/gaPHpqzXNJf5iArN7Xka3fZ80QdeqeC6ael9UgGwiy8-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/gaPHpqzXNJf5iArN7Xka3fZ80QdeqeC6ael9UgGwiy8-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20670069151",
@@ -2367,7 +3391,15 @@
   "elevation": 42,
   "moving": 4412,
   "workout": 0,
-  "kudos": 4
+  "kudos": 4,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/lo203l3kCJbsEMQ186apdM8U_rUtMtimu1HVuT16Cl0-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/lo203l3kCJbsEMQ186apdM8U_rUtMtimu1HVuT16Cl0-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20660891489",
@@ -2423,7 +3455,15 @@
   "elevation": 12,
   "moving": 1625,
   "workout": 0,
-  "kudos": 7
+  "kudos": 7,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/AyzGBo0p9vFuzkOuG4vJvuByXldyIvrtZfxdKb50k6g-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/AyzGBo0p9vFuzkOuG4vJvuByXldyIvrtZfxdKb50k6g-2048x1537.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20647760272",
@@ -2437,7 +3477,39 @@
   "elevation": 0,
   "moving": 4925,
   "workout": 30,
-  "kudos": 4
+  "kudos": 4,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/bS3mr0dHBPD_cJSnS5YOUbBneVOqBFNS1WoR0m9fR4A-512x430.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/bS3mr0dHBPD_cJSnS5YOUbBneVOqBFNS1WoR0m9fR4A-2048x1720.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/SuEQoNP5KBV11zJPlIVSxA3gkDl7Og_XNpm9lFgcq2A-398x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/SuEQoNP5KBV11zJPlIVSxA3gkDl7Og_XNpm9lFgcq2A-1593x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/7aGSYTcQNY1bcQq9nkFNIW4SZjoT6VEGbGuZ5zaZR5Y-404x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/7aGSYTcQNY1bcQq9nkFNIW4SZjoT6VEGbGuZ5zaZR5Y-1616x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/NAU5-14IrGXoPqO9_I8boQkMX8IgTe4lbZxJFWu2f1U-393x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/NAU5-14IrGXoPqO9_I8boQkMX8IgTe4lbZxJFWu2f1U-1573x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/O_6t9WN9Yolo6SiUYyZt3Yya6ddy-EvM--L6h-OncTk-397x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/O_6t9WN9Yolo6SiUYyZt3Yya6ddy-EvM--L6h-OncTk-1588x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/h5P4V66CptQtoiJiWLMd91g7vnZ6CdljaICM9EbKUG0-393x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/h5P4V66CptQtoiJiWLMd91g7vnZ6CdljaICM9EbKUG0-1573x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/KCTBJwIX768Kyqpx98RVyMBjI605bStzD_IZga0AUOE-401x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/KCTBJwIX768Kyqpx98RVyMBjI605bStzD_IZga0AUOE-1606x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 7
  },
  {
   "id": "20642811688",
@@ -2465,7 +3537,23 @@
   "elevation": 104,
   "moving": 7820,
   "workout": 2,
-  "kudos": 11
+  "kudos": 11,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/0Ua7fMEK1CnuFyBKNngLh7Kz-m-RJkSC30JlA009XFc-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/0Ua7fMEK1CnuFyBKNngLh7Kz-m-RJkSC30JlA009XFc-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/zxAsOEnzh6RSAyyXJwmr5wY_sJbR2ygDGWWIXPSsDUw-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/zxAsOEnzh6RSAyyXJwmr5wY_sJbR2ygDGWWIXPSsDUw-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/KC9pNJqFnMGiDxHQmffC_SIxrbvxLQIsTmYilA3diyw-512x449.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/KC9pNJqFnMGiDxHQmffC_SIxrbvxLQIsTmYilA3diyw-2048x1797.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 3
  },
  {
   "id": "20620984850",
@@ -2507,7 +3595,19 @@
   "elevation": 15,
   "moving": 4443,
   "workout": 0,
-  "kudos": 11
+  "kudos": 11,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Dmi62eRA90DdO9RT_0a4znFz6a_lGMX8J9JXo8kmj7Y-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Dmi62eRA90DdO9RT_0a4znFz6a_lGMX8J9JXo8kmj7Y-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/rPpPna4lv1WeYlHLGJ8AiyhG970poTVvMjrGHzX9X4A-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/rPpPna4lv1WeYlHLGJ8AiyhG970poTVvMjrGHzX9X4A-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20609750781",
@@ -2521,7 +3621,19 @@
   "elevation": 8,
   "moving": 1604,
   "workout": 0,
-  "kudos": 10
+  "kudos": 10,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/nV6MTrlKG0goE3Itq0mRPhui5sYZz9rVFdOtdkc48gw-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/nV6MTrlKG0goE3Itq0mRPhui5sYZz9rVFdOtdkc48gw-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/HBJ2pnFyBeqkHz4VALt4v4Q-0EB4b98-z82WRR9YySY-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/HBJ2pnFyBeqkHz4VALt4v4Q-0EB4b98-z82WRR9YySY-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20609378684",
@@ -2535,7 +3647,19 @@
   "elevation": 0,
   "moving": 4637,
   "workout": 30,
-  "kudos": 3
+  "kudos": 3,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/1CGodKw_Tr7DroO1JsoKnKjMaGiHRXrxOfm5Py7T014-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/1CGodKw_Tr7DroO1JsoKnKjMaGiHRXrxOfm5Py7T014-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/ASQ8QeWOXtmq4DwCdTirgyJ8IYtbgaWHqNJSZ7vK0D4-512x430.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/ASQ8QeWOXtmq4DwCdTirgyJ8IYtbgaWHqNJSZ7vK0D4-2048x1720.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20596621454",
@@ -2549,7 +3673,19 @@
   "elevation": 38,
   "moving": 4666,
   "workout": 3,
-  "kudos": 8
+  "kudos": 8,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/uv7v75put1AJXvXFaUQtC1m7pz3y3YhEY0ohgrPOGUQ-512x457.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/uv7v75put1AJXvXFaUQtC1m7pz3y3YhEY0ohgrPOGUQ-2048x1831.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/-5aNqfEEh0zZ0vzS9dSuEFxseYLs_lGRxrhk0bNPh5M-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/-5aNqfEEh0zZ0vzS9dSuEFxseYLs_lGRxrhk0bNPh5M-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20595707402",
@@ -2591,7 +3727,15 @@
   "elevation": 9,
   "moving": 1764,
   "workout": 0,
-  "kudos": 12
+  "kudos": 12,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/7IhtieySylfzzdaGDzxNy_iXNxJ3gxF8xcA2eN9DD2w-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/7IhtieySylfzzdaGDzxNy_iXNxJ3gxF8xcA2eN9DD2w-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20577468590",
@@ -2605,7 +3749,19 @@
   "elevation": 0,
   "moving": 3571,
   "workout": 0,
-  "kudos": 5
+  "kudos": 5,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/NFmMFImPJrU1X3NYDv1h-zEsXDgdnH9vSt2VxmGzh8I-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/NFmMFImPJrU1X3NYDv1h-zEsXDgdnH9vSt2VxmGzh8I-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/uz5EJJy9op6QGbnVB-LJGiXF_Umgv7-Nh_WhaC1iTlE-512x383.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/uz5EJJy9op6QGbnVB-LJGiXF_Umgv7-Nh_WhaC1iTlE-2048x1535.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20576968909",
@@ -2647,7 +3803,19 @@
   "elevation": 16,
   "moving": 1780,
   "workout": 0,
-  "kudos": 10
+  "kudos": 10,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Rcp2UKyfFxh5rgSgXRHVGO3L6YDmpbTaK2jbZ7JDU3s-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Rcp2UKyfFxh5rgSgXRHVGO3L6YDmpbTaK2jbZ7JDU3s-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/gmCxI6NNYkEfmmJRogAei8Lbw9UyAuCdXg0ZuGQfZ4c-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/gmCxI6NNYkEfmmJRogAei8Lbw9UyAuCdXg0ZuGQfZ4c-1536x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20563182775",
@@ -2661,7 +3829,23 @@
   "elevation": 15,
   "moving": 535,
   "workout": 10,
-  "kudos": 3
+  "kudos": 3,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/_QKgWp4WqMoFuCSTnoWsVHin3DK-MJoTT4wDJxKE1qo-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/_QKgWp4WqMoFuCSTnoWsVHin3DK-MJoTT4wDJxKE1qo-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/jI4-VQBGMPay6htASgo10xWfiCHBfrgoGg8hRi5L9ZE-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/jI4-VQBGMPay6htASgo10xWfiCHBfrgoGg8hRi5L9ZE-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/TmIe_3X8xv77QgmB6twy6pfx3nrZ362HadWID3r1CAo-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/TmIe_3X8xv77QgmB6twy6pfx3nrZ362HadWID3r1CAo-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 3
  },
  {
   "id": "20556365256",
@@ -2689,7 +3873,23 @@
   "elevation": 10,
   "moving": 1754,
   "workout": 0,
-  "kudos": 8
+  "kudos": 8,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/5QGxr1luqArOuxcLUYvB1dmMorJBMjCivrMkFGjgtmE-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/5QGxr1luqArOuxcLUYvB1dmMorJBMjCivrMkFGjgtmE-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Axl8VgmVJjPGci5xsWVJSWjUJ-Hix78CRl3HePHSSeI-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Axl8VgmVJjPGci5xsWVJSWjUJ-Hix78CRl3HePHSSeI-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/H7DEN_B1RO9TMoStuCTBT_VfijyKdcQtrpSn3Y4qw3g-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/H7DEN_B1RO9TMoStuCTBT_VfijyKdcQtrpSn3Y4qw3g-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 3
  },
  {
   "id": "20555469064",
@@ -2703,7 +3903,23 @@
   "elevation": 0,
   "moving": 5238,
   "workout": 30,
-  "kudos": 5
+  "kudos": 5,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/nm1TRp_OWmBzdBlVln874KRT-3FNfGdqGoaXy05AAPo-512x420.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/nm1TRp_OWmBzdBlVln874KRT-3FNfGdqGoaXy05AAPo-2048x1681.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/3PjgKNPOHUBd49wsj5iBsKdQ1Ih6AdcQanqImDVHU20-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/3PjgKNPOHUBd49wsj5iBsKdQ1Ih6AdcQanqImDVHU20-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/0qbEUbBXjaWFKuyLaVFkBbDG_oi-YXinLU3dChfjVJ4-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/0qbEUbBXjaWFKuyLaVFkBbDG_oi-YXinLU3dChfjVJ4-1536x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 3
  },
  {
   "id": "20549452592",
@@ -2745,7 +3961,23 @@
   "elevation": 70,
   "moving": 5523,
   "workout": 3,
-  "kudos": 16
+  "kudos": 16,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/ZcQ4DS5QI2zrU52F7ab4NcmXFcumSD1BAuSL6norKvo-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/ZcQ4DS5QI2zrU52F7ab4NcmXFcumSD1BAuSL6norKvo-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/hd-xKxUpuTz3L-CYHimZPyhZp40mCkna6SUJkvR97R8-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/hd-xKxUpuTz3L-CYHimZPyhZp40mCkna6SUJkvR97R8-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/J6iw_QnL47gkQdbys7xDJ-1oKqamKt2Tjj4WSuTBC_E-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/J6iw_QnL47gkQdbys7xDJ-1oKqamKt2Tjj4WSuTBC_E-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 3
  },
  {
   "id": "20537530054",
@@ -2773,7 +4005,23 @@
   "elevation": 38,
   "moving": 3428,
   "workout": 3,
-  "kudos": 10
+  "kudos": 10,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/2pzcrYyI_sEaHYxCvINpZvNdn6jHsjPJeJ44TRlPg3Q-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/2pzcrYyI_sEaHYxCvINpZvNdn6jHsjPJeJ44TRlPg3Q-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/YztUREHd7AvViUIGf-ztbOpdYOtm0IPP7cwKi9iuQ50-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/YztUREHd7AvViUIGf-ztbOpdYOtm0IPP7cwKi9iuQ50-2048x1537.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/VR1D4Xnw2JXSYyUx1CWaoFaA6s3zdEhtQjT1GHzy2Qs-512x443.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/VR1D4Xnw2JXSYyUx1CWaoFaA6s3zdEhtQjT1GHzy2Qs-2048x1775.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 3
  },
  {
   "id": "20517536222",
@@ -2801,7 +4049,19 @@
   "elevation": 7,
   "moving": 1810,
   "workout": 0,
-  "kudos": 9
+  "kudos": 9,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/NOSaq84h4yQLboVWK8M9rda9jAFqe_lHJyXZs77BiDE-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/NOSaq84h4yQLboVWK8M9rda9jAFqe_lHJyXZs77BiDE-2048x1537.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/pPR10fjjS3_0QGgrTdiLg1nr-LdCkzH9S-VEgQW4g4I-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/pPR10fjjS3_0QGgrTdiLg1nr-LdCkzH9S-VEgQW4g4I-1536x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20516405054",
@@ -2815,7 +4075,15 @@
   "elevation": 0,
   "moving": 5444,
   "workout": 30,
-  "kudos": 4
+  "kudos": 4,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/e7lFU9jnvyieg42AiC_jCCKULNPDRTsuQhTbLw65xp0-512x403.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/e7lFU9jnvyieg42AiC_jCCKULNPDRTsuQhTbLw65xp0-2048x1612.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20513093534",
@@ -2843,7 +4111,31 @@
   "elevation": 18,
   "moving": 2995,
   "workout": 0,
-  "kudos": 7
+  "kudos": 7,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/dBUdtTYCcb1Nq3ml0wgL0_SB9JuIBzLnu8ZGQqMJlg8-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/dBUdtTYCcb1Nq3ml0wgL0_SB9JuIBzLnu8ZGQqMJlg8-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/T7HK9rF-iLPLAwerpkmE7EvN7gIK_atv5GJndeCvzi8-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/T7HK9rF-iLPLAwerpkmE7EvN7gIK_atv5GJndeCvzi8-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/_HAV6M4wf4qA1ksHNZQ7MVAGpbD6juDr8hCvlxiQOJs-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/_HAV6M4wf4qA1ksHNZQ7MVAGpbD6juDr8hCvlxiQOJs-2048x1537.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/X68H1-61Hh6-kBxzMHNs5ZvI_pB-1_S4D7MefF-P5o8-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/X68H1-61Hh6-kBxzMHNs5ZvI_pB-1_S4D7MefF-P5o8-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Nx_uyXGgp4J6OH9EktLu-d53wfxgOANI4sb5YUNDnKA-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Nx_uyXGgp4J6OH9EktLu-d53wfxgOANI4sb5YUNDnKA-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 5
  },
  {
   "id": "20512513481",
@@ -2871,7 +4163,15 @@
   "elevation": 23,
   "moving": 520,
   "workout": 10,
-  "kudos": 2
+  "kudos": 2,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/NmRvsjKD7_-brrZ4LlOZiYCFhZ9xwDdJjUKSogvqdsw-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/NmRvsjKD7_-brrZ4LlOZiYCFhZ9xwDdJjUKSogvqdsw-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20503392274",
@@ -2885,7 +4185,15 @@
   "elevation": 41,
   "moving": 5451,
   "workout": 0,
-  "kudos": 10
+  "kudos": 10,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/-qrbTitzLvENH6Itettd5wqbqlF86xs69duNTMc4o14-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/-qrbTitzLvENH6Itettd5wqbqlF86xs69duNTMc4o14-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20491219831",
@@ -2899,7 +4207,15 @@
   "elevation": 10,
   "moving": 2105,
   "workout": 0,
-  "kudos": 11
+  "kudos": 11,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/5REgrFDd0iKSQfGxcAjRvj98IsSgjTSW-NKGsyFM0bg-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/5REgrFDd0iKSQfGxcAjRvj98IsSgjTSW-NKGsyFM0bg-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20489524964",
@@ -2913,7 +4229,15 @@
   "elevation": 15,
   "moving": 443,
   "workout": 10,
-  "kudos": 3
+  "kudos": 3,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/R4q3Zb8INec6oQ8lziCqbI5C_OvzUdWKLBCmrhir1qw-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/R4q3Zb8INec6oQ8lziCqbI5C_OvzUdWKLBCmrhir1qw-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20489194416",
@@ -2927,7 +4251,31 @@
   "elevation": 0,
   "moving": 2287,
   "workout": 30,
-  "kudos": 5
+  "kudos": 5,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/GcuehFDkC0M09s5Xd2DleD55lRbBQmflxCLNBoCIrmM-512x333.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/GcuehFDkC0M09s5Xd2DleD55lRbBQmflxCLNBoCIrmM-2048x1335.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/G6T3irhRd3UlxaPPgRkZLcxbktQ67Z2xUbK-r_6YuQY-512x333.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/G6T3irhRd3UlxaPPgRkZLcxbktQ67Z2xUbK-r_6YuQY-2048x1335.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/jIsUAC9VrrE_P8oOUMMdaiO9W70PnQ2OUDELpvJdIlg-398x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/jIsUAC9VrrE_P8oOUMMdaiO9W70PnQ2OUDELpvJdIlg-1593x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/TIvFcC1wx_Aln4JSUDPnv6XwknW4rP_a6Ghq9K5Arnw-512x337.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/TIvFcC1wx_Aln4JSUDPnv6XwknW4rP_a6Ghq9K5Arnw-2048x1350.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/3xO9N-ClXvzT56bd6kHJibYB_5Kc-EkOhE8LliJEQzA-394x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/3xO9N-ClXvzT56bd6kHJibYB_5Kc-EkOhE8LliJEQzA-1578x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 5
  },
  {
   "id": "20484389111",
@@ -2941,7 +4289,15 @@
   "elevation": 0,
   "moving": 2917,
   "workout": 0,
-  "kudos": 6
+  "kudos": 6,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/RpYbhIrjZ7_ScqUvm_2AmSq9G0TcROQfHbVT6BSBcPU-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/RpYbhIrjZ7_ScqUvm_2AmSq9G0TcROQfHbVT6BSBcPU-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20483881090",
@@ -2969,7 +4325,15 @@
   "elevation": 32,
   "moving": 2391,
   "workout": 0,
-  "kudos": 8
+  "kudos": 8,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/3GovX_w3Ixqo0BttUx9ZpRymcas8MJju83A5pPgSmP8-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/3GovX_w3Ixqo0BttUx9ZpRymcas8MJju83A5pPgSmP8-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20474762600",
@@ -2997,7 +4361,15 @@
   "elevation": 0,
   "moving": 2840,
   "workout": 30,
-  "kudos": 4
+  "kudos": 4,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/7HjIT7XszDeQmKE0oDykXur_3gZvaPz3N5TqVDO4ZnI-512x309.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/7HjIT7XszDeQmKE0oDykXur_3gZvaPz3N5TqVDO4ZnI-2048x1237.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20469153059",
@@ -3067,7 +4439,15 @@
   "elevation": 0,
   "moving": 1422,
   "workout": 0,
-  "kudos": 10
+  "kudos": 10,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/X7tMXoGpXlKuPZrCgD2T--InOAYk6k3bpNaDGt30M5g-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/X7tMXoGpXlKuPZrCgD2T--InOAYk6k3bpNaDGt30M5g-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20449586141",
@@ -3081,7 +4461,35 @@
   "elevation": 0,
   "moving": 4731,
   "workout": 3,
-  "kudos": 10
+  "kudos": 10,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/cL458NQytQtcgUcOy-372X12CKgt8mWMnTMm2W-DG8w-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/cL458NQytQtcgUcOy-372X12CKgt8mWMnTMm2W-DG8w-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/OFjFTZMAMX4foBKFhXIUgfy847RI8MecUz3bbi1_qUU-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/OFjFTZMAMX4foBKFhXIUgfy847RI8MecUz3bbi1_qUU-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/JE6xW4vhOxC4c_ExYPf-RAqRPSDlR-oPyvxux0lRtEo-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/JE6xW4vhOxC4c_ExYPf-RAqRPSDlR-oPyvxux0lRtEo-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/8AsUYZbtrV8NmTTGMDh_Z4rm8u6qRJFgmE2lTNGFUnQ-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/8AsUYZbtrV8NmTTGMDh_Z4rm8u6qRJFgmE2lTNGFUnQ-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/1Dvs1xX1KuFnKR48W4u9WHdV4uWa1LDFRT7B9oSIDHo-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/1Dvs1xX1KuFnKR48W4u9WHdV4uWa1LDFRT7B9oSIDHo-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/UDvvOLbz77TECwm734JSGNcibfYVe5n2bUGF9D6G3po-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/UDvvOLbz77TECwm734JSGNcibfYVe5n2bUGF9D6G3po-1536x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 6
  },
  {
   "id": "20432613541",
@@ -3095,7 +4503,19 @@
   "elevation": 52,
   "moving": 5276,
   "workout": 0,
-  "kudos": 18
+  "kudos": 18,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/sdNQ2BwgzzGxvX8nj2y4KElOHDqGce5JdVxRHhY21Yc-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/sdNQ2BwgzzGxvX8nj2y4KElOHDqGce5JdVxRHhY21Yc-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/jw9jMfw1S92BQexZ-lIWx_F76V9QbvUWz7a0QOTYs1o-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/jw9jMfw1S92BQexZ-lIWx_F76V9QbvUWz7a0QOTYs1o-1536x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20431186889",
@@ -3123,7 +4543,43 @@
   "elevation": 0,
   "moving": 5565,
   "workout": 30,
-  "kudos": 3
+  "kudos": 3,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Tup4eQMZ5k9PYo7e-4UxJcF8fQkrlaHI87CiVXNJrls-512x400.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Tup4eQMZ5k9PYo7e-4UxJcF8fQkrlaHI87CiVXNJrls-2048x1600.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/7WypaHaF1qBJO4TWDVLd5S1tngrqTRvIRbuxDSQYXtU-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/7WypaHaF1qBJO4TWDVLd5S1tngrqTRvIRbuxDSQYXtU-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/OJwkUT_lJYLyYVpAcAiFpnJR6W0cjsa8P1xg4xN7JoU-403x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/OJwkUT_lJYLyYVpAcAiFpnJR6W0cjsa8P1xg4xN7JoU-1613x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/VSxyDzngEDHy6DzELj3EUH2jBhXPX7GxrgzuHrcKMPg-389x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/VSxyDzngEDHy6DzELj3EUH2jBhXPX7GxrgzuHrcKMPg-1559x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/HUfAp6aj0nkUJyMUMoMAlwwfQTlgt8ofzQGPi8j8ecI-368x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/HUfAp6aj0nkUJyMUMoMAlwwfQTlgt8ofzQGPi8j8ecI-1474x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/ww21IJ4FDipEgUPRa0s-2aLs8J3Pw7ZeZmLFO3C-cyY-389x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/ww21IJ4FDipEgUPRa0s-2aLs8J3Pw7ZeZmLFO3C-cyY-1556x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/bE6heT6QK9WZl7EuHWWb-xJxw9_BmadKq_zZfzYqKD4-380x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/bE6heT6QK9WZl7EuHWWb-xJxw9_BmadKq_zZfzYqKD4-1520x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/jCEa6LNY5dAGi3cT6ZgyH2kUnW7H7OuNBzqwVsS3lWI-380x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/jCEa6LNY5dAGi3cT6ZgyH2kUnW7H7OuNBzqwVsS3lWI-1521x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 8
  },
  {
   "id": "20415365115",
@@ -3137,7 +4593,15 @@
   "elevation": 11,
   "moving": 2015,
   "workout": 0,
-  "kudos": 13
+  "kudos": 13,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/f-j74wONrDuAHkckh9EaHGCp-yJRJ_-pRu-FjeI49Pg-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/f-j74wONrDuAHkckh9EaHGCp-yJRJ_-pRu-FjeI49Pg-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20401883769",
@@ -3151,7 +4615,19 @@
   "elevation": 15,
   "moving": 2208,
   "workout": 0,
-  "kudos": 9
+  "kudos": 9,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/ZqyCGr86grNXbtNPAdIdaF-FdshSJilofRWhZyakRCo-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/ZqyCGr86grNXbtNPAdIdaF-FdshSJilofRWhZyakRCo-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/1qwl8_qRCQq85PCGeqVtM3-1Pi4RvlhmOwjzaGBPaMM-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/1qwl8_qRCQq85PCGeqVtM3-1Pi4RvlhmOwjzaGBPaMM-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20387914917",
@@ -3165,7 +4641,19 @@
   "elevation": 13,
   "moving": 2637,
   "workout": 0,
-  "kudos": 13
+  "kudos": 13,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/j7C6YmGY-pAltlKQyXQAnFKIEQIB5W36WHgtBVUjPlQ-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/j7C6YmGY-pAltlKQyXQAnFKIEQIB5W36WHgtBVUjPlQ-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/IBAOQ8eZKpcpx7RqFPDYQRIGHGJrFvUrVxi05TyTxqQ-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/IBAOQ8eZKpcpx7RqFPDYQRIGHGJrFvUrVxi05TyTxqQ-2048x1537.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20382020705",
@@ -3179,7 +4667,23 @@
   "elevation": 10,
   "moving": 2014,
   "workout": 0,
-  "kudos": 13
+  "kudos": 13,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/x4YyTpnDuykoRJVCADPjEzSAWGYfCSWkvm0qniA247Y-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/x4YyTpnDuykoRJVCADPjEzSAWGYfCSWkvm0qniA247Y-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/OPOblgO9anb9Mxw8zERns7nnwV2i90WGuuPwA4C9Tng-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/OPOblgO9anb9Mxw8zERns7nnwV2i90WGuuPwA4C9Tng-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/P_iycXJla09tbFtShL4NrI2vjO8lgFeGwlEXPIaGOHk-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/P_iycXJla09tbFtShL4NrI2vjO8lgFeGwlEXPIaGOHk-2048x1537.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 3
  },
  {
   "id": "20373493704",
@@ -3193,7 +4697,15 @@
   "elevation": 0,
   "moving": 2873,
   "workout": 0,
-  "kudos": 7
+  "kudos": 7,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/FCq_ok8z2yb7D0rOfjincNCLa2s3mnr0dlwYwAIDl_I-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/FCq_ok8z2yb7D0rOfjincNCLa2s3mnr0dlwYwAIDl_I-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20365638088",
@@ -3207,7 +4719,15 @@
   "elevation": 0,
   "moving": 2227,
   "workout": 0,
-  "kudos": 7
+  "kudos": 7,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/nSPiYu4V47ocbwdvK6IABwbdXaYnqbvGGeLNVMknWjU-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/nSPiYu4V47ocbwdvK6IABwbdXaYnqbvGGeLNVMknWjU-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20365152030",
@@ -3221,7 +4741,19 @@
   "elevation": 0,
   "moving": 4909,
   "workout": 30,
-  "kudos": 1
+  "kudos": 1,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/yeoaiPIm2sMTzDlfSiYdRYvTwuZOemdbtOl2xY7mNVw-512x406.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/yeoaiPIm2sMTzDlfSiYdRYvTwuZOemdbtOl2xY7mNVw-2048x1626.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Fu4Sgp8Nfq2ZdMFPZrjVkRaF7EbwfD4j0IyU7QIKOPY-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Fu4Sgp8Nfq2ZdMFPZrjVkRaF7EbwfD4j0IyU7QIKOPY-1536x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20350059056",
@@ -3313,7 +4845,15 @@
   "elevation": 29,
   "moving": 2020,
   "workout": 0,
-  "kudos": 7
+  "kudos": 7,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/r_4OcTAXGKfFxvPpw2580a84r5HHuxhPmLNvXU_IXNc-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/r_4OcTAXGKfFxvPpw2580a84r5HHuxhPmLNvXU_IXNc-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20332296293",
@@ -3341,7 +4881,15 @@
   "elevation": 13,
   "moving": 2754,
   "workout": 0,
-  "kudos": 7
+  "kudos": 7,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/vQdXKxzr5JUyd2Y0Kk0BW1Eb6qClB_7qmQjdGpFWyz8-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/vQdXKxzr5JUyd2Y0Kk0BW1Eb6qClB_7qmQjdGpFWyz8-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20319714683",
@@ -3355,7 +4903,39 @@
   "elevation": 0,
   "moving": 2933,
   "workout": 0,
-  "kudos": 4
+  "kudos": 4,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/M5Jf2NO7JR38pWdnqdMqMm6LprQ3-RYoz-I5FwDT2sI-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/M5Jf2NO7JR38pWdnqdMqMm6LprQ3-RYoz-I5FwDT2sI-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/hacspZymLJyeDek88u2-VvlcJKJXyuRBwAq7EDDyiHY-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/hacspZymLJyeDek88u2-VvlcJKJXyuRBwAq7EDDyiHY-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/KcmilvzDiB-SFXalGXQvEe16n7zjKqkvfsFw6RkSt7k-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/KcmilvzDiB-SFXalGXQvEe16n7zjKqkvfsFw6RkSt7k-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/VTiC4mN0Pu8lmuFTpceGnTiut8xBnop5wI9aDkltVgs-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/VTiC4mN0Pu8lmuFTpceGnTiut8xBnop5wI9aDkltVgs-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/NBdVsEPvaKVsnhv_jYOFvYX7K-pHCPmfv11FYaehri4-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/NBdVsEPvaKVsnhv_jYOFvYX7K-pHCPmfv11FYaehri4-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/ggEheQWBs889ajTtjAel_hRetmZ3VqBH4bJ6veKxLdE-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/ggEheQWBs889ajTtjAel_hRetmZ3VqBH4bJ6veKxLdE-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/r9Xz61CfE16hfPUG8uE8Q_Uru0XT-ublbP6xCE3h1OE-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/r9Xz61CfE16hfPUG8uE8Q_Uru0XT-ublbP6xCE3h1OE-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 7
  },
  {
   "id": "20311543231",
@@ -3383,7 +4963,15 @@
   "elevation": 0,
   "moving": 4546,
   "workout": 30,
-  "kudos": 5
+  "kudos": 5,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/RjlSEsjLPaJAPfDaaW4KwbkM0Uc4oTPLrfROFzko0ng-512x410.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/RjlSEsjLPaJAPfDaaW4KwbkM0Uc4oTPLrfROFzko0ng-2048x1642.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20298876841",
@@ -3397,7 +4985,19 @@
   "elevation": 14,
   "moving": 2446,
   "workout": 3,
-  "kudos": 13
+  "kudos": 13,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/5K_mFmnIoU2A3SGtOpgCN_Z1Cemd0gWoFOApZl6ZyfQ-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/5K_mFmnIoU2A3SGtOpgCN_Z1Cemd0gWoFOApZl6ZyfQ-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/HqNc32hDMDQKFJL2C_r-FuEVtB067h_FmtPTgl72p2A-512x438.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/HqNc32hDMDQKFJL2C_r-FuEVtB067h_FmtPTgl72p2A-2048x1753.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20296768167",
@@ -3425,7 +5025,27 @@
   "elevation": 0,
   "moving": 3159,
   "workout": 0,
-  "kudos": 5
+  "kudos": 5,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/9HH2MXXe7YdnYloDilFfNwuDyCWll3dZOFVKhpYIJNE-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/9HH2MXXe7YdnYloDilFfNwuDyCWll3dZOFVKhpYIJNE-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/WR-uO2OvMaBgQNFiIawP3qmdX_MSnQfZZqeNNhbyP3o-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/WR-uO2OvMaBgQNFiIawP3qmdX_MSnQfZZqeNNhbyP3o-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Mqz_LUOXuz30850sCCfXQ3-mRu_fOSUqCGuT-HRSnCk-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Mqz_LUOXuz30850sCCfXQ3-mRu_fOSUqCGuT-HRSnCk-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/xMO8keLHrOkoo2v0edvnOc6miwNMElcKHVmZM1X6O_Q-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/xMO8keLHrOkoo2v0edvnOc6miwNMElcKHVmZM1X6O_Q-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 4
  },
  {
   "id": "20291399236",
@@ -3453,7 +5073,15 @@
   "elevation": 11,
   "moving": 2691,
   "workout": 0,
-  "kudos": 11
+  "kudos": 11,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Jwx39Z_Mqu1qYYuF-y75I4aWXlWln2IOmoSjcTfCAAs-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Jwx39Z_Mqu1qYYuF-y75I4aWXlWln2IOmoSjcTfCAAs-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20282176525",
@@ -3481,7 +5109,15 @@
   "elevation": 0,
   "moving": 2515,
   "workout": 30,
-  "kudos": 5
+  "kudos": 5,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/iqX8s_lPCOZ-kHq_yXZR7RwzmP9DGd0D-Py3aIqisyo-512x314.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/iqX8s_lPCOZ-kHq_yXZR7RwzmP9DGd0D-Py3aIqisyo-2048x1258.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20276673344",
@@ -3495,7 +5131,15 @@
   "elevation": 9,
   "moving": 505,
   "workout": 10,
-  "kudos": 3
+  "kudos": 3,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/dTu0R_gQZaiIqc-9oE4Zmeq-hza0R86Ly4M6_NbGgYc-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/dTu0R_gQZaiIqc-9oE4Zmeq-hza0R86Ly4M6_NbGgYc-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20263379913",
@@ -3509,7 +5153,15 @@
   "elevation": 0,
   "moving": 2613,
   "workout": 0,
-  "kudos": 8
+  "kudos": 8,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/UaIx2jnwkCGt3PqvCojRlt_cpHJcQSZx84npBnVhD4Q-318x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/UaIx2jnwkCGt3PqvCojRlt_cpHJcQSZx84npBnVhD4Q-1274x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20263092659",
@@ -3523,7 +5175,15 @@
   "elevation": 0,
   "moving": 2098,
   "workout": 30,
-  "kudos": 5
+  "kudos": 5,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/GrzD4L615kg2rNtHVYoUNLfG5CjMC_5FYiAp7jZR7dQ-512x317.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/GrzD4L615kg2rNtHVYoUNLfG5CjMC_5FYiAp7jZR7dQ-2048x1271.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20253114150",
@@ -3537,7 +5197,39 @@
   "elevation": 0,
   "moving": 3814,
   "workout": 3,
-  "kudos": 11
+  "kudos": 11,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/zQNM97yFiu0q7S2ddPq-VHLsdj9YJvDLVI6FVoQEkjU-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/zQNM97yFiu0q7S2ddPq-VHLsdj9YJvDLVI6FVoQEkjU-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/BKvF7z_XowYrnqq07A8yx8yQafgLuHBCmcV4__zWLRY-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/BKvF7z_XowYrnqq07A8yx8yQafgLuHBCmcV4__zWLRY-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Khpey8It8crI3DGp2uO7xpu8tEvKYdriv9L-CzIgoZs-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Khpey8It8crI3DGp2uO7xpu8tEvKYdriv9L-CzIgoZs-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/93YBdgdHe8b09KWv2fFEq69UU2HYWkWh2wmgObzRfTA-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/93YBdgdHe8b09KWv2fFEq69UU2HYWkWh2wmgObzRfTA-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/VD1aVE9R3dAVAXRzvyuAMQHVmQjRxyOyiDCqYgd8ekA-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/VD1aVE9R3dAVAXRzvyuAMQHVmQjRxyOyiDCqYgd8ekA-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/not3Bnmh2zjtX3g2teska2VjTA0sbfdjRVFzTormAk4-317x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/not3Bnmh2zjtX3g2teska2VjTA0sbfdjRVFzTormAk4-1268x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/BD9bGSlLDYXLWQN61Q4h9RnTR7gseBCtrnO9gPGJTeY-333x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/BD9bGSlLDYXLWQN61Q4h9RnTR7gseBCtrnO9gPGJTeY-1335x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 7
  },
  {
   "id": "20243790409",
@@ -3551,7 +5243,15 @@
   "elevation": 35,
   "moving": 2389,
   "workout": 0,
-  "kudos": 16
+  "kudos": 16,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/IF9RImMZB9EKToNHPIDnFmYTCpGcuPkD8qMFgWCBYzY-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/IF9RImMZB9EKToNHPIDnFmYTCpGcuPkD8qMFgWCBYzY-1536x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20227619919",
@@ -3565,7 +5265,15 @@
   "elevation": 29,
   "moving": 2813,
   "workout": 0,
-  "kudos": 13
+  "kudos": 13,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/L_FAM0SNZzyPRNVWCPZgra94E36Y5yeLIayucZg5QzI-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/L_FAM0SNZzyPRNVWCPZgra94E36Y5yeLIayucZg5QzI-1536x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20215378783",
@@ -3593,7 +5301,23 @@
   "elevation": 15,
   "moving": 2993,
   "workout": 0,
-  "kudos": 5
+  "kudos": 5,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/S_gHeRntJZ12whLBWs0CICmO5B0KVSKz0VS3dI8AcJU-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/S_gHeRntJZ12whLBWs0CICmO5B0KVSKz0VS3dI8AcJU-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/gFxct5dmTUYivmQe1ugXvNoSBYPK8zWdY6JiIzTxuCA-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/gFxct5dmTUYivmQe1ugXvNoSBYPK8zWdY6JiIzTxuCA-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Os1pSTgu3-UPWqi9oirbMTGnElT80OjSkrmmjXMBuY4-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Os1pSTgu3-UPWqi9oirbMTGnElT80OjSkrmmjXMBuY4-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 3
  },
  {
   "id": "20214379275",
@@ -3607,7 +5331,19 @@
   "elevation": 0,
   "moving": 2763,
   "workout": 30,
-  "kudos": 3
+  "kudos": 3,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/0gTIkGyozA5qVWO2UFXLVVTsktHbzDuHdFavNqzoy1k-512x364.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/0gTIkGyozA5qVWO2UFXLVVTsktHbzDuHdFavNqzoy1k-2048x1456.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/zqGVK4sFRKIwN8yYOyAMXZL3AGKDekRECQN1hV0PNLA-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/zqGVK4sFRKIwN8yYOyAMXZL3AGKDekRECQN1hV0PNLA-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20209303587",
@@ -3621,7 +5357,15 @@
   "elevation": 10,
   "moving": 1836,
   "workout": 0,
-  "kudos": 3
+  "kudos": 3,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/6fYtvRsdwwzF7eTf_AtGCFaa8PLZev5x1hd0Ip1Q-j0-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/6fYtvRsdwwzF7eTf_AtGCFaa8PLZev5x1hd0Ip1Q-j0-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20200369603",
@@ -3635,7 +5379,19 @@
   "elevation": 18,
   "moving": 2603,
   "workout": 0,
-  "kudos": 6
+  "kudos": 6,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/DZNZT_fX6E-Bq6uX4v33wxvguIi6Gck5Cuu7dMcAbMA-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/DZNZT_fX6E-Bq6uX4v33wxvguIi6Gck5Cuu7dMcAbMA-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/2vdeW5j2WdpqjWlg_zSpLhSkwOiHHQGR27PyIrJ7E9Y-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/2vdeW5j2WdpqjWlg_zSpLhSkwOiHHQGR27PyIrJ7E9Y-1536x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 2
  },
  {
   "id": "20189546942",
@@ -3649,7 +5405,15 @@
   "elevation": 10,
   "moving": 3196,
   "workout": 0,
-  "kudos": 9
+  "kudos": 9,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/6r_3d-SjW-cCsuEyxHP4M4yWWvNGF00scxPoHprna2Q-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/6r_3d-SjW-cCsuEyxHP4M4yWWvNGF00scxPoHprna2Q-1536x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20179842068",
@@ -3663,7 +5427,15 @@
   "elevation": 10,
   "moving": 561,
   "workout": 10,
-  "kudos": 4
+  "kudos": 4,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/RKn_9SG27REkIZ53xA_h--NwCkiqJUICd4PivQJ1XkU-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/RKn_9SG27REkIZ53xA_h--NwCkiqJUICd4PivQJ1XkU-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20172066563",
@@ -3691,7 +5463,15 @@
   "elevation": 0,
   "moving": 3468,
   "workout": 0,
-  "kudos": 9
+  "kudos": 9,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/sMkS33PEnDBDxYXi7BvAs80P7koUuyRTg4Q9WS7O0Ag-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/sMkS33PEnDBDxYXi7BvAs80P7koUuyRTg4Q9WS7O0Ag-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "20171060833",
