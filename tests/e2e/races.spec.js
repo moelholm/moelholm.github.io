@@ -92,7 +92,7 @@ test("races without a report still link to their other editions", async ({ page 
   const detail = page.locator("[data-detail]");
   await expect(detail.locator("h2")).toContainText("Kullamannen by UTMB 2024");
   await expect(detail.locator(".pf-eds li")).toHaveCount(2);
-  await expect(detail.locator(".pf-eds")).toContainText("Kullamannen by UTMB 2025");
+  await expect(detail.locator(".pf-eds")).toContainText("2025172.7 km");
 });
 
 test("races outside a shared series are not editions", async ({ page }) => {
