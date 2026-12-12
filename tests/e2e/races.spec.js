@@ -20,6 +20,14 @@ test("lists every race and shows them clustered on the overview map", async ({ p
   expect(problems).toEqual([]);
 });
 
+test("long race titles wrap without scrolling the list sideways", async ({ page }) => {
+  const listEl = page.locator("[data-list]");
+  expect(await listEl.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
+  const overflowing = await listEl.locator(".pf-item").evaluateAll((items) =>
+    items.filter((i) => i.scrollWidth > i.clientWidth || i.getBoundingClientRect().right > i.parentElement.getBoundingClientRect().right + 1).length);
+  expect(overflowing).toBe(0);
+});
+
 test("offscreen race covers load when the list scrolls to them", async ({ page }) => {
   const last = page.locator("[data-list] img").last();
   expect(await last.getAttribute("src")).toBeNull();

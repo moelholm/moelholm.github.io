@@ -387,6 +387,8 @@ $race-type-colors: (trail: #22c55e, ultra: #f43f5e, halfmarathon: #22b8cf, marat
 
 .pf-list {
   display: grid;
+  // A plain 1fr track grows with long titles and makes the list scroll sideways.
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
   max-height: 22rem;
   margin: 0;
@@ -415,7 +417,8 @@ $race-type-colors: (trail: #22c55e, ultra: #f43f5e, halfmarathon: #22b8cf, marat
   &.is-active { border-color: $trail-green; background: rgba(16, 185, 129, 0.08); box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25); }
   &.is-compare { border-color: $accent-cyan; }
 }
-.pf-item__body { flex: 1; min-width: 0; strong { display: block; color: #fff; font-size: 0.88rem; line-height: 1.25; } small { color: $text-muted; font-size: 0.74rem; } }
+.pf-item > .pf-tag { flex: none; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-item__body { flex: 1; min-width: 0; overflow-wrap: anywhere; strong { display: block; color: #fff; font-size: 0.88rem; line-height: 1.25; } small { color: $text-muted; font-size: 0.74rem; } }
 .pf-thumb { flex: none; width: 52px; height: 52px; overflow: hidden; border-radius: 10px; background: $surface-3; img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; } }
 .pf-thumb__ph { display: grid; place-items: center; width: 100%; height: 100%; color: $text-muted; }
 
