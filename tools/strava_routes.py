@@ -133,6 +133,11 @@ def altitude_profile(token, aid):
     return [round(values[round(i * (len(values) - 1) / (count - 1))]) for i in range(count)] if count > 1 else []
 
 
+def track_revision(activity):
+    """Changes whenever the recorded track is edited upstream."""
+    return "/".join(str(activity.get(k) or 0) for k in ("distance", "elapsed_time", "moving_time", "start_date"))
+
+
 def sync_routes(repo_root: Path, activities, token, log=print, *, output_root=None):
     site = repo_root / "site"
     output = (output_root or repo_root) / "site"
@@ -143,9 +148,13 @@ def sync_routes(repo_root: Path, activities, token, log=print, *, output_root=No
     fresh = {}
     for aid in sorted(allowed):
         cached = site / "assets/race-tracks" / f"{aid}.json"
-        # Recorded tracks do not change; reuse them to spare the Strava quota.
-        track = json.loads(cached.read_text()) if cached.exists() else public_track(aid) or owner_track(token, aid)
+        # Reuse a track to spare the quota until the activity is edited upstream (cropped, trimmed or replaced).
+        revision = track_revision(public[aid])
+        track = json.loads(cached.read_text()) if cached.exists() else None
+        if not track or track.get("revision") != revision:
+            track = public_track(aid) or owner_track(token, aid)
         if track:
+            track["revision"] = revision
             if not track["start"] and public[aid].get("start_date"):
                 track["start"] = str(public[aid]["start_date"]).replace("Z", "+00:00")
             zone = (str(public[aid].get("timezone") or "").split() or ["UTC"])[-1]

@@ -45,6 +45,11 @@ class RoutesTest(unittest.TestCase):
             track = json.loads((tracks / "2.json").read_text())
             self.assertEqual(track["points"], [[55, 11, None, 4, 0], [55.1, 11.1, None, 8, 180]])
             self.assertEqual(track["zone"], "Europe/Copenhagen")
+            # An activity edited upstream (here: cropped) gets its track fetched again; the others are reused.
+            fetch.reset_mock()
+            activities[1]["distance"] = 4200
+            routes.sync_routes(root, activities, "test")
+            self.assertEqual([c.args[0] for c in fetch.call_args_list], ["2", "3"])
             routes.sync_routes(root, [], "test")
             self.assertFalse(any(tracks.glob("*.json")))
 

@@ -1,7 +1,23 @@
-"""Keep a rolling training feed and monthly activity history from the full Strava listing."""
+"""Keep a rolling training feed and monthly activity history from the full Strava listing.
+
+The files use a source-neutral activity model; everything Strava-specific is translated in compact() and
+race_record(), so another source only has to produce the same rows:
+
+  id, source, url           the activity at its source
+  public, non_training      only public activities are written; non_training marks commutes, rides and walks
+  name, date, time          local start date and time
+  sport                     run, trail_run, virtual_run, ride, gravel_ride, swim, hike, strength, hiit, hyrox, ...
+  run_type                  race, long or workout, for runs only and only when the source says so
+  distance, elevation       metres
+  moving, elapsed           seconds
+  likes                     the source's appreciation count
+  photos                    [{thumb, url}], with photos_checked and photo_count as import bookkeeping
+races.json holds the race rows plus start [lat, lng] (rounded to 3 decimals).
+"""
 from __future__ import annotations
 
 import json
+import re
 import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -22,6 +38,10 @@ PHOTO_FETCHES_PER_RUN = 400
 PHOTO_BACKFILL_SECONDS = 50 * 60
 # Read requests kept free in the 15-minute window and for the rest of the day's syncs.
 READ_RESERVE = (15, 150)
+SOURCE = "strava"
+# Strava sport types with a neutral name of their own; any other type becomes snake_case ("GravelRide" -> "gravel_ride").
+SPORTS = {"WeightTraining": "strength", "HighIntensityIntervalTraining": "hiit", "HybridRacing": "hyrox"}
+RUN_TYPES = {1: "race", 2: "long", 3: "workout"}  # Strava's workout_type for runs
 
 
 def read_quota(response):
@@ -39,22 +59,35 @@ def is_training(activity: Dict[str, Any]) -> bool:
     return not activity.get("commute") and "Ride" not in sport and sport not in EXCLUDED
 
 
+def sport(activity: Dict[str, Any]) -> str:
+    name = str(activity.get("sport_type") or activity.get("type") or "")
+    return SPORTS.get(name) or re.sub(r"(?<!^)(?=[A-Z])", "_", name).lower()
+
+
 def compact(activity: Dict[str, Any]) -> Dict[str, Any]:
+    """One public Strava activity in the neutral model described at the top of this module."""
     start = str(activity.get("start_date_local") or activity.get("start_date"))
-    return {
-        "id": activity_id(activity),
-        "visibility": "everyone",
+    aid = activity_id(activity)
+    row = {
+        "id": aid,
+        "source": SOURCE,
+        "url": f"https://www.strava.com/activities/{aid}",
+        "public": True,
         "non_training": not is_training(activity),
         "name": str(activity.get("name") or ""),
         "date": start[:10],
         "time": start[11:16],
-        "sport": str(activity.get("sport_type") or activity.get("type")),
+        "sport": sport(activity),
         "distance": round(activity.get("distance") or 0),
         "elevation": round(activity.get("total_elevation_gain") or 0),
         "moving": int(activity.get("moving_time") or 0),
-        "workout": int(activity.get("workout_type") or 0),  # runs: 1 race, 2 long run, 3 workout
-        "kudos": int(activity.get("kudos_count") or 0),
+        "elapsed": int(activity.get("elapsed_time") or 0),
+        "likes": int(activity.get("kudos_count") or 0),
     }
+    run_type = RUN_TYPES.get(int(activity.get("workout_type") or 0)) if row["sport"].endswith("run") else None
+    if run_type:
+        row["run_type"] = run_type
+    return row
 
 
 def photo_renditions(items: Any, activity: dict, max_size: int | None = None):
@@ -122,15 +155,19 @@ def add_photos(token, activities, entries, recent_ids, previous_site, race_ids, 
     if previous_site:
         for path in [previous_site / "_data/training.json", *(previous_site / "training/history").glob("????-??.json")]:
             if path.exists():
-                prior.update({r["id"]: r for r in json.loads(path.read_text()) if r.get("photos_checked")})
+                for r in json.loads(path.read_text()):
+                    if r.get("photos_checked"):
+                        # Files written before the neutral model called the count source_photo_count.
+                        r.setdefault("photo_count", r.pop("source_photo_count", None))
+                        prior[r["id"]] = r
     queue = []
     for e in entries:
         if e["id"] not in with_photos or e["id"] in recent_ids:
             continue
         old = prior.get(e["id"], {})
         count = with_photos[e["id"]]["total_photo_count"]
-        if old.get("source_photo_count") == count and "photos" in old:
-            e.update({k: old[k] for k in ("photos", "photos_checked", "source_photo_count")})
+        if old.get("photo_count") == count and "photos" in old:
+            e.update({k: old[k] for k in ("photos", "photos_checked", "photo_count")})
         if e.get("photos_checked") != today.isoformat():
             queue.append(e)
     queue.sort(key=lambda e: (e.get("photos_checked", ""), e["id"] not in race_ids))
@@ -160,11 +197,11 @@ def add_photos(token, activities, entries, recent_ids, previous_site, race_ids, 
             break
         except ValueError:
             # One unreadable photo response must not block every other gallery; publish none for it.
-            for key in ("photos", "photos_checked", "source_photo_count"):
+            for key in ("photos", "photos_checked", "photo_count"):
                 e.pop(key, None)
             skipped += 1
             continue
-        e.update(photos=photos, photos_checked=today.isoformat(), source_photo_count=with_photos[e["id"]]["total_photo_count"])
+        e.update(photos=photos, photos_checked=today.isoformat(), photo_count=with_photos[e["id"]]["total_photo_count"])
         fetched += 1
     log(f"Checked {fetched} Strava photo galleries; {len(queue) - fetched - skipped} still queued")
 
@@ -196,11 +233,12 @@ def fetch_since(token: str, after: int) -> List[Dict[str, Any]]:
 
 
 def race_record(activity, row):
+    """A race is its activity row plus the start point (rounded to about 100 m) and its photos."""
     start = activity.get("start_latlng") or []
-    return {**{k: row[k] for k in ("id", "name", "date", "time", "sport", "distance", "elevation", "moving", "kudos")},
-            "elapsed": int(activity.get("elapsed_time") or 0),
-            "start": [round(float(x), 3) for x in start] if len(start) == 2 else None,
-            "photos": row.get("photos", [])}
+    record = {k: v for k, v in row.items() if k not in ("public", "non_training", "photos_checked", "photo_count")}
+    record["start"] = [round(float(x), 3) for x in start] if len(start) == 2 else None
+    record["photos"] = row.get("photos", [])
+    return record
 
 
 def sync_training(token: str, repo_root: Path, log=print, *, today: date | None = None,
@@ -234,7 +272,7 @@ def sync_training(token: str, repo_root: Path, log=print, *, today: date | None 
     archive.write_text(json.dumps(archive_data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     by_id = {activity_id(a): a for a in activities}
     races = [race_record(by_id[row["id"]], row) for row in ordered if row["id"] in race_ids]
-    target.with_name("strava_races.json").write_text(
+    target.with_name("races.json").write_text(
         json.dumps(races, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     target.write_text(json.dumps(entries, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     log(f"wrote {len(entries)} recent and {len(older)} archived training activities")

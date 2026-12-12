@@ -41,7 +41,39 @@ class TrainingSyncTest(unittest.TestCase):
         sleep.assert_called_once()
         self.assertEqual(sum("photos" in r for r in history), 3)
 
-    def test_strava_races_are_exported_with_elapsed_time_start_and_photos(self):
+    def test_rows_use_the_source_neutral_activity_model(self):
+        rows = [{"id": 7, "name": "Tempo", "start_date_local": "2026-12-01T06:00:00Z", "sport_type": "TrailRun",
+                 "visibility": "everyone", "workout_type": 3, "distance": 10000.4, "elapsed_time": 3700,
+                 "moving_time": 3600, "kudos_count": 4},
+                {"id": 8, "start_date_local": "2026-12-02T06:00:00Z", "sport_type": "WeightTraining",
+                 "visibility": "everyone", "workout_type": 3},
+                {"id": 9, "start_date_local": "2026-12-03T06:00:00Z", "sport_type": "GravelRide", "visibility": "everyone"}]
+        with TemporaryDirectory(dir=".") as work:
+            root = Path(work)
+            training.sync_training("test", root, today=date(2026, 12, 12), activities=rows)
+            out = {r["id"]: r for r in json.loads((root / "site/_data/training.json").read_text())}
+        self.assertEqual(out["7"], {"id": "7", "source": "strava", "url": "https://www.strava.com/activities/7",
+                                    "public": True, "non_training": False, "name": "Tempo", "date": "2026-12-01",
+                                    "time": "06:00", "sport": "trail_run", "distance": 10000, "elevation": 0,
+                                    "moving": 3600, "elapsed": 3700, "likes": 4, "run_type": "workout"})
+        self.assertEqual((out["8"]["sport"], "run_type" in out["8"]), ("strength", False))
+        self.assertEqual(out["9"]["sport"], "gravel_ride")
+
+    def test_photo_cache_from_files_before_the_neutral_model_is_reused(self):
+        with TemporaryDirectory(dir=".") as work, patch.object(training, "fetch_photos") as fetch:
+            root = Path(work)
+            old = root / "site/training/history/2026-05.json"
+            old.parent.mkdir(parents=True)
+            old.write_text(json.dumps([{"id": "1", "photos": [{"thumb": "s", "url": "l"}],
+                                        "photos_checked": "2026-12-11", "source_photo_count": 1}]))
+            rows = [{"id": 1, "start_date_local": "2026-05-30T06:00:00Z", "sport_type": "Run",
+                     "total_photo_count": 1, "visibility": "everyone"}]
+            training.sync_training("test", root, today=date(2026, 12, 11), activities=rows, previous_site=root / "site")
+            row = json.loads(old.read_text())[0]
+        fetch.assert_not_called()
+        self.assertEqual((row["photos"], row["photo_count"], "source_photo_count" in row), ([{"thumb": "s", "url": "l"}], 1, False))
+
+    def test_races_are_exported_with_elapsed_time_start_and_photos(self):
         rows = [{"id": 1, "name": "Mors 100", "start_date_local": "2026-05-30T06:00:00Z", "sport_type": "Run",
                  "visibility": "everyone", "workout_type": 1, "elapsed_time": 64000, "moving_time": 60000,
                  "start_latlng": [56.79123, 8.86789], "total_photo_count": 1},
@@ -49,7 +81,7 @@ class TrainingSyncTest(unittest.TestCase):
         with TemporaryDirectory(dir=".") as work, patch.object(training, "fetch_photos", return_value=[{"thumb": "s", "url": "l"}]):
             root = Path(work)
             training.sync_training("test", root, today=date(2026, 12, 12), activities=rows, race_ids={"1"})
-            races = json.loads((root / "site/_data/strava_races.json").read_text())
+            races = json.loads((root / "site/_data/races.json").read_text())
         self.assertEqual([(r["id"], r["elapsed"], r["moving"], r["start"], r["photos"]) for r in races],
                          [("1", 64000, 60000, [56.791, 8.868], [{"thumb": "s", "url": "l"}])])
 
