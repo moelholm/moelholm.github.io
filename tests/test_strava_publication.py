@@ -33,6 +33,8 @@ class PublicationTest(unittest.TestCase):
                 {**public, "id": 4, "visibility": None}]
         allowed_url = "https://dgtzuqphqg23d.cloudfront.net/photos/public.jpeg"
         def get(url, **kw):
+            if url.endswith("/activities/1"):
+                return Mock(json=lambda: {**public, "description": "Notes"})
             self.assertTrue(url.endswith("/1/photos"), "Importer must not download CDN image bytes")
             size = kw["params"]["size"]
             photo = {"unique_id": "matched", "activity_id": 1, "athlete_id": 17, "source": 1,
@@ -62,6 +64,9 @@ class PublicationTest(unittest.TestCase):
             media = json.loads(next(line[7:] for line in original.splitlines() if line.startswith("media: ")))
             self.assertEqual(media, [{"thumb": allowed_url + "?size=400", "url": allowed_url + "?size=5000",
                                       "alt": public["name"]}])
+            # The activity in the recent collection still gets its description and photos in the model.
+            row = json.loads((data / "training.json").read_text())[0]
+            self.assertEqual((row["description"], row["photos"]), ("Notes", [{k: v for k, v in media[0].items() if k != "alt"}]))
             # Failure must not be interpreted as a complete empty snapshot.
             listing.side_effect = RuntimeError("listing failed")
             with self.assertRaises(RuntimeError):
