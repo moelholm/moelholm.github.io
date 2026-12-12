@@ -33,6 +33,8 @@ class PublicationTest(unittest.TestCase):
                 {**public, "id": 4, "visibility": None}]
         allowed_url = "https://dgtzuqphqg23d.cloudfront.net/photos/public.jpeg"
         def get(url, **kw):
+            if url.endswith("/activities/1"):
+                return Mock(json=lambda: {**public, "description": "Notes"})
             self.assertTrue(url.endswith("/1/photos"), "Importer must not download CDN image bytes")
             size = kw["params"]["size"]
             photo = {"unique_id": "matched", "activity_id": 1, "athlete_id": 17, "source": 1,

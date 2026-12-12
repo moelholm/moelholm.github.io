@@ -11,8 +11,10 @@ race_record(), so another source only has to produce the same rows:
   distance, elevation       metres
   moving, elapsed           seconds
   likes                     the source's appreciation count
-  photos                    [{thumb, url}], with photos_checked and photo_count as import bookkeeping
-races.json holds the race rows plus start [lat, lng] (rounded to 3 decimals).
+  description               the athlete's own text
+  photos                    [{thumb, url}] links to the source's CDN, never copies
+  checked, photo_count      import bookkeeping for description and photo refreshes
+races.json holds the race rows, without description and bookkeeping, plus start [lat, lng] (rounded to 3 decimals).
 """
 from __future__ import annotations
 
@@ -34,8 +36,8 @@ API_BASE = "https://www.strava.com/api/v3"
 TRAINING_DAYS = 183
 PER_PAGE = 200
 EXCLUDED = ("Walk", "Handcycle", "Velomobile")
-PHOTO_FETCHES_PER_RUN = 400
-PHOTO_BACKFILL_SECONDS = 50 * 60
+RECHECK_DAYS = 7
+DETAIL_BUDGET_SECONDS = 50 * 60
 # Read requests kept free in the 15-minute window and for the rest of the day's syncs.
 READ_RESERVE = (15, 150)
 SOURCE = "strava"
@@ -147,63 +149,81 @@ def fetch_photos(headers: Dict[str, str], activity: dict, quota: dict | None = N
     return [{"thumb": thumb, "url": large[key]} for key, thumb in thumbs.items() if key in large]
 
 
-def add_photos(token, activities, entries, recent_ids, previous_site, race_ids, today, log):
-    """Recheck the public parent every sync; rotate the photo budget across the whole history."""
+def fetch_description(headers: Dict[str, str], activity: dict, quota: dict | None = None) -> str:
+    """The activity's public description; the listing does not include it."""
+    r = requests.get(f"{API_BASE}/activities/{activity_id(activity)}", headers=headers, timeout=30)
+    r.raise_for_status()
+    if quota is not None and (left := read_quota(r)):
+        quota["left"] = left
+    detail = r.json()
+    if not isinstance(detail, dict) or not is_public(detail):
+        raise ValueError("Unexpected or no longer public Strava activity")
+    return str(detail.get("description") or "").strip()
+
+
+def add_details(token, activities, rows, previous_site, race_ids, today, log):
+    """Add descriptions and photo links, which the listing lacks, reusing earlier imports where possible.
+
+    Photos are fetched only when the source's photo count changes. Descriptions are refreshed every sync for the
+    last RECHECK_DAYS and otherwise fetched once; spare quota then rechecks the oldest ones so later edits arrive too.
+    """
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/json"}
-    with_photos = {activity_id(a): a for a in activities if a.get("total_photo_count")}
+    by_id = {activity_id(a): a for a in activities}
     prior = {}
     if previous_site:
         for path in [previous_site / "_data/training.json", *(previous_site / "training/history").glob("????-??.json")]:
             if path.exists():
                 for r in json.loads(path.read_text()):
-                    if r.get("photos_checked"):
-                        # Files written before the neutral model called the count source_photo_count.
-                        r.setdefault("photo_count", r.pop("source_photo_count", None))
-                        prior[r["id"]] = r
+                    # Files written before the neutral model called the count source_photo_count.
+                    r.setdefault("photo_count", r.pop("source_photo_count", None))
+                    prior[r["id"]] = r
+    recent_from = (today - timedelta(days=RECHECK_DAYS)).isoformat()
     queue = []
-    for e in entries:
-        if e["id"] not in with_photos or e["id"] in recent_ids:
-            continue
-        old = prior.get(e["id"], {})
-        count = with_photos[e["id"]]["total_photo_count"]
-        if old.get("photo_count") == count and "photos" in old:
-            e.update({k: old[k] for k in ("photos", "photos_checked", "photo_count")})
-        if e.get("photos_checked") != today.isoformat():
-            queue.append(e)
-    queue.sort(key=lambda e: (e.get("photos_checked", ""), e["id"] not in race_ids))
-    skipped = fetched = 0
+    for row in rows:
+        old = prior.get(row["id"], {})
+        row.update({k: old[k] for k in ("description", "checked") if k in old})
+        count = by_id[row["id"]].get("total_photo_count") or 0
+        photos = bool(count) and old.get("photo_count") != count
+        if count and not photos:
+            row.update(photos=old["photos"], photo_count=count)
+        describe = "description" not in row
+        # 0: recent, 1: new or changed, 2: spare-quota recheck of the oldest description.
+        rank = 0 if row["date"] >= recent_from else 1 if describe or photos else 2
+        queue.append((rank, row.get("checked", ""), row["id"] not in race_ids, row["date"] < recent_from, row, photos))
+    queue.sort(key=lambda q: q[:4])
+    done = skipped = 0
     quota, started = {}, time.monotonic()
-    for e in queue[:PHOTO_FETCHES_PER_RUN]:
-        if time.monotonic() - started > PHOTO_BACKFILL_SECONDS:
-            break
-        # A gallery costs up to two reads; before the first response the quota is unknown.
-        window, daily = (n - 2 for n in quota.get("left", (READ_RESERVE[0] + 2, READ_RESERVE[1] + 2)))
-        if daily < READ_RESERVE[1]:
-            log("Daily Strava read quota reserved; resuming the photo backfill on the next sync")
+    for rank, _, _, _, row, photos in queue:
+        cost = 3 if photos else 1
+        window, daily = (n - cost for n in quota.get("left", (READ_RESERVE[0] + cost, READ_RESERVE[1] + cost)))
+        if daily < READ_RESERVE[1] or time.monotonic() - started > DETAIL_BUDGET_SECONDS:
             break
         if window < READ_RESERVE[0]:
-            # Strava resets the short window on quarter hours; keep using it instead of stopping.
+            # Strava resets the short window on quarter hours; wait for it only for new or changed activities.
             wait = 900 - time.time() % 900 + 5
-            if time.monotonic() - started + wait > PHOTO_BACKFILL_SECONDS:
+            if rank == 2 or time.monotonic() - started + wait > DETAIL_BUDGET_SECONDS:
                 break
             time.sleep(wait)
             quota.clear()
+        activity = by_id[row["id"]]
         try:
-            photos = fetch_photos(headers, with_photos[e["id"]], quota)
+            row["description"] = fetch_description(headers, activity, quota)
+            if photos:
+                row.update(photos=fetch_photos(headers, activity, quota), photo_count=activity["total_photo_count"])
         except requests.HTTPError as error:
             if error.response.status_code != 429:
                 raise
-            log("Strava photo quota reached; resuming the backfill on the next sync")
             break
         except ValueError:
-            # One unreadable photo response must not block every other gallery; publish none for it.
-            for key in ("photos", "photos_checked", "photo_count"):
-                e.pop(key, None)
+            # One unreadable response must not block the others; publish no photos for it.
+            row.pop("photos", None)
+            row.pop("photo_count", None)
             skipped += 1
             continue
-        e.update(photos=photos, photos_checked=today.isoformat(), photo_count=with_photos[e["id"]]["total_photo_count"])
-        fetched += 1
-    log(f"Checked {fetched} Strava photo galleries; {len(queue) - fetched - skipped} still queued")
+        row["checked"] = today.isoformat()
+        done += 1
+    pending = sum(1 for q in queue if q[0] < 2) - done - skipped
+    log(f"Checked {done} Strava activities for descriptions and photos; {max(pending, 0)} new or changed still queued")
 
 
 def fetch_since(token: str, after: int) -> List[Dict[str, Any]]:
@@ -235,14 +255,14 @@ def fetch_since(token: str, after: int) -> List[Dict[str, Any]]:
 def race_record(activity, row):
     """A race is its activity row plus the start point (rounded to about 100 m) and its photos."""
     start = activity.get("start_latlng") or []
-    record = {k: v for k, v in row.items() if k not in ("public", "non_training", "photos_checked", "photo_count")}
+    record = {k: v for k, v in row.items() if k not in ("public", "non_training", "description", "checked", "photo_count")}
     record["start"] = [round(float(x), 3) for x in start] if len(start) == 2 else None
     record["photos"] = row.get("photos", [])
     return record
 
 
 def sync_training(token: str, repo_root: Path, log=print, *, today: date | None = None,
-                  activities=None, recent_ids=frozenset(), previous_site=None, race_ids=frozenset()) -> int:
+                  activities=None, previous_site=None, race_ids=frozenset()) -> int:
     today = today or datetime.now(timezone.utc).date()
     recent_from = today - timedelta(days=TRAINING_DAYS - 1)
     target = repo_root / "site" / "_data" / "training.json"
@@ -253,8 +273,7 @@ def sync_training(token: str, repo_root: Path, log=print, *, today: date | None 
     ordered = sorted((compact(a) for a in activities), key=lambda e: (e["date"], e["time"]), reverse=True)
     entries = [e for e in ordered if e["date"] >= recent_from.isoformat()]
     older = [e for e in ordered if e["date"] < recent_from.isoformat()]
-    # Recent collection media is joined by Liquid only for the rolling feed.
-    add_photos(token, activities, entries + older, recent_ids & {e["id"] for e in entries}, previous_site, race_ids, today, log)
+    add_details(token, activities, entries + older, previous_site, race_ids, today, log)
     months = {}
     for row in older:
         month = date.fromisoformat(row["date"]).strftime("%Y-%m")
