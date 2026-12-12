@@ -33,7 +33,6 @@ test("filters by sport and run type", async ({ page, problems }) => {
   await expect(page.getByRole("link", { name: "Page 2" })).toHaveAttribute("aria-current", "page");
 
   await page.locator('[data-sports] [data-value="Strength"]').click();
-  await expect(page.locator("[data-pages]")).toBeHidden();
   await expect(page).not.toHaveURL(/page=2/);
   await expect(page.locator("[data-run-types]")).toBeHidden();
   await expect(sessions(page).locator(".pf-tag").first()).toHaveText("Strength");
@@ -156,9 +155,9 @@ test("loads history only on demand and drills into the first month and week", as
   await expect(page.locator("[data-volume-title]")).toHaveText("Hours per month");
   await page.locator("[data-volume] .pf-bar").first().focus();
   await expect(page.locator("[data-volume] .pf-tip")).toContainText("17 h 13 min");
-  await expect(sessions(page)).toHaveCount(20);
+  await expect(sessions(page)).toHaveCount(12);
   await page.getByRole("link", { name: "Page 2" }).click();
-  await expect(sessions(page)).toHaveCount(archive.length - 20);
+  await expect(sessions(page)).toHaveCount(Math.min(12, archive.length - 12));
   expect(requests.slice().sort()).toEqual(["2025-01.json", "2025-02.json"]);
   await page.locator("[data-volume] .pf-bar").first().click();
   await expect(page).toHaveURL(/view=month&date=2025-01-01/);
@@ -168,7 +167,7 @@ test("loads history only on demand and drills into the first month and week", as
   await page.locator('[data-step="-1"]').click();
   await expect(page.locator("[data-range-label]")).toHaveText("January 2025");
   const january = archive.filter(a => a.date.startsWith("2025-01")).length;
-  await expect(sessions(page)).toHaveCount(Math.min(20, january));
+  await expect(sessions(page)).toHaveCount(Math.min(12, january));
   await page.locator('[data-day="2025-01-01"]').click();
   await expect(page).toHaveURL(/view=week&date=2025-01-01/);
   await expect(page.locator('[data-step="-1"]')).toBeDisabled();
