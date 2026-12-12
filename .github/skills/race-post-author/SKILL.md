@@ -37,7 +37,7 @@ Automatically extract the race details from the repository before asking the use
    git log --since="<race_date>" --until="<race_date_plus_4_days>" --oneline -- site/blog_collections/_toots/
    git show <commit>:site/blog_collections/_toots/...
    ```
-4. **Previous Editions**: Search `site/blog_collections/_running/` for previous editions of the same race to link back and compare times/experiences naturally.
+4. **Previous Editions**: Look up the race's series in `site/_data/race_series.yml` and search `site/blog_collections/_running/` for previous editions of the same race to link back and compare times/experiences naturally.
 
 ### 2. Update the Race Calendar
 
@@ -45,13 +45,24 @@ In `site/race_calendar_YYYY.md`, update the race entry:
 - Set `blog_url: "/blog/running/YYYY/MM/DD/race_name"` (matching the blog post `date`, not `race_date`)
 - Set `status: "completed"`
 
-### 3. Create the Blog Post File
+### 3. Link the Race to Its Series
+
+Editions on the Races page are linked only through `site/_data/race_series.yml` (series name to quoted Strava activity ids):
+```yaml
+mors-100-miles: ["15724818429", "20151971419"]
+```
+- The Strava activity id is the `id` of the race in `site/_data/races.json`, or the number at the end of its Strava activity URL. If the import has not picked the race up yet, ask for the Strava link.
+- Add the id to the existing series when it is the same race at the same distance. When an earlier edition exists but no series yet, create one with both ids.
+- Leave out one-off races and editions over a different distance (for example a 100-mile and a 50 km edition).
+- Check the result on `/races/`: the race's Edition panel lists the other editions.
+
+### 4. Create the Blog Post File
 
 - **File path**: `site/blog_collections/_running/<blog-post-date>-race_name.md` (e.g. `2026-10-24-race_mors_100_miles.md`)
 - Use the blog post publication `date` in the filename (which determines the permalink `/blog/running/YYYY/MM/DD/race_name`).
 - The `date` time must already be in the past (convert to UTC) when the PR is merged. Jekyll skips future-dated posts, but the calendar's `blog_url` still links to them, which gives a 404 on the live site.
 - Add `race_location`, `race_country`, `race_latitude`, and `race_longitude` for every mapped race. Use the actual race start city or venue (not a broad nearby region); the race maps use these fields for marker placement.
-- Editions on the Races page are linked only through `site/_data/race_series.yml` (series name → Strava activity ids). Add the race's Strava id to its series when it is the same race at the same distance; leave out one-off races and editions over a different distance (for example a 100-mile and a 50 km edition).
+- `duration_formatted` and `distance_km` are the official values; the Races page, dashboard and edition comparison use them instead of the recorded Strava time and GPS distance.
 - Map type filters are derived from race tags: races without `trailrunning` are classified as road, while trail races retain trail classification. Do not maintain a hard-coded list of road races.
 
 #### Front Matter Structure
@@ -101,7 +112,7 @@ Distance|{{ page.distance_km }}k;
 
 ---
 
-### 4. Choose Post Structure: `nano-race-note` vs Full Report
+### 5. Choose Post Structure: `nano-race-note` vs Full Report
 
 #### Option A: `nano-race-note` Structure (Compact Mini Post)
 
@@ -148,7 +159,7 @@ Keep the structure tight and punchy:
 
 ---
 
-### 5. Photo Processing Workflow
+### 6. Photo Processing Workflow
 
 0. **Getting the photos into the agent environment**: For a full photo set, ask for a ZIP of the originals (keep EXIF) as a **draft release** asset. Get the repository URL with `gh repo view --json url -q .url` and append `/releases/new` to share the upload link. Use **Attach binaries**, not **Add files** beside the release notes. Save as a draft; do not publish.
 
@@ -217,7 +228,7 @@ Keep the structure tight and punchy:
    - Never call `view_image` on more than **10 images** in a single turn/conversation (the model supports a maximum of 10 images per request and will fail with `Too many images in request`).
    - Instead, inspect EXIF metadata via a Python script and, if visual inspection is needed, generate 1–2 composite contact sheets (thumbnails with filename labels in `/tmp/`) and view only those contact sheets.
 
-### 6. Writing Style & Validation
+### 7. Writing Style & Validation
 
 - Casual, happy, enthusiastic first-person tone with liberal emoji use (🤩👏🏻🥳🚀🌧️🥶☕️🙏🏻🤠😅).
 - Keep prose fluent and natural in the author's first-person voice. Avoid all-caps emphasis, awkward note-like fragments, and referring to the author in the third person.
