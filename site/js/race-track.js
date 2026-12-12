@@ -56,6 +56,7 @@
       }
     }
     if (map) {
+      if (race.trackUrl) RaceMaps.drawRoute(map, positions);
       marker = L.marker(positions[0], { draggable: true, keyboard: false, title: "Drag along the route",
         icon: L.divIcon({ className: "pf-track-dot", iconSize: [18, 18] }) }).addTo(map);
       function snap(at) {
@@ -93,7 +94,11 @@
         track = await res.json();
       } catch (error) {
         if (!panel.isConnected) return;
-        panel.insertAdjacentHTML("beforeend", '<p class="pf-note">Recorded samples could not be loaded. Showing saved geometry only.</p>');
+        panel.insertAdjacentHTML("beforeend", '<p class="pf-note">Recorded route unavailable. <button class="pf-pill" type="button">Retry</button></p>');
+        var notice = panel.lastElementChild;
+        notice.querySelector("button").onclick = function () { notice.remove(); mount(panel, map, race); };
+        if (map && RaceMaps.located(race)) map.setView([race.lat, race.lng], 11);
+        return;
       }
       if (!panel.isConnected) return;
       if (track) {

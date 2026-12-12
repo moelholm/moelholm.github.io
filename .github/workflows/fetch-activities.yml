@@ -11,8 +11,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: fetch-activities
-  cancel-in-progress: true
+  group: fetch-activities-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   fetch:

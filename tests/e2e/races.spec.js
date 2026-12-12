@@ -9,6 +9,7 @@ test.beforeEach(async ({ page }) => {
 
 test("lists every race and shows them clustered on the overview map", async ({ page, problems }) => {
   const data = await platformData(page);
+  expect(data.races.filter(r => r.trackUrl).every(r => !r.route)).toBe(true);
   await expect(list(page)).toHaveCount(data.races.length);
   await expect(page.locator("[data-summary]")).toHaveText(`${data.races.length} races`);
   const overview = page.locator("[data-overview-map]");
@@ -68,11 +69,7 @@ test("deep link opens a race and editions can be compared", async ({ page, probl
 
 test("the profile, draggable route marker and GPX use the same recorded points", async ({ page, problems }) => {
   const key = "2025-race_mors_100_miles";
-  const route = await page.evaluate(() => {
-    const r = JSON.parse(document.querySelector("#platform-data").textContent).races.find(r => r.slug === "race_mors_100_miles" && r.date.startsWith("2025"));
-    return PlatformCore.decodePolyline(r.route);
-  });
-  const points = [0, Math.floor(route.length / 2), route.length - 1].map((j, i) => [...route[j], i * 1200, 5 + i, i * 600]);
+  const points = [[56.8, 8.8, 0, 5, 0], [56.81, 8.81, 1200, 6, 600], [56.82, 8.8, 2400, 7, 1200]];
   await page.route("**/sample-track.json", r => r.fulfill({ json: { start: "2025-09-06T08:00:00Z", zone: "Europe/Copenhagen", points } }));
   await page.route("**/races/?track-test", async r => {
     const res = await r.fetch();

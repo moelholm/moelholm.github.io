@@ -122,7 +122,7 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
         <ul class="pf-racelist pf-racelist--flat">
           {%- for t in site.data.training limit: 5 -%}
           {%- assign sport = t.sport | replace: "WeightTraining", "Strength" | replace: "TrailRun", "Trail run" | replace: "VirtualRun", "Treadmill" | replace: "HighIntensityIntervalTraining", "HYROX training" | replace: "HybridRacing", "HYROX training" -%}
-          <li class="pf-racerow"><a class="pf-racerow__main" href="/training/?activity={{ t.id }}"><span class="pf-racerow__date">{{ t.date | date: "%b %-d" }}</span><strong>{{ t.name | default: sport }}</strong><small>{{ sport }}{% if t.distance > 0 %} · {{ t.distance | divided_by: 1000.0 | round: 1 }} km{% endif %} · {{ t.moving | divided_by: 60 }} min{% if t.kudos > 0 %} · <i class="fa-solid fa-thumbs-up"></i> {{ t.kudos }}{% endif %}</small></a></li>
+          <li class="pf-racerow"><a class="pf-racerow__main" href="/training/?activity={{ t.id | url_encode }}"><span class="pf-racerow__date">{{ t.date | date: "%b %-d" }}</span><strong>{{ t.name | default: sport | escape }}</strong><small>{{ sport | escape }}{% if t.distance > 0 %} · {{ t.distance | divided_by: 1000.0 | round: 1 }} km{% endif %} · {{ t.moving | divided_by: 60 }} min{% if t.kudos > 0 %} · <i class="fa-solid fa-thumbs-up"></i> {{ t.kudos }}{% endif %}</small></a></li>
           {%- endfor -%}
         </ul>
       </article>

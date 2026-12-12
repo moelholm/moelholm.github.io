@@ -13,22 +13,21 @@ jobs:
   cleanup-preview:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Install Netlify CLI
-        run: npm install -g netlify-cli
+        run: npm install -g netlify-cli@27.29.0 --no-audit --no-fund
       
       - name: Delete Netlify deployment
         run: |
           PR_ALIAS="pr-${{ github.event.pull_request.number }}"
           echo "Deleting deployments for PR: $PR_ALIAS"
           
+          set -euo pipefail
           # List all site deployments
           DEPLOYS=$(netlify api listSiteDeploys \
-            --data="$(jq -n --arg site_id "${{ secrets.NETLIFY_SITE_ID }}" '{site_id: $site_id}')")
-          
-          if [ $? -ne 0 ]; then
-            echo "Failed to list deployments"
-            exit 0
-          fi
+            --data="$(jq -n --arg site_id "$NETLIFY_SITE_ID" '{site_id: $site_id}')")
           
           # Find and delete all deployments matching this PR alias
           echo "$DEPLOYS" | jq -r --arg alias "$PR_ALIAS" \
@@ -37,12 +36,11 @@ jobs:
             if [ -n "$deploy_id" ]; then
               echo "Deleting deployment: $deploy_id"
               netlify api deleteSiteDeploy \
-                --data="$(jq -n --arg site_id "${{ secrets.NETLIFY_SITE_ID }}" --arg deploy_id "$deploy_id" '{site_id: $site_id, deploy_id: $deploy_id}')" \
-                && echo "Deleted successfully" || echo "Failed to delete"
+                --data="$(jq -n --arg site_id "$NETLIFY_SITE_ID" --arg deploy_id "$deploy_id" '{site_id: $site_id, deploy_id: $deploy_id}')"
             fi
           done
           
           echo "Cleanup complete"
         env:
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-        continue-on-error: true

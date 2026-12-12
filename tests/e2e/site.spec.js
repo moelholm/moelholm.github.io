@@ -3,6 +3,14 @@ const path = require("path");
 const { test, expect } = require("./fixtures");
 
 const SITE = path.join(__dirname, "../../site/_site");
+
+test("platform documents stay under the initial HTML transfer budget", async ({}, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "same static HTML on both devices");
+  const { gzipSync } = require("node:zlib");
+  for (const file of ["index.html", "training/index.html", "races/index.html"]) {
+    expect(gzipSync(fs.readFileSync(path.join(SITE, file))).length, file).toBeLessThan(48 * 1024);
+  }
+});
 const PAGES = ["/", "/races/", "/training/", "/toots/", "/running/", "/tags.html", "/about.html",
   "/race-calendar-2026/", "/race-calendar-2027/", "/blog/running/2025/09/16/race_mors_100_miles.html"];
 

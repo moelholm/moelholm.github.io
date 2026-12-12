@@ -4,11 +4,15 @@ Route polylines and altitude profiles are only included with routes=true (races 
 The finishing position is read from the race summary row (Position|..;) in each post.
 {%- endcomment -%}
 {%- assign _races = site.running | where_exp: "p", "p.tags contains 'race'" | sort: "race_date" | reverse -%}
-<script type="application/json" id="platform-data">{
+{%- capture platform_json -%}{
   "races": [
   {%- for post in _races -%}
+    {%- if include.details -%}
+    {"date":{{ post.race_date | date: "%Y-%m-%d" | jsonify }}}
+    {%- else -%}
     {%- include platform_row.html content=post.content label="Position" -%}
     {%- assign _pos = row_value -%}
+    {%- if include.routes -%}
     {%- comment -%} Photos the post itself shows, in order (posts published on the same date share a folder); otherwise the post's date folder. {%- endcomment -%}
     {%- assign _parts = post.content | split: "/img_running/" -%}
     {%- assign _list = "" -%}
@@ -29,6 +33,7 @@ The finishing position is read from the race summary row (Position|..;) in each 
       {%- assign _list = _imgs | join: "|" -%}
     {%- endif -%}
     {%- assign _photos = _list | split: "|" -%}
+    {%- endif -%}
     {%- assign _results = post.race_results_official | default: "" | replace: "&amp;", "&" -%}
     {%- assign _website = post.race_website | default: "" | replace: "&amp;", "&" -%}
     {%- assign _strava = post.race_results_strava | default: "" | replace: "&amp;", "&" -%}
@@ -50,13 +55,13 @@ The finishing position is read from the race summary row (Position|..;) in each 
       "website": {{ _website | jsonify }},
       "strava": {{ _strava | jsonify }},
 {%- if include.routes -%}{%- assign _sid = _strava | split: "/activities/" | last | split: "/" | first -%}{%- assign _route = site.data.routes[_sid] -%}{%- endif %}
-      "route": {{ _route.polyline | default: "" | jsonify }},
+      "route": {% if _route.track %}""{% else %}{{ _route.polyline | default: "" | jsonify }}{% endif %},
       {% if include.routes and _route.track %}"trackUrl": "/assets/race-tracks/{{ _sid }}.json",{% endif %}
       "altitude": {{ _route.altitude | default: "" | jsonify }},
       "photos": [
         {%- for img in _photos limit: 24 -%}{{ img | uri_escape | jsonify }}{% unless forloop.last %},{% endunless %}{%- endfor -%}
       ]
-    }{% unless forloop.last %},{% endunless %}
+    }{%- endif -%}{% unless forloop.last %},{% endunless %}
   {%- endfor -%}
   ],
   {%- if include.details -%}
@@ -88,4 +93,5 @@ The finishing position is read from the race summary row (Position|..;) in each 
   {%- endfor -%}
   {%- endif -%}
   ]
-}</script>
+}{%- endcapture -%}
+<script type="application/json" id="platform-data">{{ platform_json | replace: '<', '\u003c' }}</script>

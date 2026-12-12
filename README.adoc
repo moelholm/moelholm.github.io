@@ -111,6 +111,8 @@ The Strava sync caches each race's map in `site/_data/routes/`. Up to ten missin
 
 The map marker, elevation chart and keyboard slider select the same sample. GPX exports that sampled track, with elevation and UTC timestamps where recorded. Older geometry-only routes can still be exported without inventing timestamps or attaching an unaligned elevation series.
 
+The race list does not embed an extra polyline for races with sampled tracks. The map and profile draw from the selected track; a failed track request can be retried without leaving the race.
+
 === Training history
 
 The Strava sync keeps the latest 183 calendar days in `site/_data/training.json`.

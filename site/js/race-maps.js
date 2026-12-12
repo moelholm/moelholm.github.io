@@ -60,20 +60,22 @@
   }
 
   // The race's Strava route with start and finish; just the start location when no route is stored.
+  function drawRoute(map, line) {
+    L.polyline(line, { className: "pf-route", weight: 4 }).addTo(map);
+    L.circleMarker(line[line.length - 1], { className: "pf-route__finish", radius: 6 }).addTo(map);
+    L.circleMarker(line[0], { className: "pf-route__start", radius: 6 }).addTo(map);
+    map.fitBounds(L.latLngBounds(line), { padding: [20, 20] });
+  }
+
   function route(el, r) {
     var map = baseMap(el);
-    var line = PlatformCore.decodePolyline(r.route);
-    if (line.length > 1) {
-      L.polyline(line, { className: "pf-route", weight: 4 }).addTo(map);
-      L.circleMarker(line[line.length - 1], { className: "pf-route__finish", radius: 6 }).addTo(map);
-      L.circleMarker(line[0], { className: "pf-route__start", radius: 6 }).addTo(map);
-      map.fitBounds(L.latLngBounds(line), { padding: [20, 20] });
-    } else {
+    if (r.route) drawRoute(map, PlatformCore.decodePolyline(r.route));
+    else if (!r.trackUrl) {
       L.marker(point(r), { icon: markerIcon(r, true) }).addTo(map);
       map.setView(point(r), 11);
     }
     return map;
   }
 
-  window.RaceMaps = { located: located, overview: overview, route: route };
+  window.RaceMaps = { located: located, overview: overview, route: route, drawRoute: drawRoute };
 })();
