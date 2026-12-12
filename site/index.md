@@ -47,63 +47,6 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
     <a class="pf-tile" href="/running/"><i class="fa-solid fa-book-open"></i><strong>Posts</strong><small>{{ posts.size }} race reports and notes</small></a>
   </nav>
 
-  <section class="pf-section" aria-labelledby="season-heading">
-    <header class="pf-section__head">
-      <div>
-        <p class="pf-scope pf-scope--season">Season</p>
-        <h2 id="season-heading" data-season-title></h2>
-      </div>
-      <div class="pf-pills" role="group" aria-label="Select season" data-year-pills></div>
-    </header>
-
-    <div class="pf-kpis" data-season-kpis aria-live="polite"></div>
-
-    <div class="pf-grid">
-      <article class="pf-panel pf-panel--wide">
-        <header class="pf-panel__head"><h3>Race distance per month</h3></header>
-        <div class="pf-chart" data-season-chart></div>
-      </article>
-      <article class="pf-panel">
-        <header class="pf-panel__head"><h3>Race mix</h3></header>
-        <div class="pf-donut" data-season-mix></div>
-        <p class="pf-note">Races and km per type - tap one to see the races. A race can count in more than one type.</p>
-      </article>
-    </div>
-
-    <div class="pf-grid pf-grid--even">
-      <article class="pf-panel">
-        <header class="pf-panel__head"><h3><i class="fa-solid fa-trophy"></i> Best performances</h3></header>
-        <ol class="pf-best" data-best></ol>
-      </article>
-      <article class="pf-panel">
-        <header class="pf-panel__head"><h3><i class="fa-solid fa-flag-checkered"></i> Races</h3><a class="pf-more" href="/races/">Explore all <i class="fa-solid fa-arrow-right"></i></a></header>
-        <ul class="pf-racelist" data-season-races></ul>
-      </article>
-    </div>
-  </section>
-
-  <section class="pf-section" aria-labelledby="total-heading">
-    <header class="pf-section__head">
-      <div>
-        <p class="pf-scope pf-scope--total">All time</p>
-        <h2 id="total-heading">Every race so far <span class="pf-range" data-total-range></span></h2>
-      </div>
-    </header>
-
-    <div class="pf-kpis" data-total-kpis></div>
-
-    <div class="pf-grid pf-grid--even">
-      <article class="pf-panel">
-        <header class="pf-panel__head"><h3>Race distance per year</h3></header>
-        <div class="pf-chart" data-year-chart></div>
-      </article>
-      <article class="pf-panel">
-        <header class="pf-panel__head"><h3><i class="fa-solid fa-stopwatch"></i> Personal records</h3></header>
-        <div data-prs></div>
-      </article>
-    </div>
-  </section>
-
   <section class="pf-section" aria-labelledby="latest-heading">
     <header class="pf-section__head">
       <div>
@@ -155,6 +98,63 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
           <li class="pf-racerow"><a class="pf-racerow__main" href="/toots/#toot-{{ u.status_id | escape }}"><span class="pf-racerow__date">{{ u.date | date: "%b %-d" }}</span><strong>{{ words | slice: 0, 12 | join: " " | escape }}</strong><small>{{ words | slice: 12, 28 | join: " " | escape }}</small></a></li>
           {%- endfor -%}
         </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="pf-section" aria-labelledby="total-heading">
+    <header class="pf-section__head">
+      <div>
+        <p class="pf-scope pf-scope--total">All time</p>
+        <h2 id="total-heading">Every race so far <span class="pf-range" data-total-range></span></h2>
+      </div>
+    </header>
+
+    <div class="pf-kpis" data-total-kpis></div>
+
+    <div class="pf-grid pf-grid--even">
+      <article class="pf-panel">
+        <header class="pf-panel__head"><h3>Race distance per year</h3></header>
+        <div class="pf-chart" data-year-chart></div>
+      </article>
+      <article class="pf-panel">
+        <header class="pf-panel__head"><h3><i class="fa-solid fa-stopwatch"></i> Personal records</h3></header>
+        <div data-prs></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="pf-section" aria-labelledby="season-heading">
+    <header class="pf-section__head">
+      <div>
+        <p class="pf-scope pf-scope--season">Season</p>
+        <h2 id="season-heading" data-season-title></h2>
+      </div>
+      <div class="pf-pills" role="group" aria-label="Select season" data-year-pills></div>
+    </header>
+
+    <div class="pf-kpis" data-season-kpis aria-live="polite"></div>
+
+    <div class="pf-grid">
+      <article class="pf-panel pf-panel--wide">
+        <header class="pf-panel__head"><h3>Race distance per month</h3></header>
+        <div class="pf-chart" data-season-chart></div>
+      </article>
+      <article class="pf-panel">
+        <header class="pf-panel__head"><h3>Race mix</h3></header>
+        <div class="pf-donut" data-season-mix></div>
+        <p class="pf-note">Races and km per type - tap one to see the races. A race can count in more than one type.</p>
+      </article>
+    </div>
+
+    <div class="pf-grid pf-grid--even">
+      <article class="pf-panel">
+        <header class="pf-panel__head"><h3><i class="fa-solid fa-trophy"></i> Best performances</h3></header>
+        <ol class="pf-best" data-best></ol>
+      </article>
+      <article class="pf-panel">
+        <header class="pf-panel__head"><h3><i class="fa-solid fa-flag-checkered"></i> Races</h3><a class="pf-more" href="/races/">Explore all <i class="fa-solid fa-arrow-right"></i></a></header>
+        <ul class="pf-racelist" data-season-races></ul>
       </article>
     </div>
   </section>
