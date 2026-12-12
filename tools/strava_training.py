@@ -149,6 +149,10 @@ def fetch_photos(headers: Dict[str, str], activity: dict, quota: dict | None = N
     return [{"thumb": thumb, "url": large[key]} for key, thumb in thumbs.items() if key in large]
 
 
+class AudienceRevoked(RuntimeError):
+    """An activity stopped being public during the sync; the staged export must not be published."""
+
+
 def fetch_description(headers: Dict[str, str], activity: dict, quota: dict | None = None) -> str:
     """The activity's public description; the listing does not include it."""
     r = requests.get(f"{API_BASE}/activities/{activity_id(activity)}", headers=headers, timeout=30)
@@ -156,16 +160,18 @@ def fetch_description(headers: Dict[str, str], activity: dict, quota: dict | Non
     if quota is not None and (left := read_quota(r)):
         quota["left"] = left
     detail = r.json()
-    if not isinstance(detail, dict) or not is_public(detail):
-        raise ValueError("Unexpected or no longer public Strava activity")
+    if not isinstance(detail, dict):
+        raise ValueError("Unexpected Strava activity")
+    if not is_public(detail):
+        raise AudienceRevoked(f"Strava activity {activity_id(activity)} is no longer public; retry the sync")
     return str(detail.get("description") or "").strip()
 
 
 def add_details(token, activities, rows, previous_site, race_ids, today, log):
     """Add descriptions and photo links, which the listing lacks, reusing earlier imports where possible.
 
-    Photos are fetched only when the source's photo count changes. Descriptions are refreshed every sync for the
-    last RECHECK_DAYS and otherwise fetched once; spare quota then rechecks the oldest ones so later edits arrive too.
+    Descriptions and photos are refreshed every sync for the last RECHECK_DAYS and otherwise fetched once, or
+    again when the photo count changes; spare quota then rechecks the oldest ones so later edits arrive too.
     """
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/json"}
     by_id = {activity_id(a): a for a in activities}
@@ -183,12 +189,14 @@ def add_details(token, activities, rows, previous_site, race_ids, today, log):
         old = prior.get(row["id"], {})
         row.update({k: old[k] for k in ("description", "checked") if k in old})
         count = by_id[row["id"]].get("total_photo_count") or 0
-        photos = bool(count) and old.get("photo_count") != count
-        if count and not photos:
+        changed = bool(count) and old.get("photo_count") != count
+        if count and not changed:
             row.update(photos=old["photos"], photo_count=count)
         describe = "description" not in row
-        # 0: recent, 1: new or changed, 2: spare-quota recheck of the oldest description.
-        rank = 0 if row["date"] >= recent_from else 1 if describe or photos else 2
+        # 0: recent, 1: new or changed, 2: spare-quota recheck of the oldest ones.
+        rank = 0 if row["date"] >= recent_from else 1 if describe or changed else 2
+        # Rechecks refetch the gallery too, since a replaced photo leaves the count unchanged.
+        photos = bool(count) and (changed or rank != 1)
         queue.append((rank, row.get("checked", ""), row["id"] not in race_ids, row["date"] < recent_from, row, photos))
     queue.sort(key=lambda q: q[:4])
     done = skipped = 0

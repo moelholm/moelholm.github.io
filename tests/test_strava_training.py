@@ -13,7 +13,7 @@ class TrainingSyncTest(unittest.TestCase):
         self.describe = patch.object(training, "fetch_description", return_value="Notes").start()
         self.addCleanup(patch.stopall)
 
-    def test_photos_only_on_count_change_and_descriptions_once_except_recent(self):
+    def test_old_galleries_refetch_on_count_change_and_recent_ones_every_sync(self):
         with TemporaryDirectory(dir=".") as work, \
                 patch.object(training, "fetch_photos", return_value=[{"thumb": "small", "url": "large"}]) as photos:
             root = Path(work)
@@ -31,19 +31,31 @@ class TrainingSyncTest(unittest.TestCase):
             first = sync()
             self.assertEqual([(r["description"], r["photos"]) for r in first], [("Notes", photos.return_value)] * 2)
             self.assertEqual(photos.call_count, 2)
-            # Unchanged galleries are reused; only the recent description is read again, old ones only with spare quota.
+            # Recent activities are reread in full, so a replaced photo arrives; old ones only with spare quota.
+            photos.return_value = [{"thumb": "new", "url": "new-large"}]
             def short_window(headers, activity, quota):
                 quota["left"] = (0, 900)
                 return "Notes"
             self.describe.side_effect = short_window
-            sync(date(2026, 12, 13))
+            second = sync(date(2026, 12, 13))
             self.describe.side_effect = None
-            self.assertEqual(([c.args[1]["id"] for c in self.describe.call_args_list], photos.call_count), ([2], 0))
+            self.assertEqual(([c.args[1]["id"] for c in self.describe.call_args_list],
+                              [c.args[1]["id"] for c in photos.call_args_list]), ([2], [2]))
+            self.assertEqual([r["photos"][0]["thumb"] for r in second], ["small", "new"])
             rows[0]["total_photo_count"] = 2
             sync(date(2026, 12, 13))
-            self.assertEqual([c.args[1]["id"] for c in photos.call_args_list], [1])
+            self.assertEqual([c.args[1]["id"] for c in photos.call_args_list], [2, 1])
             rows[0]["total_photo_count"] = 0
             self.assertNotIn("photos", sync(date(2026, 12, 13))[0])
+
+    def test_activity_made_private_during_the_sync_aborts_the_export(self):
+        self.describe.side_effect = training.AudienceRevoked("no longer public")
+        with TemporaryDirectory(dir=".") as work:
+            root = Path(work)
+            rows = [{"id": 1, "start_date_local": "2026-12-10T06:00:00Z", "sport_type": "Run", "visibility": "everyone"}]
+            with self.assertRaises(training.AudienceRevoked):
+                training.sync_training("test", root, today=date(2026, 12, 12), activities=rows, log=lambda *_: None)
+            self.assertFalse((root / "site/_data/training.json").exists())
 
     def test_backfill_waits_for_the_next_quota_window_and_keeps_a_daily_reserve(self):
         left = iter([(15, 900), (90, 900), (90, 150)])
