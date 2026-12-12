@@ -24,28 +24,39 @@ jobs:
       HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Verify that the tested head is still current
+      - name: Check whether to publish the tested head or clean up a closed PR
         id: check
         run: |
           set -euo pipefail
-          current=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq 'select(.state == "open" and .base.ref == "master") | .head.sha')
-          if [[ "$current" == "$HEAD_SHA" ]]; then echo "publish=true" >> "$GITHUB_OUTPUT"; fi
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")
+          jq -r --arg sha "$HEAD_SHA" '
+            if .base.ref != "master" then "action=skip"
+            elif .state == "closed" then "action=cleanup"
+            elif .state == "open" and .head.sha == $sha then "action=publish"
+            else "action=skip" end' <<< "$pr" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
-        if: steps.check.outputs.publish == 'true'
+        if: steps.check.outputs.action == 'publish'
         with:
           name: static-preview
           path: ${{ runner.temp }}/site-artifact
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
       - uses: actions/checkout@v4
-        if: steps.check.outputs.publish == 'true'
+        if: steps.check.outputs.action == 'publish' || steps.check.outputs.action == 'cleanup'
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
           sparse-checkout: tools/netlify_preview.py
           sparse-checkout-cone-mode: false
+      - name: Remove the preview if the PR has already closed
+        if: steps.check.outputs.action == 'cleanup'
+        env:
+          SITE_ID: ${{ secrets.PREVIEW_SITE_ID }}
+          TOKEN: ${{ secrets.PREVIEW_AUTH_TOKEN }}
+          ALIAS: pr-${{ github.event.workflow_run.pull_requests[0].number }}
+        run: python3 tools/netlify_preview.py cleanup
       - name: Update the PR alias and remove its superseded deployments
-        if: steps.check.outputs.publish == 'true'
+        if: steps.check.outputs.action == 'publish'
         env:
           SITE_ID: ${{ secrets.PREVIEW_SITE_ID }}
           TOKEN: ${{ secrets.PREVIEW_AUTH_TOKEN }}
