@@ -45,10 +45,11 @@ class RoutesTest(unittest.TestCase):
     def test_owner_streams_become_a_track_when_gpx_export_needs_login(self):
         response = Mock(status_code=200)
         response.json.return_value = {"latlng": {"data": [[55.0, 11.0], [55.1, 11.1], [55.2, 11.2]]},
+                                      "distance": {"data": [0, 400.4, 800]},
                                       "altitude": {"data": [4.2, 6.0, 8.0]}, "time": {"data": [0, 90, 180]}}
         with patch.object(routes.requests, "get", return_value=response):
             track = routes.owner_track("test", "1")
-        self.assertEqual(track["points"], [[55.0, 11.0, None, 4, 0], [55.1, 11.1, None, 6, 90], [55.2, 11.2, None, 8, 180]])
+        self.assertEqual(track["points"], [[55.0, 11.0, 0, 4, 0], [55.1, 11.1, 400, 6, 90], [55.2, 11.2, 800, 8, 180]])
         response.json.return_value = {"latlng": {"data": [[55.0, 11.0], [95.0, 11.0]]}}
         with patch.object(routes.requests, "get", return_value=response):
             self.assertIsNone(routes.owner_track("test", "1"))

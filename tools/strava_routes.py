@@ -91,7 +91,7 @@ def owner_track(token, aid):
     """Race routes from the owner's streams; the signed-out GPX export always requires a login."""
     response = requests.get(f"https://www.strava.com/api/v3/activities/{aid}/streams",
                             headers={"Authorization": f"Bearer {token}"},
-                            params={"keys": "latlng,altitude,time", "key_by_type": "true"}, timeout=30)
+                            params={"keys": "latlng,distance,altitude,time", "key_by_type": "true"}, timeout=30)
     if response.status_code in (403, 404, 410):
         return None
     response.raise_for_status()
@@ -99,6 +99,7 @@ def owner_track(token, aid):
     latlng = streams.get("latlng", {}).get("data") or []
     altitude = streams.get("altitude", {}).get("data") or []
     times = streams.get("time", {}).get("data") or []
+    distance = streams.get("distance", {}).get("data") or []
     count = min(TRACK_POINTS, len(latlng))
     if count < 2:
         return None
@@ -113,8 +114,9 @@ def owner_track(token, aid):
             return None
         alt = altitude[i] if i < len(altitude) and isinstance(altitude[i], (int, float)) and math.isfinite(altitude[i]) else None
         sec = times[i] if i < len(times) and isinstance(times[i], (int, float)) else None
-        points.append([round(lat, 5), round(lon, 5), None, round(alt) if alt is not None else None,
-                       round(sec) if sec is not None else None])
+        dist = distance[i] if i < len(distance) and isinstance(distance[i], (int, float)) and math.isfinite(distance[i]) else None
+        points.append([round(lat, 5), round(lon, 5), round(dist) if dist is not None else None,
+                       round(alt) if alt is not None else None, round(sec) if sec is not None else None])
     return {"start": None, "zone": "UTC", "points": points}
 
 
@@ -141,7 +143,9 @@ def sync_routes(repo_root: Path, activities, token, log=print, *, output_root=No
     allowed = race_activity_ids(site) & public.keys()
     fresh = {}
     for aid in sorted(allowed):
-        track = public_track(aid) or owner_track(token, aid)
+        cached = site / "assets/race-tracks" / f"{aid}.json"
+        # Recorded tracks do not change; reuse them to spare the Strava quota.
+        track = json.loads(cached.read_text()) if cached.exists() else public_track(aid) or owner_track(token, aid)
         if track:
             if not track["start"] and public[aid].get("start_date"):
                 track["start"] = str(public[aid]["start_date"]).replace("Z", "+00:00")
