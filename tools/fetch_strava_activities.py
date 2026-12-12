@@ -89,7 +89,7 @@ def sync(token, root):
         approved = [a for a in activities if activity_id(a) not in denied]
         sync_routes(root, approved, token, output_root=stage)
         sync_training(token, stage, activities=approved, recent_ids=recent, previous_site=root / "site",
-                      race_ids=race_activity_ids(root / "site", approved))
+                      race_ids=race_activity_ids(approved))
         for directory in ("assets/activities_media", "assets/race-tracks", "_data/routes"):
             (stage / "site" / directory / ".gitkeep").touch()
         replace_paths([(stage / "site" / p, root / "site" / p) for p in OUTPUTS], stage)

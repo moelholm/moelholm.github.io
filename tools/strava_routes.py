@@ -1,7 +1,6 @@
 """Publish tracks and ascent for Strava activities linked from race reports."""
 import json
 import math
-import re
 from datetime import datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -14,7 +13,6 @@ if __package__:
 else:
     from strava_publication import activity_id, is_public
 
-ACTIVITY_ID = re.compile(r"""^race_results_strava:[ \t]*["']?https://www\.strava\.com/activities/([0-9]+)(?:/overview)?/?["']?[ \t]*$""", re.M)
 TRACK_POINTS = 2000
 MAX_GPX_BYTES = 16 * 1024 * 1024
 
@@ -26,16 +24,9 @@ def is_race(activity):
         return False
 
 
-def race_activity_ids(site, activities=()):
-    """Strava activities flagged as races, plus any public activity a race report links to."""
-    ids = {activity_id(a) for a in activities if is_public(a) and is_race(a)}
-    for post in (site / "blog_collections/_running").glob("*.md"):
-        parts = post.read_text().split("---", 2)
-        if len(parts) == 3 and not parts[0].strip():
-            match = ACTIVITY_ID.search(parts[1])
-            if match:
-                ids.add(match[1])
-    return ids
+def race_activity_ids(activities):
+    """Public Strava activities flagged as races. Race reports only add links; they never add races."""
+    return {activity_id(a) for a in activities if is_public(a) and is_race(a)}
 
 
 def track_from_public_gpx(data):
@@ -148,7 +139,7 @@ def sync_routes(repo_root: Path, activities, token, log=print, *, output_root=No
     routes = output / "_data/routes"
     tracks = output / "assets/race-tracks"
     public = {activity_id(a): a for a in activities if is_public(a)}
-    allowed = race_activity_ids(site, activities) & public.keys()
+    allowed = race_activity_ids(activities) & public.keys()
     fresh = {}
     for aid in sorted(allowed):
         cached = site / "assets/race-tracks" / f"{aid}.json"

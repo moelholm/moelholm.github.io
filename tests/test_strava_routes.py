@@ -13,7 +13,7 @@ GPX = b'''<gpx xmlns="http://www.topografix.com/GPX/1/1"><trk><trkseg>
 
 
 class RoutesTest(unittest.TestCase):
-    def test_all_public_race_links_are_fetched_and_every_file_reconciles(self):
+    def test_only_public_strava_races_are_fetched_and_every_file_reconciles(self):
         with (TemporaryDirectory(dir=".") as work, patch.object(routes, "public_track") as fetch,
               patch.object(routes, "owner_track", return_value=None),
               patch.object(routes, "altitude_profile", return_value=[4, 6, 8]) as profile):
@@ -27,11 +27,14 @@ class RoutesTest(unittest.TestCase):
             ids = ["1", "2", "3", "4", "5"]
             for i, suffix in zip(ids, ("", "/overview", "/", "/overview/", "")):
                 (posts / f"{i}.md").write_text(f'---\nrace_results_strava: "https://www.strava.com/activities/{i}{suffix}"\n---\n')
-            activities = [{"id": i, "visibility": "everyone", "timezone": "(GMT+01:00) Europe/Copenhagen"} for i in ids[:4]]
-            activities.append({"id": 5, "visibility": "only_me"})
-            # Strava race flag without a report: public is mapped, private is not.
+            activities = [{"id": i, "visibility": "everyone", "workout_type": 1,
+                           "timezone": "(GMT+01:00) Europe/Copenhagen"} for i in ids[:4]]
+            activities.append({"id": 5, "visibility": "only_me", "workout_type": 1})
+            # The Strava race flag decides; a report link alone (8) adds nothing.
             activities += [{"id": 6, "visibility": "everyone", "workout_type": 1},
-                           {"id": 7, "visibility": "only_me", "workout_type": 1}]
+                           {"id": 7, "visibility": "only_me", "workout_type": 1},
+                           {"id": 8, "visibility": "everyone", "workout_type": 0}]
+            (posts / "8.md").write_text('---\nrace_results_strava: "https://www.strava.com/activities/8"\n---\n')
             fetch.side_effect = lambda aid: routes.track_from_public_gpx(GPX) if aid != "3" else None
             routes.sync_routes(root, activities, "test")
             self.assertEqual([c.args[0] for c in fetch.call_args_list], ids[:4] + ["6"])
