@@ -46,4 +46,12 @@ jobs:
             --data-binary "@$RUNNER_TEMP/site-artifact/preview.zip" \
             "https://api.netlify.com/api/v1/sites/$NETLIFY_SITE_ID/deploys?draft=true&branch=pr-$PR_NUMBER&title=pr-$PR_NUMBER" |
             jq -er '.deploy_ssl_url | select(test("^https://[a-zA-Z0-9-]+\\.netlify\\.app/?$"))')
-          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body "Preview for \`$HEAD_SHA\`: $url"
+          body=$(printf '### 🚀 Netlify Preview Deployment\n\n[Open Netlify preview](%s) · `%s`' "$url" "$HEAD_SHA")
+          echo "$body" >> "$GITHUB_STEP_SUMMARY"
+          comments="repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments"
+          id=$(gh api --paginate "$comments" --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | contains("Netlify Preview Deployment"))) | .id' | tail -1)
+          if [[ -n "$id" ]]; then
+            gh api --silent --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body"
+          else
+            gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body "$body"
+          fi
