@@ -2,6 +2,7 @@
  {
   "id": "21321025985",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run | Tempo | Tempoish Run",
   "date": "2026-12-12",
   "time": "15:16",
@@ -10,11 +11,40 @@
   "elevation": 18,
   "moving": 2926,
   "workout": 3,
-  "kudos": 0
+  "kudos": 2
+ },
+ {
+  "id": "21318805351",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-12-12",
+  "time": "13:06",
+  "sport": "Ride",
+  "distance": 2162,
+  "elevation": 5,
+  "moving": 430,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
+  "id": "21317695122",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Lunch Ride",
+  "date": "2026-12-12",
+  "time": "11:48",
+  "sport": "Ride",
+  "distance": 497,
+  "elevation": 4,
+  "moving": 108,
+  "workout": 10,
+  "kudos": 1
  },
  {
   "id": "21317467787",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Farmers walk",
   "date": "2026-12-12",
   "time": "11:27",
@@ -23,11 +53,12 @@
   "elevation": 0,
   "moving": 463,
   "workout": 0,
-  "kudos": 1
+  "kudos": 2
  },
  {
   "id": "21317363339",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Deadlift & OHP",
   "date": "2026-12-12",
   "time": "10:15",
@@ -39,8 +70,23 @@
   "kudos": 3
  },
  {
+  "id": "21316407074",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-12-12",
+  "time": "09:56",
+  "sport": "Ride",
+  "distance": 2685,
+  "elevation": 9,
+  "moving": 602,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
   "id": "21309061213",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-12-11",
   "time": "14:31",
@@ -52,8 +98,51 @@
   "kudos": 7
  },
  {
+  "id": "21309061124",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-12-11",
+  "time": "14:10",
+  "sport": "Ride",
+  "distance": 2872,
+  "elevation": 3,
+  "moving": 477,
+  "workout": 0,
+  "kudos": 0
+ },
+ {
+  "id": "21309056501",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-12-11",
+  "time": "06:49",
+  "sport": "Ride",
+  "distance": 2640,
+  "elevation": 12,
+  "moving": 538,
+  "workout": 10,
+  "kudos": 0
+ },
+ {
+  "id": "21298578890",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-12-10",
+  "time": "16:51",
+  "sport": "Ride",
+  "distance": 2890,
+  "elevation": 4,
+  "moving": 472,
+  "workout": 10,
+  "kudos": 0
+ },
+ {
   "id": "21298457329",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-12-10",
   "time": "16:17",
@@ -64,13 +153,18 @@
   "workout": 0,
   "kudos": 7,
   "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/HpYeZcxUdNOk-7LMV7YHWKT9GwvaNQ8VymwIp8ENtOA-1024x768.jpg"
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/HpYeZcxUdNOk-7LMV7YHWKT9GwvaNQ8VymwIp8ENtOA-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/HpYeZcxUdNOk-7LMV7YHWKT9GwvaNQ8VymwIp8ENtOA-2048x1536.jpg"
+   }
   ],
-  "photo_count": 1
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 1
  },
  {
   "id": "21293988756",
   "visibility": "everyone",
+  "non_training": false,
   "name": "WODROX (HYROX Inspired Workout) 🏃‍♂️🏋️",
   "date": "2026-12-10",
   "time": "07:12",
@@ -81,17 +175,48 @@
   "workout": 0,
   "kudos": 4,
   "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/UoHsS4tFE1-rN0scx6OEJ8dF1W_XdM7YaxbsbATW6QU-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/Hjant312PWd5ButMM_FidJLdZr0U1dn_KPGm52j7aHA-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/Wirc172JRluJxcKtsJ0P2o-jJZhWzj1uYy51lm1fCDA-768x1024.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/lwANc0Pb34buZyAI1fDanuAGCT60pL_seqQUWkc5jbA-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/wucDQXLvKxb1ySrD5OYUQ8Dv_nCnV4voWzq7ZfW0fzk-1024x768.jpg"
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/UoHsS4tFE1-rN0scx6OEJ8dF1W_XdM7YaxbsbATW6QU-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/UoHsS4tFE1-rN0scx6OEJ8dF1W_XdM7YaxbsbATW6QU-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Hjant312PWd5ButMM_FidJLdZr0U1dn_KPGm52j7aHA-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Hjant312PWd5ButMM_FidJLdZr0U1dn_KPGm52j7aHA-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Wirc172JRluJxcKtsJ0P2o-jJZhWzj1uYy51lm1fCDA-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Wirc172JRluJxcKtsJ0P2o-jJZhWzj1uYy51lm1fCDA-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/lwANc0Pb34buZyAI1fDanuAGCT60pL_seqQUWkc5jbA-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/lwANc0Pb34buZyAI1fDanuAGCT60pL_seqQUWkc5jbA-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/wucDQXLvKxb1ySrD5OYUQ8Dv_nCnV4voWzq7ZfW0fzk-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/wucDQXLvKxb1ySrD5OYUQ8Dv_nCnV4voWzq7ZfW0fzk-2048x1536.jpg"
+   }
   ],
-  "photo_count": 5
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 5
+ },
+ {
+  "id": "21293591286",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-12-10",
+  "time": "06:24",
+  "sport": "Ride",
+  "distance": 2919,
+  "elevation": 10,
+  "moving": 578,
+  "workout": 10,
+  "kudos": 0
  },
  {
   "id": "21286692900",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-12-09",
   "time": "15:42",
@@ -103,8 +228,23 @@
   "kudos": 10
  },
  {
+  "id": "21286195997",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-12-09",
+  "time": "15:17",
+  "sport": "Ride",
+  "distance": 2881,
+  "elevation": 4,
+  "moving": 515,
+  "workout": 0,
+  "kudos": 0
+ },
+ {
   "id": "21282180227",
   "visibility": "everyone",
+  "non_training": false,
   "name": "WODROX (HYROX Inspired Workout) 🏃‍♂️🏋️",
   "date": "2026-12-09",
   "time": "07:07",
@@ -113,18 +253,26 @@
   "elevation": 0,
   "moving": 2930,
   "workout": 0,
-  "kudos": 4,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/m_dlzKEfbrnRbS_0v2k8Vz7gsCzaxPvj6gGS7wlSuig-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/n_Bpz7Ar7xJov7zwaBLGzxRCMt1z9bVnSiU2Q6Wz_6c-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/t6b_JBruwOw-j6b7Mn_19k6rhx7bKpiyTXpF5LymbN4-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/cHI2uSBOcrRR3_xSy_fyo3iKDlgvfzhc-bW-2WF76mo-1024x768.jpg"
-  ],
-  "photo_count": 4
+  "kudos": 4
+ },
+ {
+  "id": "21281801075",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-12-09",
+  "time": "06:25",
+  "sport": "Ride",
+  "distance": 2716,
+  "elevation": 7,
+  "moving": 594,
+  "workout": 10,
+  "kudos": 1
  },
  {
   "id": "21274245267",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run | Tempo | 5K Progression Run",
   "date": "2026-12-08",
   "time": "15:20",
@@ -133,17 +281,54 @@
   "elevation": 12,
   "moving": 2294,
   "workout": 3,
-  "kudos": 7,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/sEwVDFUIg32kxMcae0eZUeTQec1THtjKt2Updio0Zjc-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/Iu5G3J4JvuB5FA_obOsi1AJojz85xlKIjjzeEYEhziw-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/rCDu9wf2UgYI0ROjSYr-YUGUQK3MOS6ZDl0MQUFy-_g-1024x877.jpg"
-  ],
-  "photo_count": 3
+  "kudos": 7
+ },
+ {
+  "id": "21273787887",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-12-08",
+  "time": "15:06",
+  "sport": "Ride",
+  "distance": 2884,
+  "elevation": 4,
+  "moving": 469,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
+  "id": "21269007741",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-12-08",
+  "time": "06:54",
+  "sport": "Ride",
+  "distance": 2960,
+  "elevation": 6,
+  "moving": 557,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
+  "id": "21262704774",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-12-07",
+  "time": "17:41",
+  "sport": "Ride",
+  "distance": 2748,
+  "elevation": 4,
+  "moving": 620,
+  "workout": 10,
+  "kudos": 1
  },
  {
   "id": "21262363192",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run @ Treadmill",
   "date": "2026-12-07",
   "time": "16:46",
@@ -152,15 +337,12 @@
   "elevation": 0,
   "moving": 2035,
   "workout": 0,
-  "kudos": 2,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/ceHjimh1URi8wbWp5CbJCJB01HuYUGXnCqVpKeqKa1s-1024x768.jpg"
-  ],
-  "photo_count": 1
+  "kudos": 2
  },
  {
   "id": "21261986475",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Squat & Bench",
   "date": "2026-12-07",
   "time": "15:36",
@@ -169,17 +351,26 @@
   "elevation": 0,
   "moving": 4005,
   "workout": 30,
-  "kudos": 1,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/SvLGB5NKPYSrkzZ-N7xYM_WsRGTQ8xDmoPgNH8KohNA-1024x682.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/BotILZhXJIwXKAFp-G65M0lt74UgbeCCMn4HyoiPbmY-1024x682.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/0HNFw7LeRVAkXy2vj_i3ug-1ncBVgKkrWVD3d9HTqAc-1024x682.jpg"
-  ],
-  "photo_count": 3
+  "kudos": 1
+ },
+ {
+  "id": "21257111999",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-12-07",
+  "time": "06:52",
+  "sport": "Ride",
+  "distance": 2701,
+  "elevation": 14,
+  "moving": 614,
+  "workout": 10,
+  "kudos": 2
  },
  {
   "id": "21247711934",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Trail Run with Kasper",
   "date": "2026-12-06",
   "time": "08:47",
@@ -188,20 +379,12 @@
   "elevation": 334,
   "moving": 9091,
   "workout": 0,
-  "kudos": 10,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/_4chd_RtNDpzDwfjGr9wS1poiVW1hqSELasZdvgceSY-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/z5S4u30GNsu01XDZ8eqiIWGvIigOvjkSTOiKMi-jg8M-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/r4aI3cCImjxnKELCdQT6L1tUPdOo-wI6Zhqy5tJbZ_Q-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/u1NR1-JRwDW9ZIXbHCcLVrpkfA2uI3mTDtrmNcZyAec-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/b_D1lSQLE2VHRTed1qUM853tUFxt7yn-bZEstmAfk-s-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/pEPhQRLtl9ktDWAtdVFhPdYpW4ZkYOleIbdzFFTLO7U-1024x768.jpg"
-  ],
-  "photo_count": 6
+  "kudos": 10
  },
  {
   "id": "21236687369",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Compromised Running | 5 x 1K with 2 x 500m RowErg, 2 x 500m SkiErg",
   "date": "2026-12-05",
   "time": "12:29",
@@ -210,18 +393,12 @@
   "elevation": 0,
   "moving": 2330,
   "workout": 0,
-  "kudos": 6,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/jY5RRj8DW_jtLyhmPGB0Tdduf-LhnxO_HUEd5QIvQm0-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/teGql53B7MBmpsNsb6A_6efK3AcYz6qI_0UovsIWVaA-768x1024.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/6kyY5uAayw6aK2T9ren5jcza4XZ0WNUbpBnCOx0cqwY-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/lxU6XleN6mJAbJktFJyg1E5Ju_DtW9YDNlZYG9OuCXI-1024x768.jpg"
-  ],
-  "photo_count": 4
+  "kudos": 6
  },
  {
   "id": "21235688045",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Lunch Swim",
   "date": "2026-12-05",
   "time": "11:27",
@@ -233,8 +410,23 @@
   "kudos": 3
  },
  {
+  "id": "21227892229",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-12-04",
+  "time": "17:33",
+  "sport": "Ride",
+  "distance": 2886,
+  "elevation": 10,
+  "moving": 556,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
   "id": "21227550151",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run @ Treadmill",
   "date": "2026-12-04",
   "time": "16:35",
@@ -243,15 +435,12 @@
   "elevation": 0,
   "moving": 2036,
   "workout": 0,
-  "kudos": 7,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/_ClxZq425LEeXS1ik6uUKcbFnU183rCWQ2mMOswhTK4-1024x768.jpg"
-  ],
-  "photo_count": 1
+  "kudos": 7
  },
  {
   "id": "21227145699",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Farmers walk",
   "date": "2026-12-04",
   "time": "16:21",
@@ -260,15 +449,12 @@
   "elevation": 0,
   "moving": 557,
   "workout": 0,
-  "kudos": 3,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/Erq5o7YAeje4I_dnA5gSFP22XYuU1lLybUoMRqR10xA-1024x1024.jpg"
-  ],
-  "photo_count": 1
+  "kudos": 3
  },
  {
   "id": "21227046035",
   "visibility": "everyone",
+  "non_training": false,
   "name": "B) Deadlift & OHP",
   "date": "2026-12-04",
   "time": "15:09",
@@ -277,16 +463,26 @@
   "elevation": 0,
   "moving": 4241,
   "workout": 30,
-  "kudos": 3,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/_MC9gWXEKeFpX84MRhwLNVer5k6pUr-8g3PsTxD3onw-1024x682.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/9oWWhb39G6XcZtRB26M1QbND7lCEFRK8qCI_Z5avecE-1024x682.jpg"
-  ],
-  "photo_count": 2
+  "kudos": 3
+ },
+ {
+  "id": "21222365309",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-12-04",
+  "time": "06:51",
+  "sport": "Ride",
+  "distance": 2642,
+  "elevation": 11,
+  "moving": 718,
+  "workout": 10,
+  "kudos": 1
  },
  {
   "id": "21216419624",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-12-03",
   "time": "17:38",
@@ -295,15 +491,12 @@
   "elevation": 10,
   "moving": 1859,
   "workout": 0,
-  "kudos": 6,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/GP5Gchlce4xoWkn1HJw7M0U6rjrVRR1W0y1GmXKY_M8-1024x768.jpg"
-  ],
-  "photo_count": 1
+  "kudos": 6
  },
  {
   "id": "21202892085",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-12-02",
   "time": "15:27",
@@ -315,8 +508,23 @@
   "kudos": 6
  },
  {
+  "id": "21202462572",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-12-02",
+  "time": "15:09",
+  "sport": "Ride",
+  "distance": 2904,
+  "elevation": 6,
+  "moving": 528,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
   "id": "21198405994",
   "visibility": "everyone",
+  "non_training": false,
   "name": "WODROX (HYROX Inspired Workout) 🏃‍♂️🏋️",
   "date": "2026-12-02",
   "time": "07:13",
@@ -325,15 +533,26 @@
   "elevation": 0,
   "moving": 2489,
   "workout": 0,
-  "kudos": 2,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/XuPFyBmbahmAlT5ie7ATyTIKQYg8uSHGpoW-_VQMnn0-1024x768.jpg"
-  ],
-  "photo_count": 1
+  "kudos": 2
+ },
+ {
+  "id": "21198406107",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-12-02",
+  "time": "06:18",
+  "sport": "Ride",
+  "distance": 2646,
+  "elevation": 7,
+  "moving": 532,
+  "workout": 10,
+  "kudos": 0
  },
  {
   "id": "21190621698",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-12-01",
   "time": "15:52",
@@ -342,18 +561,54 @@
   "elevation": 0,
   "moving": 4397,
   "workout": 0,
-  "kudos": 11,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/Mj0q1Li3Hx3JvbwLMZD86x1FbCJvMCjMlY32WsL-5CA-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/ZzIhbNrpxCTnfysOJKt2utrM9DOiGFfvcsFgk_lP724-472x1024.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/ooXyZNdVcfCHIZYgh1WGfhCAw9Q2V-RWSRraeYCBmKY-472x1024.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/dYnizkdSKkF7PsUAWUV1LkJgSrscDb4Vmv_3rjwqtsQ-472x1024.jpg"
-  ],
-  "photo_count": 4
+  "kudos": 11
+ },
+ {
+  "id": "21189669925",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-12-01",
+  "time": "15:18",
+  "sport": "Ride",
+  "distance": 2656,
+  "elevation": 10,
+  "moving": 577,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
+  "id": "21184965866",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-12-01",
+  "time": "06:53",
+  "sport": "Ride",
+  "distance": 2661,
+  "elevation": 14,
+  "moving": 488,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
+  "id": "21179088194",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Evening Ride",
+  "date": "2026-11-30",
+  "time": "18:27",
+  "sport": "Ride",
+  "distance": 2767,
+  "elevation": 11,
+  "moving": 599,
+  "workout": 10,
+  "kudos": 0
  },
  {
   "id": "21178742143",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run @ Treadmill",
   "date": "2026-11-30",
   "time": "17:32",
@@ -362,15 +617,12 @@
   "elevation": 0,
   "moving": 2015,
   "workout": 0,
-  "kudos": 7,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/z-Swr3_qP-WDO2BcxmCUUP0PtB3b3x832ORXmrIDL5c-1024x768.jpg"
-  ],
-  "photo_count": 1
+  "kudos": 7
  },
  {
   "id": "21178312601",
   "visibility": "everyone",
+  "non_training": false,
   "name": "A) Squat & Bench",
   "date": "2026-11-30",
   "time": "16:19",
@@ -379,19 +631,40 @@
   "elevation": 0,
   "moving": 3983,
   "workout": 30,
-  "kudos": 4,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/2-13AcjWgFGJoyeSU-1uNaGg43uQADoOiHVzHjVCDjs-1024x682.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/lRN4EweVCtSn77S8CjJBAYe-wrWY6WVqP-EhFJgNmHc-1024x682.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/_nWdz8-Yti1Ig1yYJNv-QmIPirMsIvrJoysN-BsHyMc-1024x682.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/ETfHcUJHPxvzR5Gwmt5YuGMeklNsGmFdvHioyUGuQcA-1024x682.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/lynDhUA0S0DtnRA_NjEr1EqLqsr4qpeVc1T2fpv0vXI-1024x768.jpg"
-  ],
-  "photo_count": 5
+  "kudos": 4
+ },
+ {
+  "id": "21177581891",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-11-30",
+  "time": "16:01",
+  "sport": "Ride",
+  "distance": 1981,
+  "elevation": 5,
+  "moving": 389,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
+  "id": "21173149564",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-11-30",
+  "time": "06:52",
+  "sport": "Ride",
+  "distance": 2859,
+  "elevation": 9,
+  "moving": 637,
+  "workout": 10,
+  "kudos": 1
  },
  {
   "id": "21165011648",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Lunch Run | 6K Tempo",
   "date": "2026-11-29",
   "time": "11:00",
@@ -400,16 +673,12 @@
   "elevation": 98,
   "moving": 6992,
   "workout": 2,
-  "kudos": 13,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/CWIxWgLBFt55leQx2Y9iumQiEh-5NI66D1-7pDRUV3o-768x1024.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/c430AdCJXQoA6mJ0VkqAAzO7N6gUDTwEP6Zp9QxIJVk-1024x928.jpg"
-  ],
-  "photo_count": 2
+  "kudos": 13
  },
  {
   "id": "21154740732",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-11-28",
   "time": "14:02",
@@ -421,8 +690,23 @@
   "kudos": 13
  },
  {
+  "id": "21143384280",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-11-27",
+  "time": "15:25",
+  "sport": "Ride",
+  "distance": 2880,
+  "elevation": 11,
+  "moving": 528,
+  "workout": 10,
+  "kudos": 5
+ },
+ {
   "id": "21143079149",
   "visibility": "everyone",
+  "non_training": false,
   "name": "B) Deadlift & OHP",
   "date": "2026-11-27",
   "time": "13:40",
@@ -431,18 +715,26 @@
   "elevation": 0,
   "moving": 4895,
   "workout": 30,
-  "kudos": 7,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/Hk5sEy7vnoGRb7AaWaXSF9j7UJFvurBidYqcaIxi5J8-1024x682.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/9jeZtwIvqXO1Cd3djvqi0RsJsm_c1n7IKtJ3TH59L9w-1024x682.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/i6bcFDN42-b6zdsaXGzyCTvfjofWilQZjG8tyPIekGc-1024x682.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/11uJf4ex723DXfAWWNne31PmXCoKsaK7gJTzWYwy6mc-1024x682.jpg"
-  ],
-  "photo_count": 4
+  "kudos": 7
+ },
+ {
+  "id": "21139570592",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-11-27",
+  "time": "07:11",
+  "sport": "Ride",
+  "distance": 2649,
+  "elevation": 7,
+  "moving": 585,
+  "workout": 10,
+  "kudos": 4
  },
  {
   "id": "21139295278",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Løb om morgenen",
   "date": "2026-11-27",
   "time": "05:26",
@@ -456,6 +748,7 @@
  {
   "id": "21132894954",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-11-26",
   "time": "15:44",
@@ -464,15 +757,40 @@
   "elevation": 13,
   "moving": 3087,
   "workout": 0,
-  "kudos": 9,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/cfYAIsJLOwvPjAD450HYmKzcaedOVG2ChCRAetY4uCE-1024x768.jpg"
-  ],
-  "photo_count": 1
+  "kudos": 9
+ },
+ {
+  "id": "21132132009",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-11-26",
+  "time": "15:26",
+  "sport": "Ride",
+  "distance": 2870,
+  "elevation": 3,
+  "moving": 509,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
+  "id": "21127751483",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-11-26",
+  "time": "06:52",
+  "sport": "Ride",
+  "distance": 2638,
+  "elevation": 6,
+  "moving": 623,
+  "workout": 10,
+  "kudos": 0
  },
  {
   "id": "21120720104",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-11-25",
   "time": "15:39",
@@ -486,6 +804,7 @@
  {
   "id": "21116225586",
   "visibility": "everyone",
+  "non_training": false,
   "name": "WODROX (HYROX Inspired Workout) 🏃‍♂️🏋️",
   "date": "2026-11-25",
   "time": "07:00",
@@ -494,17 +813,12 @@
   "elevation": 0,
   "moving": 3183,
   "workout": 0,
-  "kudos": 5,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/XMM8l_9eMkJohzAfG8nxYbWthAWSrA-3KxAVchy-blU-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/ZaagKVHbiWsxO2FnoQ6HiPheF3diC4Ov_uEBmalGbKU-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/QNR0fSt6MKhpYx0EgsrojtQ44evusGqghBvHHL37k6s-1024x768.jpg"
-  ],
-  "photo_count": 3
+  "kudos": 5
  },
  {
   "id": "21108672555",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-11-24",
   "time": "15:48",
@@ -513,15 +827,12 @@
   "elevation": 15,
   "moving": 3563,
   "workout": 0,
-  "kudos": 13,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/CS3svR9j2nQQHeEO3G0y6NszXKxvcey32n5xqmlLUJA-1024x768.jpg"
-  ],
-  "photo_count": 1
+  "kudos": 13
  },
  {
   "id": "21098006960",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Evening Run @ Treadmill",
   "date": "2026-11-23",
   "time": "18:57",
@@ -530,15 +841,12 @@
   "elevation": 0,
   "moving": 1916,
   "workout": 0,
-  "kudos": 9,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/YMQwD4fEI7EKbloDuNJgIzPXbTLZOEEU8QuKmvP2e10-1024x768.jpg"
-  ],
-  "photo_count": 1
+  "kudos": 9
  },
  {
   "id": "21097490711",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Farmers walk",
   "date": "2026-11-23",
   "time": "18:43",
@@ -547,15 +855,12 @@
   "elevation": 0,
   "moving": 484,
   "workout": 0,
-  "kudos": 3,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/6bfb1WMd_oDOqT20Oqhem7jac_ehGiWXj5VyRVyci6E-1024x1024.jpg"
-  ],
-  "photo_count": 1
+  "kudos": 3
  },
  {
   "id": "21097324436",
   "visibility": "everyone",
+  "non_training": false,
   "name": "A) Squat & Bench",
   "date": "2026-11-23",
   "time": "17:33",
@@ -564,16 +869,12 @@
   "elevation": 0,
   "moving": 3870,
   "workout": 30,
-  "kudos": 3,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/OhY08PmJi0Nm3hVYT_l3d1ve89p9vX1DYmtsGbINm90-1024x682.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/RXj3T9kd-OSpP3TZIAFgSMSnkKCWdhN7gykFfaRv81k-1024x682.jpg"
-  ],
-  "photo_count": 2
+  "kudos": 3
  },
  {
   "id": "21079934376",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run | ✨5000K in 2026 ✨ | 2 x 5K Tempo with 1K recovery",
   "date": "2026-11-22",
   "time": "08:18",
@@ -582,17 +883,12 @@
   "elevation": 26,
   "moving": 6544,
   "workout": 2,
-  "kudos": 13,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/ZuAciX04B7TRyrhl-iTVObR52rpRdHrsCOj06r8u5Vg-1024x757.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/smSOVeBjtfxHms-cJrRWwUQNdwzuvDessfIvNacARZY-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/Eo_x9nsGsBizsPCgOTYfYrqmsRWq2bdp-fqkXBV6xYk-1024x884.jpg"
-  ],
-  "photo_count": 3
+  "kudos": 13
  },
  {
   "id": "21066846235",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run | Including Trail With Folmer 🥳🤗🤩",
   "date": "2026-11-21",
   "time": "07:26",
@@ -601,20 +897,26 @@
   "elevation": 127,
   "moving": 6592,
   "workout": 0,
-  "kudos": 15,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/HGFdYgZXwuohWPrYef6H19WhEnhtP3lVilzmoPDRNQo-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/CoTaVEyUFXtbagGdhipLa4QEZaMi7HidORQ2WDgxK5w-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/LhhrvoSa4KERVwAEI0aT0XaneKDYCKdK2VxdsDK48E0-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/FhUh4VdbjPnIy1cg8V5wfpX8Vod3wPSbL20xRZKarY8-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/lxu1yfTegfhNna16b17LLlc1zHuJ4j2vCmDDP762ClA-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/gAwz8HKgR4DRi9vIHg07_lzJuBsOpRshKQEY8zfnu6Y-1024x768.jpg"
-  ],
-  "photo_count": 6
+  "kudos": 15
+ },
+ {
+  "id": "21060875806",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-11-20",
+  "time": "17:57",
+  "sport": "Ride",
+  "distance": 1942,
+  "elevation": 8,
+  "moving": 438,
+  "workout": 10,
+  "kudos": 2
  },
  {
   "id": "21060268981",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run | Treadmill",
   "date": "2026-11-20",
   "time": "16:32",
@@ -623,16 +925,12 @@
   "elevation": 0,
   "moving": 2115,
   "workout": 0,
-  "kudos": 8,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/dbPaZUfSxZ5gbRZzhic6txEBPi4QcZO63CMLp-GGIW4-1024x768.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/5LPee_VQFY7aTr5A5BoPzjhErIFTUQ1M2r8OPM9O3Oc-768x1024.jpg"
-  ],
-  "photo_count": 2
+  "kudos": 8
  },
  {
   "id": "21059796365",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Hyrox Finisher | 10’ EMOM",
   "date": "2026-11-20",
   "time": "16:13",
@@ -641,15 +939,12 @@
   "elevation": 0,
   "moving": 627,
   "workout": 0,
-  "kudos": 6,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/fwlhncqlvhPRFxiQnNcKYEfpgaEKLMx-bZ8B1wZpbtg-764x1024.jpg"
-  ],
-  "photo_count": 1
+  "kudos": 6
  },
  {
   "id": "21059626080",
   "visibility": "everyone",
+  "non_training": false,
   "name": "5x5 but not really (less volume)",
   "date": "2026-11-20",
   "time": "14:51",
@@ -658,18 +953,26 @@
   "elevation": 0,
   "moving": 4554,
   "workout": 30,
-  "kudos": 6,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/IJbx4VPwafMawRIER2HI611yE7hTc2vzb2TLoQC3p6I-1024x682.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/xqbzpBOkrpcPKeOoyTDSIHk9givgJpSCZ0jInY-TLFQ-1024x682.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/qgT-lImm7D5Xy-g4nZH6gv5OVjDVEr1-Y8el-tgEFv8-1024x682.jpg",
-   "https://dgtzuqphqg23d.cloudfront.net/sVBW4OqEdlx6KC3U-KElMVuNWFrjmkPE7HRq5IoeoC4-1024x682.jpg"
-  ],
-  "photo_count": 4
+  "kudos": 6
+ },
+ {
+  "id": "21054828875",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-11-20",
+  "time": "06:43",
+  "sport": "Ride",
+  "distance": 2638,
+  "elevation": 3,
+  "moving": 577,
+  "workout": 10,
+  "kudos": 1
  },
  {
   "id": "21048212521",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-11-19",
   "time": "15:55",
@@ -678,15 +981,12 @@
   "elevation": 13,
   "moving": 3727,
   "workout": 0,
-  "kudos": 9,
-  "photos": [
-   "https://dgtzuqphqg23d.cloudfront.net/xx_BVi1qplDmvrlQaql560z3d61js1JdbXj3tJc9PwM-1024x768.jpg"
-  ],
-  "photo_count": 1
+  "kudos": 9
  },
  {
   "id": "21038081941",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Evening Run",
   "date": "2026-11-18",
   "time": "19:20",
@@ -698,8 +998,23 @@
   "kudos": 7
  },
  {
+  "id": "21035640487",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-11-18",
+  "time": "16:22",
+  "sport": "Ride",
+  "distance": 2854,
+  "elevation": 12,
+  "moving": 427,
+  "workout": 10,
+  "kudos": 5
+ },
+ {
   "id": "21030746443",
   "visibility": "everyone",
+  "non_training": false,
   "name": "WODROX (HYROX Inspired Workout) 🏃‍♂️🏋️",
   "date": "2026-11-18",
   "time": "07:03",
@@ -711,8 +1026,23 @@
   "kudos": 6
  },
  {
+  "id": "21030328067",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-11-18",
+  "time": "06:29",
+  "sport": "Ride",
+  "distance": 2863,
+  "elevation": 11,
+  "moving": 636,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
   "id": "21022960269",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run 🔦",
   "date": "2026-11-17",
   "time": "16:00",
@@ -724,8 +1054,37 @@
   "kudos": 7
  },
  {
+  "id": "21022208529",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-11-17",
+  "time": "15:36",
+  "sport": "Ride",
+  "distance": 2676,
+  "elevation": 11,
+  "moving": 454,
+  "workout": 10,
+  "kudos": 0
+ },
+ {
+  "id": "21022208183",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-11-17",
+  "time": "06:49",
+  "sport": "Ride",
+  "distance": 2851,
+  "elevation": 12,
+  "moving": 578,
+  "workout": 10,
+  "kudos": 0
+ },
+ {
   "id": "21011287013",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Evening Run",
   "date": "2026-11-16",
   "time": "18:10",
@@ -739,6 +1098,7 @@
  {
   "id": "21010880958",
   "visibility": "everyone",
+  "non_training": false,
   "name": "5x5",
   "date": "2026-11-16",
   "time": "17:16",
@@ -752,6 +1112,7 @@
  {
   "id": "21005040272",
   "visibility": "everyone",
+  "non_training": false,
   "name": "5x5",
   "date": "2026-11-16",
   "time": "06:39",
@@ -765,6 +1126,7 @@
  {
   "id": "20994228349",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run | 3 x 3K Tempo with 1K Recovery",
   "date": "2026-11-15",
   "time": "09:14",
@@ -776,8 +1138,23 @@
   "kudos": 13
  },
  {
+  "id": "20982697686",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Lunch Ride",
+  "date": "2026-11-14",
+  "time": "12:16",
+  "sport": "Ride",
+  "distance": 2690,
+  "elevation": 20,
+  "moving": 610,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
   "id": "20982089357",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Lunch Run",
   "date": "2026-11-14",
   "time": "11:16",
@@ -791,6 +1168,7 @@
  {
   "id": "20981448829",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Strength Finisher",
   "date": "2026-11-14",
   "time": "10:52",
@@ -804,6 +1182,7 @@
  {
   "id": "20981144659",
   "visibility": "everyone",
+  "non_training": false,
   "name": "5x5",
   "date": "2026-11-14",
   "time": "09:48",
@@ -815,8 +1194,37 @@
   "kudos": 4
  },
  {
+  "id": "20982139691",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-11-14",
+  "time": "09:26",
+  "sport": "Ride",
+  "distance": 2500,
+  "elevation": 0,
+  "moving": 600,
+  "workout": 10,
+  "kudos": 0
+ },
+ {
+  "id": "20973822624",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-11-13",
+  "time": "17:06",
+  "sport": "Ride",
+  "distance": 2762,
+  "elevation": 7,
+  "moving": 635,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
   "id": "20973413529",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run @ Treadmill",
   "date": "2026-11-13",
   "time": "16:11",
@@ -830,6 +1238,7 @@
  {
   "id": "20972995020",
   "visibility": "everyone",
+  "non_training": false,
   "name": "5x5",
   "date": "2026-11-13",
   "time": "15:23",
@@ -841,8 +1250,23 @@
   "kudos": 5
  },
  {
+  "id": "20968121585",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-11-13",
+  "time": "06:43",
+  "sport": "Ride",
+  "distance": 2703,
+  "elevation": 7,
+  "moving": 544,
+  "workout": 10,
+  "kudos": 0
+ },
+ {
   "id": "20961192867",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run | Tempo | Progression Tempo",
   "date": "2026-11-12",
   "time": "15:58",
@@ -856,6 +1280,7 @@
  {
   "id": "20949360546",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run 🔦",
   "date": "2026-11-11",
   "time": "17:29",
@@ -867,8 +1292,23 @@
   "kudos": 8
  },
  {
+  "id": "20947425738",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-11-11",
+  "time": "15:18",
+  "sport": "Ride",
+  "distance": 2863,
+  "elevation": 9,
+  "moving": 528,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
   "id": "20942667957",
   "visibility": "everyone",
+  "non_training": false,
   "name": "WODROX (HYROX Inspired Workout) 🏃‍♂️🏋️",
   "date": "2026-11-11",
   "time": "07:02",
@@ -880,8 +1320,23 @@
   "kudos": 8
  },
  {
+  "id": "20942217896",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-11-11",
+  "time": "06:16",
+  "sport": "Ride",
+  "distance": 2631,
+  "elevation": 8,
+  "moving": 530,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
   "id": "20934409924",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run | 5 x Strides",
   "date": "2026-11-10",
   "time": "15:48",
@@ -893,8 +1348,23 @@
   "kudos": 10
  },
  {
+  "id": "20933768739",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-11-10",
+  "time": "15:11",
+  "sport": "Ride",
+  "distance": 2096,
+  "elevation": 5,
+  "moving": 339,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
   "id": "20929196825",
   "visibility": "everyone",
+  "non_training": false,
   "name": "5x5",
   "date": "2026-11-10",
   "time": "06:48",
@@ -906,8 +1376,37 @@
   "kudos": 6
  },
  {
+  "id": "20928864961",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-11-10",
+  "time": "06:26",
+  "sport": "Ride",
+  "distance": 2830,
+  "elevation": 7,
+  "moving": 480,
+  "workout": 0,
+  "kudos": 2
+ },
+ {
+  "id": "20921830653",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-11-09",
+  "time": "17:09",
+  "sport": "Ride",
+  "distance": 2761,
+  "elevation": 20,
+  "moving": 560,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
   "id": "20921488483",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-11-09",
   "time": "16:17",
@@ -921,6 +1420,7 @@
  {
   "id": "20921140729",
   "visibility": "everyone",
+  "non_training": false,
   "name": "5x5",
   "date": "2026-11-09",
   "time": "15:24",
@@ -932,8 +1432,23 @@
   "kudos": 4
  },
  {
+  "id": "20916371122",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-11-09",
+  "time": "06:52",
+  "sport": "Ride",
+  "distance": 2858,
+  "elevation": 6,
+  "moving": 528,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
   "id": "20908236772",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Lunch Run",
   "date": "2026-11-08",
   "time": "12:43",
@@ -947,6 +1462,7 @@
  {
   "id": "20895548044",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Trollrun 2026 - 6 Hours",
   "date": "2026-11-07",
   "time": "09:00",
@@ -955,11 +1471,86 @@
   "elevation": 344,
   "moving": 21131,
   "workout": 1,
-  "kudos": 22
+  "kudos": 22,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/eYDvyMUCb8XVEpW5R-jUhQY89E1z-lcLTTCEo_HmS7Q-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/eYDvyMUCb8XVEpW5R-jUhQY89E1z-lcLTTCEo_HmS7Q-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/qgQp-vxO7l485SPFb1e9S7xpH-3VqwovcWFG9xh3o9Y-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/qgQp-vxO7l485SPFb1e9S7xpH-3VqwovcWFG9xh3o9Y-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/j9UV3y9a9HPJQ6YMuQGGWSubWORcN03vewvu9JK0Vxc-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/j9UV3y9a9HPJQ6YMuQGGWSubWORcN03vewvu9JK0Vxc-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/E5VPyHgI5l41UTsrpSqWlc_WemdD4ZGH0VmL7xEx5Os-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/E5VPyHgI5l41UTsrpSqWlc_WemdD4ZGH0VmL7xEx5Os-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Of7tIFlbgacwGYzj6heKxqpBxfDNgKEC_DTnXTP8y0s-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Of7tIFlbgacwGYzj6heKxqpBxfDNgKEC_DTnXTP8y0s-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/UjXz2tIB7z28mknf8ss-tMd1zUcVd_QMxkvbSSgxTeY-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/UjXz2tIB7z28mknf8ss-tMd1zUcVd_QMxkvbSSgxTeY-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/SvRCn2S8vAZ4e00V0iN4agvLmHIS5Yt0gILa5x9eoRA-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/SvRCn2S8vAZ4e00V0iN4agvLmHIS5Yt0gILa5x9eoRA-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/TSQilXebI3uuH9sjOtj6CydPtXjWaDE2CtN9EKwCu2k-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/TSQilXebI3uuH9sjOtj6CydPtXjWaDE2CtN9EKwCu2k-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/e6O9cX55UEaYbQHeg1alkRIWfo2lIa2YgoqKVnYse98-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/e6O9cX55UEaYbQHeg1alkRIWfo2lIa2YgoqKVnYse98-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/hxSqdnWT0Rc1Zn_cWzmWNqjeF2MUkxs2h1H5JdS9Skk-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/hxSqdnWT0Rc1Zn_cWzmWNqjeF2MUkxs2h1H5JdS9Skk-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/f1AAWObo0bFcnEqHH-g0UfXvpRtvyAH8BSA5u5NzUA4-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/f1AAWObo0bFcnEqHH-g0UfXvpRtvyAH8BSA5u5NzUA4-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/-J-8IJpjOgZf1qhRBs8T_vnao_x8Nw9pZhAU6opIwjU-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/-J-8IJpjOgZf1qhRBs8T_vnao_x8Nw9pZhAU6opIwjU-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/BuU2exZT3522T32UA9RZQZRoS7z_AjFSvjxmM_a-3Us-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/BuU2exZT3522T32UA9RZQZRoS7z_AjFSvjxmM_a-3Us-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/tnUCf1qIliI183dbHJkEpToNkSqtXWMM4z77Alc8Oco-283x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/tnUCf1qIliI183dbHJkEpToNkSqtXWMM4z77Alc8Oco-1132x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 14
+ },
+ {
+  "id": "20884422168",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-11-06",
+  "time": "17:21",
+  "sport": "Ride",
+  "distance": 1854,
+  "elevation": 7,
+  "moving": 363,
+  "workout": 10,
+  "kudos": 3
  },
  {
   "id": "20884050445",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run @ Treadmill",
   "date": "2026-11-06",
   "time": "16:19",
@@ -973,6 +1564,7 @@
  {
   "id": "20883607925",
   "visibility": "everyone",
+  "non_training": false,
   "name": "5x5",
   "date": "2026-11-06",
   "time": "15:12",
@@ -984,8 +1576,37 @@
   "kudos": 6
  },
  {
+  "id": "20878676283",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-11-06",
+  "time": "06:52",
+  "sport": "Ride",
+  "distance": 2849,
+  "elevation": 12,
+  "moving": 500,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
+  "id": "20872114701",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-11-05",
+  "time": "17:29",
+  "sport": "Ride",
+  "distance": 3165,
+  "elevation": 20,
+  "moving": 627,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
   "id": "20871571568",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-11-05",
   "time": "16:39",
@@ -999,6 +1620,7 @@
  {
   "id": "20871188698",
   "visibility": "everyone",
+  "non_training": false,
   "name": "5x5",
   "date": "2026-11-05",
   "time": "15:40",
@@ -1010,8 +1632,37 @@
   "kudos": 5
  },
  {
+  "id": "20865679793",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-11-05",
+  "time": "06:48",
+  "sport": "Ride",
+  "distance": 2651,
+  "elevation": 6,
+  "moving": 509,
+  "workout": 10,
+  "kudos": 4
+ },
+ {
+  "id": "20857809020",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-11-04",
+  "time": "16:15",
+  "sport": "Ride",
+  "distance": 2694,
+  "elevation": 26,
+  "moving": 561,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
   "id": "20857485277",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-11-04",
   "time": "15:22",
@@ -1025,6 +1676,7 @@
  {
   "id": "20852638031",
   "visibility": "everyone",
+  "non_training": false,
   "name": "WODROX (HYROX Inspired Workout) 🏃‍♂️🏋️",
   "date": "2026-11-04",
   "time": "07:03",
@@ -1036,8 +1688,37 @@
   "kudos": 5
  },
  {
+  "id": "20852169613",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-11-04",
+  "time": "06:30",
+  "sport": "Ride",
+  "distance": 2852,
+  "elevation": 8,
+  "moving": 504,
+  "workout": 0,
+  "kudos": 4
+ },
+ {
+  "id": "20844827991",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-11-03",
+  "time": "17:30",
+  "sport": "Ride",
+  "distance": 2662,
+  "elevation": 4,
+  "moving": 468,
+  "workout": 0,
+  "kudos": 3
+ },
+ {
   "id": "20843626085",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run @ Treadmill",
   "date": "2026-11-03",
   "time": "15:22",
@@ -1051,6 +1732,7 @@
  {
   "id": "20843195064",
   "visibility": "everyone",
+  "non_training": false,
   "name": "5x5",
   "date": "2026-11-03",
   "time": "14:30",
@@ -1062,8 +1744,37 @@
   "kudos": 8
  },
  {
+  "id": "20843204433",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-11-03",
+  "time": "06:52",
+  "sport": "Ride",
+  "distance": 2855,
+  "elevation": 8,
+  "moving": 499,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
+  "id": "20831218433",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-11-02",
+  "time": "17:23",
+  "sport": "Ride",
+  "distance": 2904,
+  "elevation": 10,
+  "moving": 548,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
   "id": "20830791438",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run @ Treadmill",
   "date": "2026-11-02",
   "time": "16:20",
@@ -1077,6 +1788,7 @@
  {
   "id": "20830274056",
   "visibility": "everyone",
+  "non_training": false,
   "name": "5x5",
   "date": "2026-11-02",
   "time": "15:28",
@@ -1088,8 +1800,23 @@
   "kudos": 5
  },
  {
+  "id": "20825230917",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-11-02",
+  "time": "07:04",
+  "sport": "Ride",
+  "distance": 2703,
+  "elevation": 21,
+  "moving": 511,
+  "workout": 10,
+  "kudos": 4
+ },
+ {
   "id": "20812651871",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇸🇪 Morning Run ☕️",
   "date": "2026-11-01",
   "time": "07:48",
@@ -1103,6 +1830,7 @@
  {
   "id": "20805831217",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇸🇪 Kullamannen by UTMB 2026 - 50K",
   "date": "2026-10-31",
   "time": "11:00",
@@ -1111,11 +1839,148 @@
   "elevation": 848,
   "moving": 18815,
   "workout": 1,
-  "kudos": 29
+  "kudos": 29,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/942-LesihFB8Ngi9VyLozma69hj62Vk5pVesC9cSY3A-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/942-LesihFB8Ngi9VyLozma69hj62Vk5pVesC9cSY3A-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/lPVHFtT06UGPphFHzcca5FlHze_PHGHVghiLaygvLkQ-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/lPVHFtT06UGPphFHzcca5FlHze_PHGHVghiLaygvLkQ-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/zZP0rBIHXanH0Igh_pM_PN1GlwfTfBdYaowSJw7n-fM-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/zZP0rBIHXanH0Igh_pM_PN1GlwfTfBdYaowSJw7n-fM-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/uDn1ZlvHx72M1kgg3yHyIRFoZh3lDgpTH0fZbMP8fxQ-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/uDn1ZlvHx72M1kgg3yHyIRFoZh3lDgpTH0fZbMP8fxQ-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/v0WSorRR44JBrm05p0uhs2tiSUDNSDnnoEQqH7cL8oo-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/v0WSorRR44JBrm05p0uhs2tiSUDNSDnnoEQqH7cL8oo-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/U2VP8rj-5BsNj7kNjFvIIRr56ro_Y_QVQKWIeYRQUnI-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/U2VP8rj-5BsNj7kNjFvIIRr56ro_Y_QVQKWIeYRQUnI-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Lpo1AfilbnhhIMrhmjjePpV7suCd25AwdaJigHAsNIo-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Lpo1AfilbnhhIMrhmjjePpV7suCd25AwdaJigHAsNIo-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/wtbU_NdAZhs_f7mdAGIukl6jB5ULhW9C_Dz6DBs2uLU-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/wtbU_NdAZhs_f7mdAGIukl6jB5ULhW9C_Dz6DBs2uLU-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/ekZMABltwXsfbmI7ohsXkL5qYNXYoR_vICQesIWGNPQ-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/ekZMABltwXsfbmI7ohsXkL5qYNXYoR_vICQesIWGNPQ-2048x1537.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/mhfnE6KqxQTQhg5WDqmHMX1dY5bsqToyfvgjyfUAd50-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/mhfnE6KqxQTQhg5WDqmHMX1dY5bsqToyfvgjyfUAd50-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Y0I71-3mExRBOf8uqZPEXkDbHcFH3VGVU3hYLx7-GC4-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Y0I71-3mExRBOf8uqZPEXkDbHcFH3VGVU3hYLx7-GC4-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/z1jLaq_BoE64PBvTjdMwO9EWN-FP0nIBqKVfFC6diR4-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/z1jLaq_BoE64PBvTjdMwO9EWN-FP0nIBqKVfFC6diR4-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/0EK7P2J46UCEIVCHrf41MsffRfY0IVwqzofvsl-AOWQ-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/0EK7P2J46UCEIVCHrf41MsffRfY0IVwqzofvsl-AOWQ-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/otRSX61eRWjNPDM93gXc4VvH4gY48WtDM5RSPVctqTQ-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/otRSX61eRWjNPDM93gXc4VvH4gY48WtDM5RSPVctqTQ-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/VoyF607klkTFMMaa1D94sF6pCEivrwx6vWRXrgCalqE-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/VoyF607klkTFMMaa1D94sF6pCEivrwx6vWRXrgCalqE-2048x1537.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/X_C5bNiX8YqGJSB4kEFwUckFEcSrvSg0PTNsBRe88og-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/X_C5bNiX8YqGJSB4kEFwUckFEcSrvSg0PTNsBRe88og-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/sUZ0k-BocVHVOFO-gNcwCGOMst6aiWep9gO6EW50MuM-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/sUZ0k-BocVHVOFO-gNcwCGOMst6aiWep9gO6EW50MuM-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/jxHUjso9f6mE6nW-72ecrkYuPdjXqZTMq0zkEmwqFl0-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/jxHUjso9f6mE6nW-72ecrkYuPdjXqZTMq0zkEmwqFl0-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/sKBokPTHsxMwn0Mk_MkHvCNBTbBBN2JpsqZJ1hU0BFM-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/sKBokPTHsxMwn0Mk_MkHvCNBTbBBN2JpsqZJ1hU0BFM-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/dZdyXtjPfwsXDywm-x4TZAD5X1hTOcu4xOCkYgFupKg-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/dZdyXtjPfwsXDywm-x4TZAD5X1hTOcu4xOCkYgFupKg-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/ot18i1HWvN5hqhB7JxGUdn9ZDHmrBCdzxsOFPjl78sw-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/ot18i1HWvN5hqhB7JxGUdn9ZDHmrBCdzxsOFPjl78sw-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/PqZdWhrNjnsDxZq7Y4nDodPpo2sOoXg-3I0cJ8k5aWA-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/PqZdWhrNjnsDxZq7Y4nDodPpo2sOoXg-3I0cJ8k5aWA-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/od2yFf4w60Z9yLgSpwhuVLsn-KpZTe6jdHmgT1D_dLw-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/od2yFf4w60Z9yLgSpwhuVLsn-KpZTe6jdHmgT1D_dLw-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/BBecuIj2rcrQ7OLVOTxqAAlLvIrE_21kL-mSMtJ_aF4-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/BBecuIj2rcrQ7OLVOTxqAAlLvIrE_21kL-mSMtJ_aF4-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/DPRJm3__IU0s5D41qCllBZKri4RcPaaiZapfgmholF0-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/DPRJm3__IU0s5D41qCllBZKri4RcPaaiZapfgmholF0-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/R22o8MMuBN1nhGFRynOqLaeUY_bryRt4v02NecPGIHc-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/R22o8MMuBN1nhGFRynOqLaeUY_bryRt4v02NecPGIHc-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/vN7AkzA2YtvzJFuJAUSHmcHiu0WZqhgexHMfibSR8CA-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/vN7AkzA2YtvzJFuJAUSHmcHiu0WZqhgexHMfibSR8CA-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/arE4OWwWv8JO9jlJ8lN9C3cbLNQW_WrX7raqKn7LK5o-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/arE4OWwWv8JO9jlJ8lN9C3cbLNQW_WrX7raqKn7LK5o-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/6tMwEog8VylXXIEJM7KstzukrZEdb4pF9l7GnIaVfIE-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/6tMwEog8VylXXIEJM7KstzukrZEdb4pF9l7GnIaVfIE-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/K_4ZnoCRPP5TFrmez5iWKM6sGqGHcswuIXTdCU4ztSs-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/K_4ZnoCRPP5TFrmez5iWKM6sGqGHcswuIXTdCU4ztSs-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/4WlOPy0waebjdrUq0Vpg2C59gMsE_Ar1AZjL6WZ1W38-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/4WlOPy0waebjdrUq0Vpg2C59gMsE_Ar1AZjL6WZ1W38-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/8tbwuat8pYhYgujqdyw7Urj0htld96MJ_MJ5A8_pQlU-360x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/8tbwuat8pYhYgujqdyw7Urj0htld96MJ_MJ5A8_pQlU-1443x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/SSY3PzT1YtDNQWSxphSJFDwtA5EmH-lX2HTZXMWshc0-250x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/SSY3PzT1YtDNQWSxphSJFDwtA5EmH-lX2HTZXMWshc0-1003x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 33
  },
  {
   "id": "20787293122",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇸🇪 Hello, Båstad 👋🏻",
   "date": "2026-10-30",
   "time": "07:11",
@@ -1129,6 +1994,7 @@
  {
   "id": "20774191489",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run",
   "date": "2026-10-29",
   "time": "06:27",
@@ -1142,6 +2008,7 @@
  {
   "id": "20766193293",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-10-28",
   "time": "15:40",
@@ -1153,8 +2020,37 @@
   "kudos": 7
  },
  {
+  "id": "20765458379",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-10-28",
+  "time": "14:56",
+  "sport": "Ride",
+  "distance": 2484,
+  "elevation": 11,
+  "moving": 491,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
+  "id": "20764545540",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-10-28",
+  "time": "13:43",
+  "sport": "Ride",
+  "distance": 1036,
+  "elevation": 5,
+  "moving": 319,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
   "id": "20760937505",
   "visibility": "everyone",
+  "non_training": false,
   "name": "WODROX (HYROX Inspired Workout) 🏃‍♂️🏋️",
   "date": "2026-10-28",
   "time": "07:02",
@@ -1166,8 +2062,37 @@
   "kudos": 5
  },
  {
+  "id": "20760491921",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-10-28",
+  "time": "06:24",
+  "sport": "Ride",
+  "distance": 2644,
+  "elevation": 11,
+  "moving": 611,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
+  "id": "20752073090",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-10-27",
+  "time": "15:55",
+  "sport": "Ride",
+  "distance": 2885,
+  "elevation": 34,
+  "moving": 485,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
   "id": "20751777706",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run 🍂🪾",
   "date": "2026-10-27",
   "time": "15:07",
@@ -1179,8 +2104,37 @@
   "kudos": 7
  },
  {
+  "id": "20746308667",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-10-27",
+  "time": "06:32",
+  "sport": "Ride",
+  "distance": 2638,
+  "elevation": 11,
+  "moving": 522,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
+  "id": "20739552202",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-10-26",
+  "time": "17:28",
+  "sport": "Ride",
+  "distance": 2772,
+  "elevation": 12,
+  "moving": 777,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
   "id": "20739000475",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-10-26",
   "time": "16:32",
@@ -1194,6 +2148,7 @@
  {
   "id": "20738631638",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Weight Training",
   "date": "2026-10-26",
   "time": "15:13",
@@ -1205,8 +2160,23 @@
   "kudos": 6
  },
  {
+  "id": "20733405626",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-10-26",
+  "time": "06:41",
+  "sport": "Ride",
+  "distance": 2702,
+  "elevation": 9,
+  "moving": 499,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
   "id": "20722752581",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Trail Run with Kasper",
   "date": "2026-10-25",
   "time": "08:08",
@@ -1220,6 +2190,7 @@
  {
   "id": "20708233513",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run",
   "date": "2026-10-24",
   "time": "07:21",
@@ -1231,8 +2202,23 @@
   "kudos": 9
  },
  {
+  "id": "20702244261",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-10-23",
+  "time": "17:46",
+  "sport": "Ride",
+  "distance": 2702,
+  "elevation": 19,
+  "moving": 550,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
   "id": "20701789412",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Compromised Running | 5 x 1K + 20 Wall Balls (6kg)",
   "date": "2026-10-23",
   "time": "16:48",
@@ -1246,6 +2232,7 @@
  {
   "id": "20701761172",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Weight Training",
   "date": "2026-10-23",
   "time": "15:18",
@@ -1257,8 +2244,23 @@
   "kudos": 5
  },
  {
+  "id": "20701761312",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-10-23",
+  "time": "06:53",
+  "sport": "Ride",
+  "distance": 2642,
+  "elevation": 11,
+  "moving": 547,
+  "workout": 0,
+  "kudos": 1
+ },
+ {
   "id": "20688823610",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run | Tempo | Progressive Tempo",
   "date": "2026-10-22",
   "time": "15:25",
@@ -1270,8 +2272,37 @@
   "kudos": 11
  },
  {
+  "id": "20687897927",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-10-22",
+  "time": "15:08",
+  "sport": "Ride",
+  "distance": 2648,
+  "elevation": 10,
+  "moving": 482,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
+  "id": "20683456397",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-10-22",
+  "time": "06:30",
+  "sport": "Ride",
+  "distance": 2852,
+  "elevation": 8,
+  "moving": 546,
+  "workout": 10,
+  "kudos": 4
+ },
+ {
   "id": "20677236170",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Evening Run",
   "date": "2026-10-21",
   "time": "18:05",
@@ -1283,8 +2314,23 @@
   "kudos": 9
  },
  {
+  "id": "20674662490",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-10-21",
+  "time": "15:08",
+  "sport": "Ride",
+  "distance": 2782,
+  "elevation": 7,
+  "moving": 427,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
   "id": "20670547077",
   "visibility": "everyone",
+  "non_training": false,
   "name": "WODROX (HYROX Inspired Workout) 🏃‍♂️🏋️",
   "date": "2026-10-21",
   "time": "07:05",
@@ -1296,8 +2342,23 @@
   "kudos": 3
  },
  {
+  "id": "20670069151",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-10-21",
+  "time": "06:21",
+  "sport": "Ride",
+  "distance": 2786,
+  "elevation": 8,
+  "moving": 556,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
   "id": "20661802501",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-10-20",
   "time": "15:33",
@@ -1309,8 +2370,51 @@
   "kudos": 4
  },
  {
+  "id": "20660891489",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-10-20",
+  "time": "15:17",
+  "sport": "Ride",
+  "distance": 3112,
+  "elevation": 6,
+  "moving": 553,
+  "workout": 0,
+  "kudos": 2
+ },
+ {
+  "id": "20656035388",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-10-20",
+  "time": "06:39",
+  "sport": "Ride",
+  "distance": 2655,
+  "elevation": 9,
+  "moving": 569,
+  "workout": 0,
+  "kudos": 3
+ },
+ {
+  "id": "20648651981",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-10-19",
+  "time": "17:26",
+  "sport": "Ride",
+  "distance": 2802,
+  "elevation": 27,
+  "moving": 554,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
   "id": "20648130780",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-10-19",
   "time": "16:32",
@@ -1324,6 +2428,7 @@
  {
   "id": "20647760272",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Weight Training",
   "date": "2026-10-19",
   "time": "15:04",
@@ -1335,8 +2440,23 @@
   "kudos": 4
  },
  {
+  "id": "20642811688",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-10-19",
+  "time": "06:35",
+  "sport": "Ride",
+  "distance": 2842,
+  "elevation": 6,
+  "moving": 554,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
   "id": "20633787251",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Lunch Run | Tempo | 3 x 2K with 1K recovery",
   "date": "2026-10-18",
   "time": "11:24",
@@ -1348,8 +2468,37 @@
   "kudos": 11
  },
  {
+  "id": "20620984850",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-10-17",
+  "time": "14:22",
+  "sport": "Ride",
+  "distance": 3228,
+  "elevation": 4,
+  "moving": 1079,
+  "workout": 0,
+  "kudos": 8
+ },
+ {
+  "id": "20618098308",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-10-17",
+  "time": "10:44",
+  "sport": "Ride",
+  "distance": 3704,
+  "elevation": 18,
+  "moving": 1269,
+  "workout": 0,
+  "kudos": 5
+ },
+ {
   "id": "20616494181",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run | GooOood Morning ☕️🔥",
   "date": "2026-10-17",
   "time": "06:57",
@@ -1363,6 +2512,7 @@
  {
   "id": "20609750781",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-10-16",
   "time": "16:39",
@@ -1376,6 +2526,7 @@
  {
   "id": "20609378684",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Weight Training",
   "date": "2026-10-16",
   "time": "15:15",
@@ -1389,6 +2540,7 @@
  {
   "id": "20596621454",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run | Intervals | 4 x 800m with 150s Recovery",
   "date": "2026-10-15",
   "time": "15:38",
@@ -1400,8 +2552,37 @@
   "kudos": 8
  },
  {
+  "id": "20595707402",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-10-15",
+  "time": "15:24",
+  "sport": "Ride",
+  "distance": 2698,
+  "elevation": 18,
+  "moving": 584,
+  "workout": 0,
+  "kudos": 3
+ },
+ {
+  "id": "20591022803",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-10-15",
+  "time": "07:02",
+  "sport": "Ride",
+  "distance": 2827,
+  "elevation": 9,
+  "moving": 573,
+  "workout": 10,
+  "kudos": 5
+ },
+ {
   "id": "20582293199",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-10-14",
   "time": "15:32",
@@ -1415,6 +2596,7 @@
  {
   "id": "20577468590",
   "visibility": "everyone",
+  "non_training": false,
   "name": "WODROX (HYROX Inspired Workout) 🏃‍♂️🏋️",
   "date": "2026-10-14",
   "time": "07:02",
@@ -1426,8 +2608,37 @@
   "kudos": 5
  },
  {
+  "id": "20576968909",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-10-14",
+  "time": "06:27",
+  "sport": "Ride",
+  "distance": 2844,
+  "elevation": 15,
+  "moving": 588,
+  "workout": 10,
+  "kudos": 4
+ },
+ {
+  "id": "20567795904",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-10-13",
+  "time": "15:16",
+  "sport": "Ride",
+  "distance": 2681,
+  "elevation": 21,
+  "moving": 599,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
   "id": "20567327561",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run | Birthday Run 🇩🇰 48 Years 🥳",
   "date": "2026-10-13",
   "time": "14:20",
@@ -1439,8 +2650,37 @@
   "kudos": 10
  },
  {
+  "id": "20563182775",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-10-13",
+  "time": "07:27",
+  "sport": "Ride",
+  "distance": 2635,
+  "elevation": 15,
+  "moving": 535,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
+  "id": "20556365256",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Evening Ride",
+  "date": "2026-10-12",
+  "time": "18:21",
+  "sport": "Ride",
+  "distance": 2698,
+  "elevation": 13,
+  "moving": 520,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
   "id": "20555988460",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-10-12",
   "time": "17:32",
@@ -1454,6 +2694,7 @@
  {
   "id": "20555469064",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Weight Training",
   "date": "2026-10-12",
   "time": "16:00",
@@ -1465,8 +2706,23 @@
   "kudos": 5
  },
  {
+  "id": "20549452592",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-10-12",
+  "time": "06:39",
+  "sport": "Ride",
+  "distance": 2852,
+  "elevation": 9,
+  "moving": 587,
+  "workout": 10,
+  "kudos": 4
+ },
+ {
   "id": "20539185905",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Lunch Run",
   "date": "2026-10-11",
   "time": "12:20",
@@ -1480,6 +2736,7 @@
  {
   "id": "20539141555",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run | Tempo | Tempo Half",
   "date": "2026-10-11",
   "time": "10:47",
@@ -1493,6 +2750,7 @@
  {
   "id": "20537530054",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run",
   "date": "2026-10-11",
   "time": "10:44",
@@ -1506,6 +2764,7 @@
  {
   "id": "20529836647",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Trail Run | Trail to Road | Progressive Run",
   "date": "2026-10-10",
   "time": "16:23",
@@ -1517,8 +2776,23 @@
   "kudos": 10
  },
  {
+  "id": "20517536222",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Evening Ride",
+  "date": "2026-10-09",
+  "time": "18:19",
+  "sport": "Ride",
+  "distance": 2775,
+  "elevation": 32,
+  "moving": 675,
+  "workout": 0,
+  "kudos": 3
+ },
+ {
   "id": "20516812888",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-10-09",
   "time": "17:14",
@@ -1532,6 +2806,7 @@
  {
   "id": "20516405054",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Weight Training",
   "date": "2026-10-09",
   "time": "15:37",
@@ -1543,8 +2818,23 @@
   "kudos": 4
  },
  {
+  "id": "20513093534",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Lunch Ride",
+  "date": "2026-10-09",
+  "time": "12:01",
+  "sport": "Ride",
+  "distance": 1870,
+  "elevation": 11,
+  "moving": 333,
+  "workout": 0,
+  "kudos": 2
+ },
+ {
   "id": "20513011327",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Lunch Run | Ran with my Son for the Schools Yearly Exercise Day 👏🏻🤠",
   "date": "2026-10-09",
   "time": "11:02",
@@ -1556,8 +2846,37 @@
   "kudos": 7
  },
  {
+  "id": "20512513481",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-10-09",
+  "time": "10:50",
+  "sport": "Ride",
+  "distance": 1912,
+  "elevation": 3,
+  "moving": 455,
+  "workout": 0,
+  "kudos": 1
+ },
+ {
+  "id": "20511031881",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-10-09",
+  "time": "06:49",
+  "sport": "Ride",
+  "distance": 2657,
+  "elevation": 23,
+  "moving": 520,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
   "id": "20503392274",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-10-08",
   "time": "15:18",
@@ -1571,6 +2890,7 @@
  {
   "id": "20491219831",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Evening Run",
   "date": "2026-10-07",
   "time": "18:01",
@@ -1582,8 +2902,23 @@
   "kudos": 11
  },
  {
+  "id": "20489524964",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-10-07",
+  "time": "16:21",
+  "sport": "Ride",
+  "distance": 2638,
+  "elevation": 15,
+  "moving": 443,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
   "id": "20489194416",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Weight Training | …. And: the rest 😂🏋️",
   "date": "2026-10-07",
   "time": "15:22",
@@ -1597,6 +2932,7 @@
  {
   "id": "20484389111",
   "visibility": "everyone",
+  "non_training": false,
   "name": "WODROX (HYROX Inspired Workout) 🏃‍♂️🏋️",
   "date": "2026-10-07",
   "time": "07:06",
@@ -1608,8 +2944,23 @@
   "kudos": 6
  },
  {
+  "id": "20483881090",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-10-07",
+  "time": "06:18",
+  "sport": "Ride",
+  "distance": 2842,
+  "elevation": 11,
+  "moving": 565,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
   "id": "20476156522",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-10-06",
   "time": "17:16",
@@ -1621,8 +2972,23 @@
   "kudos": 8
  },
  {
+  "id": "20474762600",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-10-06",
+  "time": "15:59",
+  "sport": "Ride",
+  "distance": 2688,
+  "elevation": 7,
+  "moving": 511,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
   "id": "20474532132",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Weight Training | First Half…🏋️",
   "date": "2026-10-06",
   "time": "15:01",
@@ -1634,8 +3000,23 @@
   "kudos": 4
  },
  {
+  "id": "20469153059",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-10-06",
+  "time": "06:33",
+  "sport": "Ride",
+  "distance": 2846,
+  "elevation": 10,
+  "moving": 546,
+  "workout": 10,
+  "kudos": 5
+ },
+ {
   "id": "20461247003",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-10-05",
   "time": "16:06",
@@ -1647,8 +3028,37 @@
   "kudos": 9
  },
  {
+  "id": "20460379870",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-10-05",
+  "time": "15:30",
+  "sport": "Ride",
+  "distance": 3112,
+  "elevation": 25,
+  "moving": 897,
+  "workout": 10,
+  "kudos": 4
+ },
+ {
+  "id": "20455684313",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-10-05",
+  "time": "06:44",
+  "sport": "Ride",
+  "distance": 2641,
+  "elevation": 10,
+  "moving": 548,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
   "id": "20450088394",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run @ Treadmill",
   "date": "2026-10-04",
   "time": "17:20",
@@ -1662,6 +3072,7 @@
  {
   "id": "20449586141",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run | Compromised Running | 7 x 1K with 6 x Fitness stations",
   "date": "2026-10-04",
   "time": "15:53",
@@ -1675,6 +3086,7 @@
  {
   "id": "20432613541",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-10-03",
   "time": "13:01",
@@ -1686,8 +3098,23 @@
   "kudos": 18
  },
  {
+  "id": "20431186889",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Lunch Ride",
+  "date": "2026-10-03",
+  "time": "12:32",
+  "sport": "Ride",
+  "distance": 2695,
+  "elevation": 11,
+  "moving": 537,
+  "workout": 0,
+  "kudos": 3
+ },
+ {
   "id": "20430826340",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Weight Training",
   "date": "2026-10-03",
   "time": "10:52",
@@ -1701,6 +3128,7 @@
  {
   "id": "20415365115",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run",
   "date": "2026-10-02",
   "time": "05:51",
@@ -1714,6 +3142,7 @@
  {
   "id": "20401883769",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run",
   "date": "2026-10-01",
   "time": "05:40",
@@ -1727,6 +3156,7 @@
  {
   "id": "20387914917",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run 🥱☕️",
   "date": "2026-09-30",
   "time": "05:54",
@@ -1740,6 +3170,7 @@
  {
   "id": "20382020705",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Evening Run | Hello Copenhagen",
   "date": "2026-09-29",
   "time": "19:17",
@@ -1753,6 +3184,7 @@
  {
   "id": "20373493704",
   "visibility": "everyone",
+  "non_training": false,
   "name": "WOD🏋️",
   "date": "2026-09-29",
   "time": "07:03",
@@ -1766,6 +3198,7 @@
  {
   "id": "20365638088",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run @ Treadmill",
   "date": "2026-09-28",
   "time": "17:07",
@@ -1779,6 +3212,7 @@
  {
   "id": "20365152030",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Weight Training",
   "date": "2026-09-28",
   "time": "15:41",
@@ -1792,6 +3226,7 @@
  {
   "id": "20350059056",
   "visibility": "everyone",
+  "non_training": false,
   "name": "HCA Marathon",
   "date": "2026-09-27",
   "time": "10:00",
@@ -1800,11 +3235,90 @@
   "elevation": 162,
   "moving": 12147,
   "workout": 1,
-  "kudos": 31
+  "kudos": 31,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/1bF2htuwOdfvkwXG0FLh-_RBbyUmNmEtTaY_jPwK804-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/1bF2htuwOdfvkwXG0FLh-_RBbyUmNmEtTaY_jPwK804-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/6x9-sdpQ0ANYNBmMzMQeCfSMJIlAOtnVdHQr8pO8dSM-512x483.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/6x9-sdpQ0ANYNBmMzMQeCfSMJIlAOtnVdHQr8pO8dSM-2048x1935.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/PSy8o0w-7Sx_-cwT_owhxulMd6ig4WYc_TxKxpH7qKE-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/PSy8o0w-7Sx_-cwT_owhxulMd6ig4WYc_TxKxpH7qKE-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/KuVc22WbacWZ4dZu09meUe_NwvDyxs65v3a-hBXJ_Lc-310x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/KuVc22WbacWZ4dZu09meUe_NwvDyxs65v3a-hBXJ_Lc-1240x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/19EcapQ29i9h-GK1BHTAHfAb3_aWax-rqw63iW-DC5g-307x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/19EcapQ29i9h-GK1BHTAHfAb3_aWax-rqw63iW-DC5g-1230x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/iaFJ4RwyJk8L1H5JtPtCzirCOJu5JcarINF50uOX4RY-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/iaFJ4RwyJk8L1H5JtPtCzirCOJu5JcarINF50uOX4RY-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/f63UdnjDY0NYRKtUaIpZKCAlU2_dK73zXWIsNQa3wic-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/f63UdnjDY0NYRKtUaIpZKCAlU2_dK73zXWIsNQa3wic-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/nAwd8spaSdhZ0SdDWD9e7i31pIj1vODftC2upDmaLvo-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/nAwd8spaSdhZ0SdDWD9e7i31pIj1vODftC2upDmaLvo-2048x1537.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/KtH3oqu0cC59YCauEjKw6-_QQqqA6sbY0Yt_vUtTpmQ-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/KtH3oqu0cC59YCauEjKw6-_QQqqA6sbY0Yt_vUtTpmQ-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/_2rkX_tzdDYoQKy1XYUClzK4YY15s_eu6u2alraQY54-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/_2rkX_tzdDYoQKy1XYUClzK4YY15s_eu6u2alraQY54-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/l0dzkiplkwAvMdesRIfqSEdqaG4wuyUyYTeGZ684v7w-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/l0dzkiplkwAvMdesRIfqSEdqaG4wuyUyYTeGZ684v7w-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/3_ssaUvoF3nLzvtqbmJvdr4fBDeslIHzeQpd__sQfrc-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/3_ssaUvoF3nLzvtqbmJvdr4fBDeslIHzeQpd__sQfrc-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/o5kE22NtOKcUVY41wXiizoIk8DzXEUtHurF3CZyVGaI-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/o5kE22NtOKcUVY41wXiizoIk8DzXEUtHurF3CZyVGaI-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/RwWUr7aslfNw7LICznCqPfhq64RWoLtSKkXgMQKdWZ0-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/RwWUr7aslfNw7LICznCqPfhq64RWoLtSKkXgMQKdWZ0-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/0Xal1SQ_YpIrW4pwLB2TeTyCywzMoJGKvG-21MWNJV8-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/0Xal1SQ_YpIrW4pwLB2TeTyCywzMoJGKvG-21MWNJV8-1536x2048.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 15
+ },
+ {
+  "id": "20338989426",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-09-26",
+  "time": "16:45",
+  "sport": "Ride",
+  "distance": 9564,
+  "elevation": 29,
+  "moving": 2020,
+  "workout": 0,
+  "kudos": 7
  },
  {
   "id": "20332296293",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run",
   "date": "2026-09-26",
   "time": "08:19",
@@ -1818,6 +3332,7 @@
  {
   "id": "20324488844",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-09-25",
   "time": "15:28",
@@ -1831,6 +3346,7 @@
  {
   "id": "20319714683",
   "visibility": "everyone",
+  "non_training": false,
   "name": "WOD",
   "date": "2026-09-25",
   "time": "07:04",
@@ -1844,6 +3360,7 @@
  {
   "id": "20311543231",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-09-24",
   "time": "16:02",
@@ -1857,6 +3374,7 @@
  {
   "id": "20306365876",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Weight Training",
   "date": "2026-09-24",
   "time": "07:06",
@@ -1870,6 +3388,7 @@
  {
   "id": "20298876841",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run | Tempo | 3 x 1K w 90s Recovery",
   "date": "2026-09-23",
   "time": "17:57",
@@ -1881,8 +3400,23 @@
   "kudos": 13
  },
  {
+  "id": "20296768167",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-09-23",
+  "time": "15:47",
+  "sport": "Ride",
+  "distance": 2425,
+  "elevation": 9,
+  "moving": 392,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
   "id": "20291894494",
   "visibility": "everyone",
+  "non_training": false,
   "name": "WODROX (HYROX Inspired Workout) 🏃‍♂️🏋️",
   "date": "2026-09-23",
   "time": "07:03",
@@ -1894,8 +3428,23 @@
   "kudos": 5
  },
  {
+  "id": "20291399236",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-09-23",
+  "time": "06:25",
+  "sport": "Ride",
+  "distance": 2722,
+  "elevation": 9,
+  "moving": 557,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
   "id": "20284605443",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Evening Run",
   "date": "2026-09-22",
   "time": "18:18",
@@ -1907,8 +3456,23 @@
   "kudos": 11
  },
  {
+  "id": "20282176525",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-09-22",
+  "time": "15:53",
+  "sport": "Ride",
+  "distance": 2645,
+  "elevation": 13,
+  "moving": 535,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
   "id": "20281813362",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Weight Training | Lower",
   "date": "2026-09-22",
   "time": "14:52",
@@ -1920,8 +3484,23 @@
   "kudos": 5
  },
  {
+  "id": "20276673344",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-09-22",
+  "time": "06:32",
+  "sport": "Ride",
+  "distance": 2577,
+  "elevation": 9,
+  "moving": 505,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
   "id": "20263379913",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run @ Treadmill | 5 x Strides",
   "date": "2026-09-21",
   "time": "07:35",
@@ -1935,6 +3514,7 @@
  {
   "id": "20263092659",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Weight Training | Upper",
   "date": "2026-09-21",
   "time": "06:59",
@@ -1948,6 +3528,7 @@
  {
   "id": "20253114150",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Compromised Running | 8 x 1K with 7 fitness stations",
   "date": "2026-09-20",
   "time": "12:02",
@@ -1961,6 +3542,7 @@
  {
   "id": "20243790409",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-09-19",
   "time": "17:37",
@@ -1974,6 +3556,7 @@
  {
   "id": "20227619919",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-09-18",
   "time": "15:18",
@@ -1985,8 +3568,23 @@
   "kudos": 13
  },
  {
+  "id": "20215378783",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-09-17",
+  "time": "17:35",
+  "sport": "Ride",
+  "distance": 2428,
+  "elevation": 21,
+  "moving": 544,
+  "workout": 10,
+  "kudos": 0
+ },
+ {
   "id": "20215062154",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-09-17",
   "time": "16:26",
@@ -2000,6 +3598,7 @@
  {
   "id": "20214379275",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Weight Training",
   "date": "2026-09-17",
   "time": "15:29",
@@ -2011,8 +3610,23 @@
   "kudos": 3
  },
  {
+  "id": "20209303587",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Walk | Walk to Work",
+  "date": "2026-09-17",
+  "time": "06:45",
+  "sport": "Walk",
+  "distance": 2685,
+  "elevation": 10,
+  "moving": 1836,
+  "workout": 0,
+  "kudos": 3
+ },
+ {
   "id": "20200369603",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-09-16",
   "time": "15:25",
@@ -2026,6 +3640,7 @@
  {
   "id": "20189546942",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Evening Run 🔦",
   "date": "2026-09-15",
   "time": "19:34",
@@ -2037,8 +3652,37 @@
   "kudos": 9
  },
  {
+  "id": "20179842068",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-09-15",
+  "time": "06:38",
+  "sport": "Ride",
+  "distance": 2819,
+  "elevation": 10,
+  "moving": 561,
+  "workout": 10,
+  "kudos": 4
+ },
+ {
+  "id": "20172066563",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-09-14",
+  "time": "17:26",
+  "sport": "Ride",
+  "distance": 2687,
+  "elevation": 26,
+  "moving": 514,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
   "id": "20171783256",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Treadmill Run",
   "date": "2026-09-14",
   "time": "16:13",
@@ -2052,6 +3696,7 @@
  {
   "id": "20171060833",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Weight Training",
   "date": "2026-09-14",
   "time": "15:37",
@@ -2063,8 +3708,37 @@
   "kudos": 1
  },
  {
+  "id": "20166261670",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-09-14",
+  "time": "07:17",
+  "sport": "Ride",
+  "distance": 2834,
+  "elevation": 28,
+  "moving": 518,
+  "workout": 0,
+  "kudos": 1
+ },
+ {
+  "id": "20160264004",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Recovery ❤️‍🩹",
+  "date": "2026-09-13",
+  "time": "17:00",
+  "sport": "Ride",
+  "distance": 9640,
+  "elevation": 35,
+  "moving": 1647,
+  "workout": 10,
+  "kudos": 15
+ },
+ {
   "id": "20151971419",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Mors 100 Miles - 2026",
   "date": "2026-09-12",
   "time": "09:29",
@@ -2073,11 +3747,136 @@
   "elevation": 1423,
   "moving": 62226,
   "workout": 1,
-  "kudos": 36
+  "kudos": 36,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/X173KJzX-Z3AwiHFvXxPfM5p15uCd2GwpNoaFzZZSKE-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/X173KJzX-Z3AwiHFvXxPfM5p15uCd2GwpNoaFzZZSKE-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Gf-79MdF2-m5r4JUcivgj22wE-jANV_0QhFSGnio2kw-384x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Gf-79MdF2-m5r4JUcivgj22wE-jANV_0QhFSGnio2kw-1536x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/wzO7C0j33bjee6884EpLMr7D-nE5lJFj64tXfD7PDlo-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/wzO7C0j33bjee6884EpLMr7D-nE5lJFj64tXfD7PDlo-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/IuY6GdQaQkEdX8LHVmp3gA4AxjEGXjMev6jf01NRic0-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/IuY6GdQaQkEdX8LHVmp3gA4AxjEGXjMev6jf01NRic0-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/zfy3tMtAV3FKFL6hDQvNCvFRJ8vq3S0rokf-zJMNdiU-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/zfy3tMtAV3FKFL6hDQvNCvFRJ8vq3S0rokf-zJMNdiU-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/bnNb1eylC5XQ2Oup5QcUkiuzZLPsLFTo0G5Koc-S8JY-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/bnNb1eylC5XQ2Oup5QcUkiuzZLPsLFTo0G5Koc-S8JY-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/gVkLyXusDqc60NTNJ-HwLoma4k7jr41-YX1eKY9oM2I-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/gVkLyXusDqc60NTNJ-HwLoma4k7jr41-YX1eKY9oM2I-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/oCLOWe1JuNPhhdOmKbGC1OW2EoymMQamR3Q666yhMw8-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/oCLOWe1JuNPhhdOmKbGC1OW2EoymMQamR3Q666yhMw8-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/mFvyXY8b6kDq4hoAyoTp8YtRti2txjB-APLREc1d6SU-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/mFvyXY8b6kDq4hoAyoTp8YtRti2txjB-APLREc1d6SU-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/QHxR58b6YCKtizLnvi8NFw9BVhiEp_3NQKf7nRMbdUE-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/QHxR58b6YCKtizLnvi8NFw9BVhiEp_3NQKf7nRMbdUE-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/vqv2T6WnlytUe3Ujhs4FZqkzhj6353l6ADezO55wi5c-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/vqv2T6WnlytUe3Ujhs4FZqkzhj6353l6ADezO55wi5c-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/vjAcs1Zg9qnyclieqLMHGSf2aYDalV5scbPisK4Rzxc-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/vjAcs1Zg9qnyclieqLMHGSf2aYDalV5scbPisK4Rzxc-2048x1537.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/WzJfW7Kh0GDP441wPnifhDpKGuirXMJ01PS5GAKfVto-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/WzJfW7Kh0GDP441wPnifhDpKGuirXMJ01PS5GAKfVto-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/PTGVo0HXdI1sbFZBKyCEh_GtIEHd_-wlytBpPb82Qkw-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/PTGVo0HXdI1sbFZBKyCEh_GtIEHd_-wlytBpPb82Qkw-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/YnfzWuKncffJojuKzm8zED7i_XC0Xk-__uNbd4BJC0k-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/YnfzWuKncffJojuKzm8zED7i_XC0Xk-__uNbd4BJC0k-2048x1537.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Jl7TcdTsdRyQo_fC4VUHBKMAWS-qc7VIb5KGCueNsds-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Jl7TcdTsdRyQo_fC4VUHBKMAWS-qc7VIb5KGCueNsds-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/0Qw-O4VznS6-jBVy3fK83OY7q21Xj6UpoBmq98Ii4GI-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/0Qw-O4VznS6-jBVy3fK83OY7q21Xj6UpoBmq98Ii4GI-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/WfmPh9pTTv0NtgVzbqT8AQ4sR3h2e9p54m7n7FzxADI-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/WfmPh9pTTv0NtgVzbqT8AQ4sR3h2e9p54m7n7FzxADI-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/bJcTjTIBHUnlO8_PV2g7Spjpw4wGZfnAOCmwmKsPuII-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/bJcTjTIBHUnlO8_PV2g7Spjpw4wGZfnAOCmwmKsPuII-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/_P1GTpNDEupjHEvfAxHyOhicHxNRii2XRdUYTo-XllE-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/_P1GTpNDEupjHEvfAxHyOhicHxNRii2XRdUYTo-XllE-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/abezRlTj26d4EkwTpv9vNaHbxX6sqlhhh9d7-t8K9As-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/abezRlTj26d4EkwTpv9vNaHbxX6sqlhhh9d7-t8K9As-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/9OQ4BHNj_ehiCt5nOJX3G1c3MFlZR4oTqG9nVhYnZXg-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/9OQ4BHNj_ehiCt5nOJX3G1c3MFlZR4oTqG9nVhYnZXg-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/Zwl3qQUeqKaTcQd2DGjvyGRK2ifsGUjWT3oFodpn_qE-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/Zwl3qQUeqKaTcQd2DGjvyGRK2ifsGUjWT3oFodpn_qE-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/FnaFWI1dKW5QQqTQHWV6JUoB6A2a7iUKx5cuv57RxqY-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/FnaFWI1dKW5QQqTQHWV6JUoB6A2a7iUKx5cuv57RxqY-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/CFLqb9KKRhFU2mI90NgspxjAl_aazllqsBJ8IakE-JU-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/CFLqb9KKRhFU2mI90NgspxjAl_aazllqsBJ8IakE-JU-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/L-mIxYFrJAo59ePNiyaRF9DAVA5zNIy0ayXWaLGc3ZU-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/L-mIxYFrJAo59ePNiyaRF9DAVA5zNIy0ayXWaLGc3ZU-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/qLAGFJp8deXirf886znawxPNxeYqnsy1vnpixGINwP0-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/qLAGFJp8deXirf886znawxPNxeYqnsy1vnpixGINwP0-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/EBQBnKYjLp8nXsobDm6nQljS91jJ5UWmFQnmb9iiAXk-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/EBQBnKYjLp8nXsobDm6nQljS91jJ5UWmFQnmb9iiAXk-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/QkvXRAnmLkLwC1213fAB_PEF7K8KrVNumY0dCK1MCPw-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/QkvXRAnmLkLwC1213fAB_PEF7K8KrVNumY0dCK1MCPw-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/TfWWsJxWWh3QksrSwU0zPwutDIpzcLT5gZ6cVXkyL74-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/TfWWsJxWWh3QksrSwU0zPwutDIpzcLT5gZ6cVXkyL74-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 30
  },
  {
   "id": "20125484930",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run",
   "date": "2026-09-11",
   "time": "05:42",
@@ -2091,6 +3890,7 @@
  {
   "id": "20119684780",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Evening Run",
   "date": "2026-09-10",
   "time": "18:34",
@@ -2104,6 +3904,7 @@
  {
   "id": "20118230306",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Hybel Løbet | 1 Mile",
   "date": "2026-09-10",
   "time": "17:17",
@@ -2115,8 +3916,37 @@
   "kudos": 7
  },
  {
+  "id": "20116403277",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-09-10",
+  "time": "14:51",
+  "sport": "Ride",
+  "distance": 2706,
+  "elevation": 15,
+  "moving": 466,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
+  "id": "20115104963",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-09-10",
+  "time": "06:56",
+  "sport": "Ride",
+  "distance": 2831,
+  "elevation": 13,
+  "moving": 447,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
   "id": "20103641782",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-09-09",
   "time": "15:41",
@@ -2128,8 +3958,37 @@
   "kudos": 10
  },
  {
+  "id": "20102799835",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-09-09",
+  "time": "15:19",
+  "sport": "Ride",
+  "distance": 2696,
+  "elevation": 8,
+  "moving": 528,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
+  "id": "20097824120",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-09-09",
+  "time": "06:47",
+  "sport": "Ride",
+  "distance": 2844,
+  "elevation": 14,
+  "moving": 448,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
   "id": "20088766881",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-09-08",
   "time": "15:22",
@@ -2141,8 +4000,37 @@
   "kudos": 13
  },
  {
+  "id": "20087998217",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-09-08",
+  "time": "15:06",
+  "sport": "Ride",
+  "distance": 2824,
+  "elevation": 11,
+  "moving": 457,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
+  "id": "20083117050",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-09-08",
+  "time": "06:52",
+  "sport": "Ride",
+  "distance": 2648,
+  "elevation": 11,
+  "moving": 429,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
   "id": "20075713867",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-09-07",
   "time": "17:09",
@@ -2154,8 +4042,23 @@
   "kudos": 13
  },
  {
+  "id": "20074613100",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-09-07",
+  "time": "16:37",
+  "sport": "Ride",
+  "distance": 2718,
+  "elevation": 24,
+  "moving": 527,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
   "id": "20074130153",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Weight Training",
   "date": "2026-09-07",
   "time": "15:17",
@@ -2167,8 +4070,23 @@
   "kudos": 4
  },
  {
+  "id": "20069173023",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-09-07",
+  "time": "06:53",
+  "sport": "Ride",
+  "distance": 2709,
+  "elevation": 15,
+  "moving": 474,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
   "id": "20064500417",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Evening Run",
   "date": "2026-09-06",
   "time": "18:02",
@@ -2182,6 +4100,7 @@
  {
   "id": "20048352572",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run @ Treadmill",
   "date": "2026-09-05",
   "time": "15:30",
@@ -2195,6 +4114,7 @@
  {
   "id": "20046887328",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Weight Training",
   "date": "2026-09-05",
   "time": "14:23",
@@ -2208,6 +4128,7 @@
  {
   "id": "20034112517",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run 🌧️🌧️💦💦",
   "date": "2026-09-04",
   "time": "15:32",
@@ -2221,6 +4142,7 @@
  {
   "id": "20029221262",
   "visibility": "everyone",
+  "non_training": false,
   "name": "WOD 🏋️",
   "date": "2026-09-04",
   "time": "07:02",
@@ -2234,6 +4156,7 @@
  {
   "id": "20020776077",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run | 4,000 km Run in 2026 🥳🚀",
   "date": "2026-09-03",
   "time": "15:13",
@@ -2247,6 +4170,7 @@
  {
   "id": "20008925021",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Evening Run",
   "date": "2026-09-02",
   "time": "18:40",
@@ -2260,6 +4184,7 @@
  {
   "id": "20000739050",
   "visibility": "everyone",
+  "non_training": false,
   "name": "WODROX (HYROX Inspired Workout) 🏃‍♂️🏋️",
   "date": "2026-09-02",
   "time": "07:01",
@@ -2273,6 +4198,7 @@
  {
   "id": "19991378480",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run | Tempo | 2K + 2K + 1K",
   "date": "2026-09-01",
   "time": "16:10",
@@ -2284,8 +4210,37 @@
   "kudos": 10
  },
  {
+  "id": "19990529163",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-09-01",
+  "time": "15:20",
+  "sport": "Ride",
+  "distance": 3037,
+  "elevation": 15,
+  "moving": 740,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
+  "id": "19985058787",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-09-01",
+  "time": "06:54",
+  "sport": "Ride",
+  "distance": 2967,
+  "elevation": 11,
+  "moving": 543,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
   "id": "19976618980",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-08-31",
   "time": "15:40",
@@ -2299,6 +4254,7 @@
  {
   "id": "19967131133",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Evening Run",
   "date": "2026-08-30",
   "time": "19:08",
@@ -2312,6 +4268,7 @@
  {
   "id": "19964041433",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Mini Hyrox Simulation🏋️🏃🏽",
   "date": "2026-08-30",
   "time": "15:44",
@@ -2325,6 +4282,7 @@
  {
   "id": "19963651840",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Weight Training",
   "date": "2026-08-30",
   "time": "14:43",
@@ -2338,6 +4296,7 @@
  {
   "id": "19958859207",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run",
   "date": "2026-08-30",
   "time": "09:12",
@@ -2351,6 +4310,7 @@
  {
   "id": "19953351187",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Evening Run",
   "date": "2026-08-29",
   "time": "19:40",
@@ -2364,6 +4324,7 @@
  {
   "id": "19943946166",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run 🌧️🌧️🌧️🌧️🌦️",
   "date": "2026-08-29",
   "time": "06:14",
@@ -2377,6 +4338,7 @@
  {
   "id": "19936460509",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run | Tempo | Progression Run",
   "date": "2026-08-28",
   "time": "15:26",
@@ -2390,6 +4352,7 @@
  {
   "id": "19931886489",
   "visibility": "everyone",
+  "non_training": false,
   "name": "WOD 🏋️",
   "date": "2026-08-28",
   "time": "07:02",
@@ -2403,6 +4366,7 @@
  {
   "id": "19923786354",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-08-27",
   "time": "15:54",
@@ -2414,8 +4378,37 @@
   "kudos": 11
  },
  {
+  "id": "19922761320",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-08-27",
+  "time": "15:29",
+  "sport": "Ride",
+  "distance": 2685,
+  "elevation": 11,
+  "moving": 504,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
+  "id": "19917725681",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-08-27",
+  "time": "06:52",
+  "sport": "Ride",
+  "distance": 2629,
+  "elevation": 9,
+  "moving": 474,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
   "id": "19909949094",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-08-26",
   "time": "17:01",
@@ -2429,6 +4422,7 @@
  {
   "id": "19909003476",
   "visibility": "everyone",
+  "non_training": false,
   "name": "HYROX Simulation 🏃🏽🏋️",
   "date": "2026-08-26",
   "time": "15:35",
@@ -2442,6 +4436,7 @@
  {
   "id": "19908121559",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-08-26",
   "time": "15:19",
@@ -2455,6 +4450,7 @@
  {
   "id": "19903364462",
   "visibility": "everyone",
+  "non_training": false,
   "name": "WODROX (HYROX Inspired Workout) 🏃‍♂️🏋️",
   "date": "2026-08-26",
   "time": "07:02",
@@ -2468,6 +4464,7 @@
  {
   "id": "19894040758",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-08-25",
   "time": "15:47",
@@ -2479,8 +4476,37 @@
   "kudos": 12
  },
  {
+  "id": "19893206273",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-08-25",
+  "time": "15:32",
+  "sport": "Ride",
+  "distance": 2701,
+  "elevation": 6,
+  "moving": 465,
+  "workout": 0,
+  "kudos": 2
+ },
+ {
+  "id": "19887708842",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-08-25",
+  "time": "04:55",
+  "sport": "Ride",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 480,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
   "id": "19881535908",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Evening Run",
   "date": "2026-08-24",
   "time": "18:21",
@@ -2494,6 +4520,7 @@
  {
   "id": "19864053088",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Åbybro 10 dages løb | Day 2 | 36 Loops 🔁",
   "date": "2026-08-23",
   "time": "09:19",
@@ -2507,6 +4534,7 @@
  {
   "id": "19849270367",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Åbybro 10 dages løb | Day 1 | 42 Loops 🔁",
   "date": "2026-08-22",
   "time": "08:14",
@@ -2520,6 +4548,7 @@
  {
   "id": "19837966712",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-08-21",
   "time": "15:48",
@@ -2533,6 +4562,7 @@
  {
   "id": "19832642995",
   "visibility": "everyone",
+  "non_training": false,
   "name": "WOD 🏋️",
   "date": "2026-08-21",
   "time": "07:16",
@@ -2546,6 +4576,7 @@
  {
   "id": "19824253205",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run | Intervals | 3 x 600m",
   "date": "2026-08-20",
   "time": "15:52",
@@ -2557,8 +4588,37 @@
   "kudos": 13
  },
  {
+  "id": "19823608134",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-08-20",
+  "time": "15:28",
+  "sport": "Ride",
+  "distance": 2696,
+  "elevation": 6,
+  "moving": 472,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
+  "id": "19818377063",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-08-20",
+  "time": "06:53",
+  "sport": "Ride",
+  "distance": 2644,
+  "elevation": 12,
+  "moving": 420,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
   "id": "19811038322",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-08-19",
   "time": "16:37",
@@ -2572,6 +4632,7 @@
  {
   "id": "19804184312",
   "visibility": "everyone",
+  "non_training": false,
   "name": "WODROX (HYROX Inspired Workout) 🏃‍♂️🏋️",
   "date": "2026-08-19",
   "time": "07:12",
@@ -2585,6 +4646,7 @@
  {
   "id": "19795450655",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run | Home 🏡 Treadmill",
   "date": "2026-08-18",
   "time": "14:25",
@@ -2598,6 +4660,7 @@
  {
   "id": "19780028465",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-08-17",
   "time": "15:02",
@@ -2611,6 +4674,7 @@
  {
   "id": "19781253740",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Weight Training | Lower @ Home 🏡",
   "date": "2026-08-17",
   "time": "15:00",
@@ -2622,8 +4686,37 @@
   "kudos": 5
  },
  {
+  "id": "19779048519",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-08-17",
+  "time": "14:44",
+  "sport": "Ride",
+  "distance": 2686,
+  "elevation": 15,
+  "moving": 432,
+  "workout": 10,
+  "kudos": 4
+ },
+ {
+  "id": "19775767275",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-08-17",
+  "time": "06:47",
+  "sport": "Ride",
+  "distance": 2722,
+  "elevation": 11,
+  "moving": 487,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
   "id": "19761792872",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run with Bo",
   "date": "2026-08-16",
   "time": "08:20",
@@ -2637,6 +4730,7 @@
  {
   "id": "19746907743",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run | Happy Birthday 🎁🎉 BabyOne aka Noah 🥳🚀❤️",
   "date": "2026-08-15",
   "time": "05:38",
@@ -2650,6 +4744,7 @@
  {
   "id": "19740408832",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-08-14",
   "time": "16:03",
@@ -2663,6 +4758,7 @@
  {
   "id": "19734569563",
   "visibility": "everyone",
+  "non_training": false,
   "name": "WOD 🏋️🥵🤠👌🏻",
   "date": "2026-08-14",
   "time": "05:00",
@@ -2676,6 +4772,7 @@
  {
   "id": "19726158826",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-08-13",
   "time": "15:46",
@@ -2687,8 +4784,37 @@
   "kudos": 8
  },
  {
+  "id": "19725444910",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-08-13",
+  "time": "15:22",
+  "sport": "Ride",
+  "distance": 2694,
+  "elevation": 8,
+  "moving": 538,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
+  "id": "19720190753",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-08-13",
+  "time": "06:55",
+  "sport": "Ride",
+  "distance": 2648,
+  "elevation": 7,
+  "moving": 554,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
   "id": "19714692598",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Weight Training | Upper @ Home 🏡",
   "date": "2026-08-12",
   "time": "17:00",
@@ -2702,6 +4828,7 @@
  {
   "id": "19712993045",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-08-12",
   "time": "16:46",
@@ -2715,6 +4842,7 @@
  {
   "id": "19697045139",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run | Loops 🔁",
   "date": "2026-08-11",
   "time": "15:28",
@@ -2728,6 +4856,7 @@
  {
   "id": "19681953569",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-08-10",
   "time": "15:39",
@@ -2741,6 +4870,7 @@
  {
   "id": "19682928372",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Weight Training",
   "date": "2026-08-10",
   "time": "14:30",
@@ -2754,6 +4884,7 @@
  {
   "id": "19672632863",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Evening Run",
   "date": "2026-08-09",
   "time": "19:25",
@@ -2767,6 +4898,7 @@
  {
   "id": "19664560346",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run | Long Run | 26K Progressive Long Run",
   "date": "2026-08-09",
   "time": "08:21",
@@ -2780,6 +4912,7 @@
  {
   "id": "19657996635",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Evening Run",
   "date": "2026-08-08",
   "time": "18:44",
@@ -2791,8 +4924,23 @@
   "kudos": 12
  },
  {
+  "id": "19651004862",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride | Shopping 🛍️",
+  "date": "2026-08-08",
+  "time": "10:34",
+  "sport": "Ride",
+  "distance": 5603,
+  "elevation": 23,
+  "moving": 1110,
+  "workout": 0,
+  "kudos": 6
+ },
+ {
   "id": "19649415812",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run | Tempo | Rolling 400s | 8 x (400m faster + 400m cruising)",
   "date": "2026-08-08",
   "time": "07:26",
@@ -2806,6 +4954,7 @@
  {
   "id": "19642257370",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-08-07",
   "time": "16:09",
@@ -2817,8 +4966,37 @@
   "kudos": 7
  },
  {
+  "id": "19640793613",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-08-07",
+  "time": "15:15",
+  "sport": "Ride",
+  "distance": 2103,
+  "elevation": 10,
+  "moving": 356,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
+  "id": "19635943853",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-08-07",
+  "time": "06:56",
+  "sport": "Ride",
+  "distance": 2642,
+  "elevation": 19,
+  "moving": 404,
+  "workout": 10,
+  "kudos": 4
+ },
+ {
   "id": "19630537463",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Jump Rope | 250 Reps",
   "date": "2026-08-06",
   "time": "19:54",
@@ -2832,6 +5010,7 @@
  {
   "id": "19628527941",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-08-06",
   "time": "15:55",
@@ -2843,8 +5022,37 @@
   "kudos": 11
  },
  {
+  "id": "19627278722",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-08-06",
+  "time": "15:32",
+  "sport": "Ride",
+  "distance": 2680,
+  "elevation": 26,
+  "moving": 538,
+  "workout": 10,
+  "kudos": 4
+ },
+ {
+  "id": "19621850023",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-08-06",
+  "time": "06:50",
+  "sport": "Ride",
+  "distance": 2657,
+  "elevation": 7,
+  "moving": 506,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
   "id": "19617085859",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Jump Rope | 200 Reps",
   "date": "2026-08-05",
   "time": "21:00",
@@ -2858,6 +5066,7 @@
  {
   "id": "19614111333",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-08-05",
   "time": "16:41",
@@ -2871,6 +5080,7 @@
  {
   "id": "19607661009",
   "visibility": "everyone",
+  "non_training": false,
   "name": "WODROX (HYROX Inspired Workout) 🏃‍♂️🏋️",
   "date": "2026-08-05",
   "time": "07:12",
@@ -2884,6 +5094,7 @@
  {
   "id": "19602551892",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Jump Rope | 265 Reps",
   "date": "2026-08-04",
   "time": "21:27",
@@ -2897,6 +5108,7 @@
  {
   "id": "19601698841",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Evening Run | Short Progression Run 🏃🏽",
   "date": "2026-08-04",
   "time": "19:58",
@@ -2910,6 +5122,7 @@
  {
   "id": "19591747729",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run | Happy Birthday 🎂 Wife ♥️🤗🎁",
   "date": "2026-08-04",
   "time": "05:17",
@@ -2923,6 +5136,7 @@
  {
   "id": "19585989416",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Jump Rope | 300 Reps",
   "date": "2026-08-03",
   "time": "19:39",
@@ -2936,6 +5150,7 @@
  {
   "id": "19584217751",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run | 3500+ kilometers for the year so far 🏃🏻‍♂️🥳",
   "date": "2026-08-03",
   "time": "16:36",
@@ -2949,6 +5164,7 @@
  {
   "id": "19572462236",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-08-02",
   "time": "17:11",
@@ -2962,6 +5178,7 @@
  {
   "id": "19569671867",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Jump Rope | 175 Reps 🥵",
   "date": "2026-08-02",
   "time": "14:51",
@@ -2975,6 +5192,7 @@
  {
   "id": "19571455660",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Weight Training | Lower + Upper 🏋️",
   "date": "2026-08-02",
   "time": "13:30",
@@ -2988,6 +5206,7 @@
  {
   "id": "19565146865",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Trail Run | With Kasper",
   "date": "2026-08-02",
   "time": "07:09",
@@ -3001,6 +5220,7 @@
  {
   "id": "19558501215",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-08-01",
   "time": "17:06",
@@ -3012,8 +5232,23 @@
   "kudos": 7
  },
  {
+  "id": "19551840084",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-08-01",
+  "time": "09:57",
+  "sport": "Ride",
+  "distance": 3774,
+  "elevation": 16,
+  "moving": 725,
+  "workout": 0,
+  "kudos": 1
+ },
+ {
   "id": "19551591246",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run",
   "date": "2026-08-01",
   "time": "09:00",
@@ -3027,6 +5262,7 @@
  {
   "id": "19543912246",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run | Intervals 🐇 | 1K Repeats | 7 x 1K with 90s rest",
   "date": "2026-07-31",
   "time": "16:03",
@@ -3038,8 +5274,37 @@
   "kudos": 7
  },
  {
+  "id": "19542686786",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-07-31",
+  "time": "15:25",
+  "sport": "Ride",
+  "distance": 2689,
+  "elevation": 7,
+  "moving": 503,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
+  "id": "19537869444",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-07-31",
+  "time": "06:57",
+  "sport": "Ride",
+  "distance": 2715,
+  "elevation": 8,
+  "moving": 559,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
   "id": "19532695643",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Weight Training | Lower @ Home 🏡",
   "date": "2026-07-30",
   "time": "17:30",
@@ -3053,6 +5318,7 @@
  {
   "id": "19530210252",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-07-30",
   "time": "15:47",
@@ -3064,8 +5330,37 @@
   "kudos": 8
  },
  {
+  "id": "19529173596",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-07-30",
+  "time": "15:24",
+  "sport": "Ride",
+  "distance": 2680,
+  "elevation": 17,
+  "moving": 497,
+  "workout": 10,
+  "kudos": 0
+ },
+ {
+  "id": "19523954967",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-07-30",
+  "time": "06:46",
+  "sport": "Ride",
+  "distance": 2650,
+  "elevation": 10,
+  "moving": 480,
+  "workout": 10,
+  "kudos": 0
+ },
+ {
   "id": "19519269958",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Weight Training | Upper @ Home 🏡",
   "date": "2026-07-29",
   "time": "18:30",
@@ -3079,6 +5374,7 @@
  {
   "id": "19516122930",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Trail Run",
   "date": "2026-07-29",
   "time": "15:36",
@@ -3090,8 +5386,37 @@
   "kudos": 11
  },
  {
+  "id": "19514959012",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-07-29",
+  "time": "15:09",
+  "sport": "Ride",
+  "distance": 2734,
+  "elevation": 13,
+  "moving": 594,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
+  "id": "19509765844",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-07-29",
+  "time": "06:47",
+  "sport": "Ride",
+  "distance": 2727,
+  "elevation": 10,
+  "moving": 554,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
   "id": "19501378954",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-07-28",
   "time": "15:41",
@@ -3103,8 +5428,37 @@
   "kudos": 9
  },
  {
+  "id": "19500153515",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-07-28",
+  "time": "15:19",
+  "sport": "Ride",
+  "distance": 2704,
+  "elevation": 16,
+  "moving": 554,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
+  "id": "19494761973",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-07-28",
+  "time": "07:04",
+  "sport": "Ride",
+  "distance": 2645,
+  "elevation": 10,
+  "moving": 484,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
   "id": "19490537229",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Evening Weight Training | Upper Body @ Home 🏡",
   "date": "2026-07-27",
   "time": "18:30",
@@ -3118,6 +5472,7 @@
  {
   "id": "19487325345",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-07-27",
   "time": "17:11",
@@ -3131,6 +5486,7 @@
  {
   "id": "19471097284",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run | Long Run | Race Practice | 7K Faster + 15K EvenFaster",
   "date": "2026-07-26",
   "time": "10:50",
@@ -3144,6 +5500,7 @@
  {
   "id": "19453601774",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇩🇪 Morning Run | Hello Motten",
   "date": "2026-07-25",
   "time": "06:16",
@@ -3157,6 +5514,7 @@
  {
   "id": "19440900659",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇮🇹 Morning Run",
   "date": "2026-07-24",
   "time": "06:18",
@@ -3170,6 +5528,7 @@
  {
   "id": "19427231327",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇮🇹 Morning Run | Tempo | 1K Overs and Unders | 3 x (1K Over + 1K Under)",
   "date": "2026-07-23",
   "time": "06:22",
@@ -3183,6 +5542,7 @@
  {
   "id": "19412945334",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇮🇹 Morning Run | 3K Progression Run (Vacation Mode)",
   "date": "2026-07-22",
   "time": "06:18",
@@ -3194,8 +5554,23 @@
   "kudos": 9
  },
  {
+  "id": "19404845946",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "🇮🇹 Afternoon Ride | Returning the Rental Bikes",
+  "date": "2026-07-21",
+  "time": "17:34",
+  "sport": "Ride",
+  "distance": 917,
+  "elevation": 1,
+  "moving": 299,
+  "workout": 0,
+  "kudos": 4
+ },
+ {
   "id": "19397950897",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇮🇹 Morning Run",
   "date": "2026-07-21",
   "time": "06:18",
@@ -3209,6 +5584,7 @@
  {
   "id": "19463072349",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇮🇹 Afternoon Strength Training | Lower",
   "date": "2026-07-20",
   "time": "12:15",
@@ -3220,8 +5596,23 @@
   "kudos": 1
  },
  {
+  "id": "19387682150",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "🇮🇹 Morning Mountain Bike Ride 🚵‍♂️",
+  "date": "2026-07-20",
+  "time": "10:47",
+  "sport": "MountainBikeRide",
+  "distance": 34785,
+  "elevation": 386,
+  "moving": 10327,
+  "workout": 10,
+  "kudos": 11
+ },
+ {
   "id": "19384400381",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇮🇹 Morning Run 🌧️⛈️",
   "date": "2026-07-20",
   "time": "06:15",
@@ -3233,8 +5624,23 @@
   "kudos": 13
  },
  {
+  "id": "19376068271",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "🇮🇹 Lunch Ride 🚲",
+  "date": "2026-07-19",
+  "time": "11:40",
+  "sport": "Ride",
+  "distance": 11657,
+  "elevation": 41,
+  "moving": 3850,
+  "workout": 0,
+  "kudos": 7
+ },
+ {
   "id": "19371165979",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇮🇹 Morning Run | Progressive Tempo Sets",
   "date": "2026-07-19",
   "time": "06:16",
@@ -3248,6 +5654,7 @@
  {
   "id": "19357997126",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇮🇹 Morning Run | Hello Lago di Garda",
   "date": "2026-07-18",
   "time": "06:42",
@@ -3261,6 +5668,7 @@
  {
   "id": "19345465139",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇮🇹 Morning Run | 3 x 2K Tempo 🧐🥵",
   "date": "2026-07-17",
   "time": "06:21",
@@ -3274,6 +5682,7 @@
  {
   "id": "19337473156",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇮🇹 Morning Hike | Trip to Funbob Toboggan / Monte Baranci",
   "date": "2026-07-16",
   "time": "10:05",
@@ -3287,6 +5696,7 @@
  {
   "id": "19332388074",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇮🇹 Morning Trail Run | Fischleintal ➡️ Drei Zinnen⛰️🐐",
   "date": "2026-07-16",
   "time": "05:48",
@@ -3300,6 +5710,7 @@
  {
   "id": "19322628857",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇮🇹 Afternoon Run | Hello Dobbiaco 🏃🏻‍♂️",
   "date": "2026-07-15",
   "time": "13:03",
@@ -3313,6 +5724,7 @@
  {
   "id": "19320326592",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇮🇹 Morning Hike | Around Lago di Braies",
   "date": "2026-07-15",
   "time": "09:52",
@@ -3326,6 +5738,7 @@
  {
   "id": "19320227210",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇮🇹 Morning Row | Lago di Braies",
   "date": "2026-07-15",
   "time": "09:03",
@@ -3339,6 +5752,7 @@
  {
   "id": "19320226941",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇮🇹 Morning Hike Warmup 😀 | Lake Braies Lago di Braies",
   "date": "2026-07-15",
   "time": "08:47",
@@ -3352,6 +5766,7 @@
  {
   "id": "19304409003",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇦🇹 Morning Trail Run | Hello Gaisberg 🐐",
   "date": "2026-07-14",
   "time": "05:23",
@@ -3365,6 +5780,7 @@
  {
   "id": "19293257474",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇦🇹 Lunch Hike | Kapuzinerberg ⛰️🥾",
   "date": "2026-07-13",
   "time": "11:35",
@@ -3378,6 +5794,7 @@
  {
   "id": "19290514263",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇦🇹 Morning Trail Run",
   "date": "2026-07-13",
   "time": "07:11",
@@ -3391,6 +5808,7 @@
  {
   "id": "19285017709",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇦🇹 Lunch Hike | Festung Hohensalzburg",
   "date": "2026-07-12",
   "time": "12:26",
@@ -3404,6 +5822,7 @@
  {
   "id": "19277939618",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇦🇹 Morning Trail Run | 2 x Kapuzinerberg with Noah ⛰️",
   "date": "2026-07-12",
   "time": "07:05",
@@ -3415,8 +5834,23 @@
   "kudos": 16
  },
  {
+  "id": "19274080708",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "🇦🇹 Evening Walk | Hello Salzburg 😴😂👌🏻",
+  "date": "2026-07-11",
+  "time": "20:42",
+  "sport": "Walk",
+  "distance": 3505,
+  "elevation": 6,
+  "moving": 3422,
+  "workout": 0,
+  "kudos": 7
+ },
+ {
   "id": "19263563606",
   "visibility": "everyone",
+  "non_training": false,
   "name": "🇩🇪 Morning Run | Hello Hannover ☕️🥳",
   "date": "2026-07-11",
   "time": "06:02",
@@ -3428,8 +5862,37 @@
   "kudos": 12
  },
  {
+  "id": "19254753287",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-07-10",
+  "time": "13:29",
+  "sport": "Ride",
+  "distance": 2697,
+  "elevation": 15,
+  "moving": 409,
+  "workout": 0,
+  "kudos": 2
+ },
+ {
+  "id": "19251526681",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-07-10",
+  "time": "07:10",
+  "sport": "Ride",
+  "distance": 2663,
+  "elevation": 9,
+  "moving": 438,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
   "id": "19251304570",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run | GoooOod Morning ☕️🤠 | Vacation In a Few Hours 🥳🏝️",
   "date": "2026-07-10",
   "time": "05:36",
@@ -3443,6 +5906,7 @@
  {
   "id": "19247382831",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-07-09",
   "time": "17:51",
@@ -3454,8 +5918,65 @@
   "kudos": 9
  },
  {
+  "id": "19244436925",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-07-09",
+  "time": "17:35",
+  "sport": "Ride",
+  "distance": 2666,
+  "elevation": 11,
+  "moving": 434,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
+  "id": "19237831208",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-07-09",
+  "time": "06:41",
+  "sport": "Ride",
+  "distance": 2662,
+  "elevation": 12,
+  "moving": 420,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
+  "id": "19232220067",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Evening Ride",
+  "date": "2026-07-08",
+  "time": "19:54",
+  "sport": "Ride",
+  "distance": 2703,
+  "elevation": 12,
+  "moving": 431,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
+  "id": "19223877990",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-07-08",
+  "time": "07:05",
+  "sport": "Ride",
+  "distance": 2653,
+  "elevation": 16,
+  "moving": 438,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
   "id": "19223684792",
   "visibility": "everyone",
+  "non_training": false,
   "name": "GoooOoood Morning Run 😀 | ☕️🥣",
   "date": "2026-07-08",
   "time": "05:49",
@@ -3469,6 +5990,7 @@
  {
   "id": "19215820478",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-07-07",
   "time": "15:40",
@@ -3482,6 +6004,7 @@
  {
   "id": "19202206499",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-07-06",
   "time": "16:29",
@@ -3495,6 +6018,7 @@
  {
   "id": "19190878154",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Trail Run",
   "date": "2026-07-05",
   "time": "15:47",
@@ -3508,6 +6032,7 @@
  {
   "id": "19184780741",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run ☕️🏃🏻‍♂️",
   "date": "2026-07-05",
   "time": "08:12",
@@ -3521,6 +6046,7 @@
  {
   "id": "19178593075",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run | Tempo | 10K ish | New Shoes: ✨ASICS Magic Speed 5✨",
   "date": "2026-07-04",
   "time": "17:09",
@@ -3532,8 +6058,23 @@
   "kudos": 10
  },
  {
+  "id": "19176166571",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Lunch Ride",
+  "date": "2026-07-04",
+  "time": "11:38",
+  "sport": "Ride",
+  "distance": 7459,
+  "elevation": 23,
+  "moving": 2400,
+  "workout": 0,
+  "kudos": 6
+ },
+ {
   "id": "19171643355",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run | 🌥️ ☕️",
   "date": "2026-07-04",
   "time": "07:51",
@@ -3547,6 +6088,7 @@
  {
   "id": "19164693712",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Trail Run",
   "date": "2026-07-03",
   "time": "16:09",
@@ -3560,6 +6102,7 @@
  {
   "id": "19153229615",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-07-02",
   "time": "17:54",
@@ -3573,6 +6116,7 @@
  {
   "id": "19142808591",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Night Run 🥱",
   "date": "2026-07-01",
   "time": "22:29",
@@ -3584,8 +6128,37 @@
   "kudos": 10
  },
  {
+  "id": "19137498348",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-07-01",
+  "time": "15:23",
+  "sport": "Ride",
+  "distance": 2697,
+  "elevation": 12,
+  "moving": 472,
+  "workout": 10,
+  "kudos": 4
+ },
+ {
+  "id": "19133282208",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-07-01",
+  "time": "06:53",
+  "sport": "Ride",
+  "distance": 2653,
+  "elevation": 13,
+  "moving": 500,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
   "id": "19124718012",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run | Intervals | 5 x 1K with 90s rest",
   "date": "2026-06-30",
   "time": "15:31",
@@ -3597,8 +6170,37 @@
   "kudos": 12
  },
  {
+  "id": "19123641859",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-06-30",
+  "time": "15:10",
+  "sport": "Ride",
+  "distance": 2695,
+  "elevation": 7,
+  "moving": 476,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
+  "id": "19118952478",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-06-30",
+  "time": "07:03",
+  "sport": "Ride",
+  "distance": 2662,
+  "elevation": 11,
+  "moving": 498,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
   "id": "19111503746",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run | 3000 Kilometers for the year so far ✅🥳",
   "date": "2026-06-29",
   "time": "16:24",
@@ -3610,8 +6212,65 @@
   "kudos": 11
  },
  {
+  "id": "19109947361",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-06-29",
+  "time": "14:40",
+  "sport": "Ride",
+  "distance": 2689,
+  "elevation": 11,
+  "moving": 503,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
+  "id": "19106027240",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-06-29",
+  "time": "07:01",
+  "sport": "Ride",
+  "distance": 2667,
+  "elevation": 4,
+  "moving": 512,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
+  "id": "19098552535",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-06-28",
+  "time": "13:12",
+  "sport": "Ride",
+  "distance": 4569,
+  "elevation": 17,
+  "moving": 1320,
+  "workout": 10,
+  "kudos": 5
+ },
+ {
+  "id": "19096971128",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Lunch Ride",
+  "date": "2026-06-28",
+  "time": "12:57",
+  "sport": "Ride",
+  "distance": 3677,
+  "elevation": 18,
+  "moving": 689,
+  "workout": 0,
+  "kudos": 4
+ },
+ {
   "id": "19096501650",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Lunch Run",
   "date": "2026-06-28",
   "time": "12:15",
@@ -3625,6 +6284,7 @@
  {
   "id": "19095743961",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run | 2 x 3K with 1K recovery | With my personal pacer ♥️😀☀️",
   "date": "2026-06-28",
   "time": "09:57",
@@ -3638,6 +6298,7 @@
  {
   "id": "19081535775",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run",
   "date": "2026-06-27",
   "time": "06:33",
@@ -3651,6 +6312,7 @@
  {
   "id": "19075943155",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Evening Run 🥵☀️",
   "date": "2026-06-26",
   "time": "18:08",
@@ -3662,8 +6324,37 @@
   "kudos": 10
  },
  {
+  "id": "19073538101",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-06-26",
+  "time": "14:52",
+  "sport": "Ride",
+  "distance": 2698,
+  "elevation": 10,
+  "moving": 473,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
+  "id": "19069701735",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-06-26",
+  "time": "06:52",
+  "sport": "Ride",
+  "distance": 2718,
+  "elevation": 10,
+  "moving": 538,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
   "id": "19057420477",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run | With Brian & Mads",
   "date": "2026-06-25",
   "time": "06:04",
@@ -3677,6 +6368,7 @@
  {
   "id": "19050308735",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run | Seminar with LEGO",
   "date": "2026-06-24",
   "time": "16:08",
@@ -3690,6 +6382,7 @@
  {
   "id": "19044254603",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run | GooooOooOood Morning ☀️☕️",
   "date": "2026-06-24",
   "time": "05:18",
@@ -3703,6 +6396,7 @@
  {
   "id": "19039169737",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Evening Run | Tempo | 2 x 2K with 1K recovery",
   "date": "2026-06-23",
   "time": "19:18",
@@ -3714,8 +6408,37 @@
   "kudos": 5
  },
  {
+  "id": "19036254061",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-06-23",
+  "time": "16:02",
+  "sport": "Ride",
+  "distance": 2692,
+  "elevation": 8,
+  "moving": 427,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
+  "id": "19030774007",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-06-23",
+  "time": "06:53",
+  "sport": "Ride",
+  "distance": 2656,
+  "elevation": 9,
+  "moving": 465,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
   "id": "19023521632",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-06-22",
   "time": "16:14",
@@ -3727,8 +6450,51 @@
   "kudos": 10
  },
  {
+  "id": "19022184908",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-06-22",
+  "time": "15:22",
+  "sport": "Ride",
+  "distance": 2673,
+  "elevation": 8,
+  "moving": 439,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
+  "id": "19017730878",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-06-22",
+  "time": "06:50",
+  "sport": "Ride",
+  "distance": 2656,
+  "elevation": 13,
+  "moving": 491,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
+  "id": "19010392065",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Lunch Ride",
+  "date": "2026-06-21",
+  "time": "12:51",
+  "sport": "Ride",
+  "distance": 11056,
+  "elevation": 40,
+  "moving": 3058,
+  "workout": 0,
+  "kudos": 5
+ },
+ {
   "id": "19006219919",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run",
   "date": "2026-06-21",
   "time": "07:51",
@@ -3740,8 +6506,37 @@
   "kudos": 9
  },
  {
+  "id": "19000578224",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Evening Ride",
+  "date": "2026-06-20",
+  "time": "19:28",
+  "sport": "Ride",
+  "distance": 15079,
+  "elevation": 52,
+  "moving": 2714,
+  "workout": 0,
+  "kudos": 9
+ },
+ {
+  "id": "18996369618",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Lunch Walk | Givskud Zoo 🦛🦒🦁🐐🐏🦖🦕 with the kids",
+  "date": "2026-06-20",
+  "time": "12:59",
+  "sport": "Walk",
+  "distance": 1094,
+  "elevation": 1,
+  "moving": 1086,
+  "workout": 0,
+  "kudos": 5
+ },
+ {
   "id": "18992978883",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Morning Run | 3 x 3K with 1K recovery",
   "date": "2026-06-20",
   "time": "07:59",
@@ -3753,8 +6548,37 @@
   "kudos": 6
  },
  {
+  "id": "18986043352",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-06-19",
+  "time": "17:56",
+  "sport": "Ride",
+  "distance": 2193,
+  "elevation": 4,
+  "moving": 820,
+  "workout": 0,
+  "kudos": 2
+ },
+ {
+  "id": "18985465867",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride | Relax it’s just a coke 😇😂",
+  "date": "2026-06-19",
+  "time": "17:10",
+  "sport": "Ride",
+  "distance": 2080,
+  "elevation": 10,
+  "moving": 317,
+  "workout": 0,
+  "kudos": 5
+ },
+ {
   "id": "18984232230",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-06-19",
   "time": "14:37",
@@ -3766,8 +6590,37 @@
   "kudos": 6
  },
  {
+  "id": "18983689125",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-06-19",
+  "time": "14:22",
+  "sport": "Ride",
+  "distance": 2676,
+  "elevation": 17,
+  "moving": 482,
+  "workout": 10,
+  "kudos": 1
+ },
+ {
+  "id": "18979980404",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-06-19",
+  "time": "07:11",
+  "sport": "Ride",
+  "distance": 2648,
+  "elevation": 18,
+  "moving": 461,
+  "workout": 10,
+  "kudos": 4
+ },
+ {
   "id": "18972829212",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run | 4 x Strides",
   "date": "2026-06-18",
   "time": "15:57",
@@ -3779,8 +6632,37 @@
   "kudos": 8
  },
  {
+  "id": "18971620267",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-06-18",
+  "time": "15:31",
+  "sport": "Ride",
+  "distance": 2697,
+  "elevation": 15,
+  "moving": 474,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
+  "id": "18966880028",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-06-18",
+  "time": "06:53",
+  "sport": "Ride",
+  "distance": 2658,
+  "elevation": 11,
+  "moving": 434,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
   "id": "18959411166",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run @ Home 🏡 Treadmill",
   "date": "2026-06-17",
   "time": "14:52",
@@ -3792,8 +6674,37 @@
   "kudos": 6
  },
  {
+  "id": "18957426731",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-06-17",
+  "time": "14:44",
+  "sport": "Ride",
+  "distance": 2702,
+  "elevation": 10,
+  "moving": 478,
+  "workout": 10,
+  "kudos": 2
+ },
+ {
+  "id": "18953063901",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-06-17",
+  "time": "06:53",
+  "sport": "Ride",
+  "distance": 2841,
+  "elevation": 10,
+  "moving": 462,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
   "id": "18945916034",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-06-16",
   "time": "18:05",
@@ -3807,6 +6718,7 @@
  {
   "id": "18929815824",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Afternoon Run",
   "date": "2026-06-15",
   "time": "15:44",
@@ -3818,8 +6730,37 @@
   "kudos": 8
  },
  {
+  "id": "18929119962",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-06-15",
+  "time": "15:15",
+  "sport": "Ride",
+  "distance": 2700,
+  "elevation": 14,
+  "moving": 506,
+  "workout": 10,
+  "kudos": 4
+ },
+ {
+  "id": "18924891599",
+  "visibility": "everyone",
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-06-15",
+  "time": "06:57",
+  "sport": "Ride",
+  "distance": 2671,
+  "elevation": 19,
+  "moving": 445,
+  "workout": 10,
+  "kudos": 3
+ },
+ {
   "id": "18913869354",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Bestseller Aarhus City Half 2026",
   "date": "2026-06-14",
   "time": "10:00",
@@ -3828,11 +6769,68 @@
   "elevation": 95,
   "moving": 5327,
   "workout": 1,
-  "kudos": 30
+  "kudos": 30,
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/r3p3Hbrx0kmR9K8HbgJmFNDGfgK_ORNho5uBVPigTbQ-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/r3p3Hbrx0kmR9K8HbgJmFNDGfgK_ORNho5uBVPigTbQ-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/YeXF48Wd3y9qKR9Ws_5zAA15iwqxJu8YfV9AWYt0h2k-296x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/YeXF48Wd3y9qKR9Ws_5zAA15iwqxJu8YfV9AWYt0h2k-1187x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/KrCp0F731AR2gZluB4iFcyg6ZC8jLMuXQiQjjvYZmvE-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/KrCp0F731AR2gZluB4iFcyg6ZC8jLMuXQiQjjvYZmvE-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/ukA12yyd46VVbdLHwz782ImvesxLW_ZUjhxPgbjluRk-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/ukA12yyd46VVbdLHwz782ImvesxLW_ZUjhxPgbjluRk-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/EbGT2OoV_5xQqlPh-Ffo0I7hrVgT3bJsOwqMl4ABDsU-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/EbGT2OoV_5xQqlPh-Ffo0I7hrVgT3bJsOwqMl4ABDsU-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/RIHLcjP77bILIX03DyzUnFQI8sVEIKulgAwKMqj7-Dw-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/RIHLcjP77bILIX03DyzUnFQI8sVEIKulgAwKMqj7-Dw-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/ZDAGzpUK821_trSPrI84q1mjW6-_GprVkcY98dUdQZM-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/ZDAGzpUK821_trSPrI84q1mjW6-_GprVkcY98dUdQZM-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/uQXk1388nGZNU9lQ1QNNp4OxEProH1IAWGq2YHOKLmQ-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/uQXk1388nGZNU9lQ1QNNp4OxEProH1IAWGq2YHOKLmQ-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/_aK0WWIl5A3aB33IdKn0FJAvsLXZq2-lhVOwCX3ow5o-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/_aK0WWIl5A3aB33IdKn0FJAvsLXZq2-lhVOwCX3ow5o-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/I5v7_axlpdEHQ5yHqiY9qbGP8HPviVVn0EbdUldZmZE-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/I5v7_axlpdEHQ5yHqiY9qbGP8HPviVVn0EbdUldZmZE-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/AVIIpUEmAtNrJ_T_s4zbi_Rt_X2fo9Xq5OQFmd7xU3M-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/AVIIpUEmAtNrJ_T_s4zbi_Rt_X2fo9Xq5OQFmd7xU3M-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/_5V4qpCZEg4mVNvDQIeNy3vyYPKeRPElMUMai79NMJY-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/_5V4qpCZEg4mVNvDQIeNy3vyYPKeRPElMUMai79NMJY-2048x1536.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/3t6wUkcHrLYcqyUyqW3jyMtXqdKCrv4OZvcQPPqy8tU-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/3t6wUkcHrLYcqyUyqW3jyMtXqdKCrv4OZvcQPPqy8tU-2048x1536.jpg"
+   }
+  ],
+  "photos_checked": "2026-12-12",
+  "source_photo_count": 13
  },
  {
   "id": "18901802768",
   "visibility": "everyone",
+  "non_training": false,
   "name": "Lunch Run",
   "date": "2026-06-13",
   "time": "12:24",
