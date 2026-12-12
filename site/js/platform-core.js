@@ -307,7 +307,18 @@
     return points;
   }
 
+  // Compact pager: first two, the current page and its neighbours, last two; null marks a gap.
+  function pageWindow(current, pages) {
+    var keep = [1, 2, current - 1, current, current + 1, pages - 1, pages], out = [];
+    for (var n = 1; n <= pages; n++) {
+      if (keep.indexOf(n) >= 0) out.push(n);
+      else if (out[out.length - 1] !== null) out.push(null);
+    }
+    return out;
+  }
+
   return {
+    pageWindow: pageWindow,
     HALF_KM: HALF_KM, MARATHON_KM: MARATHON_KM,
     num: num, fmt: fmt, km: km, seconds: seconds, clock: clock, hoursMinutes: hoursMinutes, pace: pace, rank: rank, topPercent: topPercent,
     seriesKey: seriesKey, seriesName: seriesName, decodePolyline: decodePolyline,

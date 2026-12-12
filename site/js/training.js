@@ -10,7 +10,7 @@
   var DATA = JSON.parse(dataEl.textContent);
   var all = C.prepareTraining(DATA.activities, DATA.races);
   var VIEWS = [["week", "Week"], ["month", "Month"], ["all", "6 months"], ["year", "Year"]];
-  var PAGE_SIZE = 20;
+  var PAGE_SIZE = 12;
   var today = new Date().toISOString().slice(0, 10);
   var window6 = C.rangeOf("all", today);
   var state = {}, archiveMonths = DATA.archiveMonths || [], loaded = new Set(), pending = new Map(), idIndex, revision = 0;
@@ -229,8 +229,9 @@
     $("[data-sessions]").innerHTML = list.slice(offset, offset + PAGE_SIZE).map(session).join("") || '<li class="pf-empty">No sessions in this period.</li>';
     var nav = $("[data-pages]");
     nav.hidden = pages < 2;
-    nav.innerHTML = pages < 2 ? "" : Array.from({ length: pages }, function (_, i) {
-      var n = i + 1, active = n === state.page;
+    nav.innerHTML = pages < 2 ? "" : C.pageWindow(state.page, pages).map(function (n) {
+      if (n === null) return '<span class="pf-pager__gap" aria-hidden="true">…</span>';
+      var active = n === state.page;
       return '<a class="pf-pill' + (active ? ' is-active' : '') + '" data-page="' + n + '" href="' + esc(query({ page: n })) +
         '" aria-label="Page ' + n + '"' + (active ? ' aria-current="page"' : '') + '>' + n + '</a>';
     }).join("");

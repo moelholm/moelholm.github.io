@@ -203,3 +203,9 @@ test("historical navigation clamps anchors and includes empty calendar months", 
   const rows = Core.monthlyTraining(["2024-12-31", "2025-01-01", "2025-03-05", "2025-03-09"].map(date => run({ date })), "2025-01-01", "2025-03-08");
   assert.deepEqual(rows.map(m => [m.start, m.count, m.km]), [["2025-01-01", 1, 8], ["2025-02-01", 0, 0], ["2025-03-01", 1, 8]]);
 });
+
+test("pager keeps the first, current and last pages and collapses the rest", () => {
+  assert.deepEqual(Core.pageWindow(1, 23), [1, 2, null, 22, 23]);
+  assert.deepEqual(Core.pageWindow(10, 23), [1, 2, null, 9, 10, 11, null, 22, 23]);
+  assert.deepEqual(Core.pageWindow(4, 6), [1, 2, 3, 4, 5, 6]);
+});

@@ -16,10 +16,15 @@ test("filters by sport and run type", async ({ page, problems }) => {
     return rows.filter(a => a.date >= r.from && a.date <= r.to).length;
   }, data.activities);
   await expect(page.locator("[data-summary]")).toHaveText(`${recent} sessions`);
-  await expect(sessions(page)).toHaveCount(20);
+  await expect(sessions(page)).toHaveCount(12);
+  const pages = Math.ceil(recent / 12);
+  if (pages > 6) {
+    await expect(page.locator("[data-pages] a")).toHaveCount(4);
+    await expect(page.locator("[data-pages] .pf-pager__gap")).toHaveCount(1);
+  }
   const first = await sessions(page).first().getAttribute("data-activity");
   await page.getByRole("link", { name: "Page 2" }).click();
-  await expect(sessions(page)).toHaveCount(20);
+  await expect(sessions(page)).toHaveCount(12);
   await expect(sessions(page).first()).not.toHaveAttribute("data-activity", first);
   await expect(page).toHaveURL(/page=2$/);
   await page.goBack();
