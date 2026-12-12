@@ -6,6 +6,7 @@ import json
 import os
 import re
 import sys
+import traceback
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -49,7 +50,10 @@ def write_activity(token, writer, activity):
             "remote_url": f"https://www.strava.com/activities/{aid}", "kudos_count": activity.get("kudos_count", 0),
             "description": str(activity.get("description") or "").strip()}
     if activity.get("total_photo_count"):
-        data["media"] = [{**p, "alt": name} for p in fetch_photos({"Authorization": f"Bearer {token}"}, activity)]
+        try:
+            data["media"] = [{**p, "alt": name} for p in fetch_photos({"Authorization": f"Bearer {token}"}, activity)]
+        except ValueError:
+            data["media"] = []
     # JSON values are valid YAML, including arbitrary multiline text and punctuation.
     def yaml_value(value):
         return re.sub(r"[\x7f-\x9f\u2028\u2029]", lambda m: f"\\u{ord(m[0]):04x}",
@@ -100,7 +104,10 @@ def main():
         sync(token, Path(__file__).resolve().parents[1])
     except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
         # A CDN URL or provider response can contain identifying details.
-        print(f"Strava sync failed ({type(error).__name__}); not publishing.", file=sys.stderr)
+        # Only the code location is logged, never the message.
+        frame = traceback.extract_tb(error.__traceback__)[-1]
+        print(f"Strava sync failed ({type(error).__name__} at {Path(frame.filename).name}:{frame.lineno}); not publishing.",
+              file=sys.stderr)
         return 3
     return 0
 

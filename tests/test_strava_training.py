@@ -25,6 +25,17 @@ class TrainingSyncTest(unittest.TestCase):
             rows[1]["total_photo_count"] = 0
             self.assertNotIn("photos", sync()[1])
 
+    def test_one_unreadable_photo_response_does_not_block_other_galleries(self):
+        with TemporaryDirectory(dir=".") as work, patch.object(training, "fetch_photos",
+                                                               side_effect=[ValueError(), [{"thumb": "s", "url": "l"}]]):
+            root = Path(work)
+            rows = [{"id": i, "start_date_local": "2026-05-30T06:00:00Z", "sport_type": "Run",
+                     "total_photo_count": 1, "visibility": "everyone"} for i in [1, 2]]
+            training.sync_training("test", root, today=date(2026, 12, 12), activities=rows, previous_site=root / "site")
+            history = json.loads((root / "site/training/history/2026-05.json").read_text())
+            self.assertEqual([r.get("photos") for r in history], [None, [{"thumb": "s", "url": "l"}]])
+            self.assertNotIn("photos_checked", history[0])
+
     def test_short_pages_are_not_end_of_archive_and_invalid_pages_fail(self):
         batches = [[{"id": 1, "visibility": "followers_only"}], [{"id": 2, "visibility": "everyone"}], []]
         with patch.object(training.requests, "get", side_effect=[Mock(status_code=200, json=lambda b=b: b) for b in batches]):
