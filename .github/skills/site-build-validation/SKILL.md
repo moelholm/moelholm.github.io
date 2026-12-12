@@ -1,6 +1,6 @@
 ---
 name: site-build-validation
-description: "Validate Jekyll site builds and pull-request previews. Use when testing the site, investigating a failed preview, or verifying a pushed change."
+description: "Validate Jekyll site builds and pull-request previews, and handle PR review feedback. Use when testing the site, investigating a failed preview, verifying a pushed change, or after any push to a pull request."
 argument-hint: "Specify the changed area or pull request to validate"
 ---
 
@@ -24,6 +24,21 @@ When updating this skill, use roles rather than names or account handles. Omit p
 4. When a user has asked to publish changes to an existing PR, push the requested branch update and wait for its PR preview check. Use `gh pr checks <number> --watch`; if no checks are reported yet, inspect `gh run list --branch <branch>` and retry after the workflow appears.
 5. If the PR preview run ends as `action_required` (workflow approval), rerun it with `gh run rerun <run-id>` before judging the change.
 6. Report build or deployment success only after the relevant command or PR check has completed successfully. If a check fails or remains pending, state that plainly and include the failing or pending check.
+7. Handle PR feedback without being asked; see the next section.
+
+## PR feedback
+
+After every push to a PR you opened or updated, and before reporting a PR as ready, check for review feedback and act on it automatically. Never wait for the requester to point it out.
+
+1. List the unresolved review threads, including those from automated reviewers:
+   ```bash
+   gh api graphql -f query='{repository(owner:"OWNER",name:"REPO"){pullRequest(number:N){reviewThreads(first:100){nodes{id isResolved comments(first:10){nodes{author{login} path line body}}}}}}}'
+   ```
+   Also read `gh pr view N --comments` for general comments and review summaries.
+2. For each valid point, fix it on the PR branch, add or adjust a test that fails without the fix, run the relevant checks, and push.
+3. Reply in the thread with the fixing commit and how it was verified, then resolve the thread (`resolveReviewThread`). If a point is not valid, reply with the reason instead of changing the code, and leave it for the requester.
+4. Request a new review where available (`gh pr edit N --add-reviewer copilot-pull-request-reviewer`), and repeat until no unresolved valid threads remain and the checks are green.
+5. Mention the handled feedback briefly when reporting the PR status.
 
 ## Local build and e2e pitfalls
 
