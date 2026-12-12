@@ -1,14 +1,8 @@
-"""Rolling six-month training base for the dashboard.
-
-Writes site/_data/training.json: one compact entry per Strava activity of the last
-TRAINING_DAYS days, used by the dashboard and the training page. Rides (commuting) and walks are not training and are left out.
-Photos are linked straight from Strava's CDN. They are cached between runs and at most PHOTO_FETCHES_PER_RUN
-activities are looked up per run, so the hourly sync stays well inside Strava's rate limit.
-"""
+"""Fetch training since January 2025, keeping the rolling dashboard feed separate from history."""
 from __future__ import annotations
 
 import json
-import time
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List
 
@@ -16,6 +10,7 @@ import requests
 
 API_BASE = "https://www.strava.com/api/v3"
 TRAINING_DAYS = 183
+HISTORY_START = date(2025, 1, 1)
 PER_PAGE = 200
 EXCLUDED = ("Walk", "Handcycle", "Velomobile")
 PHOTO_SIZE = 1000
@@ -104,14 +99,32 @@ def fetch_since(token: str, after: int) -> List[Dict[str, Any]]:
         page += 1
 
 
-def sync_training(token: str, repo_root: Path, log=print) -> int:
-    after = int(time.time()) - TRAINING_DAYS * 86400
-    activities = [a for a in fetch_since(token, after) if is_training(a)]
-    entries = sorted((compact(a) for a in activities), key=lambda e: (e["date"], e["time"]), reverse=True)
+def sync_training(token: str, repo_root: Path, log=print, *, today: date | None = None) -> int:
+    today = today or datetime.now(timezone.utc).date()
+    recent_from = max(HISTORY_START, today - timedelta(days=TRAINING_DAYS - 1))
     target = repo_root / "site" / "_data" / "training.json"
+    archive = target.with_name("training_history.json")
+    history = json.loads(archive.read_text(encoding="utf-8")) if archive.exists() else {}
+    # Once backfilled, refresh the rolling feed plus anything newly crossing into history.
+    start = min(recent_from, date.fromisoformat(history["through"]) + timedelta(days=1)) if history else HISTORY_START
+    # Strava compares UTC instants; the training log uses the activity's local calendar day.
+    after = int(datetime.combine(start - timedelta(days=1), datetime.min.time(), timezone.utc).timestamp())
+    activities = [a for a in fetch_since(token, after) if is_training(a)]
+    ordered = sorted((compact(a) for a in activities), key=lambda e: (e["date"], e["time"]), reverse=True)
+    entries = [e for e in ordered if e["date"] >= recent_from.isoformat()]
     cached = {e["id"]: e for e in json.loads(target.read_text(encoding="utf-8"))} if target.exists() else {}
     add_photos(token, activities, entries, cached, log)
+    older = [e for e in ordered if start.isoformat() <= e["date"] < recent_from.isoformat()]
+    for e in older:
+        old = cached.get(e["id"], {})
+        if old.get("photos"):
+            e["photos"] = old["photos"]
+    # Keep untouched history; the overlap before `start` only handles time zones.
+    fresh_ids = {e["id"] for e in ordered if e["date"] >= start.isoformat()}
+    older.extend(e for e in history.get("activities", []) if e["date"] < start.isoformat() and e["id"] not in fresh_ids)
+    archive_data = {"through": (recent_from - timedelta(days=1)).isoformat(), "activities": older}
     target.parent.mkdir(parents=True, exist_ok=True)
+    archive.write_text(json.dumps(archive_data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     target.write_text(json.dumps(entries, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    log(f"wrote {len(entries)} training activities")
-    return len(entries)
+    log(f"wrote {len(entries)} recent and {len(older)} archived training activities")
+    return len(entries) + len(older)

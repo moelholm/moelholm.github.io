@@ -58,8 +58,8 @@ jobs:
         with:
           script: tools/fetch_strava_activities.py
           collection_dir: site/blog_collections/_activities
-          assets_dir: site/assets/activities_media site/_data/routes site/_data/training.json
-          pr_branch: bot/strava-activities
+          assets_dir: site/assets/activities_media site/assets/race-tracks site/_data/routes site/_data/training.json site/_data/training_history.json
+          pr_branch: ${{ github.ref_name == 'master' && 'bot/strava-activities' || format('bot/strava-preview-{0}', github.ref_name) }}
           pr_title: Refresh Strava activities
           pr_body: Automated update of Strava activity files.
           pr_label: activities
