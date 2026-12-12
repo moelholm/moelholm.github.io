@@ -19,13 +19,6 @@ links, position and place. See platform_race.html.
     {{ _sep }}{%- if include.details -%}{"date":{{ _sr.date | jsonify }}}{%- else -%}{%- include platform_race.html activity=_sr post=_report routes=include.routes -%}{%- endif -%}
     {%- assign _sep = "," -%}
   {%- endfor -%}
-  {%- comment -%} Only until the first import writes _data/races.json: fall back to the reports. {%- endcomment -%}
-  {%- unless _races -%}
-  {%- for post in _reports -%}
-    {{ _sep }}{%- if include.details -%}{"date":{{ post.race_date | date: "%Y-%m-%d" | jsonify }}}{%- else -%}{%- include platform_race.html post=post routes=include.routes -%}{%- endif -%}
-    {%- assign _sep = "," -%}
-  {%- endfor -%}
-  {%- endunless -%}
   ],
   {%- if include.details -%}
   "archiveMonths": {{ site.data.training_history.months | jsonify }},
