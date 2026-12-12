@@ -68,7 +68,7 @@
 
   function renderStats(list) {
     var s = C.summarize(list);
-    $("[data-stats]").innerHTML = stat("Races", fmt(s.count)) + stat("Distance", fmt(s.km) + " km") + stat("Time", fmt(Math.round(s.secs / 3600)) + " h") +
+    $("[data-stats]").innerHTML = stat("Races", fmt(s.count)) + stat("Distance", fmt(s.km) + " km") + stat("Time", C.hoursMinutes(s.secs)) +
       stat("Climbing", fmt(s.elevation) + " m") + stat("Ultras", fmt(s.ultra), s.marathon + " marathons · " + s.half + " halves") +
       stat("Longest", s.longest ? km(s.longest.distance) : "-", s.longest ? esc(s.longest.name) : "");
   }

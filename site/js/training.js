@@ -17,7 +17,6 @@
   var formatters = {};
 
   function $(selector) { return root.querySelector(selector); }
-  function hours(secs) { return fmt(secs / 3600, 1) + " h"; }
   function day(iso, opts) {
     var key = JSON.stringify(opts);
     var f = formatters[key] || (formatters[key] = new Intl.DateTimeFormat("en-GB", Object.assign({ timeZone: "UTC" }, opts)));
@@ -102,10 +101,10 @@
     var prev = overview() ? null : C.trainingSummary(all.filter(matches).filter(within(previous(r))));
     var weeks = days.length / 7;
     $("[data-stats]").innerHTML = stat("Sessions", fmt(s.count), active + " active of " + days.length + " days") +
-      stat("Time", hours(s.secs), prev ? delta(s.secs, prev.secs) : "") +
+      stat("Time", C.hoursMinutes(s.secs), prev ? delta(s.secs, prev.secs) : "") +
       stat("Distance", fmt(s.km) + " km", prev ? delta(s.km, prev.km) : "") +
       stat("Climbing", fmt(s.elevation) + " m") +
-      stat("Per week", hours(s.secs / weeks), fmt(s.km / weeks, 1) + " km") +
+      stat("Per week", C.hoursMinutes(s.secs / weeks), fmt(s.km / weeks, 1) + " km") +
       stat("Longest run", s.longestRun ? C.km(Math.round(s.longestRun.km * 10) / 10) : "-", s.longestRun ? day(s.longestRun.date, { day: "numeric", month: "short" }) : "");
   }
 
@@ -115,21 +114,21 @@
     if (state.view === "year") {
       points = C.monthlyTraining(list, r.from, r.to).map(function (m, i, months) {
         var label = day(m.start, { month: "short", year: "numeric" });
-        return { label: label, tick: i % Math.ceil(months.length / 5) ? "" : label, value: Math.round(m.secs / 360) / 10,
+        return { label: label, tick: i % Math.ceil(months.length / 5) ? "" : label, value: m.secs / 3600, displayValue: C.hoursMinutes(m.secs),
           detail: m.count + " sessions · " + fmt(m.km, 1) + " km", href: query({ view: "month", anchor: m.start }) };
       });
     } else if (state.view === "all") {
       var weeks = C.weeklyVolume(list, 27, r.to);
       points = weeks.map(function (w, i) {
         var label = day(w.start, { day: "numeric", month: "short" });
-        return { label: "Week of " + label, tick: (weeks.length - 1 - i) % 4 ? "" : label, value: Math.round(w.secs / 360) / 10,
+        return { label: "Week of " + label, tick: (weeks.length - 1 - i) % 4 ? "" : label, value: w.secs / 3600, displayValue: C.hoursMinutes(w.secs),
           detail: w.count + " sessions · " + fmt(w.km, 1) + " km", href: query({ view: "week", anchor: w.start }) };
       });
     } else {
       points = C.dailyVolume(list, r.from, r.to).map(function (d, i) {
         var label = state.view === "week" ? day(d.date, { weekday: "short" }) : String(i + 1);
         return { label: day(d.date, { weekday: "short", day: "numeric", month: "short" }), tick: state.view === "week" || i % 5 === 0 ? label : "",
-          value: Math.round(d.secs / 360) / 10, detail: d.count + " sessions · " + fmt(d.km, 1) + " km" };
+          value: d.secs / 3600, displayValue: C.hoursMinutes(d.secs), detail: d.count + " sessions · " + fmt(d.km, 1) + " km" };
       });
     }
     $("[data-volume-title]").textContent = state.view === "year" ? "Hours per month" : state.view === "all" ? "Hours per week" : "Hours per day";
@@ -171,7 +170,7 @@
       }
       svg += '<rect class="pf-heat--' + level + (d.date >= r.from && d.date <= r.to && !overview() ? " is-in" : "") + '" x="' + (L + col * S) + '" y="' + (T + row * S) +
         '" width="' + (S - 3) + '" height="' + (S - 3) + '" rx="2.5" data-day="' + d.date + '"><title>' + day(d.date, { weekday: "short", day: "numeric", month: "short" }) +
-        (d.count ? " · " + hours(d.secs) + " · " + d.count + " sessions" : " · rest") + "</title></rect>";
+        (d.count ? " · " + C.hoursMinutes(d.secs) + " · " + d.count + " sessions" : " · rest") + "</title></rect>";
     });
     ["Mon", "Wed", "Fri"].forEach(function (name, i) { svg += '<text x="0" y="' + (T + i * 2 * S + 9) + '" class="pf-axis">' + name + "</text>"; });
     var title = "Daily training: " + day(from, { month: "short", year: "numeric" }) + " – " + day(end, { month: "short", year: "numeric" });

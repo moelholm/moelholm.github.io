@@ -30,7 +30,7 @@
     return [
       { icon: "fa-medal", label: "Races", value: fmt(s.count), sub: s.ultra + " ultra · " + s.marathon + " marathon · " + s.half + " half", delta: p ? delta(s.count, p.count, prevLabel) : "" },
       { icon: "fa-route", label: "Distance", value: fmt(s.km) + " km", delta: p ? delta(s.km, p.km, prevLabel) : "" },
-      { icon: "fa-stopwatch", label: "Time", value: fmt(s.secs / 3600, 1) + " h", delta: p ? delta(s.secs, p.secs, prevLabel) : "" },
+      { icon: "fa-stopwatch", label: "Time", value: C.hoursMinutes(s.secs), delta: p ? delta(s.secs, p.secs, prevLabel) : "" },
       { icon: "fa-mountain", label: "Climbing", value: fmt(s.elevation) + " m", delta: p ? delta(s.elevation, p.elevation, prevLabel) : "" }
     ].map(function (k) {
       return '<a class="pf-kpi" href="' + href + '"><p class="pf-kpi__label"><i class="fa-solid ' + k.icon + '"></i> ' + k.label +

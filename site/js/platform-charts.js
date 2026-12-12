@@ -54,7 +54,7 @@
     host.querySelectorAll(".pf-bar").forEach(function (bar) {
       function show() {
         var p = points[bar.getAttribute("data-i")], rect = bar.getBoundingClientRect(), hostRect = host.getBoundingClientRect();
-        tip.innerHTML = "<strong>" + esc(p.label) + " · " + PlatformCore.fmt(p.value) + " " + esc(unit) + "</strong>" +
+        tip.innerHTML = "<strong>" + esc(p.label) + " · " + esc(p.displayValue || (PlatformCore.fmt(p.value) + " " + unit)) + "</strong>" +
           (p.detail ? "<br><span>" + esc(p.detail) + "</span>" : "");
         tip.hidden = false;
         tip.style.left = Math.min(Math.max(rect.left - hostRect.left + rect.width / 2, 80), hostRect.width - 80) + "px";
