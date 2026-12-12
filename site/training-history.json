@@ -1,5 +1,0 @@
----
-layout: null
-permalink: /training/history.json
----
-{% if site.data.training_history %}{{ site.data.training_history.activities | where: "visibility", "everyone" | jsonify }}{% else %}[]{% endif %}

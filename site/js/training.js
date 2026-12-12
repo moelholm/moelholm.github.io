@@ -13,7 +13,7 @@
   var PAGE_SIZE = 20;
   var today = new Date().toISOString().slice(0, 10);
   var window6 = C.rangeOf("all", today);
-  var state = {}, archiveLoaded = false, loading = false;
+  var state = {}, archiveMonths = DATA.archiveMonths || [], loaded = new Set(), pending = new Map(), idIndex, revision = 0;
   var formatters = {};
 
   function $(selector) { return root.querySelector(selector); }
@@ -133,7 +133,11 @@
       });
     }
     $("[data-volume-title]").textContent = state.view === "year" ? "Hours per month" : state.view === "all" ? "Hours per week" : "Hours per day";
-    PlatformCharts.bars($("[data-volume]"), points, "h");
+    PlatformCharts.bars($("[data-volume]"), points, "h", function (href) {
+      history.pushState(null, "", href);
+      fromQuery(location.search);
+      render();
+    });
   }
 
   function renderSplits(period, list) {
@@ -148,10 +152,14 @@
   }
 
   // GitHub-style calendar of the six months: one column per week, one cell per day, shaded by training time.
-  function renderHeatmap(r) {
+  function heatRange(r) {
     var end = r.from < window6.from && r.to < today ? r.to : today;
     var from = C.rangeOf("all", end).from;
     if (from < C.TRAINING_START) from = C.TRAINING_START;
+    return { from: from, to: end };
+  }
+  function renderHeatmap(r) {
+    var heat = heatRange(r), from = heat.from, end = heat.to;
     var start = C.addDays(from, -C.weekday(from));
     var days = C.dailyVolume(all.filter(matches), start, end), S = 14, L = 22, T = 16, cols = Math.ceil(days.length / 7);
     var W = L + Math.max(cols, 26) * S, H = T + 7 * S, svg = "";
@@ -230,40 +238,49 @@
 
   function current() { var r = range(); return { r: r, period: all.filter(within(r)) }; }
 
-  function needsArchive() {
-    var through = DATA.archiveThrough || C.addDays(window6.from, -1);
-    return range().from <= through || (!overview() && previous(range()).from <= through) ||
-      (state.activity && !all.some(function (a) { return a.id === state.activity; }));
+  function missingFiles() {
+    var r = range(), ranges = [r, heatRange(r)];
+    if (!overview()) ranges.push(previous(r));
+    var files = archiveMonths.filter(function (month) {
+      return ranges.some(function (period) {
+        return period.from <= DATA.archiveThrough && month >= period.from.slice(0, 7) && month <= period.to.slice(0, 7);
+      });
+    });
+    if (state.activity && archiveMonths.length && !all.some(function (a) { return a.id === state.activity; })) {
+      if (!idIndex) files.push("index");
+      else if (archiveMonths.includes(idIndex[state.activity])) files.push(idIndex[state.activity]);
+    }
+    return Array.from(new Set(files)).filter(function (key) { return !loaded.has(key); });
   }
 
-  function loadArchive() {
-    if (loading) return;
-    loading = true;
-    fetch("/training/history.json").then(function (response) {
+  function loadFile(key) {
+    if (pending.has(key)) return pending.get(key);
+    var request = fetch("/training/history/" + key + ".json").then(function (response) {
       if (!response.ok) throw new Error("History unavailable");
       return response.json();
     }).then(function (rows) {
-      rows.forEach(function (a) {
-        a.photos = (a.photos || []).map(function (url) { return { url: url }; });
+      if (key === "index") idIndex = rows;
+      else all = all.concat(C.prepareTraining(rows, DATA.races)).sort(function (a, b) {
+        return b.date.localeCompare(a.date) || b.time.localeCompare(a.time);
       });
-      all = all.concat(C.prepareTraining(rows, DATA.races));
-      archiveLoaded = true;
-      loading = false;
-      render();
-    }).catch(function () {
-      loading = false;
-      if (needsArchive()) $("[data-history-status]").innerHTML = 'Could not load older sessions. <button type="button" class="pf-pill" data-retry>Retry</button>';
-    });
+      loaded.add(key);
+    }).finally(function () { pending.delete(key); });
+    pending.set(key, request);
+    return request;
   }
 
   function render() {
-    var wait = !archiveLoaded && needsArchive(), status = $("[data-history-status]");
+    var version = ++revision, files = missingFiles(), wait = files.length > 0, status = $("[data-history-status]");
     $("[data-training-results]").hidden = Boolean(wait);
     status.hidden = !wait;
     if (wait) {
       renderFilters(range(), []);
       status.textContent = "Loading older sessions…";
-      loadArchive();
+      Promise.all(files.map(loadFile)).then(function () {
+        if (version === revision) render();
+      }).catch(function () {
+        if (version === revision) status.innerHTML = 'Could not load older sessions. <button type="button" class="pf-pill" data-retry>Retry</button>';
+      });
       return;
     }
     var c = current(), list = c.period.filter(matches);

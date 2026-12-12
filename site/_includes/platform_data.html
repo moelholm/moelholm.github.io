@@ -68,6 +68,7 @@ The finishing position is read from the race summary row (Position|..;) in each 
   {%- endfor -%}
   ],
   {%- if include.details -%}
+  "archiveMonths": {{ site.data.training_history.months | jsonify }},
   "archiveThrough": {{ site.data.training_history.through | jsonify }},
   {%- endif -%}
   "activities": [

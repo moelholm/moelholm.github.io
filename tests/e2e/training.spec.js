@@ -126,9 +126,10 @@ test("ignores a non-numeric activity in the URL", async ({ page, problems }) => 
 
 test("loads history only on demand and drills into the first month and week", async ({ page, problems }) => {
   const old = archive[archive.length - 1];
-  let requests = 0;
+  const requests = [];
   page.on("request", req => {
-    if (new URL(req.url()).pathname === "/training/history.json") requests++;
+    const path = new URL(req.url()).pathname;
+    if (path.startsWith("/training/history/")) requests.push(path.split("/").pop());
   });
   await page.goto("/");
   expect((await platformData(page)).activities[0]).not.toHaveProperty("name");
@@ -136,7 +137,7 @@ test("loads history only on demand and drills into the first month and week", as
   expect((await platformData(page)).activities).toHaveLength(0);
   await page.goto("/training/");
   await expect(sessions(page).first()).toBeVisible();
-  expect(requests).toBe(0);
+  expect(requests).toEqual([]);
   await page.getByRole("button", { name: "Year", exact: true }).click();
   while (await page.locator('[data-step="-1"]').isEnabled()) await page.locator('[data-step="-1"]').click();
   await expect(page.locator("[data-range-label]")).toHaveText("2025");
@@ -144,7 +145,7 @@ test("loads history only on demand and drills into the first month and week", as
   await expect(sessions(page)).toHaveCount(20);
   await page.getByRole("link", { name: "Page 2" }).click();
   await expect(sessions(page)).toHaveCount(archive.length - 20);
-  expect(requests).toBe(1);
+  expect(requests.slice().sort()).toEqual(["2025-01.json", "2025-02.json"]);
   await page.locator("[data-volume] .pf-bar").first().click();
   await expect(page).toHaveURL(/view=month&date=2025-01-01/);
   await expect(page.locator('[data-step="-1"]')).toBeDisabled();
@@ -159,14 +160,16 @@ test("loads history only on demand and drills into the first month and week", as
   await expect(page.locator('[data-step="-1"]')).toBeDisabled();
   await page.locator(`[data-activity="${old.id}"]`).click();
   await expect(page.locator("[data-activity-dialog] h2")).toHaveText(old.name);
+  expect(requests).toHaveLength(2);
   await page.goto(`/training/?activity=${old.id}`);
   await expect(page.locator("[data-activity-dialog] h2")).toHaveText(old.name);
+  expect(requests.slice(2)).toEqual(["index.json", "2025-01.json"]);
   expect(problems).toEqual([]);
 });
 
 test("historical fetch failures can be retried without losing the selected range", async ({ page, problems }) => {
   let requests = 0;
-  await page.route("**/training/history.json", route => ++requests === 1 ? route.abort() : route.fulfill({ json: [] }));
+  await page.route("**/training/history/2025-01.json", route => ++requests === 1 ? route.abort() : route.fulfill({ json: [] }));
   await page.goto("/training/?view=month&date=2025-01-03");
   await expect(page.locator("[data-training-results]")).toBeHidden();
   await page.getByRole("button", { name: "Retry" }).click();

@@ -21,7 +21,7 @@ function setup() {
   const source = path.join(work, "source"), build = path.join(work, "build");
   process.env.STRAVA_E2E_BUILD = build;
   fs.mkdirSync(source, { recursive: true });
-  for (const file of ["_includes", "_layouts", "_config.yml", "index.md", "races.html", "training.html", "training-history.json",
+  for (const file of ["_includes", "_layouts", "_config.yml", "index.md", "races.html", "training.html", "training-history-index.json",
     "race_calendar_2026.md", "race_calendar_2027.md"]) {
     fs.cpSync(path.join(repo, "site", file), path.join(source, file), { recursive: true });
   }
@@ -32,7 +32,9 @@ function setup() {
   }
   const legacy = { ...recent[0], id: "999999", visibility: undefined, name: "unverified-legacy-sentinel" };
   write("_data/training.json", [legacy, ...recent]);
-  write("_data/training_history.json", { through, activities: [legacy, ...archive] });
+  const months = [...new Set(archive.map(a => a.date.slice(0, 7)))];
+  write("_data/training_history.json", { through, months, by_id: Object.fromEntries(archive.map(a => [a.id, a.date.slice(0, 7)])) });
+  for (const month of months) write(`training/history/${month}.json`, archive.filter(a => a.date.startsWith(month)));
   write("blog_collections/_activities/2026-12-12-session.md",
     `---\nvisibility: everyone\nremote_url: https://www.strava.com/activities/910000\nmedia: [{"url":"${photo}"}]\n---\n`);
   write("blog_collections/_running/2025-09-06-synthetic.md",
@@ -44,7 +46,7 @@ function setup() {
   const [cmd, ...args] = (process.env.TEST_JEKYLL || "bundle exec jekyll").split(/\s+/);
   execFileSync(cmd, [...args, "build", "--source", source, "--config", path.join(source, "_config.yml"),
     "--destination", build, "--drafts", "--future"], { cwd: path.join(repo, "site"), stdio: "inherit" });
-  for (const file of ["index.html", "training/index.html", "training/history.json"]) {
+  for (const file of ["index.html", "training/index.html", "training/history/index.json"]) {
     if (fs.readFileSync(path.join(build, file), "utf8").includes(legacy.name)) throw Error("Rendered an unverified activity");
   }
   return () => fs.rmSync(work, { recursive: true, force: true });
@@ -52,7 +54,8 @@ function setup() {
 
 async function useStravaFixture(page) {
   // Only test browser responses are replaced. Static assets come from the normal preview build.
-  await page.route(url => url.hostname === "localhost" && ["/", "/training/", "/races/", "/training/history.json", `/assets/race-tracks/${gpsId}.json`].includes(url.pathname),
+  await page.route(url => url.hostname === "localhost" && (url.pathname.startsWith("/training/history/") ||
+    ["/", "/training/", "/races/", `/assets/race-tracks/${gpsId}.json`].includes(url.pathname)),
     route => {
       const { pathname } = new URL(route.request().url());
       return route.fulfill({ path: path.join(process.env.STRAVA_E2E_BUILD, pathname, pathname.endsWith("/") ? "index.html" : "") });

@@ -132,7 +132,7 @@ Recent detail and photo requests are made only for eligible activities. A recent
 These are public Git files as well as website assets. Withholding unverified legacy snapshots removes them from new builds, not from Git history, open branches, previously deployed previews, forks, caches or downloads. For prior exposure, review those copies and request removal or history cleanup separately.
 
 Home embeds only the recent sport, distance and moving time needed for its training split. Races embeds no training sessions.
-Training initially shows six months. The same previous/next controls navigate weeks, months, six-month periods and years back to January 2025. Older periods and session links load `/training/history.json` automatically, without a separate archive view.
+Training initially shows six months without fetching extra files. Older views fetch `/training/history/YYYY-MM.json` only for populated months needed by the selected period, previous-period comparison and six-month heatmap. Each month is reused while the page is open. An older session deep link uses `/training/history/index.json` to find its month without downloading unrelated sessions.
 The session list shows up to 20 entries per page. Numbered links preserve the selected period and filters; charts and totals still cover the whole selection.
 The year chart links each month to its sessions. Views and filters can be shared via their URLs, for example `/training/?view=month&date=2025-01-01&sport=Running`.
 

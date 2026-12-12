@@ -27,8 +27,16 @@ class TrainingSyncTest(unittest.TestCase):
             photos.return_value = ["https://example.test/old.jpg"]
             def sync(activities):
                 training.sync_training("test", root, activities=activities, today=date(2026, 12, 12))
-                return (json.loads((data / "training.json").read_text()),
-                        json.loads((data / "training_history.json").read_text())["activities"])
+                manifest = json.loads((data / "training_history.json").read_text())
+                shards = sorted((root / "site/training/history").glob("*.json"), reverse=True)
+                self.assertEqual([p.stem for p in shards], manifest["months"])
+                old = []
+                for shard in shards:
+                    records = json.loads(shard.read_text())
+                    self.assertTrue(all(r["date"][:7] == shard.stem for r in records))
+                    old.extend(records)
+                self.assertEqual(manifest["by_id"], {r["id"]: r["date"][:7] for r in old})
+                return json.loads((data / "training.json").read_text()), old
             recent, old = sync(rows)
             self.assertEqual([e["id"] for e in old], ["3", "2"])
             self.assertTrue(all("photos" not in e for e in old))

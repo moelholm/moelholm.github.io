@@ -28,7 +28,7 @@ LIMIT = int(os.environ.get("STRAVA_LIMIT", "10"))
 PHOTO_MAX = int(os.environ.get("STRAVA_PHOTO_MAX", "6"))
 THUMB_WIDTH = int(os.environ.get("STRAVA_THUMB_WIDTH", "400"))
 OUTPUTS = ("blog_collections/_activities", "assets/activities_media", "_data/training.json",
-           "_data/training_history.json", "assets/race-tracks", "_data/routes")
+           "_data/training_history.json", "training/history", "assets/race-tracks", "_data/routes")
 
 
 def fetch_activity_detail(token, aid):

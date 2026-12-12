@@ -125,7 +125,19 @@ def sync_training(token: str, repo_root: Path, log=print, *, today: date | None 
     entries = [e for e in ordered if e["date"] >= recent_from.isoformat()]
     add_photos(token, activities, entries, recent_ids, log)
     older = [e for e in ordered if HISTORY_START.isoformat() <= e["date"] < recent_from.isoformat()]
-    archive_data = {"through": (recent_from - timedelta(days=1)).isoformat(), "activities": older}
+    months = {}
+    for row in older:
+        month = date.fromisoformat(row["date"]).strftime("%Y-%m")
+        months.setdefault(month, []).append(row)
+    history = repo_root / "site" / "training" / "history"
+    history.mkdir(parents=True, exist_ok=True)
+    for path in history.glob("????-??.json"):
+        if path.stem not in months:
+            path.unlink()
+    for month, rows in months.items():
+        (history / f"{month}.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    archive_data = {"through": (recent_from - timedelta(days=1)).isoformat(),
+                    "months": list(months), "by_id": {row["id"]: row["date"][:7] for row in older}}
     target.parent.mkdir(parents=True, exist_ok=True)
     archive.write_text(json.dumps(archive_data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     target.write_text(json.dumps(entries, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

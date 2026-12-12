@@ -26,7 +26,7 @@
 
   // points: [{label, value, detail, tick?, href?}]; `tick` overrides the axis label (e.g. "" to thin out dense axes) and
   // clicking a bar with an href follows it. The chart is drawn at the host's real width so text never scales.
-  function bars(host, points, unit) {
+  function bars(host, points, unit, navigate) {
     var W = Math.max(host.clientWidth, 260), H = 220, L = 36, B = 26, T = 12, R = 6;
     var max = Math.max.apply(null, points.map(function (p) { return p.value; }).concat([1]));
     var step = niceStep(max), top = Math.ceil(max / step) * step;
@@ -63,7 +63,9 @@
       ["mouseenter", "focus"].forEach(function (name) { bar.addEventListener(name, show); });
       bar.addEventListener("click", function () {
         var href = points[bar.getAttribute("data-i")].href;
-        if (href) location.href = href; else show();
+        if (!href) show();
+        else if (navigate) navigate(href);
+        else location.href = href;
       });
       bar.addEventListener("keydown", function (e) { if (e.key === "Enter") bar.dispatchEvent(new MouseEvent("click")); });
       ["mouseleave", "blur"].forEach(function (name) { bar.addEventListener(name, function () { tip.hidden = true; }); });
