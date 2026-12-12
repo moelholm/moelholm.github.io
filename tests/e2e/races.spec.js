@@ -71,7 +71,15 @@ test("deep link opens a race and editions can be compared", async ({ page, probl
   const table = detail.locator("[data-compare] table");
   await expect(table.locator("thead")).toContainText("Mors 100 Miles - 2026");
   await expect(table.locator("tbody tr")).toHaveCount(6);
+  await expect(table.getByRole("row", { name: /Time 18:11:00 17:47:18/ })).toHaveClass("pf-win-b");
   expect(problems).toEqual([]);
+});
+
+test("backyard editions reward time on course and keep comparison above photos", async ({ page }) => {
+  await page.goto("/races/#2026-race_wayout_backyard_ultra");
+  await page.locator("[data-compare-edition]").click();
+  await expect(page.getByRole("row", { name: "Time on course 21:00:00 20:00:00" })).toHaveClass("pf-win-a");
+  await expect(page.locator(".pf-actions + [data-compare] + .pf-panel .pf-photos")).toBeVisible();
 });
 
 test("the profile, draggable route marker and GPX use the same recorded points", async ({ page, problems }) => {
@@ -83,12 +91,14 @@ test("the profile, draggable route marker and GPX use the same recorded points",
   await profile.scrollIntoViewIfNeeded();
   await profile.click();
   const readout = page.locator("[data-track-readout]");
-  await expect(readout).toContainText("1.20 km · 0:10:00 elapsed · 6 m elevation");
+  await expect(readout).toContainText("1.20 km · 0:10:00 elapsed · 9 m elevation · ≈ 4 m climbed");
   await expect(readout).toContainText("10:10:00");
   await expect(page.locator("[data-profile-dot]")).toHaveAttribute("cx", "150");
+  await page.getByRole("slider").press("End");
+  await expect(readout).toContainText("7 m elevation · ≈ 4 m climbed");
   const marker = page.locator(".pf-track-dot"), start = page.locator(".pf-route__start");
   await marker.dragTo(start);
-  await expect(readout).toContainText("0.00 km");
+  await expect(readout).toContainText("5 m elevation · ≈ 0 m climbed");
   await expect(page.locator("[data-profile-dot]")).toHaveAttribute("cx", "0");
   const pending = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download GPX" }).click();

@@ -40,7 +40,7 @@ function setup() {
   write("_data/public_race_tracks.json", [gpsId]);
   write(`_data/routes/${gpsId}.json`, { track: true, public_gpx: true });
   write(`assets/race-tracks/${gpsId}.json`, { start: "2025-09-06T08:00:00Z", zone: "Europe/Copenhagen",
-    points: [[56.8, 8.8, 0, 5, 0], [56.81, 8.81, 1200, 6, 600], [56.82, 8.8, 2400, 7, 1200]] });
+    points: [[56.8, 8.8, 0, 5, 0], [56.81, 8.81, 1200, 9, 600], [56.82, 8.8, 2400, 7, 1200]] });
   const [cmd, ...args] = (process.env.TEST_JEKYLL || "bundle exec jekyll").split(/\s+/);
   execFileSync(cmd, [...args, "build", "--source", source, "--config", path.join(source, "_config.yml"),
     "--destination", build, "--drafts", "--future"], { cwd: path.join(repo, "site"), stdio: "inherit" });

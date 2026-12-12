@@ -25,6 +25,7 @@
   function byKey(key) { return races.filter(function (r) { return r.key === key; })[0]; }
   function placeText(r) { return r.rank ? "#" + r.rank.place + " / " + fmt(r.rank.total) : "-"; }
   function pacePerKm(r) { return r.secs / (r.paceKm || 1); }
+  function raceTime(r) { return r.secs ? C.clock(r.secs) : "-"; }
   function tag(type) { return '<span class="pf-tag pf-tag--' + type + '">' + esc(RaceTypes.LABELS[type]) + "</span>"; }
   function longDate(iso) {
     return new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
@@ -79,7 +80,7 @@
       var thumb = r.cover ? '<img ' + (thumbnails ? 'data-thumb' : 'src') + '="' + esc(r.cover) + '" alt="" loading="lazy" decoding="async">' : '<span class="pf-thumb__ph"><i class="fa-solid fa-person-running"></i></span>';
       return '<li><button type="button" class="pf-item' + (selected === r ? " is-active" : "") + (comparing && compareWith === r ? " is-compare" : "") +
         '" data-key="' + esc(r.key) + '"><span class="pf-thumb">' + thumb + '</span><span class="pf-item__body"><strong>' + esc(r.title) + "</strong><small>" +
-        km(r.distance) + " · " + esc(r.duration || "-") + (r.rank ? " · #" + r.rank.place : "") + "</small></span>" + tag(RaceTypes.primary(r.types)) + "</button></li>";
+        km(r.distance) + " · " + raceTime(r) + (r.rank ? " · #" + r.rank.place : "") + "</small></span>" + tag(RaceTypes.primary(r.types)) + "</button></li>";
     }).join("") || '<li class="pf-empty">No races match these filters.</li>';
     if (thumbnails) $("[data-list]").querySelectorAll("[data-thumb]").forEach(function (img) { thumbnails.observe(img); });
   }
@@ -122,7 +123,7 @@
     var slowest = Math.max.apply(null, eds.map(pacePerKm));
     return '<div class="pf-panel"><h3>Editions</h3><ul class="pf-eds">' + eds.map(function (e) {
       return '<li class="' + (e === r ? "is-current" : "") + '"><button type="button" data-key="' + esc(e.key) + '"><b>' + e.year + '</b><span class="pf-eds__bar"><i style="width:' +
-        Math.round(pacePerKm(e) / slowest * 100) + '%"></i></span><small>' + km(e.distance) + " · " + esc(e.duration) + (e.rank ? " · " + placeText(e) : "") + "</small></button></li>";
+        Math.round(pacePerKm(e) / slowest * 100) + '%"></i></span><small>' + km(e.distance) + " · " + raceTime(e) + (e.rank ? " · " + placeText(e) : "") + "</small></button></li>";
     }).join("") + '</ul><p class="pf-note">Bars show average pace - shorter is faster.</p>' +
       '<button type="button" class="pf-btn" data-compare-edition><i class="fa-solid fa-scale-balanced"></i> Compare editions</button></div>';
   }
@@ -136,10 +137,13 @@
     function better(x, y, lowerWins) { return !x || !y || x === y ? "" : (x < y) === lowerWins ? "pf-win-a" : "pf-win-b"; }
     function row(label, va, vb, winner) { return '<tr class="' + (winner || "") + '"><th>' + label + "</th><td>" + va + "</td><td>" + vb + "</td></tr>"; }
     var topA = a.rank ? a.rank.place / a.rank.total : 0, topB = b.rank ? b.rank.place / b.rank.total : 0;
+    var backyardA = a.types.includes("backyard"), backyardB = b.types.includes("backyard");
+    var timeWinner = backyardA && backyardB ? better(a.secs, b.secs, false) :
+      !backyardA && !backyardB && a.paceKm > 0 && a.paceKm === b.paceKm ? better(a.secs, b.secs, true) : "";
     return '<div class="pf-panel pf-compare" data-compare><h3>Compare races</h3><label class="pf-field">Compare with <select data-compare-select>' + options + "</select></label>" +
       '<div class="pf-tablewrap"><table><thead><tr><th></th><th>' + esc(a.title) + "</th><th>" + esc(b.title) + "</th></tr></thead><tbody>" +
       row("Date", a.date, b.date) + row("Distance", km(a.distance), km(b.distance), better(a.distance, b.distance, false)) +
-      row("Time", esc(a.duration), esc(b.duration), better(a.secs, b.secs, true)) +
+      row(backyardA && backyardB ? "Time on course" : "Time", raceTime(a), raceTime(b), timeWinner) +
       row("Avg pace", C.pace(a.secs, a.paceKm), C.pace(b.secs, b.paceKm), a.paceKm === b.paceKm ? better(pacePerKm(a), pacePerKm(b), true) : "") +
       row("Position", placeText(a), placeText(b), better(topA, topB, true)) +
       row("Climbing", a.elevation ? fmt(a.elevation) + " m" : "-", b.elevation ? fmt(b.elevation) + " m" : "-") + "</tbody></table></div></div>";
@@ -153,18 +157,18 @@
     var html = '<article class="pf-hero-card"' + cover + "><h2>" + esc(r.title) + '</h2><p class="pf-meta"><i class="fa-regular fa-calendar"></i> ' + longDate(r.date) +
       (r.location ? ' · <i class="fa-solid fa-location-dot"></i> ' + esc(r.location) + (r.country ? ", " + esc(r.country) : "") : "") + '</p><div class="pf-tags">' +
       r.types.map(tag).join("") + "</div></article>" +
-      '<div class="pf-stats">' + stat("Time", esc(r.secs ? C.clock(r.secs) : "-")) + stat("Position", esc(placeText(r)), r.rank ? "top " + C.topPercent(r) + "%" : "") +
+      '<div class="pf-stats">' + stat("Time", raceTime(r)) + stat("Position", esc(placeText(r)), r.rank ? "top " + C.topPercent(r) + "%" : "") +
       stat("Avg pace", esc(C.pace(r.secs, r.paceKm)), km(r.distance)) +
       stat("Climbing", r.elevation ? fmt(r.elevation) + " m" : "-", r.elevation ? fmt(r.elevation / r.distance, 1) + " m/km" : "") + "</div>" +
       '<div class="pf-detail-grid">' + routePanel(r) + editionsPanel(r) + "</div>";
+    html += '<div class="pf-actions">' + links(r) + '<button type="button" class="pf-btn pf-btn--primary" data-compare-toggle><i class="fa-solid fa-scale-balanced"></i> ' +
+      (comparing ? "Close comparison" : "Compare") + "</button></div>";
+    if (comparing) html += comparePanel(r);
     if (r.photos.length) {
       html += '<div class="pf-panel"><h3>Photos</h3><div class="pf-photos">' + r.photos.map(function (src) {
         return '<img class="spotlight" src="' + esc(src) + '" data-src="' + esc(src) + '" alt="Photo from ' + esc(r.title) + '" loading="lazy">';
       }).join("") + "</div></div>";
     }
-    html += '<div class="pf-actions">' + links(r) + '<button type="button" class="pf-btn pf-btn--primary" data-compare-toggle><i class="fa-solid fa-scale-balanced"></i> ' +
-      (comparing ? "Close comparison" : "Compare") + "</button></div>";
-    if (comparing) html += comparePanel(r);
     host.innerHTML = html;
     var routeEl = $("[data-route-map]");
     if (routeEl) routeMap = RaceMaps.route(routeEl, r);

@@ -31,6 +31,12 @@
       return total;
     });
     var profile = panel.querySelector("[data-route-profile]"), svg, dot, vertices;
+    var climbed = 0;
+    var gains = points.map(function (p, i) {
+      if (!Number.isFinite(p[3]) || climbed === null) return climbed = null;
+      if (i) climbed += Math.max(0, p[3] - points[i - 1][3]);
+      return climbed;
+    });
     if (points.every(function (p) { return Number.isFinite(p[3]); })) {
       profile.innerHTML = PlatformCharts.profile(points.map(function (p) { return p[3]; }), distances);
       svg = profile.querySelector("svg");
@@ -49,6 +55,7 @@
       index = i;
       var p = points[i], facts = [(distances[i] / 1000).toFixed(2) + " km", p[4] == null ? "Elapsed time unavailable" : PlatformCore.clock(p[4]) + " elapsed"];
       if (p[3] != null) facts.push(p[3] + " m elevation");
+      if (gains[i] !== null) facts.push("≈ " + PlatformCore.fmt(Math.round(gains[i])) + " m climbed");
       if (clock && p[4] != null) facts.push(clock.format(start + p[4] * 1000));
       readout.textContent = facts.join(" · ");
       slider.value = i;

@@ -120,7 +120,7 @@ Linking Strava in a race report does not publish GPS. To opt in to republication
 
 Selecting an eligible race loads only its `site/assets/race-tracks/<activity-id>.json`: at most 2,000 samples from the publicly available segment. The map marker, elevation chart and keyboard slider select the same sample. GPX exports only those points, with elevation and UTC timestamps where recorded; nothing is filled in from a private source.
 
-The race list does not embed an extra polyline for races with sampled tracks. The map and profile draw from the selected track; a failed track request can be retried without leaving the race.
+The map, profile and slider show the altitude at the selected point and the approximate ascent so far (positive changes in sampled altitude, not the official race total). The race list does not embed an extra polyline for races with sampled tracks. A failed track request can be retried without leaving the race.
 
 === Training history
 
