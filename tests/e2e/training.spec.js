@@ -16,11 +16,20 @@ test("filters by sport and run type", async ({ page, problems }) => {
     return rows.filter(a => a.date >= r.from && a.date <= r.to).length;
   }, data.activities);
   await expect(page.locator("[data-summary]")).toHaveText(`${recent} sessions`);
-  await expect(sessions(page)).toHaveCount(25);
-  await page.locator("[data-show-more]").click();
-  await expect(sessions(page)).toHaveCount(Math.min(50, recent));
+  await expect(sessions(page)).toHaveCount(20);
+  const first = await sessions(page).first().getAttribute("data-activity");
+  await page.getByRole("link", { name: "Page 2" }).click();
+  await expect(sessions(page)).toHaveCount(20);
+  await expect(sessions(page).first()).not.toHaveAttribute("data-activity", first);
+  await expect(page).toHaveURL(/page=2$/);
+  await page.goBack();
+  await expect(sessions(page).first()).toHaveAttribute("data-activity", first);
+  await page.goForward();
+  await expect(page.getByRole("link", { name: "Page 2" })).toHaveAttribute("aria-current", "page");
 
   await page.locator('[data-sports] [data-value="Strength"]').click();
+  await expect(page.locator("[data-pages]")).toBeHidden();
+  await expect(page).not.toHaveURL(/page=2/);
   await expect(page.locator("[data-run-types]")).toBeHidden();
   await expect(sessions(page).locator(".pf-tag").first()).toHaveText("Strength");
 
@@ -132,7 +141,9 @@ test("loads history only on demand and drills into the first month and week", as
   while (await page.locator('[data-step="-1"]').isEnabled()) await page.locator('[data-step="-1"]').click();
   await expect(page.locator("[data-range-label]")).toHaveText("2025");
   await expect(page.locator("[data-volume-title]")).toHaveText("Hours per month");
-  await expect(sessions(page)).toHaveCount(25);
+  await expect(sessions(page)).toHaveCount(20);
+  await page.getByRole("link", { name: "Page 2" }).click();
+  await expect(sessions(page)).toHaveCount(archive.length - 20);
   expect(requests).toBe(1);
   await page.locator("[data-volume] .pf-bar").first().click();
   await expect(page).toHaveURL(/view=month&date=2025-01-01/);
@@ -142,7 +153,7 @@ test("loads history only on demand and drills into the first month and week", as
   await page.locator('[data-step="-1"]').click();
   await expect(page.locator("[data-range-label]")).toHaveText("January 2025");
   const january = archive.filter(a => a.date.startsWith("2025-01")).length;
-  await expect(sessions(page)).toHaveCount(Math.min(25, january));
+  await expect(sessions(page)).toHaveCount(Math.min(20, january));
   await page.locator('[data-day="2025-01-01"]').click();
   await expect(page).toHaveURL(/view=week&date=2025-01-01/);
   await expect(page.locator('[data-step="-1"]')).toBeDisabled();

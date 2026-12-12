@@ -10,7 +10,7 @@
   var DATA = JSON.parse(dataEl.textContent);
   var all = C.prepareTraining(DATA.activities, DATA.races);
   var VIEWS = [["week", "Week"], ["month", "Month"], ["all", "6 months"], ["year", "Year"]];
-  var PAGE = 25;
+  var PAGE_SIZE = 20;
   var today = new Date().toISOString().slice(0, 10);
   var window6 = C.rangeOf("all", today);
   var state = {}, archiveLoaded = false, loading = false;
@@ -32,7 +32,9 @@
     var date = C.trainingAnchor(q.get("date"), today);
     if (q.get("view") === "history") { view = "year"; date = C.TRAINING_START; }
     var activity = /^\d+$/.test(q.get("activity") || "") ? q.get("activity") : "";
-    state = { view: view, anchor: date, sport: q.get("sport") || "", runType: q.get("type") || "", activity: activity, shown: PAGE };
+    var page = Number(q.get("page"));
+    state = { view: view, anchor: date, sport: q.get("sport") || "", runType: q.get("type") || "", activity: activity,
+      page: Number.isSafeInteger(page) && page > 0 ? page : 1 };
     if (state.runType) state.sport = "Running";
   }
   function query(changes) {
@@ -42,6 +44,7 @@
     if (s.sport) q.set("sport", s.sport);
     if (s.runType) q.set("type", s.runType);
     if (s.activity) q.set("activity", s.activity);
+    if (s.page > 1 && !("view" in changes || "sport" in changes)) q.set("page", s.page);
     var text = q.toString();
     return text ? "?" + text : location.pathname;
   }
@@ -211,9 +214,18 @@
   }
 
   function renderSessions(list) {
+    var pages = Math.ceil(list.length / PAGE_SIZE);
+    state.page = Math.min(state.page, pages || 1);
+    var offset = (state.page - 1) * PAGE_SIZE;
     $("[data-summary]").textContent = list.length + (list.length === 1 ? " session" : " sessions");
-    $("[data-sessions]").innerHTML = list.slice(0, state.shown).map(session).join("") || '<li class="pf-empty">No sessions in this period.</li>';
-    $("[data-show-more]").hidden = list.length <= state.shown;
+    $("[data-sessions]").innerHTML = list.slice(offset, offset + PAGE_SIZE).map(session).join("") || '<li class="pf-empty">No sessions in this period.</li>';
+    var nav = $("[data-pages]");
+    nav.hidden = pages < 2;
+    nav.innerHTML = pages < 2 ? "" : Array.from({ length: pages }, function (_, i) {
+      var n = i + 1, active = n === state.page;
+      return '<a class="pf-pill' + (active ? ' is-active' : '') + '" data-page="' + n + '" href="' + esc(query({ page: n })) +
+        '" aria-label="Page ' + n + '"' + (active ? ' aria-current="page"' : '') + '>' + n + '</a>';
+    }).join("");
   }
 
   function current() { var r = range(); return { r: r, period: all.filter(within(r)) }; }
@@ -245,7 +257,6 @@
   }
 
   function render() {
-    history.replaceState(null, "", query({}));
     var wait = !archiveLoaded && needsArchive(), status = $("[data-history-status]");
     $("[data-training-results]").hidden = Boolean(wait);
     status.hidden = !wait;
@@ -262,12 +273,14 @@
     renderSplits(c.period, list);
     renderHeatmap(c.r);
     renderSessions(list);
+    history.replaceState(null, "", query({}));
     if (state.activity && !$("[data-activity-dialog]").open) openActivity(state.activity);
   }
 
   function update(changes) {
-    Object.assign(state, changes, { shown: PAGE });
+    Object.assign(state, changes, { page: 1 });
     state.anchor = C.trainingAnchor(state.anchor, today);
+    history.replaceState(null, "", query({}));
     render();
   }
 
@@ -290,9 +303,21 @@
     var cell = e.target.closest("[data-day]");
     if (cell) { update({ view: "week", anchor: cell.getAttribute("data-day") }); return; }
     // Chart and legend links inside the page re-render in place.
+    var pageLink = e.target.closest("[data-page]");
+    if (pageLink) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      var page = Number(pageLink.dataset.page);
+      if (state.page !== page) {
+        state.page = page;
+        history.pushState(null, "", pageLink.href);
+        renderSessions(current().period.filter(matches));
+        $("[data-summary]").focus();
+      }
+      return;
+    }
     var link = e.target.closest('a[href^="?"], a[href="' + location.pathname + '"]');
     if (link) { e.preventDefault(); fromQuery(link.getAttribute("href").replace(location.pathname, "")); render(); return; }
-    if (e.target.closest("[data-show-more]")) { state.shown += PAGE; renderSessions(current().period.filter(matches)); }
   });
 
   var dialog = $("[data-activity-dialog]"), viewingPhotos = false;
@@ -316,6 +341,7 @@
   });
 
   fromQuery(location.search);
+  window.addEventListener("popstate", function () { fromQuery(location.search); render(); });
   render();
   PlatformCharts.onResize($("[data-volume]"), function () {
     if ($("[data-training-results]").hidden) return;

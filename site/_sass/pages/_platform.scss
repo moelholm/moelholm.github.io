@@ -588,7 +588,7 @@ $run-type-colors: (easy: #10b981, long: #22b8cf, workout: #f59e0b, race: #f43f5e
   &:hover { border-color: $trail-green; }
 }
 .pf-activity-text { color: $text-body; font-size: 0.88rem; white-space: normal; }
-.pf-more-btn { display: block; margin: 0.8rem auto 0; }
+.pf-session-pages { flex-wrap: wrap; margin-top: 0.8rem; }
 .pf-timebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
 .pf-stepper {
   display: flex;

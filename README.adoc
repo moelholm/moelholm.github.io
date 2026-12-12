@@ -133,6 +133,7 @@ These are public Git files as well as website assets. Withholding unverified leg
 
 Home embeds only the recent sport, distance and moving time needed for its training split. Races embeds no training sessions.
 Training initially shows six months. The same previous/next controls navigate weeks, months, six-month periods and years back to January 2025. Older periods and session links load `/training/history.json` automatically, without a separate archive view.
+The session list shows up to 20 entries per page. Numbered links preserve the selected period and filters; charts and totals still cover the whole selection.
 The year chart links each month to its sessions. Views and filters can be shared via their URLs, for example `/training/?view=month&date=2025-01-01&sport=Running`.
 
 === Photos

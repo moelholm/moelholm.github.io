@@ -53,9 +53,9 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
       <div class="pf-donut" data-sport-split></div>
     </article>
     <article class="pf-panel">
-      <header class="pf-panel__head"><h3 data-summary aria-live="polite">Sessions</h3><a class="pf-more" href="/races/">Races <i class="fa-solid fa-arrow-right"></i></a></header>
+      <header class="pf-panel__head"><h3 data-summary tabindex="-1" aria-live="polite">Sessions</h3><a class="pf-more" href="/races/">Races <i class="fa-solid fa-arrow-right"></i></a></header>
       <ul class="pf-list pf-list--flat" data-sessions></ul>
-      <button type="button" class="pf-btn pf-more-btn" data-show-more hidden>Show more</button>
+      <nav class="pf-pills pf-session-pages" data-pages aria-label="Session pages" hidden></nav>
     </article>
   </div>
 
