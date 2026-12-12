@@ -5,7 +5,7 @@ const { execFileSync } = require("node:child_process");
 const repo = path.resolve(__dirname, "../..");
 const cache = path.join(repo, "node_modules/.cache/strava-e2e");
 const today = "2026-12-12", through = "2026-06-12", gpsId = "980001";
-const photo = "/img/2016-10-15-gherkin-tests.png";
+const photo = "https://dgtzuqphqg23d.cloudfront.net/photos/test-session.jpg";
 const date = (from, days) => new Date(Date.parse(from) + days * 864e5).toISOString().slice(0, 10);
 const row = (id, day, i) => ({
   visibility: "everyone", id: String(id + i), name: `Synthetic test session ${id + i}`, date: day, time: "07:00",

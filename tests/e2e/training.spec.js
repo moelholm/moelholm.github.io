@@ -87,16 +87,23 @@ test("unknown view or date in the address falls back to the six-month view", asy
 });
 
 test("a session opens in a dialog with kudos, lazy photos and the Strava link", async ({ page, problems }) => {
+  let photoRequests = 0;
+  await page.route("https://dgtzuqphqg23d.cloudfront.net/photos/test-session.jpg", (route) => {
+    photoRequests++;
+    return route.fulfill({ path: "site/img/2016-10-15-gherkin-tests.png", contentType: "image/png" });
+  });
   await page.goto("/training/");
   const data = await platformData(page);
   const withPhotos = data.activities.find((a) => a.photos.length);
   await expect(page.locator("[data-activity-dialog] img")).toHaveCount(0);
+  expect(photoRequests).toBe(0);
 
   await page.goto(`/training/?activity=${withPhotos.id}`);
   const dialog = page.locator("[data-activity-dialog]");
   await expect(dialog).toBeVisible();
   await expect(dialog.locator(".pf-stat", { hasText: "Kudos" })).toContainText(String(withPhotos.kudos));
   await expect(dialog.locator(".pf-photos img")).toHaveCount(withPhotos.photos.length);
+  await expect.poll(() => photoRequests).toBeGreaterThan(0);
   await expect(dialog.locator(`a[href="https://www.strava.com/activities/${withPhotos.id}"]`)).toBeVisible();
   const photo = dialog.locator(".pf-photos a").first();
   await photo.click();

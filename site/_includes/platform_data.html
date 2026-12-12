@@ -81,7 +81,7 @@ The finishing position is read from the race summary row (Position|..;) in each 
     {"id":{{ a.id | jsonify }},"name":{{ a.name | jsonify }},"date":{{ a.date | jsonify }},"time":{{ a.time | jsonify }},
      "sport":{{ a.sport | jsonify }},"workout":{{ a.workout | default: 0 | jsonify }},"distance":{{ a.distance | jsonify }},
      "elevation":{{ a.elevation | jsonify }},"moving":{{ a.moving | jsonify }},"kudos":{{ a.kudos | default: _act.kudos_count | default: 0 | jsonify }},
-      {%- comment -%} The latest activities also exist in the activities collection with a description and local photos. {%- endcomment -%}
+      {%- comment -%} The latest activities also exist in the activities collection with a description and CDN photo links. {%- endcomment -%}
       {%- assign _desc = _act.description | default: _act.content | default: "" | strip_html | strip -%}
       "text": {{ _desc | jsonify }},
       "photos": [
