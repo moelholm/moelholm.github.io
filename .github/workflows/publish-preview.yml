@@ -1,7 +1,10 @@
-name: Publish tested static preview
+# After pr-preview.yml succeeds, fetch its static-preview artifact on a fresh runner.
+# Update the PR's existing Netlify URL and comment without executing PR code.
+# pr-preview-cleanup.yml removes the preview when the PR closes or merges.
+name: "PR preview 2 · Publish to Netlify and link the PR"
 on:
   workflow_run:
-    workflows: ["PR Preview (Netlify)"]
+    workflows: ["PR preview 1 · Build and test the site"]
     types: [completed]
 
 permissions:

@@ -1,4 +1,7 @@
-name: PR Preview (Netlify)
+# When a PR opens or changes, build and test its site without Netlify credentials.
+# On success, publish-preview.yml picks up this run's static-preview artifact.
+# pr-preview-cleanup.yml removes the Netlify preview when the PR closes or merges.
+name: "PR preview 1 · Build and test the site"
 
 on:
   pull_request:

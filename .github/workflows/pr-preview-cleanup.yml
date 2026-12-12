@@ -1,4 +1,7 @@
-name: PR Preview Cleanup
+# pr-preview.yml builds the site; publish-preview.yml updates one Netlify URL per PR.
+# Closing the PR (including a merge) triggers this workflow independently of the build.
+# Delete only that PR's Netlify deployments; leave production and other previews alone.
+name: "PR preview 3 · Remove from Netlify when the PR closes"
 on:
   pull_request_target:
     branches: [master]
