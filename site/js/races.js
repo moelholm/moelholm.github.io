@@ -111,11 +111,6 @@
   function routePanel(r) {
     var profile = r.altitude.length > 2 ? PlatformCharts.profile(r.altitude) : '<p class="pf-note">No elevation profile for this race yet.</p>';
     var hasRoute = r.trackUrl || r.route;
-    var linked = /^https:\/\/www\.strava\.com\/activities\/(\d+)(?:\/overview)?\/?$/.exec(r.strava);
-    if (!hasRoute && linked) {
-      return '<div class="pf-panel" data-route-panel><h3>Route</h3><iframe class="pf-strava-map" loading="lazy" title="Strava race route" src="https://strava-embeds.com/activity/' +
-        linked[1] + '"></iframe><h3>Elevation</h3><div data-route-profile>' + profile + "</div></div>";
-    }
     var map = hasMaps && (hasRoute || RaceMaps.located(r)) ? '<div class="pf-map pf-map--route" data-route-map aria-label="Route map"></div>' : '<p class="pf-note">Route map unavailable.</p>';
     return '<div class="pf-panel" data-route-panel><h3>' + (hasRoute ? "Route" : "Location") + "</h3>" + map + "<h3>Elevation</h3><div data-route-profile>" + profile + "</div></div>";
   }

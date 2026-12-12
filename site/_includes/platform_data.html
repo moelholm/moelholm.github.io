@@ -58,7 +58,7 @@ The finishing position is read from the race summary row (Position|..;) in each 
       "strava": {{ _strava | jsonify }},
       "route": "",
       {%- if include.routes -%}
-      {% if _route.public_gpx == true %}"trackUrl": "/assets/race-tracks/{{ _sid }}.json",{% endif %}
+      {% if _route.track == true or _route.public_gpx == true %}"trackUrl": "/assets/race-tracks/{{ _sid }}.json",{% endif %}
       {%- endif -%}
       "altitude": {% if include.routes and _route.altitude %}{{ _route.altitude | jsonify }}{% else %}[]{% endif %},
       "photos": [

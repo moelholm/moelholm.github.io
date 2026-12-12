@@ -57,7 +57,8 @@ test("selecting a race shows its details, location and photos without requiring 
   await expect(page).toHaveURL(/#2025-race_mors_100_miles$/);
   const detail = page.locator("[data-detail]");
   await expect(detail.locator("h2")).toHaveText("Mors 100 Miles - 2025");
-  await expect(detail.locator("[data-route-map], iframe[title='Strava race route']")).toBeVisible();
+  await expect(detail.locator("[data-route-map]")).toBeVisible();
+  await expect(detail.locator("iframe")).toHaveCount(0);
   await expect(detail.locator(".pf-photos img").first()).toBeVisible();
   expect(problems).toEqual([]);
 });

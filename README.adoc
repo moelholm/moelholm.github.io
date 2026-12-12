@@ -117,7 +117,7 @@ Both are stored under `blog_collections/_activities` and `blog_collections/_toot
 
 === Race tracks
 
-Link a Strava activity in `race_results_strava` to include its route automatically. The importer retrieves the GPX as a signed-out visitor for every linked public race. When the export is unavailable, the race page uses Strava's own activity embed for the map and the importer reads the altitude stream without requesting private coordinates. Ascent from the activity fills missing race-report totals. A race without a recording cannot have a recorded route.
+Link a Strava activity in `race_results_strava` to include its route automatically. For every linked public race, the importer stores a sampled track from the signed-out GPX export or, when that needs a login, from the activity's location, altitude and time streams. Indoor activities without a location get the altitude profile only. Ascent from the activity fills missing race-report totals. A race without a recording cannot have a recorded route.
 
 Selecting an eligible race loads only its `site/assets/race-tracks/<activity-id>.json`: at most 2,000 samples from the publicly available segment. The map marker, elevation chart and keyboard slider select the same sample. GPX exports only those points, with elevation and UTC timestamps where recorded; nothing is filled in from a private source.
 
