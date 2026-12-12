@@ -1,8 +1,8 @@
-"""Publish only explicitly selected race tracks that Strava serves to a signed-out visitor."""
+"""Publish available public tracks and ascent for Strava activities linked from race reports."""
 import json
 import math
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -20,15 +20,12 @@ MAX_GPX_BYTES = 16 * 1024 * 1024
 
 
 def race_activity_ids(site):
-    allowed = json.loads((site / "_data/public_race_tracks.json").read_text())
-    if not isinstance(allowed, list) or not all(isinstance(v, str) and re.fullmatch(r"[1-9][0-9]*", v) for v in allowed):
-        raise ValueError("Invalid public_race_tracks allowlist")
     ids = set()
     for post in (site / "blog_collections/_running").glob("*.md"):
         parts = post.read_text().split("---", 2)
         if len(parts) == 3 and not parts[0].strip():
             match = ACTIVITY_ID.search(parts[1])
-            if match and match[1] in allowed:
+            if match:
                 ids.add(match[1])
     return ids
 
@@ -90,7 +87,21 @@ def public_track(aid):
         return None
 
 
-def sync_routes(repo_root: Path, activities, log=print, *, output_root=None):
+def altitude_profile(token, aid):
+    response = requests.get(f"https://www.strava.com/api/v3/activities/{aid}/streams",
+                            headers={"Authorization": f"Bearer {token}"},
+                            params={"keys": "altitude", "key_by_type": "true"}, timeout=30)
+    if response.status_code in (403, 404, 410):
+        return []
+    response.raise_for_status()
+    values = response.json().get("altitude", {}).get("data", [])
+    if not values or not all(isinstance(v, (int, float)) and math.isfinite(v) for v in values):
+        return []
+    count = min(160, len(values))
+    return [round(values[round(i * (len(values) - 1) / (count - 1))]) for i in range(count)] if count > 1 else []
+
+
+def sync_routes(repo_root: Path, activities, token, log=print, *, output_root=None):
     site = repo_root / "site"
     output = (output_root or repo_root) / "site"
     routes = output / "_data/routes"
@@ -107,13 +118,22 @@ def sync_routes(repo_root: Path, activities, log=print, *, output_root=None):
             except (ValueError, ZoneInfoNotFoundError):
                 track["zone"] = "UTC"
             fresh[aid] = track
-    for directory in (routes, tracks):
+    for directory, keep in ((routes, allowed), (tracks, fresh)):
         directory.mkdir(parents=True, exist_ok=True)
         for old in directory.glob("*.json"):
-            if old.stem not in fresh:
+            if old.stem not in keep:
                 old.unlink()
     for aid, track in fresh.items():
         (tracks / f"{aid}.json").write_text(json.dumps(track, separators=(",", ":")) + "\n")
-        (routes / f"{aid}.json").write_text('{"track":true,"public_gpx":true}\n')
+    today = datetime.now(timezone.utc).date().isoformat()
+    for aid in sorted(allowed):
+        record = {"public_gpx": aid in fresh, "elevation": public[aid].get("total_elevation_gain")}
+        if aid not in fresh or any(p[3] is None for p in fresh[aid]["points"]):
+            cached = site / "_data/routes" / f"{aid}.json"
+            previous = json.loads(cached.read_text()) if cached.exists() else {}
+            record["altitude"] = (previous["altitude"] if previous.get("profile_checked") == today
+                                  and previous.get("elevation") == record["elevation"] else altitude_profile(token, aid))
+            record["profile_checked"] = today
+        (routes / f"{aid}.json").write_text(json.dumps(record) + "\n")
     log(f"Published {len(fresh)} verified race tracks")
     return len(fresh)

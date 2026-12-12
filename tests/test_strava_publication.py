@@ -52,7 +52,6 @@ class PublicationTest(unittest.TestCase):
             root = Path(work)
             data = root / "site/_data"
             data.mkdir(parents=True)
-            (data / "public_race_tracks.json").write_text("[]")
             sync.sync("test", root)
             self.assertEqual([c.args[1] for c in detail.call_args_list], ["1"])
             assets = root / "site/assets/activities_media"
