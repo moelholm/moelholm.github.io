@@ -143,11 +143,11 @@
   function renderSplits(period, list) {
     var runs = C.runTypeSplit(state.sport && state.sport !== "Running" ? [] : list.filter(function (a) { return a.runType; }));
     $("[data-run-split]").innerHTML = PlatformCharts.donut(runs.map(function (g) {
-      return { label: g.label, value: g.secs, swatch: "run-" + g.type, sub: g.count + " runs · " + fmt(g.km) + " km · " + hours(g.secs), href: query({ sport: "Running", runType: g.type }) };
+      return { label: g.label, value: g.secs, swatch: "run-" + g.type, sub: g.count + " runs · " + fmt(g.km) + " km · " + C.hoursMinutes(g.secs), href: query({ sport: "Running", runType: g.type }) };
     }), String(runs.reduce(function (n, g) { return n + g.count; }, 0)), "runs");
     var sports = C.sportSplit(period);
     $("[data-sport-split]").innerHTML = PlatformCharts.donut(sports.map(function (g) {
-      return { label: g.label, value: g.secs, sub: g.count + " sessions · " + hours(g.secs) + (g.km >= 1 ? " · " + fmt(g.km) + " km" : ""), href: query({ sport: g.label, runType: "" }) };
+      return { label: g.label, value: g.secs, sub: g.count + " sessions · " + C.hoursMinutes(g.secs) + (g.km >= 1 ? " · " + fmt(g.km) + " km" : ""), href: query({ sport: g.label, runType: "" }) };
     }), String(period.length), "sessions");
   }
 

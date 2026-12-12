@@ -3,6 +3,13 @@ const assert = require("node:assert/strict");
 const RaceTypes = require("../../site/js/race-types.js");
 const Core = require("../../site/js/platform-core.js");
 
+test("training split times use minutes and carry rounded minutes into hours", () => {
+  assert.equal(Core.hoursMinutes(720), "12 min");
+  assert.equal(Core.hoursMinutes(4500), "1 h 15 min");
+  assert.equal(Core.hoursMinutes(3599), "1 h");
+  assert.equal(Core.hoursMinutes(42), "42 sec");
+});
+
 function race(overrides) {
   return Object.assign({
     title: "Some Race 2025", url: "/blog/running/some_race", date: "2025-05-10", distance: 10, elevation: "",

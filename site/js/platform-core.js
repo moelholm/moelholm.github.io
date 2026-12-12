@@ -39,6 +39,13 @@
     return h + ":" + (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
   }
 
+  function hoursMinutes(secs) {
+    if (secs > 0 && secs < 60) return Math.round(secs) + " sec";
+    var minutes = Math.round(secs / 60);
+    if (minutes < 60) return minutes + " min";
+    return Math.floor(minutes / 60) + " h" + (minutes % 60 ? " " + minutes % 60 + " min" : "");
+  }
+
   function pace(secs, distanceKm) {
     if (!secs || !distanceKm) return "-";
     var perKm = secs / distanceKm;
@@ -303,7 +310,7 @@
 
   return {
     HALF_KM: HALF_KM, MARATHON_KM: MARATHON_KM,
-    num: num, fmt: fmt, km: km, seconds: seconds, clock: clock, pace: pace, rank: rank, topPercent: topPercent,
+    num: num, fmt: fmt, km: km, seconds: seconds, clock: clock, hoursMinutes: hoursMinutes, pace: pace, rank: rank, topPercent: topPercent,
     seriesKey: seriesKey, seriesName: seriesName, decodePolyline: decodePolyline,
     prepareRaces: prepareRaces, years: years, inYear: inYear, summarize: summarize,
     monthlyVolume: monthlyVolume, yearlyVolume: yearlyVolume, mix: mix,
