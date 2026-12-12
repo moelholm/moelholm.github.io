@@ -9,7 +9,7 @@
   var C = PlatformCore, esc = PlatformCharts.esc, stat = PlatformCharts.stat, fmt = C.fmt;
   var DATA = JSON.parse(dataEl.textContent);
   var all = C.prepareTraining(DATA.activities, DATA.races);
-  var VIEWS = [["week", "Week"], ["month", "Month"], ["all", "6 months"], ["history", "Since Jan 2025"]];
+  var VIEWS = [["week", "Week"], ["month", "Month"], ["all", "6 months"], ["year", "Year"]];
   var PAGE = 25;
   var today = new Date().toISOString().slice(0, 10);
   var window6 = C.rangeOf("all", today);
@@ -23,22 +23,22 @@
     var f = formatters[key] || (formatters[key] = new Intl.DateTimeFormat("en-GB", Object.assign({ timeZone: "UTC" }, opts)));
     return f.format(new Date(iso + "T12:00:00Z"));
   }
-  function overview() { return state.view === "all" || state.view === "history"; }
+  function overview() { return state.view === "all" || state.view === "year"; }
 
   // State <-> address, so every view can be linked to and the browser's back button works.
   function fromQuery(search) {
     var q = new URLSearchParams(search);
     var view = VIEWS.some(function (v) { return v[0] === q.get("view"); }) ? q.get("view") : "all";
     var date = C.trainingAnchor(q.get("date"), today);
+    if (q.get("view") === "history") { view = "year"; date = C.TRAINING_START; }
     var activity = /^\d+$/.test(q.get("activity") || "") ? q.get("activity") : "";
     state = { view: view, anchor: date, sport: q.get("sport") || "", runType: q.get("type") || "", activity: activity, shown: PAGE };
     if (state.runType) state.sport = "Running";
-    if (overview()) state.anchor = today;
   }
   function query(changes) {
     var s = Object.assign({}, state, changes), q = new URLSearchParams();
     if (s.view !== "all") q.set("view", s.view);
-    if (s.view === "week" || s.view === "month") q.set("date", s.anchor);
+    if (s.view !== "all" || s.anchor !== today) q.set("date", s.anchor);
     if (s.sport) q.set("sport", s.sport);
     if (s.runType) q.set("type", s.runType);
     if (s.activity) q.set("activity", s.activity);
@@ -49,13 +49,14 @@
   function range() {
     var r = C.rangeOf(state.view, state.anchor);
     if (r.from < C.TRAINING_START) r.from = C.TRAINING_START;
+    if (state.view === "year" && r.to > today) r.to = today;
     return r;
   }
   function within(r) { return function (a) { return a.date >= r.from && a.date <= r.to; }; }
   function matches(a) { return (!state.sport || a.group === state.sport) && (!state.runType || a.runType === state.runType); }
 
   function rangeLabel(r) {
-    if (state.view === "history") return "Jan 2025 – " + day(r.to, { month: "short", year: "numeric" });
+    if (state.view === "year") return r.from.slice(0, 4);
     if (state.view === "month") return day(r.from, { month: "long", year: "numeric" });
     var sameMonth = r.from.slice(0, 7) === r.to.slice(0, 7);
     return day(r.from, sameMonth ? { day: "numeric" } : { day: "numeric", month: "short" }) + " – " + day(r.to, { day: "numeric", month: "short", year: "numeric" });
@@ -72,8 +73,8 @@
   function renderFilters(r, period) {
     pills("[data-views]", "view", VIEWS);
     $("[data-range-label]").textContent = rangeLabel(r);
-    $('[data-step="-1"]').disabled = overview() || r.from <= C.TRAINING_START;
-    $('[data-step="1"]').disabled = overview() || r.to >= today;
+    $('[data-step="-1"]').disabled = r.from <= C.TRAINING_START;
+    $('[data-step="1"]').disabled = r.to >= today;
     pills("[data-sports]", "sport", [["", "All"]].concat(C.sportSplit(period).map(function (g) { return [g.label, g.label]; })));
     var runTypes = state.sport === "Running" || state.sport === "" ? C.runTypeSplit(period) : [];
     $("[data-run-types]").hidden = !runTypes.length;
@@ -108,7 +109,7 @@
   // Daily, weekly or monthly buckets keep the chart usable at each scale.
   function renderVolume(r, list) {
     var points;
-    if (state.view === "history") {
+    if (state.view === "year") {
       points = C.monthlyTraining(list, r.from, r.to).map(function (m, i, months) {
         var label = day(m.start, { month: "short", year: "numeric" });
         return { label: label, tick: i % Math.ceil(months.length / 5) ? "" : label, value: Math.round(m.secs / 360) / 10,
@@ -128,7 +129,7 @@
           value: Math.round(d.secs / 360) / 10, detail: d.count + " sessions · " + fmt(d.km, 1) + " km" };
       });
     }
-    $("[data-volume-title]").textContent = state.view === "history" ? "Hours per month" : state.view === "all" ? "Hours per week" : "Hours per day";
+    $("[data-volume-title]").textContent = state.view === "year" ? "Hours per month" : state.view === "all" ? "Hours per week" : "Hours per day";
     PlatformCharts.bars($("[data-volume]"), points, "h");
   }
 
@@ -145,7 +146,7 @@
 
   // GitHub-style calendar of the six months: one column per week, one cell per day, shaded by training time.
   function renderHeatmap(r) {
-    var end = !overview() && r.from < window6.from ? r.to : today;
+    var end = r.from < window6.from && r.to < today ? r.to : today;
     var from = C.rangeOf("all", end).from;
     if (from < C.TRAINING_START) from = C.TRAINING_START;
     var start = C.addDays(from, -C.weekday(from));
@@ -219,7 +220,7 @@
 
   function needsArchive() {
     var through = DATA.archiveThrough || C.addDays(window6.from, -1);
-    return state.view === "history" || (!overview() && (range().from < window6.from || previous(range()).from <= through)) ||
+    return range().from <= through || (!overview() && previous(range()).from <= through) ||
       (state.activity && !all.some(function (a) { return a.id === state.activity; }));
   }
 
@@ -266,7 +267,7 @@
 
   function update(changes) {
     Object.assign(state, changes, { shown: PAGE });
-    state.anchor = overview() ? today : C.trainingAnchor(state.anchor, today);
+    state.anchor = C.trainingAnchor(state.anchor, today);
     render();
   }
 

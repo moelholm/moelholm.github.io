@@ -3,8 +3,8 @@ const { test, expect, platformData } = require("./fixtures");
 const sessions = (page) => page.locator("[data-sessions] .pf-item");
 
 test.beforeEach(async ({ page }) => {
-  const latest = require("../../site/_data/training.json")[0].date;
-  await page.clock.setFixedTime(new Date(latest + "T12:00:00Z"));
+  const { through } = require("../../site/_data/training_history.json");
+  await page.clock.setFixedTime(new Date(Date.parse(through + "T12:00:00Z") + 183 * 864e5));
 });
 
 test("filters by sport and run type", async ({ page, problems }) => {
@@ -33,7 +33,7 @@ test("filters by sport and run type", async ({ page, problems }) => {
 test("steps through weeks and months, and the heatmap opens a day's week", async ({ page, problems }) => {
   await page.goto("/training/");
   await expect(page.locator("[data-volume] .pf-bar")).toHaveCount(27);
-  await expect(page.locator('[data-step="-1"]')).toBeDisabled();
+  await expect(page.locator('[data-step="-1"]')).toBeEnabled();
 
   await page.locator('[data-views] [data-value="week"]').click();
   await expect(page.locator("[data-volume] .pf-bar")).toHaveCount(7);
@@ -126,18 +126,21 @@ test("loads history only on demand and drills into the first month and week", as
   await page.goto("/races/");
   expect((await platformData(page)).activities).toHaveLength(0);
   await page.goto("/training/");
-  const recent = (await platformData(page)).activities.length;
   await expect(sessions(page).first()).toBeVisible();
   expect(requests).toBe(0);
-  await page.getByRole("button", { name: "Since Jan 2025" }).click();
-  await expect(page).toHaveURL(/view=history/);
-  await expect(page.locator("[data-summary]")).toHaveText(`${recent + archive.length} sessions`);
+  await page.getByRole("button", { name: "Year", exact: true }).click();
+  while (await page.locator('[data-step="-1"]').isEnabled()) await page.locator('[data-step="-1"]').click();
+  await expect(page.locator("[data-range-label]")).toHaveText("2025");
   await expect(page.locator("[data-volume-title]")).toHaveText("Hours per month");
   await expect(sessions(page)).toHaveCount(25);
   expect(requests).toBe(1);
   await page.locator("[data-volume] .pf-bar").first().click();
   await expect(page).toHaveURL(/view=month&date=2025-01-01/);
   await expect(page.locator('[data-step="-1"]')).toBeDisabled();
+  await page.locator('[data-step="1"]').click();
+  await expect(page.locator("[data-range-label]")).toHaveText("February 2025");
+  await page.locator('[data-step="-1"]').click();
+  await expect(page.locator("[data-range-label]")).toHaveText("January 2025");
   const january = archive.filter(a => a.date.startsWith("2025-01")).length;
   await expect(sessions(page)).toHaveCount(Math.min(25, january));
   await page.locator('[data-day="2025-01-01"]').click();

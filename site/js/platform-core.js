@@ -207,7 +207,7 @@
   }
 
   function rangeOf(view, anchor) {
-    if (view === "history") return { from: TRAINING_START, to: anchor };
+    if (view === "year") return { from: anchor.slice(0, 4) + "-01-01", to: anchor.slice(0, 4) + "-12-31" };
     if (view === "week") { var from = addDays(anchor, -weekday(anchor)); return { from: from, to: addDays(from, 6) }; }
     if (view === "month") {
       var first = anchor.slice(0, 8) + "01";
@@ -218,6 +218,7 @@
 
   // The same kind of range just before (dir -1) or after (dir 1) the one around `anchor`.
   function shiftAnchor(view, anchor, dir) {
+    if (view === "all") return addDays(anchor, dir * 183);
     var r = rangeOf(view, anchor);
     return dir < 0 ? addDays(r.from, -1) : addDays(r.to, 1);
   }

@@ -120,8 +120,8 @@ Historical edits or deletions require a fresh backfill (remove the generated arc
 Photo lookups only cover recent sessions with changed photo counts, at most 30 per training sync. Archived sessions retain previously cached photo links.
 
 Home embeds only the recent sport, distance and moving time needed for its training split. Races embeds no training sessions.
-Training initially shows six months; choosing *Since Jan 2025*, opening an older session link, or browsing an older week/month loads `/training/history.json` on demand.
-The history chart links each month to its sessions. Views and filters can be shared via their URLs, for example `/training/?view=month&date=2025-01-01&sport=Running`.
+Training initially shows six months. The same previous/next controls navigate weeks, months, six-month periods and years back to January 2025. Older periods and session links load `/training/history.json` automatically, without a separate archive view.
+The year chart links each month to its sessions. Views and filters can be shared via their URLs, for example `/training/?view=month&date=2025-01-01&sport=Running`.
 
 === Photos
 

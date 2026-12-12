@@ -191,7 +191,7 @@ test("historical navigation clamps anchors and includes empty calendar months", 
   assert.equal(Core.trainingAnchor("2024-12-20", today), "2025-01-01");
   assert.equal(Core.trainingAnchor("2026-02-31", today), today);
   assert.equal(Core.trainingAnchor("2030-07-01", today), today);
-  assert.deepEqual(Core.rangeOf("history", today), { from: "2025-01-01", to: today });
+  assert.deepEqual(Core.rangeOf("year", today), { from: "2026-01-01", to: "2026-12-31" });
   const rows = Core.monthlyTraining(["2024-12-31", "2025-01-01", "2025-03-05", "2025-03-09"].map(date => run({ date })), "2025-01-01", "2025-03-08");
   assert.deepEqual(rows.map(m => [m.start, m.count, m.km]), [["2025-01-01", 1, 8], ["2025-02-01", 0, 0], ["2025-03-01", 1, 8]]);
 });
