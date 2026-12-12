@@ -17,8 +17,9 @@ Without include.strava (only before the first import writes _data/strava_races.j
   {%- assign _sec = _s.elapsed | modulo: 60 -%}
   {%- capture _duration -%}{% if _s.elapsed > 0 %}{{ _h }}h{{ _m }}m{{ _sec }}s{% endif %}{%- endcapture -%}
   {%- assign _lname = _s.name | downcase -%}
-  {%- comment -%} A relay is the one race type Strava cannot tell; the report may add it. {%- endcomment -%}
-  {%- capture _derived -%}race running{% if _s.sport == "TrailRun" %} trailrunning{% endif %}{% if _km >= 21 and _km < 21.6 %} halfmarathon{% elsif _km >= 42 and _km < 43 %} marathon{% elsif _km >= 43 %} ultrarunning{% endif %}{% if _lname contains "backyard" %} backyard-ultra{% endif %}{% if _post.tags contains "relay" %} relay{% endif %}{%- endcapture -%}
+  {%- comment -%} Half and full marathon are road distances; GPS puts trail marathons a little over 43 km, so ultra starts at 45 km.
+  A relay is the one race type Strava cannot tell; the report may add it. {%- endcomment -%}
+  {%- capture _derived -%}race running{% if _s.sport == "TrailRun" %} trailrunning{% endif %}{% if _km >= 45 %} ultrarunning{% elsif _s.sport != "Run" %}{% elsif _km >= 21 and _km < 21.6 %} halfmarathon{% elsif _km >= 42 and _km < 43 %} marathon{% endif %}{% if _lname contains "backyard" %} backyard-ultra{% endif %}{% if _post.tags contains "relay" %} relay{% endif %}{%- endcapture -%}
   {%- assign _tags = _derived | split: " " -%}
 {%- else -%}
   {%- assign _strava = _post.race_results_strava | default: "" | replace: "&amp;", "&" -%}

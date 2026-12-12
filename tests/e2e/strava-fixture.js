@@ -45,7 +45,9 @@ function setup() {
       elevation: 4, moving: 1150, elapsed: 1200, kudos: 3, start: [56.8, 8.8] },
     { id: 980002, name: "Strava only trail race", date: "2025-10-04", time: "09:00", sport: "TrailRun", distance: 12345,
       elevation: 210, moving: 3500, elapsed: 3723, kudos: 5, start: [56.1, 10.2],
-      photos: [{ thumb: photo + "?size=400", url: photo }] }
+      photos: [{ thumb: photo + "?size=400", url: photo }] },
+    { id: 980004, name: "Strava trail marathon", date: "2025-11-01", time: "09:00", sport: "TrailRun", distance: 44200,
+      elevation: 900, moving: 18000, elapsed: 19000, kudos: 2, start: [56.2, 10.1] }
   ]);
   write("blog_collections/_running/2025-10-11-report-only.md",
     `---\ntitle: Report only race\nrace_date: 2025-10-11\ntags: [race]\ndistance_km: 10\nrace_results_strava: https://www.strava.com/activities/980003/overview\n---\n`);

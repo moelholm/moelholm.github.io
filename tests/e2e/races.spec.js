@@ -135,9 +135,11 @@ test("Strava races are listed with or without a race report", async ({ page, pro
   const races = (await platformData(page)).races;
   expect(races.find((r) => r.title === "Synthetic race").photos).toEqual([]);
   expect(races.find((r) => r.title === "Strava only trail race").tags).toContain("trailrunning");
+  // GPS puts trail marathons a little over 43 km: neither a road marathon nor an ultra.
+  expect(races.find((r) => r.title === "Strava trail marathon").tags).toEqual(["race", "running", "trailrunning"]);
   // A report without a Strava race flag adds no race.
   const titles = (await platformData(page)).races.map((r) => r.title);
-  expect(titles.sort()).toEqual(["Strava only trail race", "Synthetic race"]);
+  expect(titles.sort()).toEqual(["Strava only trail race", "Strava trail marathon", "Synthetic race"]);
   expect(problems).toEqual([]);
 });
 
