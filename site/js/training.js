@@ -190,7 +190,7 @@
   }
   function engagement(a) {
     var n = (a.photos || []).length;
-    return (a.kudos ? '<span title="Kudos"><i class="fa-solid fa-thumbs-up"></i> ' + a.kudos + "</span>" : "") +
+    return (a.likes ? '<span title="Kudos"><i class="fa-solid fa-thumbs-up"></i> ' + a.likes + "</span>" : "") +
       (n ? '<span title="Photos"><i class="fa-solid fa-camera"></i> ' + n + "</span>" : "");
   }
 
@@ -214,10 +214,10 @@
       '<p class="pf-meta">' + day(a.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + (a.time ? " · " + esc(a.time) : "") + "</p>" +
       "<h2>" + esc(a.name || a.group) + '</h2><div class="pf-tags">' + typeTag(a) + "</div>" +
       '<div class="pf-stats">' + stat("Time", C.clock(a.moving)) + stat("Distance", a.distance ? C.km(Math.round(a.km * 10) / 10) : "-", a.runType && a.distance ? C.pace(a.moving, a.km) : "") +
-      stat("Climbing", a.elevation ? fmt(a.elevation) + " m" : "-") + stat("Kudos", fmt(a.kudos || 0)) + "</div>" +
+      stat("Climbing", a.elevation ? fmt(a.elevation) + " m" : "-") + stat("Kudos", fmt(a.likes || 0)) + "</div>" +
       (a.text ? '<p class="pf-activity-text">' + esc(a.text).replace(/\n+/g, "<br>") + "</p>" : "") +
       (photos ? '<div class="pf-photos">' + photos + "</div>" : "") +
-      '<div class="pf-actions"><a class="pf-btn pf-btn--primary" href="https://www.strava.com/activities/' + esc(a.id) + '" target="_blank" rel="noopener"><i class="fa-brands fa-strava"></i> Open on Strava</a></div>';
+      '<div class="pf-actions"><a class="pf-btn pf-btn--primary" href="' + esc(a.url) + '" target="_blank" rel="noopener"><i class="fa-brands fa-strava"></i> Open on Strava</a></div>';
     if (!dialog.open) dialog.showModal();
   }
 

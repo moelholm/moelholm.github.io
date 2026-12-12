@@ -8,13 +8,15 @@ const today = "2026-12-12", through = "2026-06-12", gpsId = "980001";
 const photo = "https://dgtzuqphqg23d.cloudfront.net/photos/test-session.jpg";
 const date = (from, days) => new Date(Date.parse(from) + days * 864e5).toISOString().slice(0, 10);
 const row = (id, day, i) => ({
-  visibility: "everyone", id: String(id + i), name: `Synthetic test session ${id + i}`, date: day, time: "07:00",
-  sport: ["Run", "WeightTraining", "HighIntensityIntervalTraining", "HybridRacing"][i % 4],
-  workout: i % 4 === 0 ? (i % 8 ? 2 : 3) : 0, distance: 5200, moving: 2000, elevation: 40, kudos: 7
+  id: String(id + i), source: "strava", url: `https://www.strava.com/activities/${id + i}`, public: true, non_training: false,
+  name: `Synthetic test session ${id + i}`, date: day, time: "07:00", sport: ["run", "strength", "hiit", "hyrox"][i % 4],
+  ...(i % 4 === 0 ? { run_type: i % 8 ? "long" : "workout" } : {}), distance: 5200, moving: 2000, elapsed: 2100, elevation: 40, likes: 7
 });
 const recent = Array.from({ length: 60 }, (_, i) => row(910000, date(today, -i), i));
 const archive = Array.from({ length: 35 }, (_, i) => row(920000, date("2025-01-01", i), i)).reverse();
 archive[archive.length - 1].photos = [{ thumb: photo + "?size=400", url: photo }];
+recent[0].description = "Synthetic session notes";
+recent[0].photos = [{ thumb: photo + "?size=400", url: photo }];
 
 function setup() {
   fs.mkdirSync(cache, { recursive: true });
@@ -31,23 +33,23 @@ function setup() {
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, typeof content === "string" ? content : JSON.stringify(content));
   }
-  const legacy = { ...recent[0], id: "999999", visibility: undefined, name: "unverified-legacy-sentinel" };
+  const legacy = { ...recent[0], id: "999999", public: undefined, name: "unverified-legacy-sentinel" };
   write("_data/training.json", [legacy, ...recent]);
   const months = [...new Set(archive.map(a => a.date.slice(0, 7)))];
   write("_data/training_history.json", { through, months, by_id: Object.fromEntries(archive.map(a => [a.id, a.date.slice(0, 7)])) });
   for (const month of months) write(`training/history/${month}.json`, archive.filter(a => a.date.startsWith(month)));
-  write("blog_collections/_activities/2026-12-12-session.md",
-    `---\nvisibility: everyone\nremote_url: https://www.strava.com/activities/910000\nmedia: [{"url":"${photo}"}]\n---\n`);
   write("blog_collections/_running/2025-09-06-synthetic.md",
     `---\ntitle: Synthetic race\nrace_date: 2025-09-06\ntags: [race]\nrace_latitude: 56.8\nrace_longitude: 8.8\ndistance_km: 2.4\nrace_results_strava: https://www.strava.com/activities/${gpsId}/overview\n---\n![Report photo](/img_running/2025-09-06/report.jpg)\n`);
-  write("_data/strava_races.json", [
-    { id: Number(gpsId), name: "Synthetic race", date: "2025-09-06", time: "10:00", sport: "Run", distance: 2400,
-      elevation: 4, moving: 1150, elapsed: 1200, kudos: 3, start: [56.8, 8.8] },
-    { id: 980002, name: "Strava only trail race", date: "2025-10-04", time: "09:00", sport: "TrailRun", distance: 12345,
-      elevation: 210, moving: 3500, elapsed: 3723, kudos: 5, start: [56.1, 10.2],
-      photos: [{ thumb: photo + "?size=400", url: photo }] },
-    { id: 980004, name: "Strava trail marathon", date: "2025-11-01", time: "09:00", sport: "TrailRun", distance: 44200,
-      elevation: 900, moving: 18000, elapsed: 19000, kudos: 2, start: [56.2, 10.1] }
+  const race = (id, rest) => ({ id, source: "strava", url: `https://www.strava.com/activities/${id}`, non_training: false,
+    run_type: "race", photos: [], ...rest });
+  write("_data/races.json", [
+    race(gpsId, { name: "Synthetic race", date: "2025-09-06", time: "10:00", sport: "run", distance: 2400,
+      elevation: 4, moving: 1150, elapsed: 1200, likes: 3, start: [56.8, 8.8] }),
+    race("980002", { name: "Strava only trail race", date: "2025-10-04", time: "09:00", sport: "trail_run", distance: 12345,
+      elevation: 210, moving: 3500, elapsed: 3723, likes: 5, start: [56.1, 10.2],
+      photos: [{ thumb: photo + "?size=400", url: photo }] }),
+    race("980004", { name: "Strava trail marathon", date: "2025-11-01", time: "09:00", sport: "trail_run", distance: 44200,
+      elevation: 900, moving: 18000, elapsed: 19000, likes: 2, start: [56.2, 10.1] })
   ]);
   write("blog_collections/_running/2025-10-11-report-only.md",
     `---\ntitle: Report only race\nrace_date: 2025-10-11\ntags: [race]\ndistance_km: 10\nrace_results_strava: https://www.strava.com/activities/980003/overview\n---\n`);

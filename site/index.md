@@ -71,10 +71,10 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
       <article class="pf-panel">
         <header class="pf-panel__head"><h3><i class="fa-brands fa-strava"></i> Latest training</h3><a class="pf-more" href="/training/">Training log <i class="fa-solid fa-arrow-right"></i></a></header>
         <ul class="pf-racelist pf-racelist--flat">
-          {%- assign public_training = site.data.training | where: "visibility", "everyone" | where_exp: "a", "a.non_training != true" -%}
+          {%- assign public_training = site.data.training | where: "public", true | where_exp: "a", "a.non_training != true" -%}
           {%- for t in public_training limit: 5 -%}
-          {%- assign sport = t.sport | replace: "WeightTraining", "Strength" | replace: "TrailRun", "Trail run" | replace: "VirtualRun", "Treadmill" | replace: "HighIntensityIntervalTraining", "HYROX training" | replace: "HybridRacing", "HYROX training" -%}
-          <li class="pf-racerow"><a class="pf-racerow__main" href="/training/?activity={{ t.id | url_encode }}"><span class="pf-racerow__date">{{ t.date | date: "%b %-d" }}</span><strong>{{ t.name | default: sport | escape }}</strong><small>{{ sport | escape }}{% if t.distance > 0 %} · {{ t.distance | divided_by: 1000.0 | round: 1 }} km{% endif %} · {{ t.moving | divided_by: 60 }} min{% if t.kudos > 0 %} · <i class="fa-solid fa-thumbs-up"></i> {{ t.kudos }}{% endif %}</small></a></li>
+          {%- case t.sport -%}{%- when "strength", "workout" -%}{%- assign sport = "Strength" -%}{%- when "virtual_run" -%}{%- assign sport = "Treadmill" -%}{%- when "hiit", "hyrox" -%}{%- assign sport = "HYROX training" -%}{%- else -%}{%- assign sport = t.sport | replace: "_", " " | capitalize -%}{%- endcase -%}
+          <li class="pf-racerow"><a class="pf-racerow__main" href="/training/?activity={{ t.id | url_encode }}"><span class="pf-racerow__date">{{ t.date | date: "%b %-d" }}</span><strong>{{ t.name | default: sport | escape }}</strong><small>{{ sport | escape }}{% if t.distance > 0 %} · {{ t.distance | divided_by: 1000.0 | round: 1 }} km{% endif %} · {{ t.moving | divided_by: 60 }} min{% if t.likes > 0 %} · <i class="fa-solid fa-thumbs-up"></i> {{ t.likes }}{% endif %}</small></a></li>
           {%- else -%}
           <li class="pf-empty">No public sessions available.</li>
           {%- endfor -%}

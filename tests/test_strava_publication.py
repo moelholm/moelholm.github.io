@@ -6,6 +6,7 @@ from unittest.mock import Mock, patch
 
 from tools.collection_utils import replace_paths
 from tools import fetch_strava_activities as sync
+from tools import strava_training as training
 from tools.strava_publication import is_public
 
 
@@ -31,16 +32,17 @@ class PublicationTest(unittest.TestCase):
                   "sport_type": "Run", "total_photo_count": 1, "athlete": {"id": 17}, "name": 'Quoted "run"'}
         rows = [public, {**public, "id": 2, "visibility": "followers_only"}, {"id": 3, "private": False},
                 {**public, "id": 4, "visibility": None}]
+        detail = {}
         allowed_url = "https://dgtzuqphqg23d.cloudfront.net/photos/public.jpeg"
         def get(url, **kw):
             if url.endswith("/activities/1"):
-                return Mock(json=lambda: {**public, "description": "Notes"})
+                return Mock(headers={}, json=lambda: {**public, "description": "Notes", **detail})
             self.assertTrue(url.endswith("/1/photos"), "Importer must not download CDN image bytes")
             size = kw["params"]["size"]
             photo = {"unique_id": "matched", "activity_id": 1, "athlete_id": 17, "source": 1,
                      "urls": {str(size): allowed_url + f"?size={size}"}}
             unmatched = {**photo, "unique_id": f"unmatched-{size}"}
-            return Mock(json=lambda: [unmatched, photo, {**photo, "activity_id": 2}, {**photo, "hidden": True},
+            return Mock(headers={}, json=lambda: [unmatched, photo, {**photo, "activity_id": 2}, {**photo, "hidden": True},
                                       {**photo, "visibility": "only_me"}, {**photo, "activity_visibility": None},
                                       {**photo, "unique_id": "other", "athlete_id": 42},
                                       {**photo, "unique_id": "third-party", "source": 2},
@@ -49,38 +51,33 @@ class PublicationTest(unittest.TestCase):
                                       {"urls": photo["urls"]}])
 
         with (TemporaryDirectory(dir=".") as work, patch.object(sync, "fetch_since", return_value=rows) as listing,
-              patch.object(sync, "fetch_activity_detail", return_value=public) as detail,
-              patch.object(sync.requests, "get", side_effect=get) as fetch):
+              patch.object(training.requests, "get", side_effect=get) as fetch):
             root = Path(work)
             data = root / "site/_data"
             data.mkdir(parents=True)
             sync.sync("test", root)
-            self.assertEqual([c.args[1] for c in detail.call_args_list], ["1"])
-            assets = root / "site/assets/activities_media"
-            self.assertFalse(list(assets.rglob("*.jpg")))
-            entries = root / "site/blog_collections/_activities"
-            entry = entries / "2026-12-10-1.md"
-            original = entry.read_text()
-            media = json.loads(next(line[7:] for line in original.splitlines() if line.startswith("media: ")))
-            self.assertEqual(media, [{"thumb": allowed_url + "?size=400", "url": allowed_url + "?size=5000",
-                                      "alt": public["name"]}])
-            # The activity in the recent collection still gets its description and photos in the model.
-            row = json.loads((data / "training.json").read_text())[0]
-            self.assertEqual((row["description"], row["photos"]), ("Notes", [{k: v for k, v in media[0].items() if k != "alt"}]))
+            self.assertFalse(list(root.rglob("*.jpg")))
+            self.assertFalse((root / "site/blog_collections").exists())
+            [row] = json.loads((data / "training.json").read_text())
+            self.assertEqual((row["id"], row["description"], row["photos"]),
+                             ("1", "Notes", [{"thumb": allowed_url + "?size=400", "url": allowed_url + "?size=5000"}]))
+            original = (data / "training.json").read_text()
             # Failure must not be interpreted as a complete empty snapshot.
             listing.side_effect = RuntimeError("listing failed")
             with self.assertRaises(RuntimeError):
                 sync.sync("test", root)
-            self.assertEqual(entry.read_text(), original)
             listing.side_effect = None
-            detail.return_value = {"id": 1, "visibility": "only_me"}
-            fetch.reset_mock()
             with patch.object(sync, "sync_routes", side_effect=RuntimeError("GPX service unavailable")):
                 with self.assertRaises(RuntimeError):
                     sync.sync("test", root)
-            self.assertEqual(entry.read_text(), original)
+            # An activity made private between the listing and its detail aborts the export.
+            detail["visibility"] = "only_me"
+            with self.assertRaises(training.AudienceRevoked):
+                sync.sync("test", root)
+            self.assertEqual((data / "training.json").read_text(), original)
+            # Once the listing no longer shows it, it is removed without any further reads.
+            listing.return_value = rows[1:]
+            fetch.reset_mock()
             sync.sync("test", root)
-            self.assertFalse(list(assets.rglob("*.jpg")))
-            self.assertEqual([p.name for p in entries.glob("*.md")], ["meta.md"])
             self.assertEqual(json.loads((data / "training.json").read_text()), [])
             fetch.assert_not_called()

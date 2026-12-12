@@ -30,17 +30,13 @@ Always make sure the Jekyll dev server is running at the start of a race-post se
 Automatically extract the race details from the repository before asking the user for missing information:
 
 1. **Race Calendar**: Check `site/race_calendar_YYYY.md` for `date` (`race_date`), `distance`, and `url` (`race_website`).
-2. **Strava & Mastodon Collections**: Check `site/blog_collections/_activities/` and `site/blog_collections/_toots/` around `race_date` for:
-   - Strava activity (`id`, `distance_m`, `elevation_gain_m`, `elapsed_time_s`, and personal race notes in `description` such as official time, position, weather, bonks, aid station shoutouts).
-   - Mastodon toots from race day and the day after.
-3. **Git History for Older Races (Crucial in Codespaces)**:
-   - `_activities` and `_toots` only keep the 10 most recent items, and Codespaces clones are shallow (`grafted`).
-   - If `race_date` is older than the current 10-item window, fetch git history back to the race date and inspect commits from race week:
-     ```bash
-     git fetch --shallow-since="<race_date_minus_1_day>" origin master
-     git log --since="<race_date>" --until="<race_date_plus_4_days>" --oneline -- site/blog_collections/_activities/ site/blog_collections/_toots/
-     ```
-   - Read the exact activity and toot files from those commits using `git show <commit>:site/blog_collections/_activities/...` and `git show <commit>:site/blog_collections/_toots/...`.
+2. **Strava activity**: Find the race in `site/_data/races.json` (all races; recent ones are also in `site/_data/training.json`, older ones in `site/training/history/YYYY-MM.json`) by `date`. It has `id`, `url`, `distance`, `elevation`, `elapsed`, `photos` and the personal race notes in `description` (official time, position, weather, bonks, aid station shoutouts).
+3. **Mastodon toots**: Check `site/blog_collections/_toots/` around `race_date` for toots from race day and the day after. It only keeps the 10 most recent items, and Codespaces clones are shallow (`grafted`). For older races, fetch git history back to the race date and read the toots from race week:
+   ```bash
+   git fetch --shallow-since="<race_date_minus_1_day>" origin master
+   git log --since="<race_date>" --until="<race_date_plus_4_days>" --oneline -- site/blog_collections/_toots/
+   git show <commit>:site/blog_collections/_toots/...
+   ```
 4. **Previous Editions**: Search `site/blog_collections/_running/` for previous editions of the same race to link back and compare times/experiences naturally.
 
 ### 2. Update the Race Calendar

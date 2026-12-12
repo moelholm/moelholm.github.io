@@ -7,9 +7,8 @@
 
   var HALF_KM = 21.0975;
   var MARATHON_KM = 42.195;
-  var SPORT_LABELS = { Run: "Running", TrailRun: "Running", VirtualRun: "Running", HybridRacing: "HYROX training", HighIntensityIntervalTraining: "HYROX training", Swim: "Swimming", Hike: "Hiking", WeightTraining: "Strength", Workout: "Strength" };
+  var SPORT_LABELS = { run: "Running", trail_run: "Running", virtual_run: "Running", hyrox: "HYROX training", hiit: "HYROX training", swim: "Swimming", hike: "Hiking", strength: "Strength", workout: "Strength" };
   var RUN_TYPES = { easy: "Easy run", long: "Long run", workout: "Workout", race: "Race" };
-  var STRAVA_RUN_TYPES = { 1: "race", 2: "long", 3: "workout" };
   var LONG_RUN_M = 18000;
   var WORKOUT_NAME = /tempo|interval|repeat|progressi|fartlek|threshold|compromised|\d+\s*x\s*(?!strides)\d/i;
 
@@ -175,12 +174,16 @@
 
   // Training ---------------------------------------------------------------------------------------
 
-  function sportLabel(sport) { return SPORT_LABELS[sport] || sport; }
+  // Neutral sport names from the activity model; unknown ones read as words ("gravel_ride" -> "Gravel ride").
+  function sportLabel(sport) {
+    var s = String(sport || "");
+    return SPORT_LABELS[s] || (s.charAt(0).toUpperCase() + s.slice(1)).replace(/_/g, " ");
+  }
 
-  // Strava's run type when set, else a race on a race day, else the name ("Tempo", "Long Run"), else the distance.
+  // The source's run type when set, else a race on a race day, else the name ("Tempo", "Long Run"), else the distance.
   function runType(a, raceDates) {
     if (sportLabel(a.sport) !== "Running") return "";
-    if (STRAVA_RUN_TYPES[a.workout]) return STRAVA_RUN_TYPES[a.workout];
+    if (a.run_type) return a.run_type;
     if (raceDates && raceDates[a.date]) return "race";
     if (/long run/i.test(a.name)) return "long";
     if (WORKOUT_NAME.test(a.name)) return "workout";

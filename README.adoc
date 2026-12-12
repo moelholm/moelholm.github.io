@@ -108,16 +108,16 @@ This site uses Jekyll 3.10.0 with GitHub Pages. The build process is fully autom
 * **GitHub Pages:** Builds via Actions from `site/` on push to master
 * **Collections:** Running and software engineering posts are organized as Jekyll collections
 * **Automated Collections:**
-** Activities (Strava) fetched via `tools/fetch_strava_activities.py` (latest activities, description + media thumbnails)
+** Training and races (Strava) fetched via `tools/fetch_strava_activities.py` into `site/_data/` (see Training history below)
 ** Updates (Mastodon toots) fetched via `tools/fetch_toots.py` (tag-filtered statuses with media)
 ** The legacy Mastodon cache had no visibility attestations and was withdrawn, not grandfathered. Discard old pending refreshes and repopulate only from the updated importer. Removing files from the current revision and rebuilding the site does not remove copies from Git history, existing preview deployments, forks, or third-party caches.
-Both are stored under `blog_collections/_activities` and `blog_collections/_toots` respectively and surfaced on the front page (Activities shown before Updates) using a shared section include.
+Toots are stored under `blog_collections/_toots` and surfaced on the front page.
 * **Draft Management:** Uses Jekyll's built-in `published: false` support
 * **Likes / Applause:** Uses Cloudflare Worker + D1 (`tools/cloudflare-likes/`)
 
 === Race tracks
 
-Link a Strava activity in `race_results_strava` to include its route automatically. For every linked public race, the importer stores a sampled track from the signed-out GPX export or, when that needs a login, from the activity's location, altitude and time streams. Indoor activities without a location get the altitude profile only. Ascent from the activity fills missing race-report totals. A race without a recording cannot have a recorded route.
+Every public Strava activity marked *Race* is a race; a race report only adds links. For every public race, the importer stores a sampled track from the signed-out GPX export or, when that needs a login, from the activity's location, altitude and time streams. Indoor activities without a location get the altitude profile only. Ascent from the activity fills missing race-report totals. A race without a recording cannot have a recorded route.
 
 Selecting an eligible race loads only its `site/assets/race-tracks/<activity-id>.json`: at most 2,000 samples from the publicly available segment. The map marker, elevation chart and keyboard slider select the same sample. GPX exports only those points, with elevation and UTC timestamps where recorded; nothing is filled in from a private source.
 

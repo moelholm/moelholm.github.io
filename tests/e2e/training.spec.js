@@ -90,7 +90,7 @@ test("unknown view or date in the address falls back to the six-month view", asy
   expect(problems).toEqual([]);
 });
 
-test("a session opens in a dialog with kudos, lazy photos and the Strava link", async ({ page, problems }) => {
+test("a session opens in a dialog with its description, likes, lazy photos and the Strava link", async ({ page, problems }) => {
   let photoRequests = 0;
   await page.route("https://dgtzuqphqg23d.cloudfront.net/photos/test-session.jpg", (route) => {
     photoRequests++;
@@ -105,7 +105,8 @@ test("a session opens in a dialog with kudos, lazy photos and the Strava link", 
   await page.goto(`/training/?activity=${withPhotos.id}`);
   const dialog = page.locator("[data-activity-dialog]");
   await expect(dialog).toBeVisible();
-  await expect(dialog.locator(".pf-stat", { hasText: "Kudos" })).toContainText(String(withPhotos.kudos));
+  await expect(dialog.locator(".pf-stat", { hasText: "Kudos" })).toContainText(String(withPhotos.likes));
+  await expect(dialog).toContainText("Synthetic session notes");
   await expect(dialog.locator(".pf-photos img")).toHaveCount(withPhotos.photos.length);
   await expect.poll(() => photoRequests).toBeGreaterThan(0);
   await expect(dialog.locator(`a[href="https://www.strava.com/activities/${withPhotos.id}"]`)).toBeVisible();

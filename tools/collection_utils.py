@@ -73,9 +73,9 @@ def iso_utc(dt_str: str) -> datetime:
 @dataclass
 class AtomicDirWriter:
     namespace: str
-    collection_name: str  # e.g. "_toots" or "_activities"
+    collection_name: str  # e.g. "_toots"
     site_root: Path
-    assets_subdir: Optional[str] = None  # e.g. "toots_media" or "activities_media"
+    assets_subdir: Optional[str] = None  # e.g. "toots_media"
 
     def __post_init__(self):
         self.collections_root = self.site_root / "blog_collections"

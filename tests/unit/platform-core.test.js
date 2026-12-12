@@ -128,13 +128,15 @@ test("best performances rank by finishing percentile and skip relays", () => {
 
 test("sport split groups strength workouts and HYROX/HIIT and sorts by time", () => {
   const split = Core.sportSplit([
-    { sport: "Run", moving: 1000, distance: 5000 },
-    { sport: "WeightTraining", moving: 3000, distance: 0 },
-    { sport: "Workout", moving: 600, distance: 0 },
-    { sport: "HybridRacing", moving: 500, distance: 0 },
-    { sport: "HighIntensityIntervalTraining", moving: 400, distance: 0 }
+    { sport: "run", moving: 1000, distance: 5000 },
+    { sport: "strength", moving: 3000, distance: 0 },
+    { sport: "workout", moving: 600, distance: 0 },
+    { sport: "hyrox", moving: 500, distance: 0 },
+    { sport: "hiit", moving: 400, distance: 0 },
+    { sport: "gravel_ride", moving: 300, distance: 9000 }
   ]);
-  assert.deepEqual(split.map((g) => [g.label, g.secs, g.count]), [["Strength", 3600, 2], ["Running", 1000, 1], ["HYROX training", 900, 2]]);
+  assert.deepEqual(split.map((g) => [g.label, g.secs, g.count]),
+    [["Strength", 3600, 2], ["Running", 1000, 1], ["HYROX training", 900, 2], ["Gravel ride", 300, 1]]);
 });
 
 test("decodePolyline decodes the reference encoded polyline", () => {
@@ -144,28 +146,28 @@ test("decodePolyline decodes the reference encoded polyline", () => {
 });
 
 function run(overrides) {
-  return Object.assign({ name: "Morning Run", sport: "Run", date: "2026-12-07", distance: 8000, elevation: 10, moving: 2400, workout: 0 }, overrides);
+  return Object.assign({ name: "Morning Run", sport: "run", date: "2026-12-07", distance: 8000, elevation: 10, moving: 2400 }, overrides);
 }
 
-test("run types: Strava's own type first, then race days, the name and the distance", () => {
+test("run types: the source's own type first, then race days, the name and the distance", () => {
   const races = { "2026-10-24": true };
-  assert.equal(Core.runType(run({ workout: 3, name: "Easy" }), races), "workout");
-  assert.equal(Core.runType(run({ workout: 2 }), races), "long");
+  assert.equal(Core.runType(run({ run_type: "workout", name: "Easy" }), races), "workout");
+  assert.equal(Core.runType(run({ run_type: "long" }), races), "long");
   assert.equal(Core.runType(run({ date: "2026-10-24" }), races), "race");
   assert.equal(Core.runType(run({ name: "Morning Run | Long Run | 26K Progressive Long Run" }), races), "long");
   assert.equal(Core.runType(run({ name: "Afternoon Run | Intervals | 4 x 800m" }), races), "workout");
   assert.equal(Core.runType(run({ name: "Lunch Run | 6K Tempo" }), races), "workout");
   assert.equal(Core.runType(run({ name: "Afternoon Run | 5 x Strides" }), races), "easy");
   assert.equal(Core.runType(run({ distance: 21000 }), races), "long");
-  assert.equal(Core.runType(run({ sport: "TrailRun" }), races), "easy");
-  assert.equal(Core.runType(run({ sport: "WeightTraining" }), races), "");
+  assert.equal(Core.runType(run({ sport: "trail_run" }), races), "easy");
+  assert.equal(Core.runType(run({ sport: "strength" }), races), "");
 });
 
 test("training is prepared with sport group and run type, and summed per Monday-based week", () => {
   const list = Core.prepareTraining([
     run({ date: "2026-12-07", distance: 10000, moving: 3600 }),
     run({ date: "2026-12-06", distance: 30000, moving: 10800 }),
-    run({ date: "2026-11-30", sport: "HighIntensityIntervalTraining", distance: 0, moving: 1800 }),
+    run({ date: "2026-11-30", sport: "hiit", distance: 0, moving: 1800 }),
     run({ date: "2026-11-01", distance: 5000 })
   ], [{ date: "2026-12-06" }]);
   assert.deepEqual(list.map((a) => a.group + "/" + a.runType), ["Running/easy", "Running/race", "HYROX training/", "Running/easy"]);

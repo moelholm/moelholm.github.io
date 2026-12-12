@@ -28,8 +28,8 @@ test("training split lists HIIT together with HYROX", async ({ page, problems })
   await page.goto("/");
   await expect(page.locator("[data-sports] svg")).toHaveAttribute("aria-label", "28 activities");
   await expect(page.locator("[data-sports]")).toContainText("HYROX");
-  await expect(page.locator("[data-sports]")).not.toContainText("HighIntensityIntervalTraining");
-  await expect(page.locator("[data-sports]")).not.toContainText("HybridRacing");
+  await expect(page.locator("[data-sports]")).not.toContainText("hiit");
+  await expect(page.locator("[data-sports]")).not.toContainText("hyrox");
   expect(problems).toEqual([]);
 });
 
