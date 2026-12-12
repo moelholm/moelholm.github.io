@@ -75,6 +75,7 @@ The finishing position is read from the race summary row (Position|..;) in each 
   {%- if include.details or include.training -%}
   {%- if include.details -%}{%- assign _rich = site.activities | where: "visibility", "everyone" -%}{%- endif -%}
   {%- assign _public_training = site.data.training | where: "visibility", "everyone" -%}
+  {%- unless include.details -%}{%- assign _public_training = _public_training | where_exp: "a", "a.non_training != true" -%}{%- endunless -%}
   {%- for a in _public_training -%}
     {%- if include.details -%}
     {%- assign _url = "https://www.strava.com/activities/" | append: a.id -%}{%- assign _act = _rich | where: "remote_url", _url | first -%}

@@ -14,6 +14,7 @@
   var today = new Date().toISOString().slice(0, 10);
   var window6 = C.rangeOf("all", today);
   var state = {}, archiveMonths = DATA.archiveMonths || [], loaded = new Set(), pending = new Map(), idIndex, revision = 0;
+  var start = archiveMonths.length ? archiveMonths.slice().sort()[0] + "-01" : window6.from;
   var formatters = {};
 
   function $(selector) { return root.querySelector(selector); }
@@ -28,8 +29,8 @@
   function fromQuery(search) {
     var q = new URLSearchParams(search);
     var view = VIEWS.some(function (v) { return v[0] === q.get("view"); }) ? q.get("view") : "all";
-    var date = C.trainingAnchor(q.get("date"), today);
-    if (q.get("view") === "history") { view = "year"; date = C.TRAINING_START; }
+    var date = C.trainingAnchor(q.get("date"), today, start);
+    if (q.get("view") === "history") { view = "year"; date = start; }
     var activity = /^\d+$/.test(q.get("activity") || "") ? q.get("activity") : "";
     var page = Number(q.get("page"));
     state = { view: view, anchor: date, sport: q.get("sport") || "", runType: q.get("type") || "", activity: activity,
@@ -50,7 +51,7 @@
 
   function range() {
     var r = C.rangeOf(state.view, state.anchor);
-    if (r.from < C.TRAINING_START) r.from = C.TRAINING_START;
+    if (r.from < start) r.from = start;
     if (state.view === "year" && r.to > today) r.to = today;
     return r;
   }
@@ -75,7 +76,7 @@
   function renderFilters(r, period) {
     pills("[data-views]", "view", VIEWS);
     $("[data-range-label]").textContent = rangeLabel(r);
-    $('[data-step="-1"]').disabled = r.from <= C.TRAINING_START;
+    $('[data-step="-1"]').disabled = r.from <= start;
     $('[data-step="1"]').disabled = r.to >= today;
     pills("[data-sports]", "sport", [["", "All"]].concat(C.sportSplit(period).map(function (g) { return [g.label, g.label]; })));
     var runTypes = state.sport === "Running" || state.sport === "" ? C.runTypeSplit(period) : [];
@@ -154,7 +155,7 @@
   function heatRange(r) {
     var end = r.from < window6.from && r.to < today ? r.to : today;
     var from = C.rangeOf("all", end).from;
-    if (from < C.TRAINING_START) from = C.TRAINING_START;
+    if (from < start) from = start;
     return { from: from, to: end };
   }
   function renderHeatmap(r) {
@@ -295,7 +296,7 @@
 
   function update(changes) {
     Object.assign(state, changes, { page: 1 });
-    state.anchor = C.trainingAnchor(state.anchor, today);
+    state.anchor = C.trainingAnchor(state.anchor, today, start);
     history.replaceState(null, "", query({}));
     render();
   }

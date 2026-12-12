@@ -126,9 +126,9 @@ The map, profile and slider show the altitude at the selected point and the appr
 === Training history
 
 The Strava sync keeps the latest 183 calendar days in `site/_data/training.json`.
-Every sync exhausts the activity listing and rebuilds the archive from January 1, 2025 (activity-local dates). An explicit `visibility: everyone` is required; `private: false` is not sufficient. The archive's `through` date records the completed backfill, including days with no sessions.
+Every sync exhausts the activity listing and rebuilds the archive from the first recorded activity (activity-local dates), including rides, walks and commutes. An explicit `visibility: everyone` is required; `private: false` is not sufficient. The archive's `through` date records the end of the historical period.
 
-Recent and archived sessions use Strava CDN thumbnails and full-size viewer links. The latest collection refreshes its own photos; the remaining photo budget rotates across all training months, checking linked races first. A verified photo set can be reused for up to two calendar days if the parent is still public and its photo count has not changed. The importer drops legacy or expired links. Hidden or restricted attachments are omitted. When Strava supplies no audience fields on a photo, only a native upload with the same activity and athlete IDs inherits the activity's audience.
+Recent and archived activities use Strava CDN thumbnails and full-size viewer links. The latest collection refreshes its own photos; the remaining photo budget rotates across all months, checking missing galleries first (linked races first within that group), then the least recently verified galleries. Reuse requires a still-public parent and unchanged photo count. Hidden or restricted attachments are omitted. When Strava supplies no audience fields on a photo, only a native upload with the same activity and athlete IDs inherits the activity's audience.
 
 These are public Git files as well as website assets. Withholding unverified legacy snapshots removes them from new builds, not from Git history, open branches, previously deployed previews, forks, caches or downloads. For prior exposure, review those copies and request removal or history cleanup separately.
 

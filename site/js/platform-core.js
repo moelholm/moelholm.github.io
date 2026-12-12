@@ -205,12 +205,11 @@
   function addDays(iso, n) { return isoDate(new Date(Date.parse(iso + "T00:00:00Z") + n * 86400000)); }
   function weekday(iso) { return (new Date(iso + "T00:00:00Z").getUTCDay() + 6) % 7; }  // Monday = 0
 
-  var TRAINING_START = "2025-01-01";
-  function trainingAnchor(iso, today) {
+  function trainingAnchor(iso, today, start) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return today;
     var ms = Date.parse(iso + "T00:00:00Z");
     if (!Number.isFinite(ms) || isoDate(new Date(ms)) !== iso) return today;
-    return iso < TRAINING_START ? TRAINING_START : iso > today ? today : iso;
+    return iso < start ? start : iso > today ? today : iso;
   }
 
   function rangeOf(view, anchor) {
@@ -317,7 +316,7 @@
     personalRecords: personalRecords, bestPerformances: bestPerformances, sportSplit: sportSplit, editionsOf: editionsOf,
     RUN_TYPES: RUN_TYPES, sportLabel: sportLabel, runType: runType, prepareTraining: prepareTraining,
     weeklyVolume: weeklyVolume, trainingSummary: trainingSummary, runTypeSplit: runTypeSplit,
-    TRAINING_START: TRAINING_START, trainingAnchor: trainingAnchor, monthlyTraining: monthlyTraining,
+    trainingAnchor: trainingAnchor, monthlyTraining: monthlyTraining,
     addDays: addDays, weekday: weekday, rangeOf: rangeOf, shiftAnchor: shiftAnchor, dailyVolume: dailyVolume
   };
 });

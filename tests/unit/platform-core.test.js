@@ -195,7 +195,8 @@ test("daily volume covers every day of the range", () => {
 
 test("historical navigation clamps anchors and includes empty calendar months", () => {
   const today = "2026-03-08";
-  assert.equal(Core.trainingAnchor("2024-12-20", today), "2025-01-01");
+  assert.equal(Core.trainingAnchor("2024-12-20", today, "2019-01-01"), "2024-12-20");
+  assert.equal(Core.trainingAnchor("2018-12-20", today, "2019-01-01"), "2019-01-01");
   assert.equal(Core.trainingAnchor("2026-02-31", today), today);
   assert.equal(Core.trainingAnchor("2030-07-01", today), today);
   assert.deepEqual(Core.rangeOf("year", today), { from: "2026-01-01", to: "2026-12-31" });
