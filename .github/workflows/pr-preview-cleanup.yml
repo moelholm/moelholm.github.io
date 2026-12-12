@@ -4,7 +4,8 @@ on:
     branches: [master]
     types: [closed]
 
-permissions: {}
+permissions:
+  contents: read
 
 jobs:
   cleanup-preview:
@@ -14,7 +15,13 @@ jobs:
     concurrency: preview-publish-${{ github.event.pull_request.number }}
     timeout-minutes: 10
     steps:
-      - name: Delete draft deployments for the closed PR
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          sparse-checkout: tools/netlify_preview.py
+          sparse-checkout-cone-mode: false
+      - name: Delete all preview deployments for the closed PR
         env:
           ALIAS: pr-${{ github.event.pull_request.number }}
           SITE_ID: ${{ secrets.PREVIEW_SITE_ID }}
@@ -22,15 +29,4 @@ jobs:
         run: |
           set -euo pipefail
           : "${SITE_ID:?Set PREVIEW_SITE_ID}" "${TOKEN:?Set PREVIEW_AUTH_TOKEN}"
-          api=https://api.netlify.com/api/v1
-          ids="$RUNNER_TEMP/preview-ids"
-          # Collect IDs before deleting; deletions would shift page boundaries.
-          for ((page=1;;page++)); do
-            batch=$(curl -fsS --max-time 30 -H "Authorization: Bearer $TOKEN" "$api/sites/$SITE_ID/deploys?per_page=100&page=$page")
-            jq -r --arg alias "$ALIAS" '.[] | select(.title == $alias and .branch == $alias and .published_at == null) | .id' <<< "$batch" >> "$ids"
-            if [[ $(jq -e 'length' <<< "$batch") -lt 100 ]]; then break; fi
-          done
-          while IFS= read -r id; do
-            [[ "$id" =~ ^[a-zA-Z0-9-]+$ ]]
-            curl -fsS --max-time 30 -o /dev/null -X DELETE -H "Authorization: Bearer $TOKEN" "$api/deploys/$id"
-          done < "$ids"
+          python3 tools/netlify_preview.py cleanup
