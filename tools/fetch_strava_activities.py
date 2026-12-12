@@ -15,12 +15,12 @@ if __package__:
     from .collection_utils import AtomicDirWriter, iso_utc, replace_paths, write_meta_file
     from .strava_publication import activity_id, is_public
     from .strava_routes import sync_routes
-    from .strava_training import API_BASE, fetch_since, photo_urls, sync_training
+    from .strava_training import API_BASE, fetch_since, photo_renditions, sync_training
 else:
     from collection_utils import AtomicDirWriter, iso_utc, replace_paths, write_meta_file
     from strava_publication import activity_id, is_public
     from strava_routes import sync_routes
-    from strava_training import API_BASE, fetch_since, photo_urls, sync_training
+    from strava_training import API_BASE, fetch_since, photo_renditions, sync_training
 
 LIMIT = int(os.environ.get("STRAVA_LIMIT", "10"))
 PHOTO_MAX = int(os.environ.get("STRAVA_PHOTO_MAX", "6"))
@@ -40,11 +40,18 @@ def fetch_activity_detail(token, aid):
 
 
 def fetch_media(token, aid, name):
-    response = requests.get(f"{API_BASE}/activities/{aid}/photos", headers={"Authorization": f"Bearer {token}"},
-                            params={"size": 5000, "per_page": 50, "photo_sources": "true"}, timeout=30)
-    response.raise_for_status()
-    return [{"thumb": url, "url": url, "alt": name}
-            for url in photo_urls(response.json(), aid)[:PHOTO_MAX]]
+    def renditions(size):
+        response = requests.get(f"{API_BASE}/activities/{aid}/photos", headers={"Authorization": f"Bearer {token}"},
+                                params={"size": size, "per_page": 50, "photo_sources": "true"}, timeout=30)
+        response.raise_for_status()
+        return dict((key, url) for key, url in photo_renditions(response.json(), aid, size) if key)
+
+    thumbs = renditions(400)
+    if not thumbs:
+        return []
+    large = renditions(5000)
+    return [{"thumb": thumb, "url": large[key], "alt": name}
+            for key, thumb in thumbs.items() if key in large][:PHOTO_MAX]
 
 
 def write_activity(token, writer, activity):
