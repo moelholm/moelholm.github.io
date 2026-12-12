@@ -117,7 +117,7 @@ Both are stored under `blog_collections/_activities` and `blog_collections/_toot
 
 === Race tracks
 
-Linking Strava in a race report does not publish GPS. To opt in to republication and GPX download for one race, add its activity ID as a quoted string to `site/_data/public_race_tracks.json`. The list starts empty. Every sync checks the activity's current public audience and requests its GPX as a signed-out visitor. A login prompt, unavailable export, missing audience or discontinuous track yields no track. In particular, if Strava requires login to export, an opt-in alone will not enable GPS. Never substitute owner-visible streams or polylines. Remove the ID and run the sync to remove its static track.
+Link a Strava activity in `race_results_strava` to include its route automatically. The importer retrieves the GPX as a signed-out visitor for every linked public race. When the export is unavailable, the race page uses Strava's own activity embed for the map and the importer reads the altitude stream without requesting private coordinates. Ascent from the activity fills missing race-report totals. A race without a recording cannot have a recorded route.
 
 Selecting an eligible race loads only its `site/assets/race-tracks/<activity-id>.json`: at most 2,000 samples from the publicly available segment. The map marker, elevation chart and keyboard slider select the same sample. GPX exports only those points, with elevation and UTC timestamps where recorded; nothing is filled in from a private source.
 
@@ -126,9 +126,9 @@ The map, profile and slider show the altitude at the selected point and the appr
 === Training history
 
 The Strava sync keeps the latest 183 calendar days in `site/_data/training.json`.
-Every sync exhausts the activity listing and rebuilds the archive from January 1, 2025 (activity-local dates). An explicit `visibility: everyone` is required; `private: false` is not sufficient. The archive's `through` date records the completed backfill, including days with no sessions. No previously cached record or photo URL is grandfathered in.
+Every sync exhausts the activity listing and rebuilds the archive from January 1, 2025 (activity-local dates). An explicit `visibility: everyone` is required; `private: false` is not sufficient. The archive's `through` date records the completed backfill, including days with no sessions.
 
-Recent detail and photo requests are made only for eligible activities. A recent detail must also confirm the public audience. Photos are linked directly from Strava's CDN, not copied into the site. Hidden or explicitly restricted attachments are omitted. When Strava supplies no audience fields on a photo, only a native Strava upload with both the same activity ID and the same athlete ID can inherit the public activity's audience. Opening a session loads the photos, and selecting one opens the site's photo viewer. Archived sessions have no photos. A successful empty snapshot removes old entries and assets. A failed listing is not an authoritative empty snapshot.
+Recent and archived sessions use Strava CDN thumbnails and full-size viewer links. The latest collection refreshes its own photos; the remaining photo budget rotates across all training months, checking linked races first. A verified photo set can be reused for up to two calendar days if the parent is still public and its photo count has not changed. The importer drops legacy or expired links. Hidden or restricted attachments are omitted. When Strava supplies no audience fields on a photo, only a native upload with the same activity and athlete IDs inherits the activity's audience.
 
 These are public Git files as well as website assets. Withholding unverified legacy snapshots removes them from new builds, not from Git history, open branches, previously deployed previews, forks, caches or downloads. For prior exposure, review those copies and request removal or history cleanup separately.
 

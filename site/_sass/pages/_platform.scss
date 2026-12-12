@@ -533,6 +533,7 @@ $race-type-colors: (trail: #22c55e, ultra: #f43f5e, halfmarathon: #22b8cf, marat
   .pf-arc--#{$type} { stroke: $color; }
 }
 .pf-map--route { height: 240px; margin-bottom: 0.8rem; @media (min-width: $bp-ipad-min) { height: 300px; } }
+.pf-strava-map { width: 100%; height: 500px; border: 0; }
 .pf-route { stroke: #10b981; stroke-linecap: round; stroke-linejoin: round; fill: none; }
 .pf-route__start, .pf-route__finish { stroke: #fff; stroke-width: 2; fill-opacity: 1; }
 .pf-route__start { fill: #10b981; }

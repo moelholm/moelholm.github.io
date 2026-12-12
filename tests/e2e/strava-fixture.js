@@ -14,6 +14,7 @@ const row = (id, day, i) => ({
 });
 const recent = Array.from({ length: 60 }, (_, i) => row(910000, date(today, -i), i));
 const archive = Array.from({ length: 35 }, (_, i) => row(920000, date("2025-01-01", i), i)).reverse();
+archive[archive.length - 1].photos = [{ thumb: photo + "?size=400", url: photo }];
 
 function setup() {
   fs.mkdirSync(cache, { recursive: true });
@@ -39,7 +40,6 @@ function setup() {
     `---\nvisibility: everyone\nremote_url: https://www.strava.com/activities/910000\nmedia: [{"url":"${photo}"}]\n---\n`);
   write("blog_collections/_running/2025-09-06-synthetic.md",
     `---\ntitle: Synthetic race\nrace_date: 2025-09-06\ntags: [race]\nrace_latitude: 56.8\nrace_longitude: 8.8\ndistance_km: 2.4\nrace_results_strava: https://www.strava.com/activities/${gpsId}/overview\n---\n`);
-  write("_data/public_race_tracks.json", [gpsId]);
   write(`_data/routes/${gpsId}.json`, { track: true, public_gpx: true });
   write(`assets/race-tracks/${gpsId}.json`, { start: "2025-09-06T08:00:00Z", zone: "Europe/Copenhagen",
     points: [[56.8, 8.8, 0, 5, 0], [56.81, 8.81, 1200, 9, 600], [56.82, 8.8, 2400, 7, 1200]] });

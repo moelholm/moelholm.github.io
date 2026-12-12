@@ -173,6 +173,8 @@ test("loads history only on demand and drills into the first month and week", as
   await page.goto(`/training/?activity=${old.id}`);
   await expect(page.locator("[data-activity-dialog] h2")).toHaveText(old.name);
   expect(requests.slice(2)).toEqual(["index.json", "2025-01.json"]);
+  await expect(page.locator("[data-activity-dialog] [data-session-photo]")).toHaveAttribute("href", old.photos[0].url);
+  await expect(page.locator("[data-activity-dialog] [data-session-photo] img")).toHaveAttribute("src", old.photos[0].thumb);
   expect(problems).toEqual([]);
 });
 
