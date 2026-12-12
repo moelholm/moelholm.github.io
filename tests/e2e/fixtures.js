@@ -30,6 +30,8 @@ exports.test = base.test.extend({
       const url = route.request().url();
       if (CDN[url]) return route.fulfill({ path: CDN[url] });
       if (url.includes("tile.openstreetmap.org")) return route.fulfill({ body: TILE, contentType: "image/png" });
+      // Activity photos are links to the source's CDN; serve a local image instead.
+      if (url.startsWith("https://dgtzuqphqg23d.cloudfront.net/")) return route.fulfill({ path: "site/img/2016-10-15-gherkin-tests.png", contentType: "image/png" });
       return route.abort();
     });
     await use(problems);

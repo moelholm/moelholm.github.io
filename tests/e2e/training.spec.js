@@ -92,7 +92,7 @@ test("unknown view or date in the address falls back to the six-month view", asy
 
 test("a session opens in a dialog with its description, likes, lazy photos and the Strava link", async ({ page, problems }) => {
   let photoRequests = 0;
-  await page.route("https://dgtzuqphqg23d.cloudfront.net/photos/test-session.jpg", (route) => {
+  await page.route(/cloudfront\.net\/photos\/test-session\.jpg/, (route) => {
     photoRequests++;
     return route.fulfill({ path: "site/img/2016-10-15-gherkin-tests.png", contentType: "image/png" });
   });

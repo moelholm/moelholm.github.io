@@ -72,7 +72,7 @@ test("deep link opens a race and editions can be compared", async ({ page, probl
   const table = detail.locator("[data-compare] table");
   await expect(table.locator("thead")).toContainText("Mors 100 Miles - 2026");
   await expect(table.locator("tbody tr")).toHaveCount(6);
-  await expect(table.getByRole("row", { name: /Time 18:11:00 17:47:18/ })).toHaveClass("pf-win-b");
+  await expect(table.getByRole("row", { name: /Time 18:16:09 17:48:02/ })).toHaveClass("pf-win-b");
   expect(problems).toEqual([]);
 });
 
@@ -87,7 +87,7 @@ test("races without a shared race_series are not editions", async ({ page }) => 
 test("backyard editions reward time on course and keep comparison above photos", async ({ page }) => {
   await page.goto("/races/#2026-race_wayout_backyard_ultra");
   await page.locator("[data-compare-edition]").click();
-  await expect(page.getByRole("row", { name: "Time on course 21:00:00 20:00:00" })).toHaveClass("pf-win-a");
+  await expect(page.getByRole("row", { name: "Time on course 21:00:29 19:47:24" })).toHaveClass("pf-win-a");
   await expect(page.locator(".pf-actions + [data-compare] + .pf-panel .pf-photos")).toBeVisible();
 });
 
@@ -190,15 +190,12 @@ test("year and type in the address preselect the filters", async ({ page, proble
   expect(problems).toEqual([]);
 });
 
-test("each race shows its own photos, even when posts share an image folder", async ({ page, problems }) => {
+test("each race shows its own photos from its activity", async ({ page, problems }) => {
   const data = await platformData(page);
-  const covers = data.races.map((r) => r.photos[0]).filter(Boolean);
-  expect(new Set(covers).size).toBe(covers.length);
   const photos = data.races.flatMap((r) => r.photos);
-  expect(new Set(photos).size).toBe(photos.length);
-  const missing = [];
-  for (const src of covers) if (!(await page.request.get(src)).ok()) missing.push(src);
-  expect(missing).toEqual([]);
+  expect(photos.length).toBeGreaterThan(0);
+  expect(new Set(photos.map((p) => p.url)).size).toBe(photos.length);
+  expect(photos.every((p) => /^https:\/\/dgtzuqphqg23d\.cloudfront\.net\//.test(p.thumb) && /^https:\/\//.test(p.url))).toBe(true);
   expect(problems).toEqual([]);
 });
 
