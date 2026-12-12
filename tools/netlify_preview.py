@@ -20,22 +20,32 @@ def api(method, path, body=None, content_type="application/json"):
 
 
 def owned(deploy, alias):
-    # Older CLI deployments used a human-readable PR title, not a fixed message.
-    return deploy.get("branch") == alias and deploy.get("context") != "production" and (
-        deploy.get("title") == alias or (deploy.get("title") or "").startswith(f"PR #{alias[3:]} - "))
+    title = deploy.get("title") or ""
+    pr_title = f"PR #{alias[3:]}"
+    return deploy.get("context") != "production" and (
+        deploy.get("branch") == alias or title == pr_title or title.startswith(f"{pr_title} - "))
 
 
-def prune(site, alias, keep=None):
-    ids = []
+def deployments(site):
+    result = []
     page = 1
     while True:
         batch = api("GET", f"{site}/deploys?per_page=100&page={page}")
-        ids.extend(d["id"] for d in batch if owned(d, alias) and d["id"] != keep)
+        result.extend(batch)
         if len(batch) < 100:
             break
         page += 1
+    return result
+
+
+def prune(site, alias, keep=None):
+    ids = [d["id"] for d in deployments(site) if owned(d, alias) and d["id"] != keep]
+    print(f"Removing {len(ids)} Netlify deployment(s) for {alias}")
     for deploy_id in ids:
         api("DELETE", f"{site}/deploys/{quote(deploy_id, safe='')}")
+    remaining = [d for d in deployments(site) if owned(d, alias) and d["id"] != keep]
+    if remaining:
+        raise RuntimeError(f"Netlify cleanup left {len(remaining)} deployment(s) for {alias}")
 
 
 def publish(site, alias, archive):
