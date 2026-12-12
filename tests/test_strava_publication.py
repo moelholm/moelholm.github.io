@@ -34,8 +34,11 @@ class PublicationTest(unittest.TestCase):
         allowed_url = "https://dgtzuqphqg23d.cloudfront.net/photos/public.jpeg"
         def get(url, **kw):
             self.assertTrue(url.endswith("/1/photos"), "Importer must not download CDN image bytes")
-            photo = {"activity_id": 1, "activity_visibility": "everyone", "urls": {"500": allowed_url}}
-            return Mock(json=lambda: [photo, {**photo, "activity_id": 2}, {**photo, "hidden": True},
+            size = kw["params"]["size"]
+            photo = {"unique_id": "matched", "activity_id": 1, "activity_visibility": "everyone",
+                     "urls": {str(size): allowed_url + f"?size={size}"}}
+            unmatched = {**photo, "unique_id": f"unmatched-{size}"}
+            return Mock(json=lambda: [unmatched, photo, {**photo, "activity_id": 2}, {**photo, "hidden": True},
                                       {**photo, "visibility": "only_me"}, {**photo, "activity_visibility": None},
                                       {"urls": photo["urls"]}])
 
@@ -54,7 +57,8 @@ class PublicationTest(unittest.TestCase):
             entry = entries / "2026-12-10-1.md"
             original = entry.read_text()
             media = json.loads(next(line[7:] for line in original.splitlines() if line.startswith("media: ")))
-            self.assertEqual(media, [{"thumb": allowed_url, "url": allowed_url, "alt": public["name"]}])
+            self.assertEqual(media, [{"thumb": allowed_url + "?size=400", "url": allowed_url + "?size=5000",
+                                      "alt": public["name"]}])
             # Failure must not be interpreted as a complete empty snapshot.
             listing.side_effect = RuntimeError("listing failed")
             with self.assertRaises(RuntimeError):
