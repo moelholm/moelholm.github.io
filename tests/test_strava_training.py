@@ -47,5 +47,5 @@ class TrainingSyncTest(unittest.TestCase):
             recent, old = sync([{**rows[1], "visibility": "followers_only"}, {**rows[3], "private": True}, rows[4]])
             self.assertEqual(old, [])
             self.assertEqual([(e["id"], e["photos"], e["photo_count"]) for e in recent], [("5", [], 0)])
-            self.assertEqual([c.args[1] for c in photos.call_args_list], ["5"])
+            self.assertEqual([c.args[1]["id"] for c in photos.call_args_list], [5])
             self.assertEqual(sync([]), ([], []))
