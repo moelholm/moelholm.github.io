@@ -40,7 +40,7 @@ def deployments(site):
 
 def prune(site, alias, keep=None):
     ids = [d["id"] for d in deployments(site) if owned(d, alias) and d["id"] != keep]
-    print(f"Removing {len(ids)} Netlify deployment(s) for {alias}")
+    print(f"Removing {len(ids)} Netlify deployment(s) for {alias}", file=sys.stderr)
     for deploy_id in ids:
         api("DELETE", f"{site}/deploys/{quote(deploy_id, safe='')}")
     remaining = [d for d in deployments(site) if owned(d, alias) and d["id"] != keep]
