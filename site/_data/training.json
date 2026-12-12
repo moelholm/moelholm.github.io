@@ -2286,7 +2286,11 @@
   "elevation": 35,
   "moving": 2389,
   "workout": 0,
-  "kudos": 16
+  "kudos": 16,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/IF9RImMZB9EKToNHPIDnFmYTCpGcuPkD8qMFgWCBYzY-768x1024.jpg"
+  ],
+  "photo_count": 1
  },
  {
   "id": "20227619919",
@@ -2298,7 +2302,11 @@
   "elevation": 29,
   "moving": 2813,
   "workout": 0,
-  "kudos": 13
+  "kudos": 13,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/L_FAM0SNZzyPRNVWCPZgra94E36Y5yeLIayucZg5QzI-768x1024.jpg"
+  ],
+  "photo_count": 1
  },
  {
   "id": "20215062154",
@@ -2310,7 +2318,13 @@
   "elevation": 15,
   "moving": 2993,
   "workout": 0,
-  "kudos": 5
+  "kudos": 5,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/S_gHeRntJZ12whLBWs0CICmO5B0KVSKz0VS3dI8AcJU-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/gFxct5dmTUYivmQe1ugXvNoSBYPK8zWdY6JiIzTxuCA-1024x768.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/Os1pSTgu3-UPWqi9oirbMTGnElT80OjSkrmmjXMBuY4-1024x768.jpg"
+  ],
+  "photo_count": 3
  },
  {
   "id": "20214379275",
@@ -2322,7 +2336,12 @@
   "elevation": 0,
   "moving": 2763,
   "workout": 30,
-  "kudos": 3
+  "kudos": 3,
+  "photos": [
+   "https://dgtzuqphqg23d.cloudfront.net/0gTIkGyozA5qVWO2UFXLVVTsktHbzDuHdFavNqzoy1k-1024x728.jpg",
+   "https://dgtzuqphqg23d.cloudfront.net/zqGVK4sFRKIwN8yYOyAMXZL3AGKDekRECQN1hV0PNLA-1024x768.jpg"
+  ],
+  "photo_count": 2
  },
  {
   "id": "20200369603",
