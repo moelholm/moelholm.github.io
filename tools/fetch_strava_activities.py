@@ -6,12 +6,10 @@ import json
 import os
 import re
 import sys
-from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import requests
-from PIL import Image, ImageOps
 
 if __package__:
     from .collection_utils import AtomicDirWriter, iso_utc, replace_paths, write_meta_file
@@ -26,7 +24,6 @@ else:
 
 LIMIT = int(os.environ.get("STRAVA_LIMIT", "10"))
 PHOTO_MAX = int(os.environ.get("STRAVA_PHOTO_MAX", "6"))
-THUMB_WIDTH = int(os.environ.get("STRAVA_THUMB_WIDTH", "400"))
 OUTPUTS = ("blog_collections/_activities", "assets/activities_media", "_data/training.json",
            "_data/training_history.json", "training/history", "assets/race-tracks", "_data/routes")
 
@@ -42,30 +39,12 @@ def fetch_activity_detail(token, aid):
     return data
 
 
-def download_media(token, aid, media_root, name):
+def fetch_media(token, aid, name):
     response = requests.get(f"{API_BASE}/activities/{aid}/photos", headers={"Authorization": f"Bearer {token}"},
                             params={"size": 5000, "per_page": 50, "photo_sources": "true"}, timeout=30)
     response.raise_for_status()
-    items = response.json()
-    if not isinstance(items, list):
-        raise RuntimeError("Unexpected Strava photo response")
-    media = []
-    for i, url in enumerate(photo_urls(items)[:PHOTO_MAX], 1):
-        r = requests.get(url, timeout=30)
-        if r.status_code in (403, 404, 410):
-            continue
-        r.raise_for_status()
-        directory = media_root / aid
-        directory.mkdir(parents=True, exist_ok=True)
-        with Image.open(BytesIO(r.content)) as original:
-            image = ImageOps.exif_transpose(original).convert("RGB")
-            image.info.clear()  # No EXIF GPS or other source metadata.
-            image.save(directory / f"large_{i}.jpg", quality=88, optimize=True)
-            image.thumbnail((THUMB_WIDTH, image.height))
-            image.save(directory / f"thumb_{i}.jpg", quality=82, optimize=True)
-        prefix = f"/assets/activities_media/{aid}"
-        media.append({"thumb": f"{prefix}/thumb_{i}.jpg", "url": f"{prefix}/large_{i}.jpg", "alt": name})
-    return media
+    return [{"thumb": url, "url": url, "alt": name}
+            for url in photo_urls(response.json(), aid)[:PHOTO_MAX]]
 
 
 def write_activity(token, writer, activity):
@@ -79,7 +58,7 @@ def write_activity(token, writer, activity):
             "remote_url": f"https://www.strava.com/activities/{aid}", "kudos_count": activity.get("kudos_count", 0),
             "description": str(activity.get("description") or "").strip()}
     if activity.get("total_photo_count"):
-        data["media"] = download_media(token, aid, writer.assets_tmp_dir, name)
+        data["media"] = fetch_media(token, aid, name)
     # JSON values are valid YAML, including arbitrary multiline text and punctuation.
     def yaml_value(value):
         return re.sub(r"[\x7f-\x9f\u2028\u2029]", lambda m: f"\\u{ord(m[0]):04x}",
