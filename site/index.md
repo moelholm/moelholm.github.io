@@ -27,6 +27,11 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
 
 <div class="pf" data-dashboard>
   <section class="pf-hero pf-hero--photo" style="--hero-image: url('/img_running/frontpage.jpg')">
+    <figure class="pf-hero-photo">
+      <img src="/img_running/frontpage.jpg" alt="Crossing the UTMB CCC 2024 finish line in Chamonix" width="666" height="1000">
+      <figcaption><i class="fa-solid fa-flag-checkered"></i> UTMB CCC 2024 · Chamonix</figcaption>
+    </figure>
+    <div class="pf-hero-text">
     <p class="pf-eyebrow"><span class="pf-dot"></span> My personal training platform</p>
     <h1 class="pf-title">Nicky Bass Mølholm</h1>
     <p class="pf-lead">Mostly running, a bit of everything else. My races, routes and training, all in one place.</p>
@@ -35,6 +40,7 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
       <a class="pf-chip-link pf-chip-link--utmb" href="https://utmb.world/en/runner/4879951.nicky.bassmolholm" target="_blank" rel="noopener"><i class="fa-solid fa-mountain"></i> UTMB</a>
       <a class="pf-chip-link pf-chip-link--itra" href="https://itra.run/RunnerSpace/m%C3%B8lholm.nicky.4633878" target="_blank" rel="noopener"><i class="fa-solid fa-shield"></i> ITRA</a>
       <a class="pf-chip-link pf-chip-link--duv" href="https://statistik.d-u-v.org/getresultperson.php?runner=2012387" target="_blank" rel="noopener"><i class="fa-solid fa-chart-line"></i> DUV</a>
+    </div>
     </div>
   </section>
 

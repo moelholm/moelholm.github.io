@@ -85,24 +85,49 @@
   background:
     radial-gradient(520px 220px at 85% 0%, rgba(16, 185, 129, 0.22), transparent 70%),
     linear-gradient(135deg, #0f1b24 0%, #0b131a 100%);
+  // The cropped photo is only the mood behind the text; .pf-hero-photo shows it whole.
   &--photo {
+    display: grid;
+    gap: 1.25rem;
     background:
-      linear-gradient(180deg, rgba(10, 16, 23, 0.55) 0%, rgba(10, 16, 23, 0.94) 75%),
+      linear-gradient(180deg, rgba(10, 16, 23, 0.7) 0%, rgba(10, 16, 23, 0.96) 70%),
       var(--hero-image) center 25% / cover;
-    padding-top: 9rem;
   }
   @media (min-width: $bp-ipad-min) {
     padding: 2.25rem 2rem;
     &--photo {
-      padding-top: 2.25rem;
-      min-height: 320px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 2rem;
       background:
-        linear-gradient(90deg, rgba(10, 16, 23, 0.96) 30%, rgba(10, 16, 23, 0.25) 100%),
+        linear-gradient(90deg, rgba(10, 16, 23, 0.97) 35%, rgba(10, 16, 23, 0.6) 100%),
         var(--hero-image) center 25% / cover;
     }
+  }
+}
+.pf-hero-text { min-width: 0; }
+.pf-hero-photo {
+  justify-self: center;
+  width: min(62vw, 240px);
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  border-radius: 14px;
+  background: #0b131a;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(16, 185, 129, 0.08);
+  img { display: block; width: 100%; height: auto; }
+  figcaption {
+    padding: 0.45rem 0.7rem;
+    color: $text-body;
+    font-size: 0.78rem;
+    font-weight: 600;
+    i { color: $trail-green; margin-right: 0.25rem; }
+  }
+  @media (min-width: $bp-ipad-min) {
+    grid-column: 2;
+    grid-row: 1;
+    width: 230px;
+    transform: rotate(1.5deg);
   }
 }
 .pf-title { font-size: clamp(1.9rem, 6vw, 3rem); font-weight: 800; line-height: 1.05; color: #fff; }

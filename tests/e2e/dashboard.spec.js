@@ -68,3 +68,17 @@ test("latest training opens the session on the training page", async ({ page, pr
   await expect(page.locator("[data-activity-dialog] h2")).toHaveText(name);
   expect(problems).toEqual([]);
 });
+
+test("the hero shows the whole cover photo as a card, not only its cropped top", async ({ page, problems }) => {
+  await page.goto("/");
+  const img = page.locator(".pf-hero-photo img");
+  await expect(img).toBeVisible();
+  await expect(page.locator(".pf-hero-photo figcaption")).toContainText("UTMB CCC 2024");
+  const box = await img.evaluate((el) => ({ w: el.clientWidth, h: el.clientHeight, nw: el.naturalWidth, nh: el.naturalHeight }));
+  expect(box.nw).toBeGreaterThan(0);
+  expect(Math.abs(box.h / box.w - box.nh / box.nw)).toBeLessThan(0.02);
+  const hero = await page.locator(".pf-hero").boundingBox();
+  const card = await page.locator(".pf-hero-photo").boundingBox();
+  expect(card.y + card.height).toBeLessThanOrEqual(hero.y + hero.height + 1);
+  expect(problems).toEqual([]);
+});
