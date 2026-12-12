@@ -16,14 +16,14 @@
   "likes": 4,
   "run_type": "workout",
   "description": "",
+  "checked": "2026-12-12",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/0-a5O94QxQmbxP7qqaMimzgWUZZ7Q9Ku3Ua7IuT9sc4-512x384.jpg",
     "url": "https://dgtzuqphqg23d.cloudfront.net/0-a5O94QxQmbxP7qqaMimzgWUZZ7Q9Ku3Ua7IuT9sc4-2048x1537.jpg"
    }
   ],
-  "photo_count": 1,
-  "checked": "2026-12-12"
+  "photo_count": 1
  },
  {
   "id": "21318805351",
@@ -39,7 +39,9 @@
   "elevation": 5,
   "moving": 430,
   "elapsed": 430,
-  "likes": 2
+  "likes": 2,
+  "description": "",
+  "checked": "2026-12-12"
  },
  {
   "id": "21317695122",
