@@ -78,7 +78,7 @@
     r.relay = r.tags.indexOf("relay") > -1;
     r.types = RaceTypes.of(r);
     r.paceKm = r.types.indexOf("marathon") > -1 ? MARATHON_KM : r.types.indexOf("halfmarathon") > -1 ? HALF_KM : r.distance;
-    // Editions are linked only through the explicit race_series field of a race report.
+    // Editions are linked only through _data/race_series.yml.
     r.series = r.series || r.key;
     r.name = seriesName(r.title);
     // Strava photos carry a thumbnail and a full-size URL; report photos are plain paths.

@@ -79,7 +79,15 @@ test("deep link opens a race and editions can be compared", async ({ page, probl
   expect(problems).toEqual([]);
 });
 
-test("races without a shared race_series are not editions", async ({ page }) => {
+test("races without a report still link to their other editions", async ({ page }) => {
+  await page.goto("/races/#2024-kullamannen-by-utmb-2024");
+  const detail = page.locator("[data-detail]");
+  await expect(detail.locator("h2")).toContainText("Kullamannen by UTMB 2024");
+  await expect(detail.locator(".pf-eds li")).toHaveCount(2);
+  await expect(detail.locator(".pf-eds")).toContainText("Kullamannen by UTMB 2025");
+});
+
+test("races outside a shared series are not editions", async ({ page }) => {
   await page.goto("/races/#2026-race_kullamannen_by_utmb_50k");
   const detail = page.locator("[data-detail]");
   await expect(detail.locator("h2")).toContainText("Kullamannen");
