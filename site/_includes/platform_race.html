@@ -1,7 +1,8 @@
 {%- comment -%}
 One race for platform_data.html. Strava (include.strava, from _data/strava_races.json) is the primary source;
-the race report (include.post) adds what Strava does not have: position, place, results and website links,
-and the report itself. Either may be missing.
+the race report (include.post) only fills in what Strava does not have: position, place, results and website
+links, the edition series and the link to the report itself. Photos and race types always come from Strava.
+Without include.strava (only before the first import writes _data/strava_races.json) the report is used as is.
 {%- endcomment -%}
 {%- assign _s = include.strava -%}
 {%- assign _post = include.post -%}
@@ -15,11 +16,10 @@ and the report itself. Either may be missing.
   {%- assign _m = _s.elapsed | modulo: 3600 | divided_by: 60 -%}
   {%- assign _sec = _s.elapsed | modulo: 60 -%}
   {%- capture _duration -%}{% if _s.elapsed > 0 %}{{ _h }}h{{ _m }}m{{ _sec }}s{% endif %}{%- endcapture -%}
-  {%- if _post -%}{%- assign _tags = _post.tags -%}{%- else -%}
-    {%- assign _lname = _s.name | downcase -%}
-    {%- capture _derived -%}race running{% if _s.sport == "TrailRun" %} trailrunning{% endif %}{% if _km >= 21 and _km < 21.6 %} halfmarathon{% elsif _km >= 42 and _km < 43 %} marathon{% elsif _km >= 43 %} ultrarunning{% endif %}{% if _lname contains "backyard" %} backyard-ultra{% endif %}{%- endcapture -%}
-    {%- assign _tags = _derived | split: " " -%}
-  {%- endif -%}
+  {%- assign _lname = _s.name | downcase -%}
+  {%- comment -%} A relay is the one race type Strava cannot tell; the report may add it. {%- endcomment -%}
+  {%- capture _derived -%}race running{% if _s.sport == "TrailRun" %} trailrunning{% endif %}{% if _km >= 21 and _km < 21.6 %} halfmarathon{% elsif _km >= 42 and _km < 43 %} marathon{% elsif _km >= 43 %} ultrarunning{% endif %}{% if _lname contains "backyard" %} backyard-ultra{% endif %}{% if _post.tags contains "relay" %} relay{% endif %}{%- endcapture -%}
+  {%- assign _tags = _derived | split: " " -%}
 {%- else -%}
   {%- assign _strava = _post.race_results_strava | default: "" | replace: "&amp;", "&" -%}
   {%- assign _sid = _strava | split: "/activities/" | last | split: "/" | first -%}
@@ -54,14 +54,14 @@ and the report itself. Either may be missing.
   "altitude": {% if include.routes and _route.altitude %}{{ _route.altitude | jsonify }}{% else %}[]{% endif %},
   "photos": [
   {%- if include.routes -%}
-    {%- comment -%} Strava photos first; the latest activities keep theirs in the activities collection; else the report'_s own images. {%- endcomment -%}
+    {%- comment -%} Strava photos; the latest activities keep theirs in the activities collection. {%- endcomment -%}
     {%- assign _act = site.activities | where: "remote_url", _strava | first -%}
     {%- if _s.photos and _s.photos.size > 0 -%}
       {%- for p in _s.photos limit: 24 -%}{"thumb":{{ p.thumb | jsonify }},"url":{{ p.url | jsonify }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}
     {%- elsif _act.media and _act.media.size > 0 -%}
       {%- for m in _act.media limit: 24 -%}{"thumb":{{ m.thumb | default: m.url | jsonify }},"url":{{ m.url | jsonify }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}
-    {%- elsif _post -%}
-      {%- comment -%} Photos the post itself shows, in order (posts published on the same date share a folder); otherwise the post's date folder. {%- endcomment -%}
+    {%- elsif _s == nil and _post -%}
+      {%- comment -%} Pre-import fallback only: photos the post itself shows, in order (posts published on the same date share a folder); otherwise the post's date folder. {%- endcomment -%}
       {%- assign _parts = _post.content | split: "/img_running/" -%}
       {%- assign _list = "" -%}
       {%- for _part in _parts offset: 1 -%}

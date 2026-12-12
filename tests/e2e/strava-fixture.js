@@ -39,7 +39,7 @@ function setup() {
   write("blog_collections/_activities/2026-12-12-session.md",
     `---\nvisibility: everyone\nremote_url: https://www.strava.com/activities/910000\nmedia: [{"url":"${photo}"}]\n---\n`);
   write("blog_collections/_running/2025-09-06-synthetic.md",
-    `---\ntitle: Synthetic race\nrace_date: 2025-09-06\ntags: [race]\nrace_latitude: 56.8\nrace_longitude: 8.8\ndistance_km: 2.4\nrace_results_strava: https://www.strava.com/activities/${gpsId}/overview\n---\n`);
+    `---\ntitle: Synthetic race\nrace_date: 2025-09-06\ntags: [race]\nrace_latitude: 56.8\nrace_longitude: 8.8\ndistance_km: 2.4\nrace_results_strava: https://www.strava.com/activities/${gpsId}/overview\n---\n![Report photo](/img_running/2025-09-06/report.jpg)\n`);
   write("_data/strava_races.json", [
     { id: Number(gpsId), name: "Synthetic race", date: "2025-09-06", time: "10:00", sport: "Run", distance: 2400,
       elevation: 4, moving: 1150, elapsed: 1200, kudos: 3, start: [56.8, 8.8] },
