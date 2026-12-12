@@ -137,7 +137,10 @@ def add_photos(token, activities, entries, recent_ids, previous_site, race_ids, 
     skipped = fetched = 0
     quota, started = {}, time.monotonic()
     for e in queue[:PHOTO_FETCHES_PER_RUN]:
-        window, daily = quota.get("left", READ_RESERVE)
+        if time.monotonic() - started > PHOTO_BACKFILL_SECONDS:
+            break
+        # A gallery costs up to two reads; before the first response the quota is unknown.
+        window, daily = (n - 2 for n in quota.get("left", (READ_RESERVE[0] + 2, READ_RESERVE[1] + 2)))
         if daily < READ_RESERVE[1]:
             log("Daily Strava read quota reserved; resuming the photo backfill on the next sync")
             break

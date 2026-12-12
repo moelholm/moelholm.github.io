@@ -26,7 +26,7 @@ class TrainingSyncTest(unittest.TestCase):
             self.assertNotIn("photos", sync()[1])
 
     def test_photo_backfill_waits_for_the_next_quota_window_and_keeps_a_daily_reserve(self):
-        left = iter([(5, 900), (90, 900), (90, 10)])
+        left = iter([(16, 900), (90, 900), (90, 151)])
         def photos(headers, activity, quota):
             quota["left"] = next(left)
             return [{"thumb": "s", "url": "l"}]
