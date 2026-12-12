@@ -1,70 +1,32 @@
 {%- comment -%}
 Emits all race data and the six-month training base (_data/training.json, written by tools/strava_training.py) as JSON for the dashboard (home), the races page and the training page.
 Route polylines and altitude profiles are only included with routes=true (races page); activity descriptions and photos with details=true (training page).
-The finishing position is read from the race summary row (Position|..;) in each post.
+Races come from _data/strava_races.json (Strava races) joined with their race reports; see platform_race.html.
 {%- endcomment -%}
-{%- assign _races = site.running | where_exp: "p", "p.tags contains 'race'" | sort: "race_date" | reverse -%}
+{%- comment -%} Strava races are the primary source; a report linked through race_results_strava adds to its race. {%- endcomment -%}
+{%- assign _reports = site.running | where_exp: "p", "p.tags contains 'race'" | sort: "race_date" | reverse -%}
+{%- assign _strava_races = site.data.strava_races -%}
+{%- assign _strava_ids = "|" -%}
+{%- for _sr in _strava_races -%}{%- assign _strava_ids = _strava_ids | append: _sr.id | append: "|" -%}{%- endfor -%}
+{%- assign _sep = "" -%}
 {%- capture platform_json -%}{
   "races": [
-  {%- for post in _races -%}
-    {%- if include.details -%}
-    {"date":{{ post.race_date | date: "%Y-%m-%d" | jsonify }}}
-    {%- else -%}
-    {%- include platform_row.html content=post.content label="Position" -%}
-    {%- assign _pos = row_value -%}
-    {%- if include.routes -%}
-    {%- comment -%} Photos the post itself shows, in order (posts published on the same date share a folder); otherwise the post's date folder. {%- endcomment -%}
-    {%- assign _parts = post.content | split: "/img_running/" -%}
-    {%- assign _list = "" -%}
-    {%- for _part in _parts offset: 1 -%}
-      {%- assign _file = _part | split: '"' | first | split: "'" | first | split: ")" | first | strip -%}
-      {%- assign _ext = _file | split: "." | last | downcase -%}
-      {%- assign _path = "/img_running/" | append: _file -%}
-      {%- assign _seen = "|" | append: _list | append: "|" -%}
-      {%- assign _key = "|" | append: _path | append: "|" -%}
-      {%- if "jpg jpeg png webp gif" contains _ext -%}{%- unless _seen contains _key -%}
-        {%- unless _list == "" -%}{%- assign _list = _list | append: "|" -%}{%- endunless -%}
-        {%- assign _list = _list | append: _path -%}
-      {%- endunless -%}{%- endif -%}
+  {%- for _sr in _strava_races -%}
+    {%- assign _report = nil -%}
+    {%- for post in _reports -%}
+      {%- assign _pid = post.race_results_strava | default: "" | split: "/activities/" | last | split: "/" | first -%}
+      {%- if _pid == _sr.id -%}{%- assign _report = post -%}{%- break -%}{%- endif -%}
     {%- endfor -%}
-    {%- if _list == "" -%}
-      {%- assign _dir = post.date | date: "%Y-%m-%d" | prepend: "/img_running/" | append: "/" -%}
-      {%- assign _imgs = site.static_files | where_exp: "f", "f.path contains _dir" | where_exp: "f", "f.name != '.DS_Store'" | sort: "path" | map: "path" -%}
-      {%- assign _list = _imgs | join: "|" -%}
-    {%- endif -%}
-    {%- assign _photos = _list | split: "|" -%}
-    {%- endif -%}
-    {%- assign _results = post.race_results_official | default: "" | replace: "&amp;", "&" -%}
-    {%- assign _website = post.race_website | default: "" | replace: "&amp;", "&" -%}
-    {%- assign _strava = post.race_results_strava | default: "" | replace: "&amp;", "&" -%}
-    {%- assign _sid = _strava | split: "/activities/" | last | split: "/" | first -%}
-    {%- assign _route = site.data.routes[_sid] -%}
-    {
-      "title": {{ post.title | jsonify }},
-      "slug": {{ post.slug | jsonify }},
-      "url": {{ post.url | jsonify }},
-      "date": {{ post.race_date | date: "%Y-%m-%d" | jsonify }},
-      "location": {{ post.race_location | default: "" | jsonify }},
-      "country": {{ post.race_country | default: "" | jsonify }},
-      "lat": {{ post.race_latitude | default: "" | jsonify }},
-      "lng": {{ post.race_longitude | default: "" | jsonify }},
-      "distance": {{ post.distance_km | default: 0 | jsonify }},
-      "elevation": {{ post.elevation_gain_m | default: _route.elevation | default: "" | jsonify }},
-      "duration": {{ post.duration_formatted | default: "" | jsonify }},
-      "position": {{ _pos | jsonify }},
-      "tags": {{ post.tags | jsonify }},
-      "results": {{ _results | jsonify }},
-      "website": {{ _website | jsonify }},
-      "strava": {{ _strava | jsonify }},
-      "route": "",
-      {%- if include.routes -%}
-      {% if _route.track == true or _route.public_gpx == true %}"trackUrl": "/assets/race-tracks/{{ _sid }}.json",{% endif %}
-      {%- endif -%}
-      "altitude": {% if include.routes and _route.altitude %}{{ _route.altitude | jsonify }}{% else %}[]{% endif %},
-      "photos": [
-        {%- for img in _photos limit: 24 -%}{{ img | uri_escape | jsonify }}{% unless forloop.last %},{% endunless %}{%- endfor -%}
-      ]
-    }{%- endif -%}{% unless forloop.last %},{% endunless %}
+    {{ _sep }}{%- if include.details -%}{"date":{{ _sr.date | jsonify }}}{%- else -%}{%- include platform_race.html strava=_sr post=_report routes=include.routes -%}{%- endif -%}
+    {%- assign _sep = "," -%}
+  {%- endfor -%}
+  {%- comment -%} Reports whose race is not (yet) among the Strava races. {%- endcomment -%}
+  {%- for post in _reports -%}
+    {%- assign _pid = post.race_results_strava | default: "" | split: "/activities/" | last | split: "/" | first -%}
+    {%- assign _needle = "|" | append: _pid | append: "|" -%}
+    {%- if _pid != "" and _strava_ids contains _needle -%}{%- continue -%}{%- endif -%}
+    {{ _sep }}{%- if include.details -%}{"date":{{ post.race_date | date: "%Y-%m-%d" | jsonify }}}{%- else -%}{%- include platform_race.html post=post routes=include.routes -%}{%- endif -%}
+    {%- assign _sep = "," -%}
   {%- endfor -%}
   ],
   {%- if include.details -%}

@@ -4,6 +4,7 @@ title: "Mors 100 Miles - 2025"
 description: "Race notes for Mors 100 Miles - 2025"
 date: 2025-09-16 05:00:00 +0200
 race_date: 2025-09-06
+race_series: mors-100-miles
 comments: true
 tags: race running ultrarunning
 race_location: "Nykøbing Mors"

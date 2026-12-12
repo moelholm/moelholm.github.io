@@ -4,6 +4,7 @@ title: "Wayout Backyard Ultra 2025"
 description: "Race notes for Wayout Backyard Ultra 2025"
 date: 2025-04-01 19:30:00 +0200
 race_date: 2025-03-28
+race_series: wayout-backyard-ultra
 comments: true
 tags: race running trailrunning backyard-ultra ultrarunning
 race_location: "Fort Østerlund, Silkeborg"

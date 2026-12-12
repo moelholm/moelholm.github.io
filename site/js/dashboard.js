@@ -62,7 +62,7 @@
   function raceRow(r) {
     return '<li class="pf-racerow"><a class="pf-racerow__main" href="' + INTEL + esc(r.key) + '"><span class="pf-racerow__date">' + r.date.slice(5) +
       "</span><strong>" + esc(r.name) + "</strong><small>" + C.km(r.distance) + " · " + esc(r.duration || "-") + (r.rank ? " · #" + r.rank.place + " / " + fmt(r.rank.total) : "") +
-      '</small></a><a class="pf-racerow__report" href="' + esc(r.url) + '" title="Race report" aria-label="Race report: ' + esc(r.title) + '"><i class="fa-regular fa-file-lines"></i></a></li>';
+      "</small></a>" + (r.url ? '<a class="pf-racerow__report" href="' + esc(r.url) + '" title="Race report" aria-label="Race report: ' + esc(r.title) + '"><i class="fa-regular fa-file-lines"></i></a>' : "") + "</li>";
   }
 
   function bestPerformances(list) {

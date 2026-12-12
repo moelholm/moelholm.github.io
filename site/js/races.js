@@ -23,7 +23,7 @@
 
   function $(selector) { return root.querySelector(selector); }
   function byKey(key) { return races.filter(function (r) { return r.key === key; })[0]; }
-  function placeText(r) { return r.rank ? "#" + r.rank.place + " / " + fmt(r.rank.total) : "-"; }
+  function placeText(r) { return r.rank ? "#" + r.rank.place + " / " + fmt(r.rank.total) : "N/A"; }
   function pacePerKm(r) { return r.secs / (r.paceKm || 1); }
   function raceTime(r) { return r.secs ? C.clock(r.secs) : "-"; }
   function tag(type) { return '<span class="pf-tag pf-tag--' + type + '">' + esc(RaceTypes.LABELS[type]) + "</span>"; }
@@ -101,7 +101,7 @@
   // Selected race -----------------------------------------------------------------------------------
 
   function links(r) {
-    var out = '<a class="pf-btn" href="' + esc(r.url) + '"><i class="fa-regular fa-file-lines"></i> Race report</a>';
+    var out = r.url ? '<a class="pf-btn" href="' + esc(r.url) + '"><i class="fa-regular fa-file-lines"></i> Race report</a>' : "";
     [[r.results, "fa-solid fa-list-ol", "Official results"], [r.strava, "fa-brands fa-strava", "Strava"], [r.website, "fa-solid fa-globe", "Website"]].forEach(function (l) {
       if (l[0]) out += '<a class="pf-btn" href="' + esc(l[0]) + '" target="_blank" rel="noopener"><i class="' + l[1] + '"></i> ' + l[2] + "</a>";
     });
@@ -165,8 +165,8 @@
       (comparing ? "Close comparison" : "Compare") + "</button></div>";
     if (comparing) html += comparePanel(r);
     if (r.photos.length) {
-      html += '<div class="pf-panel"><h3>Photos</h3><div class="pf-photos">' + r.photos.map(function (src) {
-        return '<img class="spotlight" src="' + esc(src) + '" data-src="' + esc(src) + '" alt="Photo from ' + esc(r.title) + '" loading="lazy">';
+      html += '<div class="pf-panel"><h3>Photos</h3><div class="pf-photos">' + r.photos.map(function (p) {
+        return '<img class="spotlight" src="' + esc(p.thumb) + '" data-src="' + esc(p.url) + '" alt="Photo from ' + esc(r.title) + '" loading="lazy">';
       }).join("") + "</div></div>";
     }
     host.innerHTML = html;

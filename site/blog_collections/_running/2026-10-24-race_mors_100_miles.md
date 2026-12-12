@@ -4,6 +4,7 @@ title: "Mors 100 Miles - 2026"
 description: "Race notes for Mors 100 Miles - 2026"
 date: 2026-10-24 09:00:00 +0200
 race_date: 2026-09-12
+race_series: mors-100-miles
 comments: true
 tags: race running ultrarunning nano-race-note
 race_location: "Nykøbing Mors"

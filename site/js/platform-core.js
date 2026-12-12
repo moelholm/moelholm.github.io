@@ -64,11 +64,6 @@
     return Math.max(1, Math.round((r.rank.place / r.rank.total) * 100));
   }
 
-  // "Kullamannen by UTMB - 2025" and "Kullamannen by UTMB 2026" belong to the same series.
-  function seriesKey(title) {
-    return title.toLowerCase().replace(/\b20\d\d\b/g, "").replace(/[^a-z0-9æøåäö]+/g, " ").trim();
-  }
-
   function seriesName(title) {
     return title.replace(/\s*[-|]?\s*\b20\d\d\b\s*/g, " ").replace(/\s[-|]\s*$/, "").trim();
   }
@@ -84,9 +79,12 @@
     r.relay = r.tags.indexOf("relay") > -1;
     r.types = RaceTypes.of(r);
     r.paceKm = r.types.indexOf("marathon") > -1 ? MARATHON_KM : r.types.indexOf("halfmarathon") > -1 ? HALF_KM : r.distance;
-    r.series = seriesKey(r.title);
+    // Editions are linked only through the explicit race_series field of a race report.
+    r.series = r.series || r.key;
     r.name = seriesName(r.title);
-    r.cover = r.photos.length ? r.photos[0] : "";
+    // Strava photos carry a thumbnail and a full-size URL; report photos are plain paths.
+    r.photos = (r.photos || []).map(function (p) { return typeof p === "string" ? { thumb: p, url: p } : p; });
+    r.cover = r.photos.length ? r.photos[0].thumb : "";
     return r;
   }
 
@@ -321,7 +319,7 @@
     pageWindow: pageWindow,
     HALF_KM: HALF_KM, MARATHON_KM: MARATHON_KM,
     num: num, fmt: fmt, km: km, seconds: seconds, clock: clock, hoursMinutes: hoursMinutes, pace: pace, rank: rank, topPercent: topPercent,
-    seriesKey: seriesKey, seriesName: seriesName, decodePolyline: decodePolyline,
+    seriesName: seriesName, decodePolyline: decodePolyline,
     prepareRaces: prepareRaces, years: years, inYear: inYear, summarize: summarize,
     monthlyVolume: monthlyVolume, yearlyVolume: yearlyVolume, mix: mix,
     personalRecords: personalRecords, bestPerformances: bestPerformances, sportSplit: sportSplit, editionsOf: editionsOf,

@@ -48,15 +48,17 @@ test("parses ranks from free-text positions", () => {
   assert.equal(Core.rank(""), null);
 });
 
-test("groups editions of the same race by title without the year", () => {
-  assert.equal(Core.seriesKey("Kullamannen by UTMB - 2025"), Core.seriesKey("Kullamannen by UTMB 2026"));
+test("links editions only through an explicit race series", () => {
   assert.equal(Core.seriesName("Mors 100 Miles - 2026"), "Mors 100 Miles");
   const races = Core.prepareRaces([
-    race({ title: "Mors 100 Miles - 2025", date: "2025-09-01" }),
-    race({ title: "Mors 100 Miles - 2026", date: "2026-09-01" }),
-    race({ title: "Other 2026", date: "2026-03-01" })
+    race({ title: "Mors 100 Miles - 2025", slug: "a", date: "2025-09-01", series: "mors-100-miles" }),
+    race({ title: "Mors 100 Miles - 2026", slug: "b", date: "2026-09-01", series: "mors-100-miles" }),
+    race({ title: "Kullamannen by UTMB 2025", slug: "c", date: "2025-11-01" }),
+    race({ title: "Kullamannen by UTMB 2026", slug: "d", date: "2026-11-01" })
   ]);
-  assert.deepEqual(Core.editionsOf(races, races[0]).map((r) => r.year), ["2025", "2026"]);
+  const by = (t) => races.find((r) => r.title === t);
+  assert.deepEqual(Core.editionsOf(races, by("Mors 100 Miles - 2025")).map((r) => r.year), ["2025", "2026"]);
+  assert.deepEqual(Core.editionsOf(races, by("Kullamannen by UTMB 2026")).map((r) => r.year), ["2026"]);
 });
 
 test("editions sharing a slug still get unique keys for deep links", () => {

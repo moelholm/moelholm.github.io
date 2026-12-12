@@ -76,6 +76,14 @@ test("deep link opens a race and editions can be compared", async ({ page, probl
   expect(problems).toEqual([]);
 });
 
+test("races without a shared race_series are not editions", async ({ page }) => {
+  await page.goto("/races/#2026-race_kullamannen_by_utmb_50k");
+  const detail = page.locator("[data-detail]");
+  await expect(detail.locator("h2")).toContainText("Kullamannen");
+  await expect(detail.locator("[data-compare-edition]")).toHaveCount(0);
+  await expect(detail).toContainText("First edition I have run");
+});
+
 test("backyard editions reward time on course and keep comparison above photos", async ({ page }) => {
   await page.goto("/races/#2026-race_wayout_backyard_ultra");
   await page.locator("[data-compare-edition]").click();
@@ -108,6 +116,21 @@ test("the profile, draggable route marker and GPX use the same recorded points",
   const xml = require("node:fs").readFileSync(await file.path(), "utf8");
   expect(xml.match(/<trkpt /g)).toHaveLength(3);
   expect(xml).toContain("<ele>7</ele><time>2025-09-06T08:20:00.000Z</time>");
+  expect(problems).toEqual([]);
+});
+
+test("Strava races are listed with or without a race report", async ({ page, problems }) => {
+  await useStravaFixture(page);
+  await page.goto("/races/?strava#2025-strava-only-trail-race");
+  const detail = page.locator("[data-detail]");
+  await expect(detail.locator("h2")).toHaveText("Strava only trail race");
+  await expect(detail).toContainText("N/A");
+  await expect(detail).toContainText("1:02:03");
+  await expect(detail.getByRole("link", { name: "Race report" })).toHaveCount(0);
+  await expect(detail.locator(".pf-photos img")).toHaveCount(1);
+  await page.goto("/races/?strava#2025-synthetic");
+  await expect(detail.locator("h2")).toHaveText("Synthetic race");
+  await expect(detail.getByRole("link", { name: "Race report" })).toHaveCount(1);
   expect(problems).toEqual([]);
 });
 

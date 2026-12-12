@@ -40,6 +40,13 @@ function setup() {
     `---\nvisibility: everyone\nremote_url: https://www.strava.com/activities/910000\nmedia: [{"url":"${photo}"}]\n---\n`);
   write("blog_collections/_running/2025-09-06-synthetic.md",
     `---\ntitle: Synthetic race\nrace_date: 2025-09-06\ntags: [race]\nrace_latitude: 56.8\nrace_longitude: 8.8\ndistance_km: 2.4\nrace_results_strava: https://www.strava.com/activities/${gpsId}/overview\n---\n`);
+  write("_data/strava_races.json", [
+    { id: Number(gpsId), name: "Synthetic race", date: "2025-09-06", time: "10:00", sport: "Run", distance: 2400,
+      elevation: 4, moving: 1150, elapsed: 1200, kudos: 3, start: [56.8, 8.8] },
+    { id: 980002, name: "Strava only trail race", date: "2025-10-04", time: "09:00", sport: "TrailRun", distance: 12345,
+      elevation: 210, moving: 3500, elapsed: 3723, kudos: 5, start: [56.1, 10.2],
+      photos: [{ thumb: photo + "?size=400", url: photo }] }
+  ]);
   write(`_data/routes/${gpsId}.json`, { track: true, public_gpx: true });
   write(`assets/race-tracks/${gpsId}.json`, { start: "2025-09-06T08:00:00Z", zone: "Europe/Copenhagen",
     points: [[56.8, 8.8, 0, 5, 0], [56.81, 8.81, 1200, 9, 600], [56.82, 8.8, 2400, 7, 1200]] });

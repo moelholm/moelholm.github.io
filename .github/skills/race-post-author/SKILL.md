@@ -55,6 +55,7 @@ In `site/race_calendar_YYYY.md`, update the race entry:
 - Use the blog post publication `date` in the filename (which determines the permalink `/blog/running/YYYY/MM/DD/race_name`).
 - The `date` time must already be in the past (convert to UTC) when the PR is merged. Jekyll skips future-dated posts, but the calendar's `blog_url` still links to them, which gives a 404 on the live site.
 - Add `race_location`, `race_country`, `race_latitude`, and `race_longitude` for every mapped race. Use the actual race start city or venue (not a broad nearby region); the race maps use these fields for marker placement.
+- Editions on the Races page are linked only by an identical `race_series` value. Set it on every report of the same race at the same distance; leave it out for one-off races or when the distance differs (for example a 100-mile and a 50 km edition).
 - Map type filters are derived from race tags: races without `trailrunning` are classified as road, while trail races retain trail classification. Do not maintain a hard-coded list of road races.
 
 #### Front Matter Structure
@@ -66,6 +67,7 @@ title: "Race Name Year"
 description: "Race notes for Race Name Year"
 date: YYYY-MM-DD HH:MM:SS +0200
 race_date: YYYY-MM-DD
+race_series: race-name  # optional; identical value on every edition links them for comparison
 comments: true
 tags: race running ultrarunning nano-race-note  # omit nano-race-note for full posts; use halfmarathon/marathon/trailrunning as appropriate
 distance_km: 160  # integer km

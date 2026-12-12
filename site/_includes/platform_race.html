@@ -1,0 +1,88 @@
+{%- comment -%}
+One race for platform_data.html. Strava (include.strava, from _data/strava_races.json) is the primary source;
+the race report (include.post) adds what Strava does not have: position, place, results and website links,
+and the report itself. Either may be missing.
+{%- endcomment -%}
+{%- assign _s = include.strava -%}
+{%- assign _post = include.post -%}
+{%- assign _pos = "" -%}
+{%- if _post -%}{%- include platform_row.html content=_post.content label="Position" -%}{%- assign _pos = row_value -%}{%- endif -%}
+{%- if _s -%}
+  {%- assign _sid = _s.id | append: "" -%}
+  {%- assign _strava = "https://www.strava.com/activities/" | append: _sid -%}
+  {%- assign _km = _s.distance | divided_by: 1000.0 -%}
+  {%- assign _h = _s.elapsed | divided_by: 3600 -%}
+  {%- assign _m = _s.elapsed | modulo: 3600 | divided_by: 60 -%}
+  {%- assign _sec = _s.elapsed | modulo: 60 -%}
+  {%- capture _duration -%}{% if _s.elapsed > 0 %}{{ _h }}h{{ _m }}m{{ _sec }}s{% endif %}{%- endcapture -%}
+  {%- if _post -%}{%- assign _tags = _post.tags -%}{%- else -%}
+    {%- assign _lname = _s.name | downcase -%}
+    {%- capture _derived -%}race running{% if _s.sport == "TrailRun" %} trailrunning{% endif %}{% if _km >= 21 and _km < 21.6 %} halfmarathon{% elsif _km >= 42 and _km < 43 %} marathon{% elsif _km >= 43 %} ultrarunning{% endif %}{% if _lname contains "backyard" %} backyard-ultra{% endif %}{%- endcapture -%}
+    {%- assign _tags = _derived | split: " " -%}
+  {%- endif -%}
+{%- else -%}
+  {%- assign _strava = _post.race_results_strava | default: "" | replace: "&amp;", "&" -%}
+  {%- assign _sid = _strava | split: "/activities/" | last | split: "/" | first -%}
+  {%- assign _km = _post.distance_km | default: 0 -%}
+  {%- assign _duration = _post.duration_formatted | default: "" -%}
+  {%- assign _tags = _post.tags -%}
+{%- endif -%}
+{%- assign _route = site.data.routes[_sid] -%}
+{%- if _post -%}{%- assign _slug = _post.slug -%}{%- else -%}{%- assign _slug = _s.name | slugify -%}{%- endif -%}
+{
+  "title": {{ _s.name | default: _post.title | jsonify }},
+  "slug": {{ _slug | jsonify }},
+  "series": {{ _post.race_series | default: "" | jsonify }},
+  "url": {{ _post.url | default: "" | jsonify }},
+  "date": {% if _s %}{{ _s.date | jsonify }}{% else %}{{ _post.race_date | date: "%Y-%m-%d" | jsonify }}{% endif %},
+  "location": {{ _post.race_location | default: "" | jsonify }},
+  "country": {{ _post.race_country | default: "" | jsonify }},
+  "lat": {% if _s.start %}{{ _s.start[0] | jsonify }}{% else %}{{ _post.race_latitude | default: "" | jsonify }}{% endif %},
+  "lng": {% if _s.start %}{{ _s.start[1] | jsonify }}{% else %}{{ _post.race_longitude | default: "" | jsonify }}{% endif %},
+  "distance": {{ _km | round: 2 | jsonify }},
+  "elevation": {% if _s %}{{ _s.elevation | jsonify }}{% else %}{{ _post.elevation_gain_m | default: _route.elevation | default: "" | jsonify }}{% endif %},
+  "duration": {{ _duration | jsonify }},
+  "position": {{ _pos | jsonify }},
+  "tags": {{ _tags | jsonify }},
+  "results": {{ _post.race_results_official | default: "" | replace: "&amp;", "&" | jsonify }},
+  "website": {{ _post.race_website | default: "" | replace: "&amp;", "&" | jsonify }},
+  "strava": {{ _strava | jsonify }},
+  "route": "",
+  {%- if include.routes -%}
+  {% if _route.track == true or _route.public_gpx == true %}"trackUrl": "/assets/race-tracks/{{ _sid }}.json",{% endif %}
+  {%- endif -%}
+  "altitude": {% if include.routes and _route.altitude %}{{ _route.altitude | jsonify }}{% else %}[]{% endif %},
+  "photos": [
+  {%- if include.routes -%}
+    {%- comment -%} Strava photos first; the latest activities keep theirs in the activities collection; else the report'_s own images. {%- endcomment -%}
+    {%- assign _act = site.activities | where: "remote_url", _strava | first -%}
+    {%- if _s.photos and _s.photos.size > 0 -%}
+      {%- for p in _s.photos limit: 24 -%}{"thumb":{{ p.thumb | jsonify }},"url":{{ p.url | jsonify }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+    {%- elsif _act.media and _act.media.size > 0 -%}
+      {%- for m in _act.media limit: 24 -%}{"thumb":{{ m.thumb | default: m.url | jsonify }},"url":{{ m.url | jsonify }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+    {%- elsif _post -%}
+      {%- comment -%} Photos the post itself shows, in order (posts published on the same date share a folder); otherwise the post's date folder. {%- endcomment -%}
+      {%- assign _parts = _post.content | split: "/img_running/" -%}
+      {%- assign _list = "" -%}
+      {%- for _part in _parts offset: 1 -%}
+        {%- assign _file = _part | split: '"' | first | split: "'" | first | split: ")" | first | strip -%}
+        {%- assign _ext = _file | split: "." | last | downcase -%}
+        {%- assign _path = "/img_running/" | append: _file -%}
+        {%- assign _seen = "|" | append: _list | append: "|" -%}
+        {%- assign _key = "|" | append: _path | append: "|" -%}
+        {%- if "jpg jpeg png webp gif" contains _ext -%}{%- unless _seen contains _key -%}
+          {%- unless _list == "" -%}{%- assign _list = _list | append: "|" -%}{%- endunless -%}
+          {%- assign _list = _list | append: _path -%}
+        {%- endunless -%}{%- endif -%}
+      {%- endfor -%}
+      {%- if _list == "" -%}
+        {%- assign _dir = _post.date | date: "%Y-%m-%d" | prepend: "/img_running/" | append: "/" -%}
+        {%- assign _imgs = site.static_files | where_exp: "f", "f.path contains _dir" | where_exp: "f", "f.name != '.DS_Store'" | sort: "path" | map: "path" -%}
+        {%- assign _list = _imgs | join: "|" -%}
+      {%- endif -%}
+      {%- assign _photos = _list | split: "|" -%}
+      {%- for img in _photos limit: 24 -%}{{ img | uri_escape | jsonify }}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+    {%- endif -%}
+  {%- endif -%}
+  ]
+}
