@@ -9,34 +9,24 @@ cd "$SCRIPT_DIR"
 
 usage() {
   cat <<'USAGE'
-Usage: ./fetch-activities.sh [--limit N]
+Usage: ./fetch-activities.sh
 
 Environment:
   STRAVA_ACCESS_TOKEN  (required) Strava API access token
-  STRAVA_LIMIT         Optional override for number of activities (default 10)
 USAGE
 }
 
-: "${STRAVA_LIMIT:=10}"
-
-while [[ $# -gt 0 ]]; do
-  case "$1" in
-    --limit)
-      STRAVA_LIMIT=${2:-}; shift 2 ;;
-    -h|--help)
-      usage; exit 0 ;;
-    *)
-      echo "Unknown option: $1" >&2; usage; exit 2 ;;
-  esac
-done
+case "${1:-}" in
+  "") ;;
+  -h|--help) usage; exit 0 ;;
+  *) echo "Unknown option: $1" >&2; usage; exit 2 ;;
+esac
 
 if [[ -z "${STRAVA_ACCESS_TOKEN:-}" ]]; then
   echo "Error: STRAVA_ACCESS_TOKEN is required." >&2
   exit 2
 fi
 
-echo "Running fetch_strava_activities.py (limit=${STRAVA_LIMIT})"
-STRAVA_ACCESS_TOKEN=${STRAVA_ACCESS_TOKEN} \
-STRAVA_LIMIT=${STRAVA_LIMIT} \
+echo "Running fetch_strava_activities.py"
 python3 fetch_strava_activities.py
 echo "Done."

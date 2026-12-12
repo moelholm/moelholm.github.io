@@ -1,12 +1,14 @@
 ---
 name: race-post-author
-description: "Create and edit running race blog posts (full race reports and nano-race-note posts) for moelholm.github.io, including gathering race data from Strava/Mastodon/calendar, maintaining race-map location metadata, updating race_calendar, and resizing/cropping race photos. Use when: writing a new race blog post, creating a nano/mini race note, processing race photos, updating race results, or maintaining race locations."
+description: "Create and edit running race reports and nano-race-note posts using Strava, Mastodon and calendar data. Use when writing posts, processing race photos, updating results, or maintaining race-map locations."
 argument-hint: "Specify the race name and whether it should be a nano-race-note or full post"
 ---
 
-# Running Race Post Author (`moelholm.github.io`)
+# Running Race Post Author
 
 Create engaging, enthusiastic running race blog posts (either compact `nano-race-note` posts or full race reports) in `site/blog_collections/_running/`.
+
+When updating this skill, use “the author” rather than a name or account handle. Keep personal details and language preferences out of the instructions and examples; preserve concrete paths, photo dimensions, and post formats.
 
 ## When to Use
 
@@ -28,18 +30,14 @@ Always make sure the Jekyll dev server is running at the start of a race-post se
 Automatically extract the race details from the repository before asking the user for missing information:
 
 1. **Race Calendar**: Check `site/race_calendar_YYYY.md` for `date` (`race_date`), `distance`, and `url` (`race_website`).
-2. **Strava & Mastodon Collections**: Check `site/blog_collections/_activities/` and `site/blog_collections/_toots/` around `race_date` for:
-   - Strava activity (`id`, `distance_m`, `elevation_gain_m`, `elapsed_time_s`, and personal race notes in `description` such as official time, position, weather, bonks, aid station shoutouts).
-   - Mastodon toots from race day and the day after.
-3. **Git History for Older Races (Crucial in Codespaces)**:
-   - `_activities` and `_toots` only keep the 10 most recent items, and Codespaces clones are shallow (`grafted`).
-   - If `race_date` is older than the current 10-item window, fetch git history back to the race date and inspect commits from race week:
-     ```bash
-     git fetch --shallow-since="<race_date_minus_1_day>" origin master
-     git log --since="<race_date>" --until="<race_date_plus_4_days>" --oneline -- site/blog_collections/_activities/ site/blog_collections/_toots/
-     ```
-   - Read the exact activity and toot files from those commits using `git show <commit>:site/blog_collections/_activities/...` and `git show <commit>:site/blog_collections/_toots/...`.
-4. **Previous Editions**: Search `site/blog_collections/_running/` for previous editions of the same race to link back and compare times/experiences naturally.
+2. **Strava activity**: Find the race in `site/_data/races.json` (all races; recent ones are also in `site/_data/training.json`, older ones in `site/training/history/YYYY-MM.json`) by `date`. It has `id`, `url`, `distance`, `elevation`, `elapsed`, `photos` and the personal race notes in `description` (official time, position, weather, bonks, aid station shoutouts).
+3. **Mastodon toots**: Check `site/blog_collections/_toots/` around `race_date` for toots from race day and the day after. It only keeps the 10 most recent items, and Codespaces clones are shallow (`grafted`). For older races, fetch git history back to the race date and read the toots from race week:
+   ```bash
+   git fetch --shallow-since="<race_date_minus_1_day>" origin master
+   git log --since="<race_date>" --until="<race_date_plus_4_days>" --oneline -- site/blog_collections/_toots/
+   git show <commit>:site/blog_collections/_toots/...
+   ```
+4. **Previous Editions**: Look up the race's series in `site/_data/race_series.yml` and search `site/blog_collections/_running/` for previous editions of the same race to link back and compare times/experiences naturally.
 
 ### 2. Update the Race Calendar
 
@@ -47,12 +45,24 @@ In `site/race_calendar_YYYY.md`, update the race entry:
 - Set `blog_url: "/blog/running/YYYY/MM/DD/race_name"` (matching the blog post `date`, not `race_date`)
 - Set `status: "completed"`
 
-### 3. Create the Blog Post File
+### 3. Link the Race to Its Series
+
+Editions on the Races page are linked only through `site/_data/race_series.yml` (series name to quoted Strava activity ids):
+```yaml
+mors-100-miles: ["15724818429", "20151971419"]
+```
+- The Strava activity id is the `id` of the race in `site/_data/races.json`, or the number at the end of its Strava activity URL. If the import has not picked the race up yet, ask for the Strava link.
+- Add the id to the existing series when it is the same race at the same distance. When an earlier edition exists but no series yet, create one with both ids.
+- Leave out one-off races and editions over a different distance (for example a 100-mile and a 50 km edition).
+- Check the result on `/races/`: the race's Edition panel lists the other editions.
+
+### 4. Create the Blog Post File
 
 - **File path**: `site/blog_collections/_running/<blog-post-date>-race_name.md` (e.g. `2026-10-24-race_mors_100_miles.md`)
 - Use the blog post publication `date` in the filename (which determines the permalink `/blog/running/YYYY/MM/DD/race_name`).
 - The `date` time must already be in the past (convert to UTC) when the PR is merged. Jekyll skips future-dated posts, but the calendar's `blog_url` still links to them, which gives a 404 on the live site.
 - Add `race_location`, `race_country`, `race_latitude`, and `race_longitude` for every mapped race. Use the actual race start city or venue (not a broad nearby region); the race maps use these fields for marker placement.
+- `duration_formatted` and `distance_km` are the official values; the Races page, dashboard and edition comparison use them instead of the recorded Strava time and GPS distance.
 - Map type filters are derived from race tags: races without `trailrunning` are classified as road, while trail races retain trail classification. Do not maintain a hard-coded list of road races.
 
 #### Front Matter Structure
@@ -102,7 +112,7 @@ Distance|{{ page.distance_km }}k;
 
 ---
 
-### 4. Choose Post Structure: `nano-race-note` vs Full Report
+### 5. Choose Post Structure: `nano-race-note` vs Full Report
 
 #### Option A: `nano-race-note` Structure (Compact Mini Post)
 
@@ -149,20 +159,21 @@ Keep the structure tight and punchy:
 
 ---
 
-### 5. Photo Processing Workflow
+### 6. Photo Processing Workflow
 
-0. **Getting the photos into the agent environment**: Chat attachments (5 at a time, not saved as files) and PR comment uploads (25 MB limit) don't work for a full photo set. Instead, have the user zip the originals (HEIC + PNG; keep EXIF) and upload the zip as a **draft release** asset from their own machine (2 GB limit, only visible to collaborators). Give them the direct link to create a draft release: [Draft a new release](https://github.com/moelholm/moelholm.github.io/releases/new). On the release form, tell them to attach the ZIP in the **Attach binaries** area (the dashed upload area), not **Add files** beside the Markdown release notes; that control attaches files to the description and has a 25 MB limit. Save the release as a draft, not as a published release. They can do this in a mobile browser too.
+0. **Getting the photos into the agent environment**: For a full photo set, ask for a ZIP of the originals (keep EXIF) as a **draft release** asset. Get the repository URL with `gh repo view --json url -q .url` and append `/releases/new` to share the upload link. Use **Attach binaries**, not **Add files** beside the release notes. Save as a draft; do not publish.
 
    From a computer with the GitHub CLI, the alternative is:
    ```bash
-   gh release create <race>-photos-tmp --draft --repo moelholm/moelholm.github.io \
+   gh release create <race>-photos-tmp --draft \
      --title "tmp: <race> photos" "/path/to/Photos.zip"
    ```
    Then download and unzip it in the agent environment, skipping the Live Photo `.MP4` clips:
    ```bash
-   (mkdir -p /tmp/kp && cd /tmp/kp && gh release download <race>-photos-tmp --repo moelholm/moelholm.github.io --clobber && unzip -q -o *.zip -d src -x '*.MP4' '*.mp4')
+   mkdir -p /tmp/kp && gh release download <race>-photos-tmp --dir /tmp/kp --clobber
+   (cd /tmp/kp && unzip -q -o *.zip -d src -x '*.MP4' '*.mp4')
    ```
-   Keep the release until the photo selection is final, so originals can be fetched again for swaps. The agent token can't delete releases (HTTP 403), so remind the user to delete it afterwards: `gh release delete <race>-photos-tmp --repo moelholm/moelholm.github.io --yes --cleanup-tag`.
+   Run the `gh` commands from the repository checkout. Keep the release until the photo selection is final. If the agent token cannot delete it, ask the contributor to run `gh release delete <race>-photos-tmp --yes --cleanup-tag`.
    If `pip install` is blocked (PEP 668), install Pillow/pillow-heif into a venv: `python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q pillow pillow-heif`.
 1. **Image Folder**: Store images in `site/img_running/<blog-post-date>/` using the post `date` (NOT `race_date`), because `site/_includes/blog_race_photo_table.html` resolves `/img_running/{{ page.date | date: "%Y-%m-%d" }}/`.
 2. **Convert everything to exactly 600×450** (HEIC/PNG/JPG; do NOT rely on CSS to equalize heights):
@@ -217,7 +228,7 @@ Keep the structure tight and punchy:
    - Never call `view_image` on more than **10 images** in a single turn/conversation (the model supports a maximum of 10 images per request and will fail with `Too many images in request`).
    - Instead, inspect EXIF metadata via a Python script and, if visual inspection is needed, generate 1–2 composite contact sheets (thumbnails with filename labels in `/tmp/`) and view only those contact sheets.
 
-### 6. Writing Style & Validation
+### 7. Writing Style & Validation
 
 - Casual, happy, enthusiastic first-person tone with liberal emoji use (🤩👏🏻🥳🚀🌧️🥶☕️🙏🏻🤠😅).
 - Keep prose fluent and natural in the author's first-person voice. Avoid all-caps emphasis, awkward note-like fragments, and referring to the author in the third person.

@@ -41,7 +41,6 @@ The race starts and ends at _Himmelbjerget_ (crude English translation "Sky Moun
 | <img src="/img_running/2025-05-13/IMG_4849.jpg" data-src="/img_running/2025-05-13/IMG_4849.jpg" alt="" class="spotlight w-100 pl-2 pr-2" style="max-width: 350px" /> | <img src="/img_running/2025-05-13/IMG_4845.jpg" data-src="/img_running/2025-05-13/IMG_4845.jpg" alt="" class="spotlight w-100 pl-2 pr-2" style="max-width: 350px" /> |
 | <img src="/img_running/2025-05-13/IMG_4850.jpg" data-src="/img_running/2025-05-13/IMG_4850.jpg" alt="" class="spotlight w-100 pl-2 pr-2" style="max-width: 350px" /> | <img src="/img_running/2025-05-13/IMG_4851.jpg" data-src="/img_running/2025-05-13/IMG_4851.jpg" alt="" class="spotlight w-100 pl-2 pr-2" style="max-width: 350px" /> |
 | <img src="/img_running/2025-05-13/IMG_4847.jpg" data-src="/img_running/2025-05-13/IMG_4847.jpg" alt="" class="spotlight w-100 pl-2 pr-2" style="max-width: 350px" /> | <img src="/img_running/2025-05-13/IMG_4846.jpg" data-src="/img_running/2025-05-13/IMG_4846.jpg" alt="" class="spotlight w-100 pl-2 pr-2" style="max-width: 350px" /> |
-| <img src="/img_running/2025-05-13/IMG_0942.jpg" data-src="/img_running/2025-05-13/IMG_0942.jpg" alt="" class="spotlight w-100 pl-2 pr-2" style="max-width: 350px" /> | <img src="/img_running/2025-05-13/IMG_5672.jpg" data-src="/img_running/2025-05-13/IMG_5672.jpg" alt="" class="spotlight w-100 pl-2 pr-2" style="max-width: 350px" /> |
 {% endcapture %}
 {{ table_content | markdownify }}
 

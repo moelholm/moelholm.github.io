@@ -4,6 +4,9 @@ title: Race Calendar 2027 - moelholm.com
 permalink: /race-calendar-2027/
 stylesheets: ["/css/races.css", "/css/race_status.css"]
 body_class: race-calendar-page
+eyebrow: Race calendar
+heading: Race Calendar 2027
+lead: The races I plan to participate in during 2027.
 races:
   - date: "2027-03-13"
     title: "Grenaa Halvmarathon - 6 timers ULTRALØB"
@@ -54,10 +57,6 @@ races:
     url: "https://my.raceresult.com/341254/info"
     status: "pending"
 ---
-
-<h1>Race Calendar 2027</h1>
-
-<p>Below are the races I plan to participate in during 2027.</p>
 
 <div class="race-compact-list">
   {% for race in page.races %}

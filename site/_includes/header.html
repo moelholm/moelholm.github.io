@@ -6,10 +6,16 @@
   </button>
   <div class="collapse navbar-collapse" id="navBar">
     {%- assign _u = page.url -%}
-    {%- assign _races_urls = "/race-map/,/races/,/races-2026/,/race-calendar-2026/,/race-calendar-2027/" | split: "," -%}
+    {%- assign _calendar_urls = "/race-calendar-2026/,/race-calendar-2027/" | split: "," -%}
     <ul class="navbar-nav mr-auto mt-2 mt-lg-0">
-      <li class="nav-item{% if _u == '/activities/' %} active{% endif %}">
-        <a class="nav-link" href="/activities/"{% if _u == '/activities/' %} aria-current="page"{% endif %}>activities</a>
+      <li class="nav-item{% if _u == '/' %} active{% endif %}">
+        <a class="nav-link" href="/"{% if _u == '/' %} aria-current="page"{% endif %}>dashboard</a>
+      </li>
+      <li class="nav-item{% if _u == '/races/' %} active{% endif %}">
+        <a class="nav-link" href="/races/"{% if _u == '/races/' %} aria-current="page"{% endif %}>races</a>
+      </li>
+      <li class="nav-item{% if _u == '/training/' %} active{% endif %}">
+        <a class="nav-link" href="/training/"{% if _u == '/training/' %} aria-current="page"{% endif %}>training</a>
       </li>
       <li class="nav-item{% if _u == '/toots/' %} active{% endif %}">
         <a class="nav-link" href="/toots/"{% if _u == '/toots/' %} aria-current="page"{% endif %}>updates</a>
@@ -17,15 +23,10 @@
       <li class="nav-item{% if _u == '/running/' or page.collection == 'running' %} active{% endif %}">
         <a class="nav-link" href="/running/"{% if _u == '/running/' %} aria-current="page"{% endif %}>posts</a>
       </li>
-      <li class="nav-item dropdown{% if _races_urls contains _u %} active{% endif %}">
-        <a class="nav-link dropdown-toggle" href="#" id="racesDropdown" role="button" data-toggle="dropdown"
-          aria-haspopup="true" aria-expanded="false">races</a>
-        <div class="dropdown-menu" aria-labelledby="racesDropdown">
-          <a class="dropdown-item{% if _u == '/race-map/' %} active{% endif %}" href="/race-map/">race map</a>
-          <div class="dropdown-divider"></div>
-          <a class="dropdown-item{% if _u == '/races-2026/' %} active{% endif %}" href="/races-2026/">races 2026</a>
-          <a class="dropdown-item{% if _u == '/races/' %} active{% endif %}" href="/races/">races 2025</a>
-          <div class="dropdown-divider"></div>
+      <li class="nav-item dropdown{% if _calendar_urls contains _u %} active{% endif %}">
+        <a class="nav-link dropdown-toggle" href="#" id="calendarDropdown" role="button" data-toggle="dropdown"
+          aria-haspopup="true" aria-expanded="false">calendar</a>
+        <div class="dropdown-menu" aria-labelledby="calendarDropdown">
           <a class="dropdown-item{% if _u == '/race-calendar-2026/' %} active{% endif %}" href="/race-calendar-2026/">race calendar 2026</a>
           <a class="dropdown-item{% if _u == '/race-calendar-2027/' %} active{% endif %}" href="/race-calendar-2027/">race calendar 2027</a>
         </div>
@@ -39,7 +40,7 @@
         <a class="nav-link" href="/tags">tags</a>
       </li>
       <li class="nav-item{% if _u == '/about.html' or _u == '/about/' %} active{% endif %}">
-        <a class="nav-link" href="/about">about</a>
+        <a class="nav-link" href="/about.html"{% if _u == '/about.html' or _u == '/about/' %} aria-current="page"{% endif %}>about</a>
       </li>
     </ul>
   </div>

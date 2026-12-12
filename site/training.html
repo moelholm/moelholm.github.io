@@ -1,0 +1,67 @@
+---
+layout: default
+title: Training - moelholm.com
+description: Browse Strava activities by week, month or year, with sports, run types, photos and kudos.
+permalink: /training/
+eyebrow: Training log
+heading: Training
+lead: Step through my Strava history week by week or month by month. Pick a sport or run type, then tap an activity for details and photos.
+stylesheets: ["/css/platform.css"]
+scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js", "/js/training.js"]
+---
+{% include platform_data.html details=true %}
+
+<div class="pf" data-training>
+  <div class="pf-filterbar">
+    <div class="pf-timebar">
+      <div class="pf-pills" data-views role="group" aria-label="Time span"></div>
+      <div class="pf-stepper">
+        <button type="button" class="pf-pill" data-step="-1" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+        <strong data-range-label aria-live="polite"></strong>
+        <button type="button" class="pf-pill" data-step="1" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+    <div class="pf-pills" data-sports role="group" aria-label="Sport"></div>
+    <div class="pf-pills" data-run-types role="group" aria-label="Run type"></div>
+  </div>
+
+  <p data-history-status role="status" hidden></p>
+  <div data-training-results>
+  <div class="pf-stats pf-stats--wide" data-stats aria-live="polite"></div>
+
+  <div class="pf-grid">
+    <article class="pf-panel pf-panel--wide">
+      <header class="pf-panel__head"><h3 data-volume-title>Hours</h3></header>
+      <div class="pf-chart" data-volume></div>
+    </article>
+    <article class="pf-panel">
+      <header class="pf-panel__head"><h3>Run types</h3></header>
+      <div class="pf-donut" data-run-split></div>
+      <p class="pf-note">From Strava's run type, else the name ("Tempo", "Long Run") and distance. Runs on a race day count as races.</p>
+    </article>
+  </div>
+
+  <article class="pf-panel pf-heatpanel">
+    <header class="pf-panel__head"><h3 data-heat-title>Every day, six months</h3><span class="pf-heat-legend" aria-hidden="true">Less <i class="pf-heat--0"></i><i class="pf-heat--1"></i><i class="pf-heat--2"></i><i class="pf-heat--3"></i><i class="pf-heat--4"></i> More</span></header>
+    <div class="pf-heatmap" data-heatmap></div>
+    <p class="pf-note">Tap a day to see its week.</p>
+  </article>
+
+  <div class="pf-grid pf-grid--even">
+    <article class="pf-panel">
+      <header class="pf-panel__head"><h3>Sports</h3></header>
+      <div class="pf-donut" data-sport-split></div>
+    </article>
+    <article class="pf-panel">
+      <header class="pf-panel__head"><h3 data-summary tabindex="-1" aria-live="polite">Sessions</h3><a class="pf-more" href="/races/">Races <i class="fa-solid fa-arrow-right"></i></a></header>
+      <ul class="pf-list pf-list--flat" data-sessions></ul>
+      <nav class="pf-pills pf-session-pages" data-pages aria-label="Session pages" hidden></nav>
+    </article>
+  </div>
+
+  </div>
+  <dialog class="pf-modal" data-activity-dialog aria-label="Training session">
+    <button type="button" class="pf-modal__close" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <div data-activity-body></div>
+  </dialog>
+</div>

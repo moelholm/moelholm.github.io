@@ -4,6 +4,9 @@ title: Race Calendar 2026 - moelholm.com
 permalink: /race-calendar-2026/
 stylesheets: ["/css/races.css", "/css/race_status.css"]
 body_class: race-calendar-page
+eyebrow: Race calendar
+heading: Race Calendar 2026
+lead: The races I plan to participate in during 2026.
 races:
   - date: "2026-01-10"
     title: "LNBK Ringkøbing Fjord - Winter Edition"
@@ -104,10 +107,6 @@ races:
     blog_url: "/blog/running/2026/11/10/race_trollrun_6h"
     status: "completed"
 ---
-
-<h1>Race Calendar 2026</h1>
-
-<p>Below are the races I plan to participate in during 2026.</p>
 
 <div class="race-compact-list">
   {% for race in page.races %}

@@ -2,11 +2,12 @@
 layout: default
 title: Running - moelholm.com
 permalink: /running/
+eyebrow: Running
+heading: Posts
+lead: My latest running posts, primarily race reports.
 ---
 
-<h1>Posts · Running</h1>
 {% include atom_feed_link.html feed_url="/feed/running.xml" collection="Running" float=true %}
-Below are my latest running posts (primarily race reports).
 
 {% assign latest = site.running | sort: 'date' | reverse %}
 <div class="row list-cards">
