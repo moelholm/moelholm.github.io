@@ -39,12 +39,16 @@ def fetch_activity_detail(token, aid):
     return data
 
 
-def fetch_media(token, aid, name):
+def fetch_media(token, activity, name):
+    aid = activity_id(activity)
     def renditions(size):
         response = requests.get(f"{API_BASE}/activities/{aid}/photos", headers={"Authorization": f"Bearer {token}"},
                                 params={"size": size, "per_page": 50, "photo_sources": "true"}, timeout=30)
         response.raise_for_status()
-        return dict((key, url) for key, url in photo_renditions(response.json(), aid, size) if key)
+        items = response.json()
+        links = {key: url for key, url in photo_renditions(items, activity, size) if key}
+        print(f"Strava photo metadata ({size}px): {len(items)} returned, {len(links)} eligible")
+        return links
 
     thumbs = renditions(400)
     if not thumbs:
@@ -65,7 +69,7 @@ def write_activity(token, writer, activity):
             "remote_url": f"https://www.strava.com/activities/{aid}", "kudos_count": activity.get("kudos_count", 0),
             "description": str(activity.get("description") or "").strip()}
     if activity.get("total_photo_count"):
-        data["media"] = fetch_media(token, aid, name)
+        data["media"] = fetch_media(token, activity, name)
     # JSON values are valid YAML, including arbitrary multiline text and punctuation.
     def yaml_value(value):
         return re.sub(r"[\x7f-\x9f\u2028\u2029]", lambda m: f"\\u{ord(m[0]):04x}",
