@@ -1,33 +1,31 @@
 {%- comment -%}
 Emits all race data and the six-month training base (_data/training.json, written by tools/strava_training.py) as JSON for the dashboard (home), the races page and the training page.
 Route polylines and altitude profiles are only included with routes=true (races page); activity descriptions and photos with details=true (training page).
-Races come from _data/strava_races.json (Strava races) joined with their race reports; see platform_race.html.
+Races are the Strava activities flagged as races (_data/strava_races.json); a race report linked through race_results_strava only adds
+links, position and place. See platform_race.html.
 {%- endcomment -%}
-{%- comment -%} Strava races are the primary source; a report linked through race_results_strava adds to its race. {%- endcomment -%}
 {%- assign _reports = site.running | where_exp: "p", "p.tags contains 'race'" | sort: "race_date" | reverse -%}
 {%- assign _strava_races = site.data.strava_races -%}
-{%- assign _strava_ids = "|" -%}
-{%- for _sr in _strava_races -%}{%- assign _strava_ids = _strava_ids | append: _sr.id | append: "|" -%}{%- endfor -%}
 {%- assign _sep = "" -%}
 {%- capture platform_json -%}{
   "races": [
   {%- for _sr in _strava_races -%}
     {%- assign _report = nil -%}
+    {%- assign _sid = _sr.id | append: "" -%}
     {%- for post in _reports -%}
       {%- assign _pid = post.race_results_strava | default: "" | split: "/activities/" | last | split: "/" | first -%}
-      {%- if _pid == _sr.id -%}{%- assign _report = post -%}{%- break -%}{%- endif -%}
+      {%- if _pid == _sid -%}{%- assign _report = post -%}{%- break -%}{%- endif -%}
     {%- endfor -%}
     {{ _sep }}{%- if include.details -%}{"date":{{ _sr.date | jsonify }}}{%- else -%}{%- include platform_race.html strava=_sr post=_report routes=include.routes -%}{%- endif -%}
     {%- assign _sep = "," -%}
   {%- endfor -%}
-  {%- comment -%} Reports whose race is not (yet) among the Strava races. {%- endcomment -%}
+  {%- comment -%} Only until the first import writes _data/strava_races.json: fall back to the reports. {%- endcomment -%}
+  {%- unless _strava_races -%}
   {%- for post in _reports -%}
-    {%- assign _pid = post.race_results_strava | default: "" | split: "/activities/" | last | split: "/" | first -%}
-    {%- assign _needle = "|" | append: _pid | append: "|" -%}
-    {%- if _pid != "" and _strava_ids contains _needle -%}{%- continue -%}{%- endif -%}
     {{ _sep }}{%- if include.details -%}{"date":{{ post.race_date | date: "%Y-%m-%d" | jsonify }}}{%- else -%}{%- include platform_race.html post=post routes=include.routes -%}{%- endif -%}
     {%- assign _sep = "," -%}
   {%- endfor -%}
+  {%- endunless -%}
   ],
   {%- if include.details -%}
   "archiveMonths": {{ site.data.training_history.months | jsonify }},

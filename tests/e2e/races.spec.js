@@ -128,9 +128,12 @@ test("Strava races are listed with or without a race report", async ({ page, pro
   await expect(detail).toContainText("1:02:03");
   await expect(detail.getByRole("link", { name: "Race report" })).toHaveCount(0);
   await expect(detail.locator(".pf-photos img")).toHaveCount(1);
-  await page.goto("/races/?strava#2025-synthetic");
+  await page.goto("/races/?report#2025-synthetic");
   await expect(detail.locator("h2")).toHaveText("Synthetic race");
   await expect(detail.getByRole("link", { name: "Race report" })).toHaveCount(1);
+  // A report without a Strava race flag adds no race.
+  const titles = (await platformData(page)).races.map((r) => r.title);
+  expect(titles.sort()).toEqual(["Strava only trail race", "Synthetic race"]);
   expect(problems).toEqual([]);
 });
 

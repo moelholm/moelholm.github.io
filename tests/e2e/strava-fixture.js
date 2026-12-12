@@ -47,6 +47,8 @@ function setup() {
       elevation: 210, moving: 3500, elapsed: 3723, kudos: 5, start: [56.1, 10.2],
       photos: [{ thumb: photo + "?size=400", url: photo }] }
   ]);
+  write("blog_collections/_running/2025-10-11-report-only.md",
+    `---\ntitle: Report only race\nrace_date: 2025-10-11\ntags: [race]\ndistance_km: 10\nrace_results_strava: https://www.strava.com/activities/980003/overview\n---\n`);
   write(`_data/routes/${gpsId}.json`, { track: true, public_gpx: true });
   write(`assets/race-tracks/${gpsId}.json`, { start: "2025-09-06T08:00:00Z", zone: "Europe/Copenhagen",
     points: [[56.8, 8.8, 0, 5, 0], [56.81, 8.81, 1200, 9, 600], [56.82, 8.8, 2400, 7, 1200]] });
