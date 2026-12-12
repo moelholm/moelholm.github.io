@@ -243,5 +243,5 @@
   refresh();
   renderDetail();
   if (overview && selected) overview.highlight(selected);
-  if (linked) scrollToDetail();
+  if (linked) $("[data-detail]").scrollIntoView({ behavior: "instant", block: "start" });
 })();
