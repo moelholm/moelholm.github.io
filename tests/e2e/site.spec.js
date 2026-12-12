@@ -25,6 +25,17 @@ for (const url of PAGES) {
   });
 }
 
+test("About centers the terrier portrait and aligns the desktop photo row", async ({ page, isMobile }) => {
+  await page.goto("/about.html");
+  const galleries = page.locator(".pf-about-intro .pf-photos");
+  const gallery = await galleries.first().boundingBox();
+  const terrier = await galleries.first().locator("img").boundingBox();
+  const runner = await galleries.last().locator("img").first().boundingBox();
+  expect(Math.abs(terrier.x + terrier.width / 2 - gallery.x - gallery.width / 2)).toBeLessThan(1);
+  expect(Math.abs(terrier.width - runner.width)).toBeLessThan(1);
+  if (!isMobile) expect(Math.abs(terrier.y - runner.y)).toBeLessThan(1);
+});
+
 for (const [old, target] of [["/race-map/", "/races/"], ["/race-intelligence/", "/races/"], ["/races-2026/", "/races/"], ["/activities/", "/training/"]]) {
   test(`${old} redirects to ${target}`, async ({ page, problems }) => {
     await page.goto(old);

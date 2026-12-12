@@ -482,6 +482,18 @@ $race-type-colors: (trail: #22c55e, ultra: #f43f5e, halfmarathon: #22b8cf, marat
 }
 .pf-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
+.pf-about-intro {
+  .pf-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    a:only-child { grid-column: 1 / -1; width: calc(50% - 0.25rem); justify-self: center; }
+    img { display: block; }
+  }
+  @media (min-width: $bp-desktop-min) {
+    > .pf-panel { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+    .pf-photos { align-self: start; }
+  }
+}
+
 .pf-tablewrap { overflow-x: auto; }
 .pf-compare {
   .pf-field { max-width: 420px; margin-bottom: 0.8rem; }
