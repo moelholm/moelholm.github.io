@@ -3,7 +3,7 @@
   "private": true,
   "description": "Unit and end-to-end tests for the Jekyll site in site/. Library versions mirror the CDN links in site/_layouts/default.html so e2e runs offline.",
   "scripts": {
-    "test": "node --test tests/unit/",
+    "test": "node --test tests/unit/*.test.js",
     "test:e2e": "playwright test"
   },
   "devDependencies": {
