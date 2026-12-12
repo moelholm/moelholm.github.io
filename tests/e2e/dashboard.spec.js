@@ -24,7 +24,9 @@ test("year pills switch the season and race rows open the race on the races page
 
 test("training split lists HIIT together with HYROX", async ({ page, problems }) => {
   await useStravaFixture(page);
+  await page.clock.setFixedTime(new Date("2026-12-11T12:00:00Z"));
   await page.goto("/");
+  await expect(page.locator("[data-sports] svg")).toHaveAttribute("aria-label", "28 activities");
   await expect(page.locator("[data-sports]")).toContainText("HYROX");
   await expect(page.locator("[data-sports]")).not.toContainText("HighIntensityIntervalTraining");
   await expect(page.locator("[data-sports]")).not.toContainText("HybridRacing");

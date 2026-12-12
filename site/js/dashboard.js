@@ -109,11 +109,14 @@
   }
 
   function sports() {
-    var split = C.sportSplit(DATA.activities);
+    var today = new Date().toISOString().slice(0, 10);
+    var start = C.addDays(today, -27);
+    var recent = DATA.activities.filter(function (a) { return a.date >= start && a.date <= today; });
+    var split = C.sportSplit(recent);
     var parts = split.map(function (g) {
       return { label: g.label, value: g.secs, sub: fmt(g.secs / 3600, 1) + " h · " + fmt(g.km, 1) + " km", href: "/training/?sport=" + encodeURIComponent(g.label) };
     });
-    html("[data-sports]", PlatformCharts.donut(parts, String(DATA.activities.length), "activities"));
+    html("[data-sports]", PlatformCharts.donut(parts, String(recent.length), "activities"));
   }
 
   var yearPoints = allTime();

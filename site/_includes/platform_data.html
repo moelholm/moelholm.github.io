@@ -93,7 +93,7 @@ The finishing position is read from the race summary row (Position|..;) in each 
       ]
     }
     {%- else -%}
-    {"sport":{{ a.sport | jsonify }},"moving":{{ a.moving | jsonify }},"distance":{{ a.distance | jsonify }}}
+    {"date":{{ a.date | jsonify }},"sport":{{ a.sport | jsonify }},"moving":{{ a.moving | jsonify }},"distance":{{ a.distance | jsonify }}}
     {%- endif -%}{% unless forloop.last %},{% endunless %}
   {%- endfor -%}
   {%- endif -%}
