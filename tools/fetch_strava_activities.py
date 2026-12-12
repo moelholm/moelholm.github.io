@@ -66,7 +66,7 @@ def write_activity(token, writer, activity):
 def sync(token, root):
     # Exhaust pagination even across short pages. The same fresh audience snapshot
     # governs recent entries, archive reconciliation and all GPS lookups.
-    activities = [a for a in fetch_since(token, 0) if is_public(a)]
+    activities = [a for a in fetch_since(token, 0, print) if is_public(a)]
     with TemporaryDirectory(dir=root, prefix=".strava-sync-") as work:
         stage = Path(work)
         writer = AtomicDirWriter("strava", "_activities", stage / "site", "activities_media")

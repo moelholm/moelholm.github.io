@@ -119,9 +119,12 @@ class TrainingSyncTest(unittest.TestCase):
             self.assertNotIn("checked", history[0])
 
     def test_short_pages_are_not_end_of_archive_and_invalid_pages_fail(self):
-        batches = [[{"id": 1, "visibility": "followers_only"}], [{"id": 2, "visibility": "everyone"}], []]
+        batches = [[{"id": 1, "visibility": "followers_only", "start_date": "2022-03-01T06:00:00Z"}],
+                   [{"id": 2, "visibility": "everyone"}], []]
+        logged = []
         with patch.object(training.requests, "get", side_effect=[Mock(status_code=200, json=lambda b=b: b) for b in batches]):
-            self.assertEqual([a["id"] for a in training.fetch_since("test", 0)], [2])
+            self.assertEqual([a["id"] for a in training.fetch_since("test", 0, logged.append)], [2])
+        self.assertEqual(logged, ["Skipped non-public Strava activities: 2022 followers_only: 1"])
         with patch.object(training.requests, "get", return_value=Mock(status_code=200, json=lambda: {})):
             with self.assertRaises(RuntimeError):
                 training.fetch_since("test", 0)

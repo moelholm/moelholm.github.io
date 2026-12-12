@@ -226,12 +226,13 @@ def add_details(token, activities, rows, previous_site, race_ids, today, log):
     log(f"Checked {done} Strava activities for descriptions and photos; {max(pending, 0)} new or changed still queued")
 
 
-def fetch_since(token: str, after: int) -> List[Dict[str, Any]]:
+def fetch_since(token: str, after: int, log=None) -> List[Dict[str, Any]]:
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/json"}
     items: List[Dict[str, Any]] = []
     seen = set()
     before = int(datetime.now(timezone.utc).timestamp()) + 1
     page = 1
+    skipped: Dict[str, int] = {}
     while True:
         r = requests.get(f"{API_BASE}/athlete/activities", headers=headers, timeout=30,
                          params={"after": after, "before": before, "per_page": PER_PAGE, "page": page})
@@ -241,6 +242,8 @@ def fetch_since(token: str, after: int) -> List[Dict[str, Any]]:
         if not isinstance(batch, list) or not all(isinstance(a, dict) for a in batch):
             raise RuntimeError("Unexpected Strava activity page")
         if not batch:
+            if skipped and log:
+                log("Skipped non-public Strava activities: " + ", ".join(f"{k}: {v}" for k, v in sorted(skipped.items())))
             return items
         for a in batch:
             aid = activity_id(a)
@@ -249,6 +252,9 @@ def fetch_since(token: str, after: int) -> List[Dict[str, Any]]:
             seen.add(aid)
             if is_public(a):
                 items.append(a)
+            else:
+                key = f"{str(a.get('start_date', ''))[:4] or '?'} {a.get('visibility') or ('only_me' if a.get('private') else '?')}"
+                skipped[key] = skipped.get(key, 0) + 1
         page += 1
 
 
@@ -268,7 +274,7 @@ def sync_training(token: str, repo_root: Path, log=print, *, today: date | None 
     target = repo_root / "site" / "_data" / "training.json"
     archive = target.with_name("training_history.json")
     if activities is None:
-        activities = fetch_since(token, 0)
+        activities = fetch_since(token, 0, log)
     activities = [a for a in activities if is_public(a)]
     ordered = sorted((compact(a) for a in activities), key=lambda e: (e["date"], e["time"]), reverse=True)
     entries = [e for e in ordered if e["date"] >= recent_from.isoformat()]
