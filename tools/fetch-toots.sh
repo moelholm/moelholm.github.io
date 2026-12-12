@@ -21,14 +21,18 @@ Options:
   -h, --help             Show this help
 
 Environment variables respected:
+  MASTODON_TOKEN         Access token with scopes: read:accounts, read:statuses
   MASTODON_INSTANCE      Overrides --instance
   MASTODON_USER_ID       Overrides --user-id
   MASTODON_LIMIT         Overrides --limit
   MASTODON_TAGS          Overrides --tags (CSV)
   MASTODON_MODE          per_tag|global (default: global)
 
-The public account statuses endpoint is queried without a token.
-For local defaults, e.g.:
+Tip (Codespaces): GitHub Actions secrets are NOT accessible here.
+Set a Codespaces Secret named MASTODON_TOKEN, then it will be available as env var.
+Alternatively, create a local .env.local with MASTODON_TOKEN, e.g.:
+
+  echo 'MASTODON_TOKEN=xxxxx' >> .env.local
   echo 'MASTODON_INSTANCE=https://your.instance' >> .env.local
   echo 'MASTODON_USER_ID=12345' >> .env.local
 USAGE
@@ -73,9 +77,28 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-if ! python3 -c 'import requests' >/dev/null 2>&1; then
-  echo "Installing requests to user site..."
-  python3 -m pip install --user --quiet requests
+# Validate token presence
+if [[ -z "${MASTODON_TOKEN:-}" ]]; then
+  echo "Error: MASTODON_TOKEN is not set." >&2
+  echo "- In Codespaces: add a Codespaces Secret named MASTODON_TOKEN." >&2
+  echo "- Or create .env.local with MASTODON_TOKEN=..." >&2
+  exit 2
+fi
+
+# Quick dependency check/install for requests + html2text
+if ! python3 - <<'PY' >/dev/null 2>&1; then
+import sys
+import importlib
+missing = []
+for m in ("requests", "html2text"):
+    try:
+        importlib.import_module(m)
+    except Exception:
+        missing.append(m)
+sys.exit(0 if not missing else 1)
+PY
+  echo "Installing Python dependencies (requests, html2text) to user site..."
+  python3 -m pip install --user --quiet --upgrade requests html2text
 fi
 
 echo "Running fetch_toots.py (instance: ${MASTODON_INSTANCE})"
@@ -84,6 +107,7 @@ MASTODON_TAGS=${MASTODON_TAGS} \
 MASTODON_MODE=${MASTODON_MODE} \
 MASTODON_INSTANCE=${MASTODON_INSTANCE} \
 MASTODON_USER_ID=${MASTODON_USER_ID:-} \
+MASTODON_TOKEN=${MASTODON_TOKEN} \
 python3 fetch_toots.py
 
 echo "Done. Check the _toots/ folder."

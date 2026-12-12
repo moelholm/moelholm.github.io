@@ -87,23 +87,12 @@ def photo_renditions(items: Any, activity: dict, max_size: int | None = None):
 
 
 def fetch_photos(headers: Dict[str, str], activity: dict) -> list[dict]:
+    # The photos endpoint returns the full set in one response; it does not paginate.
     def renditions(size):
-        links, page, last_page = {}, 1, None
-        while True:
-            r = requests.get(f"{API_BASE}/activities/{activity_id(activity)}/photos", headers=headers, timeout=30,
-                             params={"size": size, "per_page": 50, "page": page, "photo_sources": "true"})
-            r.raise_for_status()
-            items = r.json()
-            if items == last_page:
-                raise ValueError("Repeated Strava photo page")
-            last_page = items
-            batch = {key: url for key, url in photo_renditions(items, activity, size) if key}
-            if batch.keys() & links.keys():
-                raise ValueError("Repeated Strava photo page")
-            links.update(batch)
-            if len(items) < 50:
-                return links
-            page += 1
+        r = requests.get(f"{API_BASE}/activities/{activity_id(activity)}/photos", headers=headers, timeout=30,
+                         params={"size": size, "photo_sources": "true"})
+        r.raise_for_status()
+        return {key: url for key, url in photo_renditions(r.json(), activity, size) if key}
     thumbs = renditions(400)
     large = renditions(5000) if thumbs else {}
     return [{"thumb": thumb, "url": large[key]} for key, thumb in thumbs.items() if key in large]
@@ -124,11 +113,12 @@ def add_photos(token, activities, entries, recent_ids, previous_site, race_ids, 
             continue
         old = prior.get(e["id"], {})
         count = with_photos[e["id"]]["total_photo_count"]
-        if old.get("source_photo_count") == count:
+        if old.get("source_photo_count") == count and "photos" in old:
             e.update({k: old[k] for k in ("photos", "photos_checked", "source_photo_count")})
         if e.get("photos_checked") != today.isoformat():
             queue.append(e)
     queue.sort(key=lambda e: (e.get("photos_checked", ""), e["id"] not in race_ids))
+    skipped = 0
     for e in queue[:PHOTO_FETCHES_PER_RUN]:
         try:
             photos = fetch_photos(headers, with_photos[e["id"]])
@@ -137,6 +127,12 @@ def add_photos(token, activities, entries, recent_ids, previous_site, race_ids, 
                 raise
             log("Strava photo quota reached; resuming the backfill on the next sync")
             break
+        except ValueError:
+            # One unreadable photo response must not block every other gallery; publish none for it.
+            for key in ("photos", "photos_checked", "source_photo_count"):
+                e.pop(key, None)
+            skipped += 1
+            continue
         e.update(photos=photos, photos_checked=today.isoformat(), source_photo_count=with_photos[e["id"]]["total_photo_count"])
 
 

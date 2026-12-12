@@ -175,10 +175,6 @@ async function handleSetLike(request, env, slug, voterHash, shouldLike) {
 }
 
 export default {
-  async scheduled(event, env) {
-    const minute = Math.floor(event.scheduledTime / 60000);
-    await env.DB.prepare('DELETE FROM rate_limits WHERE window_start < ?1').bind(minute).run();
-  },
   async fetch(request, env) {
     if (request.method === 'OPTIONS') {
       return new Response(null, {
