@@ -9,39 +9,117 @@ from tools import strava_training as training
 
 
 class TrainingSyncTest(unittest.TestCase):
-    def test_photo_budget_progresses_across_archive_then_rechecks_changed_count(self):
-        days = date(2026, 12, 12)
-        with TemporaryDirectory(dir=".") as work, patch.object(training, "PHOTO_FETCHES_PER_RUN", 1), \
+    def setUp(self):
+        self.describe = patch.object(training, "fetch_description", return_value="Notes").start()
+        self.addCleanup(patch.stopall)
+
+    def test_old_galleries_refetch_on_count_change_and_recent_ones_every_sync(self):
+        with TemporaryDirectory(dir=".") as work, \
                 patch.object(training, "fetch_photos", return_value=[{"thumb": "small", "url": "large"}]) as photos:
             root = Path(work)
-            rows = [{"id": i, "start_date_local": "2026-05-30T06:00:00Z", "sport_type": "Run",
-                     "total_photo_count": 1, "visibility": "everyone"} for i in [1, 2]]
-            def sync():
-                training.sync_training("test", root, today=days, activities=rows, previous_site=root / "site", race_ids={"2"})
-                return json.loads((root / "site/training/history/2026-05.json").read_text())
-            sync()
-            self.assertTrue(all(r["photos"] == photos.return_value for r in sync()))
-            self.assertEqual([call.args[1]["id"] for call in photos.call_args_list], [2, 1])
-            rows[1]["total_photo_count"] = 0
-            self.assertNotIn("photos", sync()[1])
+            rows = [{"id": 1, "start_date_local": "2026-05-30T06:00:00Z", "sport_type": "Run", "total_photo_count": 1,
+                     "visibility": "everyone"},
+                    {"id": 2, "start_date_local": "2026-12-10T06:00:00Z", "sport_type": "Run", "total_photo_count": 1,
+                     "visibility": "everyone"}]
+            def sync(today=date(2026, 12, 12)):
+                self.describe.reset_mock()
+                photos.reset_mock()
+                training.sync_training("test", root, today=today, activities=rows, previous_site=root / "site",
+                                       log=lambda *_: None)
+                old = json.loads((root / "site/training/history/2026-05.json").read_text())
+                return old + json.loads((root / "site/_data/training.json").read_text())
+            first = sync()
+            self.assertEqual([(r["description"], r["photos"]) for r in first], [("Notes", photos.return_value)] * 2)
+            self.assertEqual(photos.call_count, 2)
+            # Recent activities are reread in full, so a replaced photo arrives; old ones only with spare quota.
+            photos.return_value = [{"thumb": "new", "url": "new-large"}]
+            def short_window(headers, activity, quota):
+                quota["left"] = (0, 900)
+                return "Notes"
+            self.describe.side_effect = short_window
+            second = sync(date(2026, 12, 13))
+            self.describe.side_effect = None
+            self.assertEqual(([c.args[1]["id"] for c in self.describe.call_args_list],
+                              [c.args[1]["id"] for c in photos.call_args_list]), ([2], [2]))
+            self.assertEqual([r["photos"][0]["thumb"] for r in second], ["small", "new"])
+            rows[0]["total_photo_count"] = 2
+            sync(date(2026, 12, 13))
+            self.assertEqual([c.args[1]["id"] for c in photos.call_args_list], [2, 1])
+            rows[0]["total_photo_count"] = 0
+            self.assertNotIn("photos", sync(date(2026, 12, 13))[0])
 
-    def test_photo_backfill_waits_for_the_next_quota_window_and_keeps_a_daily_reserve(self):
-        left = iter([(16, 900), (90, 900), (90, 151)])
-        def photos(headers, activity, quota):
+    def test_activity_made_private_during_the_sync_aborts_the_export(self):
+        self.describe.side_effect = training.AudienceRevoked("no longer public")
+        with TemporaryDirectory(dir=".") as work:
+            root = Path(work)
+            rows = [{"id": 1, "start_date_local": "2026-12-10T06:00:00Z", "sport_type": "Run", "visibility": "everyone"}]
+            with self.assertRaises(training.AudienceRevoked):
+                training.sync_training("test", root, today=date(2026, 12, 12), activities=rows, log=lambda *_: None)
+            self.assertFalse((root / "site/_data/training.json").exists())
+
+    def test_backfill_waits_for_the_next_quota_window_and_keeps_a_daily_reserve(self):
+        left = iter([(15, 900), (90, 900), (90, 150)])
+        def describe(headers, activity, quota):
             quota["left"] = next(left)
-            return [{"thumb": "s", "url": "l"}]
-        with TemporaryDirectory(dir=".") as work, patch.object(training, "fetch_photos", side_effect=photos) as fetch, \
-                patch.object(training.time, "sleep") as sleep:
+            return "Notes"
+        self.describe.side_effect = describe
+        with TemporaryDirectory(dir=".") as work, patch.object(training.time, "sleep") as sleep:
             root = Path(work)
             rows = [{"id": i, "start_date_local": "2026-05-30T06:00:00Z", "sport_type": "Run",
-                     "total_photo_count": 1, "visibility": "everyone"} for i in range(1, 5)]
+                     "visibility": "everyone"} for i in range(1, 5)]
             training.sync_training("test", root, today=date(2026, 12, 12), activities=rows, log=lambda *_: None)
             history = json.loads((root / "site/training/history/2026-05.json").read_text())
-        self.assertEqual(fetch.call_count, 3)
+        self.assertEqual(self.describe.call_count, 3)
         sleep.assert_called_once()
-        self.assertEqual(sum("photos" in r for r in history), 3)
+        self.assertEqual(sum("description" in r for r in history), 3)
 
-    def test_one_unreadable_photo_response_does_not_block_other_galleries(self):
+    def test_rows_use_the_source_neutral_activity_model(self):
+        rows = [{"id": 7, "name": "Tempo", "start_date_local": "2026-12-01T06:00:00Z", "sport_type": "TrailRun",
+                 "visibility": "everyone", "workout_type": 3, "distance": 10000.4, "elapsed_time": 3700,
+                 "moving_time": 3600, "kudos_count": 4},
+                {"id": 8, "start_date_local": "2026-12-02T06:00:00Z", "sport_type": "WeightTraining",
+                 "visibility": "everyone", "workout_type": 3},
+                {"id": 9, "start_date_local": "2026-12-03T06:00:00Z", "sport_type": "GravelRide", "visibility": "everyone"}]
+        with TemporaryDirectory(dir=".") as work:
+            root = Path(work)
+            training.sync_training("test", root, today=date(2026, 12, 12), activities=rows)
+            out = {r["id"]: r for r in json.loads((root / "site/_data/training.json").read_text())}
+        for r in out.values():
+            self.assertEqual((r.pop("description"), r.pop("checked")), ("Notes", "2026-12-12"))
+        self.assertEqual(out["7"], {"id": "7", "source": "strava", "url": "https://www.strava.com/activities/7",
+                                    "public": True, "non_training": False, "name": "Tempo", "date": "2026-12-01",
+                                    "time": "06:00", "sport": "trail_run", "distance": 10000, "elevation": 0,
+                                    "moving": 3600, "elapsed": 3700, "likes": 4, "run_type": "workout"})
+        self.assertEqual((out["8"]["sport"], "run_type" in out["8"]), ("strength", False))
+        self.assertEqual(out["9"]["sport"], "gravel_ride")
+
+    def test_photo_cache_from_files_before_the_neutral_model_is_reused(self):
+        with TemporaryDirectory(dir=".") as work, patch.object(training, "fetch_photos") as fetch:
+            root = Path(work)
+            old = root / "site/training/history/2026-05.json"
+            old.parent.mkdir(parents=True)
+            old.write_text(json.dumps([{"id": "1", "photos": [{"thumb": "s", "url": "l"}],
+                                        "photos_checked": "2026-12-11", "source_photo_count": 1}]))
+            rows = [{"id": 1, "start_date_local": "2026-05-30T06:00:00Z", "sport_type": "Run",
+                     "total_photo_count": 1, "visibility": "everyone"}]
+            training.sync_training("test", root, today=date(2026, 12, 11), activities=rows, previous_site=root / "site")
+            row = json.loads(old.read_text())[0]
+        fetch.assert_not_called()
+        self.assertEqual((row["photos"], row["photo_count"], "source_photo_count" in row), ([{"thumb": "s", "url": "l"}], 1, False))
+
+    def test_races_are_exported_with_elapsed_time_start_and_photos(self):
+        rows = [{"id": 1, "name": "Mors 100", "start_date_local": "2026-05-30T06:00:00Z", "sport_type": "Run",
+                 "visibility": "everyone", "workout_type": 1, "elapsed_time": 64000, "moving_time": 60000,
+                 "start_latlng": [56.79123, 8.86789], "total_photo_count": 1},
+                {"id": 2, "start_date_local": "2026-05-31T06:00:00Z", "sport_type": "Run", "visibility": "everyone"}]
+        with TemporaryDirectory(dir=".") as work, patch.object(training, "fetch_photos", return_value=[{"thumb": "s", "url": "l"}]):
+            root = Path(work)
+            training.sync_training("test", root, today=date(2026, 12, 12), activities=rows, race_ids={"1"})
+            races = json.loads((root / "site/_data/races.json").read_text())
+        self.assertEqual([(r["id"], r["elapsed"], r["moving"], r["start"], r["photos"]) for r in races],
+                         [("1", 64000, 60000, [56.791, 8.868], [{"thumb": "s", "url": "l"}])])
+
+    def test_one_unreadable_response_does_not_block_other_activities(self):
         with TemporaryDirectory(dir=".") as work, patch.object(training, "fetch_photos",
                                                                side_effect=[ValueError(), [{"thumb": "s", "url": "l"}]]):
             root = Path(work)
@@ -50,12 +128,15 @@ class TrainingSyncTest(unittest.TestCase):
             training.sync_training("test", root, today=date(2026, 12, 12), activities=rows, previous_site=root / "site")
             history = json.loads((root / "site/training/history/2026-05.json").read_text())
             self.assertEqual([r.get("photos") for r in history], [None, [{"thumb": "s", "url": "l"}]])
-            self.assertNotIn("photos_checked", history[0])
+            self.assertNotIn("checked", history[0])
 
     def test_short_pages_are_not_end_of_archive_and_invalid_pages_fail(self):
-        batches = [[{"id": 1, "visibility": "followers_only"}], [{"id": 2, "visibility": "everyone"}], []]
+        batches = [[{"id": 1, "visibility": "followers_only", "start_date": "2022-03-01T06:00:00Z"}],
+                   [{"id": 2, "visibility": "everyone"}], []]
+        logged = []
         with patch.object(training.requests, "get", side_effect=[Mock(status_code=200, json=lambda b=b: b) for b in batches]):
-            self.assertEqual([a["id"] for a in training.fetch_since("test", 0)], [2])
+            self.assertEqual([a["id"] for a in training.fetch_since("test", 0, logged.append)], [2])
+        self.assertEqual(logged, ["Skipped non-public Strava activities: 2022 followers_only: 1"])
         with patch.object(training.requests, "get", return_value=Mock(status_code=200, json=lambda: {})):
             with self.assertRaises(RuntimeError):
                 training.fetch_since("test", 0)

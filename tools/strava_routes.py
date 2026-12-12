@@ -1,7 +1,6 @@
 """Publish tracks and ascent for Strava activities linked from race reports."""
 import json
 import math
-import re
 from datetime import datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -14,20 +13,20 @@ if __package__:
 else:
     from strava_publication import activity_id, is_public
 
-ACTIVITY_ID = re.compile(r"""^race_results_strava:[ \t]*["']?https://www\.strava\.com/activities/([0-9]+)(?:/overview)?/?["']?[ \t]*$""", re.M)
 TRACK_POINTS = 2000
 MAX_GPX_BYTES = 16 * 1024 * 1024
 
 
-def race_activity_ids(site):
-    ids = set()
-    for post in (site / "blog_collections/_running").glob("*.md"):
-        parts = post.read_text().split("---", 2)
-        if len(parts) == 3 and not parts[0].strip():
-            match = ACTIVITY_ID.search(parts[1])
-            if match:
-                ids.add(match[1])
-    return ids
+def is_race(activity):
+    try:
+        return int(activity.get("workout_type") or 0) == 1  # Strava's "Race" run type
+    except (TypeError, ValueError):
+        return False
+
+
+def race_activity_ids(activities):
+    """Public Strava activities flagged as races. Race reports only add links; they never add races."""
+    return {activity_id(a) for a in activities if is_public(a) and is_race(a)}
 
 
 def track_from_public_gpx(data):
@@ -134,19 +133,28 @@ def altitude_profile(token, aid):
     return [round(values[round(i * (len(values) - 1) / (count - 1))]) for i in range(count)] if count > 1 else []
 
 
+def track_revision(activity):
+    """Changes whenever the recorded track is edited upstream."""
+    return "/".join(str(activity.get(k) or 0) for k in ("distance", "elapsed_time", "moving_time", "start_date"))
+
+
 def sync_routes(repo_root: Path, activities, token, log=print, *, output_root=None):
     site = repo_root / "site"
     output = (output_root or repo_root) / "site"
     routes = output / "_data/routes"
     tracks = output / "assets/race-tracks"
     public = {activity_id(a): a for a in activities if is_public(a)}
-    allowed = race_activity_ids(site) & public.keys()
+    allowed = race_activity_ids(activities) & public.keys()
     fresh = {}
     for aid in sorted(allowed):
         cached = site / "assets/race-tracks" / f"{aid}.json"
-        # Recorded tracks do not change; reuse them to spare the Strava quota.
-        track = json.loads(cached.read_text()) if cached.exists() else public_track(aid) or owner_track(token, aid)
+        # Reuse a track to spare the quota until the activity is edited upstream (cropped, trimmed or replaced).
+        revision = track_revision(public[aid])
+        track = json.loads(cached.read_text()) if cached.exists() else None
+        if not track or track.get("revision") != revision:
+            track = public_track(aid) or owner_track(token, aid)
         if track:
+            track["revision"] = revision
             if not track["start"] and public[aid].get("start_date"):
                 track["start"] = str(public[aid]["start_date"]).replace("Z", "+00:00")
             zone = (str(public[aid].get("timezone") or "").split() or ["UTC"])[-1]
