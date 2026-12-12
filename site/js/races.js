@@ -138,13 +138,15 @@
     function row(label, va, vb, winner) { return '<tr class="' + (winner || "") + '"><th>' + label + "</th><td>" + va + "</td><td>" + vb + "</td></tr>"; }
     var topA = a.rank ? a.rank.place / a.rank.total : 0, topB = b.rank ? b.rank.place / b.rank.total : 0;
     var backyardA = a.types.includes("backyard"), backyardB = b.types.includes("backyard");
+    // Editions share a course even when their recorded GPS distances differ slightly.
+    var sameCourse = (a.series && a.series === b.series) || (a.paceKm > 0 && a.paceKm === b.paceKm);
     var timeWinner = backyardA && backyardB ? better(a.secs, b.secs, false) :
-      !backyardA && !backyardB && a.paceKm > 0 && a.paceKm === b.paceKm ? better(a.secs, b.secs, true) : "";
+      !backyardA && !backyardB && sameCourse ? better(a.secs, b.secs, true) : "";
     return '<div class="pf-panel pf-compare" data-compare><h3>Compare races</h3><label class="pf-field">Compare with <select data-compare-select>' + options + "</select></label>" +
       '<div class="pf-tablewrap"><table><thead><tr><th></th><th>' + esc(a.title) + "</th><th>" + esc(b.title) + "</th></tr></thead><tbody>" +
       row("Date", a.date, b.date) + row("Distance", km(a.distance), km(b.distance), better(a.distance, b.distance, false)) +
       row(backyardA && backyardB ? "Time on course" : "Time", raceTime(a), raceTime(b), timeWinner) +
-      row("Avg pace", C.pace(a.secs, a.paceKm), C.pace(b.secs, b.paceKm), a.paceKm === b.paceKm ? better(pacePerKm(a), pacePerKm(b), true) : "") +
+      row("Avg pace", C.pace(a.secs, a.paceKm), C.pace(b.secs, b.paceKm), sameCourse ? better(pacePerKm(a), pacePerKm(b), true) : "") +
       row("Position", placeText(a), placeText(b), better(topA, topB, true)) +
       row("Climbing", a.elevation ? fmt(a.elevation) + " m" : "-", b.elevation ? fmt(b.elevation) + " m" : "-") + "</tbody></table></div></div>";
   }

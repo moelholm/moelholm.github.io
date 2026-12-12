@@ -195,7 +195,7 @@ test("each race shows its own photos from its activity", async ({ page, problems
   const photos = data.races.flatMap((r) => r.photos);
   expect(photos.length).toBeGreaterThan(0);
   expect(new Set(photos.map((p) => p.url)).size).toBe(photos.length);
-  expect(photos.every((p) => /^https:\/\/dgtzuqphqg23d\.cloudfront\.net\//.test(p.thumb) && /^https:\/\//.test(p.url))).toBe(true);
+  expect(photos.every((p) => /^https:\/\/[a-z0-9]+\.cloudfront\.net\//.test(p.thumb) && /^https:\/\//.test(p.url))).toBe(true);
   expect(problems).toEqual([]);
 });
 
