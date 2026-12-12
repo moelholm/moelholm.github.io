@@ -23,7 +23,7 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
 {%- assign calendar_url = '/race-calendar-' | append: upcoming_year | append: '/' -%}
 {%- assign race_posts = site.running | where_exp: 'p', 'p.tags contains "race"' -%}
 {%- assign posts = site.running | sort: 'date' | reverse -%}
-{%- assign updates = site.toots | where: "visibility", "public" | sort: 'date' | reverse -%}
+{%- assign updates = site.toots | where_exp: 't', 't.is_meta != true' | sort: 'date' | reverse -%}
 
 <div class="pf" data-dashboard>
   <section class="pf-hero pf-hero--photo" style="--hero-image: url('/img_running/frontpage.jpg')">
@@ -94,8 +94,8 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
         <header class="pf-panel__head"><h3><i class="fa-brands fa-mastodon"></i> Updates</h3><a class="pf-more" href="/toots/">All updates <i class="fa-solid fa-arrow-right"></i></a></header>
         <ul class="pf-racelist pf-racelist--flat">
           {%- for u in updates limit: 3 -%}
-          {%- assign words = u.text | split: " " -%}
-          <li class="pf-racerow"><a class="pf-racerow__main" href="/toots/#toot-{{ u.status_id | escape }}"><span class="pf-racerow__date">{{ u.date | date: "%b %-d" }}</span><strong>{{ words | slice: 0, 12 | join: " " | escape }}</strong><small>{{ words | slice: 12, 28 | join: " " | escape }}</small></a></li>
+          {%- assign words = u.content | strip_html | strip_newlines | split: " " -%}
+          <li class="pf-racerow"><a class="pf-racerow__main" href="/toots/#toot-{{ u.remote_url | split: "/" | last | escape }}"><span class="pf-racerow__date">{{ u.date | date: "%b %-d" }}</span><strong>{{ words | slice: 0, 12 | join: " " | escape }}</strong><small>{{ words | slice: 12, 28 | join: " " | escape }}</small></a></li>
           {%- endfor -%}
         </ul>
       </article>
