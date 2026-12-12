@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reconcile the recent collection, training history, media and opted-in race tracks."""
+"""Reconcile the recent collection, training history, media and linked race tracks."""
 from __future__ import annotations
 
 import json
@@ -14,16 +14,15 @@ import requests
 if __package__:
     from .collection_utils import AtomicDirWriter, iso_utc, replace_paths, write_meta_file
     from .strava_publication import activity_id, is_public
-    from .strava_routes import sync_routes
-    from .strava_training import API_BASE, fetch_since, photo_renditions, sync_training
+    from .strava_routes import race_activity_ids, sync_routes
+    from .strava_training import API_BASE, fetch_since, fetch_photos, sync_training
 else:
     from collection_utils import AtomicDirWriter, iso_utc, replace_paths, write_meta_file
     from strava_publication import activity_id, is_public
-    from strava_routes import sync_routes
-    from strava_training import API_BASE, fetch_since, photo_renditions, sync_training
+    from strava_routes import race_activity_ids, sync_routes
+    from strava_training import API_BASE, fetch_since, fetch_photos, sync_training
 
 LIMIT = int(os.environ.get("STRAVA_LIMIT", "10"))
-PHOTO_MAX = int(os.environ.get("STRAVA_PHOTO_MAX", "6"))
 OUTPUTS = ("blog_collections/_activities", "assets/activities_media", "_data/training.json",
            "_data/training_history.json", "training/history", "assets/race-tracks", "_data/routes")
 
@@ -39,25 +38,6 @@ def fetch_activity_detail(token, aid):
     return data
 
 
-def fetch_media(token, activity, name):
-    aid = activity_id(activity)
-    def renditions(size):
-        response = requests.get(f"{API_BASE}/activities/{aid}/photos", headers={"Authorization": f"Bearer {token}"},
-                                params={"size": size, "per_page": 50, "photo_sources": "true"}, timeout=30)
-        response.raise_for_status()
-        items = response.json()
-        links = {key: url for key, url in photo_renditions(items, activity, size) if key}
-        print(f"Strava photo metadata ({size}px): {len(items)} returned, {len(links)} eligible")
-        return links
-
-    thumbs = renditions(400)
-    if not thumbs:
-        return []
-    large = renditions(5000)
-    return [{"thumb": thumb, "url": large[key], "alt": name}
-            for key, thumb in thumbs.items() if key in large][:PHOTO_MAX]
-
-
 def write_activity(token, writer, activity):
     aid = activity_id(activity)
     date = iso_utc(activity["start_date"])
@@ -69,7 +49,7 @@ def write_activity(token, writer, activity):
             "remote_url": f"https://www.strava.com/activities/{aid}", "kudos_count": activity.get("kudos_count", 0),
             "description": str(activity.get("description") or "").strip()}
     if activity.get("total_photo_count"):
-        data["media"] = fetch_media(token, activity, name)
+        data["media"] = [{**p, "alt": name} for p in fetch_photos({"Authorization": f"Bearer {token}"}, activity)]
     # JSON values are valid YAML, including arbitrary multiline text and punctuation.
     def yaml_value(value):
         return re.sub(r"[\x7f-\x9f\u2028\u2029]", lambda m: f"\\u{ord(m[0]):04x}",
@@ -103,8 +83,9 @@ def sync(token, root):
         write_meta_file(writer)
         writer.finalize(allow_empty=True)
         approved = [a for a in activities if activity_id(a) not in denied]
-        sync_training(token, stage, activities=approved, recent_ids=recent)
-        sync_routes(root, approved, output_root=stage)
+        sync_routes(root, approved, token, output_root=stage)
+        sync_training(token, stage, activities=approved, recent_ids=recent, previous_site=root / "site",
+                      race_ids=race_activity_ids(root / "site"))
         for directory in ("assets/activities_media", "assets/race-tracks", "_data/routes"):
             (stage / "site" / directory / ".gitkeep").touch()
         replace_paths([(stage / "site" / p, root / "site" / p) for p in OUTPUTS], stage)

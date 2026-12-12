@@ -18,8 +18,6 @@ TRAINING_DAYS = 183
 HISTORY_START = date(2025, 1, 1)
 PER_PAGE = 200
 EXCLUDED = ("Walk", "Handcycle", "Velomobile")
-PHOTO_SIZE = 1000
-PHOTO_MAX = 6
 PHOTO_FETCHES_PER_RUN = 30
 
 
@@ -88,31 +86,58 @@ def photo_renditions(items: Any, activity: dict, max_size: int | None = None):
             yield item.get("unique_id") or item.get("id"), url
 
 
-def fetch_photos(headers: Dict[str, str], activity: dict) -> List[str] | None:
-    """None when Strava refuses (e.g. rate limited) so the caller can stop asking."""
-    r = requests.get(f"{API_BASE}/activities/{activity_id(activity)}/photos", headers=headers, timeout=30,
-                     params={"size": PHOTO_SIZE, "photo_sources": "true"})
-    return [url for _, url in photo_renditions(r.json(), activity)][:PHOTO_MAX] if r.status_code == 200 else None
+def fetch_photos(headers: Dict[str, str], activity: dict) -> list[dict]:
+    def renditions(size):
+        links, page, last_page = {}, 1, None
+        while True:
+            r = requests.get(f"{API_BASE}/activities/{activity_id(activity)}/photos", headers=headers, timeout=30,
+                             params={"size": size, "per_page": 50, "page": page, "photo_sources": "true"})
+            r.raise_for_status()
+            items = r.json()
+            if items == last_page:
+                raise ValueError("Repeated Strava photo page")
+            last_page = items
+            batch = {key: url for key, url in photo_renditions(items, activity, size) if key}
+            if batch.keys() & links.keys():
+                raise ValueError("Repeated Strava photo page")
+            links.update(batch)
+            if len(items) < 50:
+                return links
+            page += 1
+    thumbs = renditions(400)
+    large = renditions(5000) if thumbs else {}
+    return [{"thumb": thumb, "url": large[key]} for key, thumb in thumbs.items() if key in large]
 
 
-def add_photos(token: str, activities: List[Dict[str, Any]], entries: List[Dict[str, Any]],
-               recent_ids: set[str], log=print) -> None:
-    """Only attach freshly verified photos. The recent collection supplies its own media."""
+def add_photos(token, activities, entries, recent_ids, previous_site, race_ids, today, log):
+    """Recheck the public parent every sync; rotate the photo budget across the whole history."""
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/json"}
     with_photos = {activity_id(a): a for a in activities if a.get("total_photo_count")}
-    budget = PHOTO_FETCHES_PER_RUN
+    prior = {}
+    if previous_site:
+        for path in [previous_site / "_data/training.json", *(previous_site / "training/history").glob("????-??.json")]:
+            if path.exists():
+                prior.update({r["id"]: r for r in json.loads(path.read_text()) if r.get("photos_checked")})
+    queue = []
     for e in entries:
         if e["id"] not in with_photos or e["id"] in recent_ids:
             continue
-        if budget <= 0:
-            continue
-        budget -= 1
-        urls = fetch_photos(headers, with_photos[e["id"]])
-        if urls is None:
-            log("photo lookup refused by Strava; the rest waits for the next run")
-            budget = 0
-            continue
-        e["photos"], e["photo_count"] = urls, len(urls)
+        old = prior.get(e["id"], {})
+        count = with_photos[e["id"]]["total_photo_count"]
+        if old.get("source_photo_count") == count and old["photos_checked"] >= (today - timedelta(days=2)).isoformat():
+            e.update({k: old[k] for k in ("photos", "photos_checked", "source_photo_count")})
+        if e.get("photos_checked") != today.isoformat():
+            queue.append(e)
+    queue.sort(key=lambda e: (e.get("photos_checked", ""), e["id"] not in race_ids))
+    for e in queue[:PHOTO_FETCHES_PER_RUN]:
+        try:
+            photos = fetch_photos(headers, with_photos[e["id"]])
+        except requests.HTTPError as error:
+            if error.response.status_code != 429:
+                raise
+            log("Strava photo quota reached; resuming the backfill on the next sync")
+            break
+        e.update(photos=photos, photos_checked=today.isoformat(), source_photo_count=with_photos[e["id"]]["total_photo_count"])
 
 
 def fetch_since(token: str, after: int) -> List[Dict[str, Any]]:
@@ -142,7 +167,7 @@ def fetch_since(token: str, after: int) -> List[Dict[str, Any]]:
 
 
 def sync_training(token: str, repo_root: Path, log=print, *, today: date | None = None,
-                  activities=None, recent_ids=frozenset()) -> int:
+                  activities=None, recent_ids=frozenset(), previous_site=None, race_ids=frozenset()) -> int:
     today = today or datetime.now(timezone.utc).date()
     recent_from = max(HISTORY_START, today - timedelta(days=TRAINING_DAYS - 1))
     target = repo_root / "site" / "_data" / "training.json"
@@ -153,8 +178,8 @@ def sync_training(token: str, repo_root: Path, log=print, *, today: date | None 
     activities = [a for a in activities if is_public(a) and is_training(a)]
     ordered = sorted((compact(a) for a in activities), key=lambda e: (e["date"], e["time"]), reverse=True)
     entries = [e for e in ordered if e["date"] >= recent_from.isoformat()]
-    add_photos(token, activities, entries, recent_ids, log)
     older = [e for e in ordered if HISTORY_START.isoformat() <= e["date"] < recent_from.isoformat()]
+    add_photos(token, activities, entries + older, recent_ids, previous_site, race_ids, today, log)
     months = {}
     for row in older:
         month = date.fromisoformat(row["date"]).strftime("%Y-%m")
