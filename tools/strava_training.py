@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List
@@ -17,7 +18,20 @@ API_BASE = "https://www.strava.com/api/v3"
 TRAINING_DAYS = 183
 PER_PAGE = 200
 EXCLUDED = ("Walk", "Handcycle", "Velomobile")
-PHOTO_FETCHES_PER_RUN = 30
+PHOTO_FETCHES_PER_RUN = 400
+PHOTO_BACKFILL_SECONDS = 50 * 60
+# Read requests kept free in the 15-minute window and for the rest of the day's syncs.
+READ_RESERVE = (15, 150)
+
+
+def read_quota(response):
+    """Remaining (15-minute, daily) Strava read requests, or None without rate-limit headers."""
+    try:
+        limit = [int(x) for x in response.headers["X-ReadRateLimit-Limit"].split(",")]
+        usage = [int(x) for x in response.headers["X-ReadRateLimit-Usage"].split(",")]
+        return limit[0] - usage[0], limit[1] - usage[1]
+    except (KeyError, ValueError, IndexError, AttributeError, TypeError):
+        return None
 
 
 def is_training(activity: Dict[str, Any]) -> bool:
@@ -86,12 +100,14 @@ def photo_renditions(items: Any, activity: dict, max_size: int | None = None):
             yield item.get("unique_id") or item.get("id"), url
 
 
-def fetch_photos(headers: Dict[str, str], activity: dict) -> list[dict]:
+def fetch_photos(headers: Dict[str, str], activity: dict, quota: dict | None = None) -> list[dict]:
     # The photos endpoint returns the full set in one response; it does not paginate.
     def renditions(size):
         r = requests.get(f"{API_BASE}/activities/{activity_id(activity)}/photos", headers=headers, timeout=30,
                          params={"size": size, "photo_sources": "true"})
         r.raise_for_status()
+        if quota is not None and (left := read_quota(r)):
+            quota["left"] = left
         return {key: url for key, url in photo_renditions(r.json(), activity, size) if key}
     thumbs = renditions(400)
     large = renditions(5000) if thumbs else {}
@@ -118,10 +134,22 @@ def add_photos(token, activities, entries, recent_ids, previous_site, race_ids, 
         if e.get("photos_checked") != today.isoformat():
             queue.append(e)
     queue.sort(key=lambda e: (e.get("photos_checked", ""), e["id"] not in race_ids))
-    skipped = 0
+    skipped = fetched = 0
+    quota, started = {}, time.monotonic()
     for e in queue[:PHOTO_FETCHES_PER_RUN]:
+        window, daily = quota.get("left", READ_RESERVE)
+        if daily < READ_RESERVE[1]:
+            log("Daily Strava read quota reserved; resuming the photo backfill on the next sync")
+            break
+        if window < READ_RESERVE[0]:
+            # Strava resets the short window on quarter hours; keep using it instead of stopping.
+            wait = 900 - time.time() % 900 + 5
+            if time.monotonic() - started + wait > PHOTO_BACKFILL_SECONDS:
+                break
+            time.sleep(wait)
+            quota.clear()
         try:
-            photos = fetch_photos(headers, with_photos[e["id"]])
+            photos = fetch_photos(headers, with_photos[e["id"]], quota)
         except requests.HTTPError as error:
             if error.response.status_code != 429:
                 raise
@@ -134,6 +162,8 @@ def add_photos(token, activities, entries, recent_ids, previous_site, race_ids, 
             skipped += 1
             continue
         e.update(photos=photos, photos_checked=today.isoformat(), source_photo_count=with_photos[e["id"]]["total_photo_count"])
+        fetched += 1
+    log(f"Checked {fetched} Strava photo galleries; {len(queue) - fetched - skipped} still queued")
 
 
 def fetch_since(token: str, after: int) -> List[Dict[str, Any]]:
