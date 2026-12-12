@@ -1,0 +1,653 @@
+@import "variables";
+
+// Dashboard (home) and Races page components. Mobile first: base rules are for phones,
+// min-width media queries scale up.
+
+.pf {
+  color: $text-body;
+
+  h1, h2, h3 { border: 0; margin: 0; padding: 0; }
+  a { text-decoration: none; }
+}
+
+// Building blocks ---------------------------------------------------------------
+.pf-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  background: $trail-green;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.9);
+}
+
+.pf-panel {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid $border-color;
+  border-radius: $panel-border-radius;
+  background: linear-gradient(180deg, $surface-2 0%, $surface-1 100%);
+  box-shadow: $panel-shadow;
+  h3 { margin-bottom: 0.7rem; font-size: 0.95rem; font-weight: 700; color: #fff; }
+  @media (min-width: $bp-ipad-min) { padding: 1.1rem 1.25rem; }
+}
+.pf-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.8rem;
+  h3 { margin: 0; }
+  i { margin-right: 0.35rem; color: $trail-green; }
+}
+.pf-more { color: $text-muted; font-size: 0.8rem; white-space: nowrap; &:hover { color: #fff; } }
+
+.pf-chip {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid $border-strong;
+  border-radius: 999px;
+  background: $surface-2;
+  color: $text-muted;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.pf-note { margin: 0.6rem 0 0; color: $text-muted; font-size: 0.8rem; }
+.pf-empty { padding: 0.5rem 0; color: $text-muted; }
+
+.pf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid $border-strong;
+  border-radius: 999px;
+  background: $surface-2;
+  color: $text-body !important;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  &:hover { border-color: $trail-green; background: $surface-3; color: #fff !important; }
+}
+.pf-btn--primary { background: $trail-green; border-color: $trail-green; color: #04130e !important; &:hover { background: #34d399; color: #04130e !important; } }
+
+// Hero (home) -------------------------------------------------------------------
+.pf-hero {
+  position: relative;
+  padding: 1.5rem 1.1rem;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border: 1px solid $border-color;
+  border-radius: 18px;
+  background:
+    radial-gradient(520px 220px at 85% 0%, rgba(16, 185, 129, 0.22), transparent 70%),
+    linear-gradient(135deg, #0f1b24 0%, #0b131a 100%);
+  // The cropped photo is only the mood behind the text; .pf-hero-photo shows it whole.
+  &--photo {
+    display: grid;
+    gap: 1.25rem;
+    background:
+      linear-gradient(180deg, rgba(10, 16, 23, 0.7) 0%, rgba(10, 16, 23, 0.96) 70%),
+      var(--hero-image) center 25% / cover;
+  }
+  @media (min-width: $bp-ipad-min) {
+    padding: 2.25rem 2rem;
+    &--photo {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 2rem;
+      background:
+        linear-gradient(90deg, rgba(10, 16, 23, 0.97) 35%, rgba(10, 16, 23, 0.6) 100%),
+        var(--hero-image) center 25% / cover;
+    }
+  }
+}
+.pf-hero-text { min-width: 0; }
+.pf-hero-photo {
+  justify-self: center;
+  width: min(62vw, 240px);
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  border-radius: 14px;
+  background: #0b131a;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(16, 185, 129, 0.08);
+  a { display: block; cursor: zoom-in; }
+  img { display: block; width: 100%; height: auto; transition: transform 0.3s ease; }
+  a:hover img, a:focus-visible img { transform: scale(1.03); }
+  figcaption {
+    padding: 0.45rem 0.7rem;
+    color: $text-body;
+    font-size: 0.78rem;
+    font-weight: 600;
+    i { color: $trail-green; margin-right: 0.25rem; }
+  }
+  @media (min-width: $bp-ipad-min) {
+    grid-column: 2;
+    grid-row: 1;
+    width: 230px;
+    transform: rotate(1.5deg);
+  }
+}
+.pf-title { font-size: clamp(1.9rem, 6vw, 3rem); font-weight: 800; line-height: 1.05; color: #fff; }
+.pf-lead { margin: 0.6rem 0 0; max-width: 34rem; color: $text-body; }
+.pf-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.pf-chip-link {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid $border-strong;
+  border-radius: 999px;
+  background: rgba(15, 24, 32, 0.8);
+  color: $text-body;
+  font-size: 0.82rem;
+  font-weight: 600;
+  &:hover { color: #fff; border-color: $trail-green; }
+  &--strava { color: #fdba74; border-color: rgba(252, 76, 2, 0.4); }
+  &--utmb { color: #93c5fd; border-color: rgba(59, 130, 246, 0.4); }
+  &--itra { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4); }
+  &--duv { color: #fcd34d; border-color: rgba(245, 158, 11, 0.4); }
+}
+
+// Explore tiles -------------------------------------------------------------------
+.pf-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+  @media (min-width: $bp-ipad-min) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+  @media (min-width: $bp-wide-min) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+.pf-tile {
+  display: grid;
+  gap: 0.2rem;
+  align-content: start;
+  min-width: 0;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid $border-color;
+  border-radius: 14px;
+  background: $surface-2;
+  color: $text-body;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+  &:hover { border-color: $trail-green; transform: translateY(-1px); color: #fff; }
+  i { color: $trail-green; font-size: 1.1rem; margin-bottom: 0.2rem; }
+  strong { color: #fff; font-size: 0.92rem; }
+  small { color: $text-muted; font-size: 0.76rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+// Sections: season (year dependent), all time, latest ---------------------------------
+.pf-section { margin-bottom: 2rem; }
+.pf-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid $border-color;
+  h2 { font-size: 1.5rem; font-weight: 800; color: #fff; }
+}
+.pf-range { color: $text-muted; font-size: 0.9rem; font-weight: 500; }
+.pf-scope {
+  display: inline-block;
+  margin: 0 0 0.3rem;
+  padding: 0.12rem 0.6rem;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  &--season { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.1); }
+  &--total { color: #c4b5fd; border-color: rgba(139, 92, 246, 0.45); background: rgba(139, 92, 246, 0.1); }
+  &--latest { color: #7dd3fc; border-color: rgba(34, 184, 207, 0.45); background: rgba(34, 184, 207, 0.1); }
+}
+
+.pf-pills {
+  display: flex;
+  gap: 0.4rem;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 0.2rem;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+.pf-pill {
+  flex: none;
+  padding: 0.35rem 0.95rem;
+  border: 1px solid $border-strong;
+  border-radius: 999px;
+  background: $surface-2;
+  color: $text-body;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  &:hover { border-color: $trail-green; color: #fff; }
+  &.is-active { background: $trail-green; border-color: $trail-green; color: #04130e; box-shadow: 0 0 18px rgba(16, 185, 129, 0.35); }
+}
+
+.pf-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+  @media (min-width: $bp-desktop-min) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+}
+.pf-kpi {
+  display: block;
+  min-width: 0;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+  &:hover, &:focus-visible { border-color: $trail-green; transform: translateY(-1px); text-decoration: none; color: inherit; }
+  padding: 0.85rem 0.95rem;
+  border: 1px solid $border-color;
+  border-radius: $panel-border-radius;
+  background: linear-gradient(180deg, $surface-2 0%, $surface-1 100%);
+  p { margin: 0; }
+}
+.pf-kpi__go { float: right; margin: 0 !important; opacity: 0.6; }
+.pf-kpi__label { color: $text-muted; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; i { margin-right: 0.3rem; color: $trail-green; } }
+.pf-kpi__value { margin-top: 0.4rem !important; font-family: $font-mono; font-size: 1.45rem; font-weight: 700; line-height: 1.1; color: #fff; @media (min-width: $bp-ipad-min) { font-size: 1.9rem; } }
+.pf-kpi__sub { margin-top: 0.3rem !important; color: $text-muted; font-size: 0.78rem; }
+.pf-delta--up { color: #34d399; font-weight: 600; }
+.pf-delta--down { color: #fb7185; font-weight: 600; }
+
+.pf-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+  @media (min-width: $bp-desktop-min) {
+    grid-template-columns: 2fr 1fr;
+    &--even { grid-template-columns: 1fr 1fr; }
+  }
+}
+
+// Charts --------------------------------------------------------------------------------
+.pf-chart { position: relative; svg { display: block; max-width: 100%; } }
+.pf-grid-line { stroke: $border-color; stroke-width: 1; stroke-dasharray: 3 4; }
+.pf-axis { fill: $text-muted; font-size: 10px; font-family: $font-sans; }
+.pf-line { fill: none; stroke: $accent-cyan; stroke-width: 2.2; stroke-linejoin: round; opacity: 0.85; pointer-events: none; }
+.pf-bar { transition: filter 0.15s ease; outline: none; &:hover, &:focus { filter: brightness(1.35); } }
+.pf-bar--link { cursor: pointer; }
+.pf-tip {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  max-width: 240px;
+  padding: 0.45rem 0.7rem;
+  overflow: hidden;
+  border: 1px solid $border-strong;
+  border-radius: 10px;
+  background: #0b131a;
+  color: #fff;
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  span { color: $text-muted; }
+}
+
+.pf-donut { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.25rem; }
+.pf-donut__svg { flex: none; width: 160px; height: 160px; }
+.pf-donut__num { fill: #fff; font-size: 20px; font-weight: 700; font-family: $font-mono; }
+.pf-donut__cap { fill: $text-muted; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; }
+.pf-legend {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li, a { display: flex; gap: 0.6rem; align-items: flex-start; }
+  a { margin: -0.25rem -0.4rem; padding: 0.25rem 0.4rem; border-radius: 8px; color: inherit; &:hover, &:focus-visible { background: $surface-3; text-decoration: none; } }
+  i { flex: none; width: 0.6rem; height: 0.6rem; margin-top: 0.35rem; border-radius: 50%; }
+  strong { display: block; color: #fff; font-size: 0.88rem; }
+  small { color: $text-muted; font-size: 0.76rem; }
+}
+
+// Records, performances, race list -----------------------------------------------
+
+.pf-pr {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.1rem 0.75rem;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid $border-color;
+  &:last-child { border-bottom: 0; }
+  &:hover .pf-pr__where { color: #fff; }
+  @media (min-width: $bp-ipad-min) { grid-template-columns: 9rem 7rem 1fr; gap: 0.75rem; }
+}
+.pf-pr__label { color: #fff; font-weight: 600; }
+.pf-pr__value { padding: 0.2rem 0.5rem; border-radius: 6px; background: rgba(16, 185, 129, 0.12); color: #6ee7b7; font-family: $font-mono; text-align: center; }
+.pf-pr__where {
+  grid-column: 1 / -1;
+  color: $text-body;
+  small { display: block; color: $text-muted; }
+  @media (min-width: $bp-ipad-min) { grid-column: auto; }
+}
+
+.pf-best, .pf-racelist { margin: 0; padding: 0; list-style: none; }
+.pf-best li, .pf-racelist li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid $border-color; &:last-child { border: 0; } }
+.pf-best a { display: block; min-width: 0; color: $text-body; strong { display: block; color: #fff; } span { color: $text-muted; font-size: 0.82rem; } &:hover strong { color: #6ee7b7; } }
+.pf-racerow__main {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  gap: 0 0.5rem;
+  flex: 1;
+  min-width: 0;
+  color: $text-body;
+  strong { color: #fff; }
+  small { grid-column: 2; color: $text-muted; }
+  &:hover strong { color: #6ee7b7; }
+}
+.pf-racerow__date { grid-row: span 2; color: $text-muted; font-family: $font-mono; font-size: 0.8rem; padding-top: 0.15rem; }
+.pf-racerow__report { color: $text-muted; padding: 0.4rem; &:hover { color: $trail-green; } }
+// Scroll inside the panel only where panels sit side by side; on phones the page scrolls.
+.pf-racelist { @media (min-width: $bp-desktop-min) { max-height: 22rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: $border-strong transparent; } }
+
+.pf-racelist--flat { max-height: none; overflow: visible; }
+.pf-latest > :last-child:nth-child(odd) { @media (min-width: $bp-desktop-min) { grid-column: 1 / -1; } }
+.pf-racelist--flat small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+// Race type colours: tags, chip swatches and map markers.
+$race-type-colors: (trail: #22c55e, ultra: #f43f5e, halfmarathon: #22b8cf, marathon: #8b5cf6, backyard: #f59e0b, road: #94a3b8);
+
+// Races ------------------------------------------------------------------------------
+.pf-ri {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  @media (min-width: 900px) { grid-template-columns: 340px minmax(0, 1fr); }
+}
+.pf-side {
+  min-width: 0;
+  padding: 0.9rem;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  background: $surface-1;
+}
+.pf-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0.8rem 0; }
+.pf-field {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  color: $text-muted;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  input, select { width: 100%; padding: 0.45rem 0.6rem; font-size: 0.88rem; letter-spacing: 0; text-transform: none; }
+  &--full { grid-column: 1 / -1; }
+}
+.pf-summary { margin: 0 0 0.6rem; color: $text-muted; font-size: 0.82rem; }
+
+.pf-list {
+  display: grid;
+  gap: 0.5rem;
+  max-height: 22rem;
+  margin: 0;
+  padding: 0 0.2rem 0 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: $border-strong transparent;
+  @media (min-width: 900px) { max-height: calc(100vh - 14rem); }
+}
+.pf-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid $border-color;
+  border-radius: 12px;
+  background: $surface-2;
+  color: $text-body;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  &:hover { border-color: $border-strong; background: $surface-3; }
+  &.is-active { border-color: $trail-green; background: rgba(16, 185, 129, 0.08); box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.25); }
+  &.is-compare { border-color: $accent-cyan; }
+}
+.pf-item__body { flex: 1; min-width: 0; strong { display: block; color: #fff; font-size: 0.88rem; line-height: 1.25; } small { color: $text-muted; font-size: 0.74rem; } }
+.pf-thumb { flex: none; width: 52px; height: 52px; overflow: hidden; border-radius: 10px; background: $surface-3; img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; } }
+.pf-thumb__ph { display: grid; place-items: center; width: 100%; height: 100%; color: $text-muted; }
+
+.pf-tag {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: $text-body;
+  font-size: 0.74rem;
+  font-weight: 600;
+  white-space: nowrap;
+  @each $type, $color in $race-type-colors {
+    &--#{$type} { background: rgba($color, 0.14); color: mix(#fff, $color, 45%); border-color: rgba($color, 0.35); }
+  }
+}
+
+.pf-detail { display: grid; gap: 0.8rem; min-width: 0; }
+.pf-hero-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 170px;
+  padding: 1.25rem 1.1rem;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #12202a, #0b131a) center / cover;
+  h2 { font-size: clamp(1.4rem, 4vw, 2.2rem); font-weight: 800; color: #fff; }
+}
+.pf-meta { margin: 0.5rem 0 0.8rem; color: $text-body; i { color: $trail-green; } }
+.pf-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.pf-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  @media (min-width: $bp-ipad-min) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.pf-stat {
+  padding: 0.8rem 0.9rem;
+  border: 1px solid $border-color;
+  border-radius: 14px;
+  background: linear-gradient(180deg, $surface-2, $surface-1);
+  > span { display: block; color: $text-muted; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  strong { display: block; margin-top: 0.3rem; font-family: $font-mono; font-size: 1.2rem; color: #fff; }
+  small { color: $text-muted; }
+}
+
+.pf-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+  @media (min-width: $bp-ipad-min) { grid-template-columns: 1.2fr 1fr; }
+}
+.pf-map { overflow: hidden; border: 1px solid $border-color; border-radius: 10px; }
+
+.pf-eds {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
+  button {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 0.15rem 0.6rem;
+    width: 100%;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid $border-color;
+    border-radius: 10px;
+    background: $surface-1;
+    color: $text-body;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    &:hover { border-color: $border-strong; }
+    b { color: #fff; font-family: $font-mono; }
+    small { grid-column: 2; color: $text-muted; }
+  }
+  .is-current button { border-color: $trail-green; background: rgba(16, 185, 129, 0.08); }
+}
+.pf-eds__bar { align-self: center; height: 6px; border-radius: 3px; background: $surface-3; i { display: block; height: 100%; border-radius: 3px; background: $trail-green; } }
+
+.pf-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  @media (min-width: $bp-ipad-min) { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; cursor: pointer; }
+}
+.pf-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.pf-about-intro {
+  .pf-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    a:only-child { grid-column: 1 / -1; width: calc(50% - 0.25rem); justify-self: center; }
+    img { display: block; }
+  }
+  @media (min-width: $bp-desktop-min) {
+    > .pf-panel { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+    .pf-photos { align-self: start; }
+  }
+}
+
+.pf-tablewrap { overflow-x: auto; }
+.pf-compare {
+  .pf-field { max-width: 420px; margin-bottom: 0.8rem; }
+  table { width: 100%; min-width: 30rem; font-size: 0.88rem; }
+  th, td { padding: 0.55rem 0.6rem; border-bottom: 1px solid $border-color; }
+  tbody th { color: $text-muted; font-weight: 600; font-size: 0.85rem; text-transform: none; letter-spacing: 0; }
+  thead th { color: #fff; font-size: 0.85rem; text-transform: none; letter-spacing: 0; }
+  td { font-family: $font-mono; color: #fff; }
+  .pf-win-a td:nth-child(2), .pf-win-b td:nth-child(3) { color: #34d399; font-weight: 700; }
+}
+
+.pf-pager {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1rem 0;
+  .pf-pill { min-width: 2.4rem; padding: 0.4rem 0.7rem; &:disabled { opacity: 0.35; cursor: default; } }
+  .pf-pager__gap { align-self: center; color: $text-muted; }
+}
+.pf-filterbar { display: grid; gap: 0.6rem; margin-bottom: 0.8rem; .pf-filters { margin: 0; } }
+.pf-stats--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0.8rem; @media (min-width: $bp-ipad-min) { grid-template-columns: repeat(3, minmax(0, 1fr)); } @media (min-width: 1100px) { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.pf-map--overview { height: 260px; margin-bottom: 1rem; @media (min-width: $bp-ipad-min) { height: 380px; } }
+.pf-profile { display: block; width: 100%; height: 110px; }
+.pf-profile:has([data-profile-dot]) { cursor: crosshair; touch-action: none; }
+.pf-track-dot { border: 3px solid white; border-radius: 50%; background: $trail-green; box-shadow: 0 0 0 2px #064e3b; }
+.pf-track-slider { display: block; width: 100%; margin-top: 0.75rem; accent-color: $trail-green; }
+.pf-profile__range { display: flex; justify-content: space-between; color: $text-muted; font-size: 0.74rem; }
+
+// Type swatches: chip legend and map markers share the same colours.
+.pf-swatch, .pf-marker { display: inline-block; border-radius: 50%; box-shadow: 0 0 0 1.5px #0b141b; }
+.pf-swatch { width: 0.6rem; height: 0.6rem; margin-right: 0.4rem; vertical-align: 0.05rem; }
+.pf-marker { cursor: pointer; transition: box-shadow 0.15s; }
+.pf-marker.is-active { box-shadow: 0 0 0 2px #fff, 0 0 10px rgba(255, 255, 255, 0.6); z-index: 1000 !important; }
+@each $type, $color in $race-type-colors {
+  .pf-swatch--#{$type}, .pf-marker--#{$type} { background: $color; }
+  .pf-arc--#{$type} { stroke: $color; }
+}
+.pf-map--route { height: 240px; margin-bottom: 0.8rem; @media (min-width: $bp-ipad-min) { height: 300px; } }
+.pf-route { stroke: #10b981; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.pf-route__start, .pf-route__finish { stroke: #fff; stroke-width: 2; fill-opacity: 1; }
+.pf-route__start { fill: #10b981; }
+.pf-route__finish { fill: #f43f5e; }
+.pf-cluster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #10b981;
+  border-radius: 50%;
+  background: rgba(11, 20, 27, 0.92);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.7rem;
+  line-height: 1;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+// Training page ----------------------------------------------------------------------------
+$run-type-colors: (easy: #10b981, long: #22b8cf, workout: #f59e0b, race: #f43f5e);
+@each $type, $color in $run-type-colors {
+  .pf-swatch--run-#{$type} { background: $color; }
+  .pf-arc--run-#{$type} { stroke: $color; }
+  .pf-tag--run-#{$type} { background: rgba($color, 0.14); color: mix(#fff, $color, 45%); border-color: rgba($color, 0.35); }
+}
+.pf-list--flat { max-height: none; overflow: visible; @media (min-width: 900px) { max-height: none; } }
+.pf-thumb--date {
+  display: grid;
+  place-content: center;
+  color: $text-muted;
+  font-family: $font-mono;
+  font-size: 0.62rem;
+  line-height: 1.15;
+  text-align: center;
+  text-transform: uppercase;
+  b { color: #fff; font-size: 1.05rem; }
+}
+.pf-item__side { display: grid; flex: none; justify-items: end; gap: 0.25rem; }
+.pf-engage { display: flex; gap: 0.6rem; color: $text-muted; font-size: 0.72rem; white-space: nowrap; i { margin-right: 0.15rem; } }
+.pf-modal {
+  width: min(680px, calc(100vw - 1.5rem));
+  max-height: calc(100vh - 2rem);
+  padding: 1.2rem;
+  overflow-y: auto;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  background: $surface-1;
+  color: $text-body;
+  &::backdrop { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(3px); }
+  h2 { margin: 0.2rem 2.5rem 0.6rem 0; color: #fff; font-size: 1.25rem; }
+  .pf-stats, .pf-photos, .pf-activity-text, .pf-actions { margin-top: 1rem; }
+  .pf-photos img { cursor: zoom-in; }
+}
+.pf-modal__close {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 1px solid $border-color;
+  border-radius: 999px;
+  background: $surface-2;
+  color: #fff;
+  cursor: pointer;
+  &:hover { border-color: $trail-green; }
+}
+.pf-activity-text { color: $text-body; font-size: 0.88rem; white-space: normal; }
+.pf-session-pages { flex-wrap: wrap; justify-content: center; margin-top: 0.8rem; .pf-pager__gap { align-self: center; color: $text-muted; } }
+.pf-timebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
+.pf-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  strong { min-width: 9.5rem; color: #fff; font-size: 0.9rem; text-align: center; }
+  .pf-pill { min-width: 2.4rem; &:disabled { opacity: 0.3; cursor: default; } }
+}
+.pf-heatmap svg { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
+.pf-heatmap rect { cursor: pointer; }
+$heat-levels: ($surface-3, rgba(16, 185, 129, 0.3), rgba(16, 185, 129, 0.55), rgba(16, 185, 129, 0.8), #34d399);
+@for $i from 1 through 5 {
+  .pf-heat--#{$i - 1} { fill: nth($heat-levels, $i); background: nth($heat-levels, $i); }
+}
+.pf-heatmap .is-in { stroke: #fff; stroke-width: 1.2; }
+.pf-heat-legend {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: $text-muted;
+  font-size: 0.72rem;
+  i { width: 10px; height: 10px; border-radius: 2px; }
+}

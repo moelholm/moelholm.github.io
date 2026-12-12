@@ -4,6 +4,7 @@ title: "LNBK Ringkøbing Fjord Winter Edition 2026"
 description: "Race notes for LNBK Ringkøbing Fjord Winter Edition 2026"
 date: 2026-01-11 14:00:00 +0100
 race_date: 2026-01-10
+race_series: ringkobing-fjord-winter
 comments: true
 tags: race running ultrarunning
 race_location: "Ringkøbing"

@@ -1,0 +1,195 @@
+const { test, expect, platformData } = require("./fixtures");
+const { useStravaFixture, archive, today } = require("./strava-fixture");
+
+const sessions = (page) => page.locator("[data-sessions] .pf-item");
+
+test.beforeEach(async ({ page }) => {
+  await useStravaFixture(page);
+  await page.clock.setFixedTime(new Date(today + "T12:00:00Z"));
+});
+
+test("filters by sport and run type", async ({ page, problems }) => {
+  await page.goto("/training/");
+  const data = await platformData(page);
+  const recent = await page.evaluate(rows => {
+    const r = PlatformCore.rangeOf("all", new Date().toISOString().slice(0, 10));
+    return rows.filter(a => a.date >= r.from && a.date <= r.to).length;
+  }, data.activities);
+  await expect(page.locator("[data-summary]")).toHaveText(`${recent} sessions`);
+  await expect(sessions(page)).toHaveCount(12);
+  const pages = Math.ceil(recent / 12);
+  if (pages > 6) {
+    await expect(page.locator("[data-pages] a")).toHaveCount(4);
+    await expect(page.locator("[data-pages] .pf-pager__gap")).toHaveCount(1);
+  }
+  const first = await sessions(page).first().getAttribute("data-activity");
+  await page.getByRole("link", { name: "Page 2" }).click();
+  await expect(sessions(page)).toHaveCount(12);
+  await expect(sessions(page).first()).not.toHaveAttribute("data-activity", first);
+  await expect(page).toHaveURL(/page=2$/);
+  await page.goBack();
+  await expect(sessions(page).first()).toHaveAttribute("data-activity", first);
+  await page.goForward();
+  await expect(page.getByRole("link", { name: "Page 2" })).toHaveAttribute("aria-current", "page");
+
+  await page.locator('[data-sports] [data-value="Strength"]').click();
+  await expect(page).not.toHaveURL(/page=2/);
+  await expect(page.locator("[data-run-types]")).toBeHidden();
+  await expect(sessions(page).locator(".pf-tag").first()).toHaveText("Strength");
+
+  await page.locator('[data-sports] [data-value="Running"]').click();
+  await page.locator('[data-run-types] [data-value="long"]').click();
+  await expect(sessions(page).locator(".pf-tag").first()).toHaveText("Long run");
+  await expect(page).toHaveURL(/sport=Running&type=long/);
+  expect(problems).toEqual([]);
+});
+
+test("steps through weeks and months, and the heatmap opens a day's week", async ({ page, problems }) => {
+  await page.goto("/training/");
+  await expect(page.locator("[data-volume] .pf-bar")).toHaveCount(27);
+  await expect(page.locator('[data-step="-1"]')).toBeEnabled();
+
+  await page.locator('[data-views] [data-value="week"]').click();
+  await expect(page.locator("[data-volume] .pf-bar")).toHaveCount(7);
+  await expect(page.locator('[data-step="1"]')).toBeDisabled();
+  const thisWeek = await page.locator("[data-range-label]").textContent();
+  await page.locator('[data-step="-1"]').click();
+  await expect(page.locator("[data-range-label]")).not.toHaveText(thisWeek);
+  await expect(page).toHaveURL(/view=week&date=/);
+  await page.locator('[data-step="1"]').click();
+  await expect(page.locator("[data-range-label]")).toHaveText(thisWeek);
+
+  await page.locator('[data-views] [data-value="month"]').click();
+  expect(await page.locator("[data-volume] .pf-bar").count()).toBeGreaterThanOrEqual(28);
+
+  const cell = page.locator("[data-heatmap] rect").nth(30);
+  const date = await cell.getAttribute("data-day");
+  await cell.click();
+  await expect(page).toHaveURL(new RegExp(`view=week&date=${date}`));
+  await expect(page.locator("[data-heatmap] rect.is-in")).toHaveCount(7);
+  expect(problems).toEqual([]);
+});
+
+test("run types are deep-linkable from the run type chart", async ({ page, problems }) => {
+  await page.goto("/training/");
+  await page.locator("[data-run-split] .pf-legend a", { hasText: "Workout" }).click();
+  await expect(page).toHaveURL(/type=workout/);
+  await expect(page.locator('[data-run-types] [data-value="workout"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(sessions(page).locator(".pf-tag").first()).toHaveText("Workout");
+  expect(problems).toEqual([]);
+});
+
+test("unknown view or date in the address falls back to the six-month view", async ({ page, problems }) => {
+  await page.goto("/training/");
+  const latest = (await platformData(page)).activities.map((a) => a.date).sort().pop();
+  const later = new Date(Date.parse(latest) + 10 * 864e5).toISOString().slice(0, 10);
+  await page.goto(`/training/?view=${encodeURIComponent("<img src=x onerror=window.__pwn=1>")}&date=${later}`);
+  await expect(page.locator('[data-views] [data-value="all"]')).toHaveClass(/is-active/);
+  await expect(page.locator("[data-stats] img")).toHaveCount(0);
+  expect(await page.evaluate(() => window.__pwn)).toBeUndefined();
+  expect(problems).toEqual([]);
+});
+
+test("a session opens in a dialog with kudos, lazy photos and the Strava link", async ({ page, problems }) => {
+  let photoRequests = 0;
+  await page.route("https://dgtzuqphqg23d.cloudfront.net/photos/test-session.jpg", (route) => {
+    photoRequests++;
+    return route.fulfill({ path: "site/img/2016-10-15-gherkin-tests.png", contentType: "image/png" });
+  });
+  await page.goto("/training/");
+  const data = await platformData(page);
+  const withPhotos = data.activities.find((a) => a.photos.length);
+  await expect(page.locator("[data-activity-dialog] img")).toHaveCount(0);
+  expect(photoRequests).toBe(0);
+
+  await page.goto(`/training/?activity=${withPhotos.id}`);
+  const dialog = page.locator("[data-activity-dialog]");
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator(".pf-stat", { hasText: "Kudos" })).toContainText(String(withPhotos.kudos));
+  await expect(dialog.locator(".pf-photos img")).toHaveCount(withPhotos.photos.length);
+  await expect.poll(() => photoRequests).toBeGreaterThan(0);
+  await expect(dialog.locator(`a[href="https://www.strava.com/activities/${withPhotos.id}"]`)).toBeVisible();
+  const photo = dialog.locator(".pf-photos a").first();
+  await photo.click();
+  const viewer = page.locator("#spotlight");
+  await expect(viewer).toBeVisible();
+  await expect(viewer.locator("img").first()).toHaveAttribute("src", withPhotos.photos[0].url);
+  expect(page.context().pages()).toHaveLength(1);
+  await viewer.locator(".spl-close").click();
+  await expect(photo).toBeFocused();
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`activity=${withPhotos.id}`));
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(page).not.toHaveURL(/activity=/);
+
+  await sessions(page).first().click();
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(/activity=\d+/);
+  expect(problems).toEqual([]);
+});
+
+test("ignores a non-numeric activity in the URL", async ({ page, problems }) => {
+  await page.goto("/training/?activity=<img>");
+  await expect(page.locator("[data-activity-dialog]")).toBeHidden();
+  expect(problems).toEqual([]);
+});
+
+test("loads history only on demand and drills into the first month and week", async ({ page, problems }) => {
+  const old = archive[archive.length - 1];
+  const requests = [];
+  page.on("request", req => {
+    const path = new URL(req.url()).pathname;
+    if (path.startsWith("/training/history/")) requests.push(path.split("/").pop());
+  });
+  await page.goto("/");
+  expect((await platformData(page)).activities[0]).not.toHaveProperty("name");
+  await page.goto("/races/");
+  expect((await platformData(page)).activities).toHaveLength(0);
+  await page.goto("/training/");
+  await expect(sessions(page).first()).toBeVisible();
+  expect(requests).toEqual([]);
+  await page.getByRole("button", { name: "Year", exact: true }).click();
+  while (await page.locator('[data-step="-1"]').isEnabled()) await page.locator('[data-step="-1"]').click();
+  await expect(page.locator("[data-range-label]")).toHaveText("2025");
+  await expect(page.locator("[data-volume-title]")).toHaveText("Hours per month");
+  await page.locator("[data-volume] .pf-bar").first().focus();
+  await expect(page.locator("[data-volume] .pf-tip")).toContainText("17 h 13 min");
+  await expect(sessions(page)).toHaveCount(12);
+  await page.getByRole("link", { name: "Page 2" }).click();
+  await expect(sessions(page)).toHaveCount(Math.min(12, archive.length - 12));
+  expect(requests.slice().sort()).toEqual(["2025-01.json", "2025-02.json"]);
+  await page.locator("[data-volume] .pf-bar").first().click();
+  await expect(page).toHaveURL(/view=month&date=2025-01-01/);
+  await expect(page.locator('[data-step="-1"]')).toBeDisabled();
+  await page.locator('[data-step="1"]').click();
+  await expect(page.locator("[data-range-label]")).toHaveText("February 2025");
+  await page.locator('[data-step="-1"]').click();
+  await expect(page.locator("[data-range-label]")).toHaveText("January 2025");
+  const january = archive.filter(a => a.date.startsWith("2025-01")).length;
+  await expect(sessions(page)).toHaveCount(Math.min(12, january));
+  await page.locator('[data-day="2025-01-01"]').click();
+  await expect(page).toHaveURL(/view=week&date=2025-01-01/);
+  await expect(page.locator('[data-step="-1"]')).toBeDisabled();
+  await page.locator(`[data-activity="${old.id}"]`).click();
+  await expect(page.locator("[data-activity-dialog] h2")).toHaveText(old.name);
+  expect(requests).toHaveLength(2);
+  await page.goto(`/training/?activity=${old.id}`);
+  await expect(page.locator("[data-activity-dialog] h2")).toHaveText(old.name);
+  expect(requests.slice(2)).toEqual(["index.json", "2025-01.json"]);
+  await expect(page.locator("[data-activity-dialog] [data-session-photo]")).toHaveAttribute("href", old.photos[0].url);
+  await expect(page.locator("[data-activity-dialog] [data-session-photo] img")).toHaveAttribute("src", old.photos[0].thumb);
+  expect(problems).toEqual([]);
+});
+
+test("historical fetch failures can be retried without losing the selected range", async ({ page, problems }) => {
+  let requests = 0;
+  await page.route("**/training/history/2025-01.json", route => ++requests === 1 ? route.abort() : route.fulfill({ json: [] }));
+  await page.goto("/training/?view=month&date=2025-01-03");
+  await expect(page.locator("[data-training-results]")).toBeHidden();
+  await page.getByRole("button", { name: "Retry" }).click();
+  await expect(page.locator("[data-range-label]")).toHaveText("January 2025");
+  await expect(page.locator("[data-summary]")).toHaveText("0 sessions");
+  expect(requests).toBe(2);
+  expect(problems).toEqual([]);
+});

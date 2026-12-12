@@ -4,6 +4,15 @@ Web site for www.moelholm.com.
 
 == Setup for Cloud
 
+=== Security boundaries
+
+* Production fetches run from `master` only. Restrict the AWS role's OIDC trust policy to the exact `repo:<owner>/<repo>:ref:refs/heads/master` subject and `sts.amazonaws.com` audience (not a repository wildcard); allow only the SSM parameter operations required. Enforce review for workflow and fetch-tool changes via branch protection. Workflow `if` checks alone cannot protect credentials from modified workflow files.
+* PR builds run without deployment secrets. A separate `workflow_run` on the default branch publishes only a tested static ZIP, without checking out or executing any PR code. Before enabling publication, configure a `netlify-preview` environment restricted to the protected `master` branch, with `PREVIEW_SITE_ID` and `PREVIEW_AUTH_TOKEN` for a dedicated non-production Netlify site/account. Revoke the old repository-level deployment token and remove its secrets. The trusted publisher first becomes active when installed on the default branch.
+* Review published copies separately when withdrawing content: Git history, Netlify previews, GitHub artifacts and third-party caches are not erased by a new commit. Delete affected deployments, contact the host about cached or historical copies where necessary, and rotate any credentials that may have been exposed.
+* Use the existing Netlify preview site to preserve `https://pr-<number>--<site>.netlify.app`. Each green update replaces the version at that alias; after Netlify confirms readiness, superseded PR deployments are deleted. Closing or merging the PR removes its remaining Netlify previews. GitHub build artifacts expire separately after one day.
+* Deploy the updated Cloudflare Worker and its Cron Trigger to enable periodic removal of rate-limit identifiers. Confirm operation in the target environment; a successful Jekyll preview does not deploy the Worker or change IAM policies.
+* For manual SSM updates, restrict the `ssm-maintenance` environment to `master` and require administrator approval. Configure `SSM_PARAMETER_VALUE` there, not as a repository secret or dispatch input. Use a separate environment-scoped `AWS_ROLE_ARN_MOELHOLM_WWW` that trusts `repo:<owner>/<repo>:environment:ssm-maintenance` and can update only the intended parameter. Remove the staged value after rotation.
+
 To connect to an AWS account
 
     aws configure sso --no-browser
@@ -101,9 +110,32 @@ This site uses Jekyll 3.10.0 with GitHub Pages. The build process is fully autom
 * **Automated Collections:**
 ** Activities (Strava) fetched via `tools/fetch_strava_activities.py` (latest activities, description + media thumbnails)
 ** Updates (Mastodon toots) fetched via `tools/fetch_toots.py` (tag-filtered statuses with media)
+** The legacy Mastodon cache had no visibility attestations and was withdrawn, not grandfathered. Discard old pending refreshes and repopulate only from the updated importer. Removing files from the current revision and rebuilding the site does not remove copies from Git history, existing preview deployments, forks, or third-party caches.
 Both are stored under `blog_collections/_activities` and `blog_collections/_toots` respectively and surfaced on the front page (Activities shown before Updates) using a shared section include.
 * **Draft Management:** Uses Jekyll's built-in `published: false` support
 * **Likes / Applause:** Uses Cloudflare Worker + D1 (`tools/cloudflare-likes/`)
+
+=== Race tracks
+
+Link a Strava activity in `race_results_strava` to include its route automatically. For every linked public race, the importer stores a sampled track from the signed-out GPX export or, when that needs a login, from the activity's location, altitude and time streams. Indoor activities without a location get the altitude profile only. Ascent from the activity fills missing race-report totals. A race without a recording cannot have a recorded route.
+
+Selecting an eligible race loads only its `site/assets/race-tracks/<activity-id>.json`: at most 2,000 samples from the publicly available segment. The map marker, elevation chart and keyboard slider select the same sample. GPX exports only those points, with elevation and UTC timestamps where recorded; nothing is filled in from a private source.
+
+The map, profile and slider show the altitude at the selected point and the approximate ascent so far (positive changes in sampled altitude, not the official race total). The race list does not embed an extra polyline for races with sampled tracks. A failed track request can be retried without leaving the race.
+
+=== Training history
+
+The Strava sync keeps the latest 183 calendar days in `site/_data/training.json`.
+Every sync exhausts the activity listing and rebuilds the archive from the first recorded activity (activity-local dates), including rides, walks and commutes. An explicit `visibility: everyone` is required; `private: false` is not sufficient. The archive's `through` date records the end of the historical period.
+
+Recent and archived activities use Strava CDN thumbnails and full-size viewer links. The latest collection refreshes its own photos; the remaining photo budget rotates across all months, checking missing galleries first (linked races first within that group), then the least recently verified galleries. Reuse requires a still-public parent and unchanged photo count. Hidden or restricted attachments are omitted. When Strava supplies no audience fields on a photo, only a native upload with the same activity and athlete IDs inherits the activity's audience.
+
+These are public Git files as well as website assets. Withholding unverified legacy snapshots removes them from new builds, not from Git history, open branches, previously deployed previews, forks, caches or downloads. For prior exposure, review those copies and request removal or history cleanup separately.
+
+Home embeds only the recent sport, distance and moving time needed for its training split. Races embeds no training sessions.
+Training initially shows six months without fetching extra files. Older views fetch `/training/history/YYYY-MM.json` only for populated months needed by the selected period, previous-period comparison and six-month heatmap. Each month is reused while the page is open. An older session deep link uses `/training/history/index.json` to find its month without downloading unrelated sessions.
+The session list shows up to 20 entries per page. Numbered links preserve the selected period and filters; charts and totals still cover the whole selection.
+The year chart links each month to its sessions. Views and filters can be shared via their URLs, for example `/training/?view=month&date=2025-01-01&sport=Running`.
 
 === Photos
 

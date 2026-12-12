@@ -4,6 +4,7 @@ title: "Wayout Backyard Ultra 2026"
 description: "Race notes for Wayout Backyard Ultra 2026"
 date: 2026-04-03 08:00:00 +0100
 race_date: 2026-03-27
+race_series: wayout-backyard-ultra
 comments: true
 tags: race running trailrunning ultrarunning backyard-ultra
 race_location: "Fort Østerlund, Silkeborg"

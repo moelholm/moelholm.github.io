@@ -1,0 +1,91 @@
+const { test, expect, platformData } = require("./fixtures");
+const { useStravaFixture } = require("./strava-fixture");
+
+test("year pills switch the season and race rows open the race on the races page", async ({ page, problems }) => {
+  await page.goto("/");
+  const pills = page.locator("[data-year-pills] [data-year]");
+  await expect(pills.first()).toHaveAttribute("aria-pressed", "true");
+  const data = await platformData(page);
+  const year = await pills.nth(1).getAttribute("data-year");
+  await pills.nth(1).click();
+  await expect(pills.nth(1)).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("[data-season-title]")).toContainText(year);
+
+  const races = data.races.filter((r) => r.date.startsWith(year));
+  await expect(page.locator("[data-season-races] .pf-racerow")).toHaveCount(races.length);
+
+  const link = page.locator("[data-season-races] .pf-racerow__main").first();
+  const name = (await link.locator("strong").textContent()).trim();
+  await link.click();
+  await expect(page).toHaveURL(/\/races\/#/);
+  await expect(page.locator("[data-detail] h2")).toContainText(name);
+  expect(problems).toEqual([]);
+});
+
+test("training split lists HIIT together with HYROX", async ({ page, problems }) => {
+  await useStravaFixture(page);
+  await page.clock.setFixedTime(new Date("2026-12-11T12:00:00Z"));
+  await page.goto("/");
+  await expect(page.locator("[data-sports] svg")).toHaveAttribute("aria-label", "28 activities");
+  await expect(page.locator("[data-sports]")).toContainText("HYROX");
+  await expect(page.locator("[data-sports]")).not.toContainText("HighIntensityIntervalTraining");
+  await expect(page.locator("[data-sports]")).not.toContainText("HybridRacing");
+  expect(problems).toEqual([]);
+});
+
+test("season figures and the race mix jump to the matching races", async ({ page, problems }) => {
+  await page.goto("/");
+  const year = await page.locator("[data-year-pills] [aria-pressed=true]").getAttribute("data-year");
+  await page.locator("[data-season-kpis] .pf-kpi").first().click();
+  await expect(page).toHaveURL(new RegExp(`/races/\\?year=${year}$`));
+  await expect(page.locator(`[data-years] [data-value="${year}"]`)).toHaveAttribute("aria-pressed", "true");
+
+  await page.goBack();
+  const type = page.locator("[data-season-mix] .pf-legend a").first();
+  const href = await type.getAttribute("href");
+  await type.click();
+  const chosen = new URL(href, "http://x").searchParams.get("type");
+  await expect(page.locator(`[data-types] [data-value="${chosen}"]`)).toHaveAttribute("aria-pressed", "true");
+  expect(problems).toEqual([]);
+});
+
+test("the training split jumps to that sport on the training page", async ({ page, problems }) => {
+  await useStravaFixture(page);
+  await page.clock.setFixedTime(new Date("2026-12-12T12:00:00Z"));
+  await page.goto("/");
+  await page.locator("[data-sports] .pf-legend a", { hasText: "Running" }).click();
+  await expect(page).toHaveURL(/\/training\/\?sport=Running/);
+  await expect(page.locator('[data-sports] [data-value="Running"]')).toHaveAttribute("aria-pressed", "true");
+  expect(problems).toEqual([]);
+});
+
+test("latest training opens the session on the training page", async ({ page, problems }) => {
+  await useStravaFixture(page);
+  await page.goto("/");
+  const activity = page.locator(".pf-latest a[href^='/training/?activity=']").first();
+  const name = await activity.locator("strong").textContent();
+  await activity.click();
+  await expect(page.locator("[data-activity-dialog] h2")).toHaveText(name);
+  expect(problems).toEqual([]);
+});
+
+test("the hero shows the whole cover photo as a card that opens in the photo viewer", async ({ page, problems }) => {
+  await page.goto("/");
+  const img = page.locator(".pf-hero-photo img");
+  await expect(img).toBeVisible();
+  await expect(page.locator(".pf-hero-photo figcaption")).toContainText("UTMB CCC 2024");
+  const box = await img.evaluate((el) => ({ w: el.clientWidth, h: el.clientHeight, nw: el.naturalWidth, nh: el.naturalHeight }));
+  expect(box.nw).toBeGreaterThan(0);
+  expect(Math.abs(box.h / box.w - box.nh / box.nw)).toBeLessThan(0.02);
+  const hero = await page.locator(".pf-hero").boundingBox();
+  const card = await page.locator(".pf-hero-photo").boundingBox();
+  expect(card.y + card.height).toBeLessThanOrEqual(hero.y + hero.height + 1);
+
+  await img.click();
+  const viewer = page.locator("#spotlight");
+  await expect(viewer).toBeVisible();
+  await expect(viewer.locator("img").first()).toHaveAttribute("src", /\/img_running\/frontpage\.jpg$/);
+  await viewer.locator(".spl-close").click();
+  await expect(viewer).toBeHidden();
+  expect(problems).toEqual([]);
+});

@@ -4,6 +4,7 @@ title: "Bestseller Aarhus City Half 2025"
 description: "Bestseller Aarhus City Half 2025"
 date: 2025-06-27 18:55:00 +0200
 race_date: 2025-06-15
+race_series: aarhus-city-half
 comments: true
 tags: race running halfmarathon
 race_location: "Aarhus"

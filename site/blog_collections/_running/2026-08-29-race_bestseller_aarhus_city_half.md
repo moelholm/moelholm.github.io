@@ -4,6 +4,7 @@ title: "Bestseller Aarhus City Half 2026"
 description: "Race notes for Bestseller Aarhus City Half 2026"
 date: 2026-08-29 06:00:00 +0200
 race_date: 2026-06-14
+race_series: aarhus-city-half
 comments: true
 tags: race running halfmarathon nano-race-note
 race_location: "Aarhus"

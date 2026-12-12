@@ -78,7 +78,7 @@ Ultra distances
 
 | Distance | Pace | Time | Context |
 |----------|------|------|---------|
-| 100M (`160K`) | `06:49 /km` | `18h11m` | [Race: Mors 100 Miles](/blog/running/2025/09/06/race_mors_100_miles) |
+| 100M (`160K`) | `06:49 /km` | `18h11m` | [Race: Mors 100 Miles](/blog/running/2025/09/16/race_mors_100_miles) |
 | 100K | `06:00 /km` | `10h18m29s` | [Race: LNBK Ringkøbing Fjord Winter Edition](/blog/running/2025/01/19/race_ringkobingfjord) |
 | 50K | `05:11 /km` | `4h19m20s` | [Race: LNBK Ringkøbing Fjord Winter Edition](/blog/running/2025/01/19/race_ringkobingfjord) |
 

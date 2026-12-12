@@ -1,30 +1,45 @@
 // Theme variables and breakpoints
 
-$page-background-color: #fff9f4; // warm, light background
-$link-color: #ff6a33; // primary warm accent
-$link-hover-color: #ff4f12; // deeper warm on hover
-$nav-bg-color: #111827; // charcoal for strong contrast
+$page-background-color: #0a1017; // deep midnight background
+$link-color: #34d399; // primary accent (emerald)
+$link-hover-color: #6ee7b7; // lighter emerald on hover
+$nav-bg-color: #0d151d; // navigation surface
 
-// Calmer colors for normal/content links
-$content-link-color: #374151; // slate 700
-$content-link-hover-color: #1f2937; // slate 800
+// Neutral palette for dark surfaces
+$surface-1: #0f1820; // cards / panels
+$surface-2: #141f29; // raised / inputs
+$surface-3: #1a2833; // hover
+$border-color: #1f2d38;
+$border-strong: #2b3c4a;
+
+// Content link colors
+$content-link-color: #cbd5df;
+$content-link-hover-color: #ffffff;
 
 // Heading colors
-$heading-primary: #1f2937; // slate 800 for h1
-$heading-secondary: #374151; // slate 700 for h2-h6
-$text-muted: #6b7280; // gray for secondary text
+$heading-primary: #f1f5f9;
+$heading-secondary: #dbe4ec;
+$text-muted: #8a9aa8;
+$text-body: #c3cfda;
 
 // Theme palette (keep variable names for compatibility)
-$trail-green: #ff6a33;      // primary accent (warm)
-$trail-forest: #e4500c;     // deeper warm
-$trail-accent: #ffe9df;     // light warm tint
+$trail-green: #10b981;      // primary accent
+$trail-forest: #059669;     // deeper accent
+$trail-accent: #0f2a24;     // dark accent tint
+$accent-cyan: #22b8cf;
+$accent-amber: #f59e0b;
+$accent-violet: #8b5cf6;
+$accent-rose: #f43f5e;
 
 // Shared panel treatment (cards/boxed sections)
-$panel-border-color: #e6ebf2;
-$panel-border-radius: 12px;
-$panel-shadow: 0 3px 14px rgba(31, 41, 55, 0.07);
+$panel-border-color: $border-color;
+$panel-border-radius: 14px;
+$panel-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 $panel-padding: 1rem;
 $panel-gap: 1.25rem;
+
+$font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+$font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
 // Breakpoints
 // Very small phones (iPhone SE and similar)

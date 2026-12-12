@@ -1,0 +1,113 @@
+@import "variables";
+
+// Site shell: header/nav, page container, page head, footer, map tiles.
+
+* { box-sizing: border-box; }
+
+.site-container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 0.75rem; }
+@media (min-width: $bp-ipad-min) { .site-container { padding: 0 1.25rem; } }
+// Bootstrap's 15px row gutter is wider than the mobile container padding; match them to avoid sideways scroll.
+@media (max-width: $bp-ipad-min - 1) {
+  .site-container .row { margin-right: -0.75rem; margin-left: -0.75rem; }
+  .site-container .row > [class*="col"] { padding-right: 0.75rem; padding-left: 0.75rem; }
+}
+
+// Header ------------------------------------------------------------------------------
+.navbar.bg-dark {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  margin: 0 -0.75rem;
+  padding: 0.55rem 0.75rem;
+  background: rgba(13, 21, 29, 0.92) !important;
+  border-bottom: 1px solid $border-color;
+  backdrop-filter: blur(8px);
+  @media (min-width: $bp-ipad-min) { margin: 0 -1.25rem; padding: 0.55rem 1.25rem; }
+}
+
+.navbar-dark .navbar-brand {
+  color: #fff !important;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 0.62rem;
+    height: 0.62rem;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    background: $trail-green;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18), 0 0 14px rgba(16, 185, 129, 0.7);
+    vertical-align: 0.08em;
+  }
+}
+
+.navbar-dark .navbar-nav .nav-link {
+  position: relative;
+  color: $text-muted !important;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none !important;
+  &:hover { color: #fff !important; }
+}
+.navbar-dark .navbar-nav .nav-item.active > .nav-link {
+  color: #fff !important;
+  @media (min-width: $bp-desktop-min) {
+    &::before { content: ""; position: absolute; left: 0.5rem; right: 0.5rem; bottom: -2px; height: 2px; background: $trail-green; box-shadow: 0 0 10px rgba(16, 185, 129, 0.8); }
+  }
+}
+
+.navbar-dark .dropdown-menu {
+  padding: 0.35rem;
+  border: 1px solid $border-strong;
+  border-radius: 12px;
+  background: $surface-2;
+  box-shadow: $panel-shadow;
+  .dropdown-item { border-radius: 8px; color: $text-body; }
+  .dropdown-item:hover, .dropdown-item:focus { background: $surface-3; color: #fff; text-decoration: none; }
+  .dropdown-item.active { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+  .dropdown-divider { border-top-color: $border-color; }
+}
+
+// Page body -------------------------------------------------------------------------
+.site-main { padding: 1.25rem 0 2rem; min-width: 0; }
+.site-main--narrow { max-width: 760px; margin: 0 auto; }
+
+.site-main--narrow {
+  // Long-form reading: a panel around the text keeps it distinct from the data pages.
+  padding: 1.25rem 1rem 2rem;
+  @media (min-width: $bp-ipad-min) { padding: 2rem 0 3rem; }
+}
+
+// Page head: eyebrow + title + lead, shared by every non-landing page ---------------------
+.page-head {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid $border-color;
+  &__eyebrow { margin: 0 0 0.35rem; color: $trail-green; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  &__title { margin: 0; font-size: 1.75rem; line-height: 1.15; @media (min-width: $bp-ipad-min) { font-size: 2.25rem; } }
+  &__lead { max-width: 60ch; margin: 0.6rem 0 0; color: $text-muted; font-size: 1rem; }
+}
+
+// Footer -----------------------------------------------------------------------------
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 1.25rem 0 2rem;
+  border-top: 1px solid $border-color;
+  font-size: 1.15rem;
+  a { opacity: 0.85; &:hover { opacity: 1; text-decoration: none; } }
+}
+
+// Dark map tiles (OSM) so both maps match the theme --------------------------------------
+// Filter each opaque tile, not the pane: filtering the pane inverts the transparent seams between
+// tiles into bright cross lines.
+.leaflet-tile { filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.9) saturate(0.7); }
+.leaflet-container { background: #0b141b; font-family: $font-sans; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: $surface-2; color: $text-body; }
+.leaflet-popup-content a { color: #6ee7b7; }
+.leaflet-bar a { background: $surface-2; border-color: $border-color; color: $text-body; &:hover { background: $surface-3; color: #fff; } }
+.leaflet-control-attribution { background: rgba(11, 20, 27, 0.75) !important; color: $text-muted; a { color: $text-muted; } }

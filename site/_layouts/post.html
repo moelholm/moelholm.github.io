@@ -27,6 +27,9 @@ layout: default
   {% endfor %}
   </div>
 {% endif %}
+{% if page.race_date and page.tags contains 'race' %}
+<p class="mb-3"><a class="btn btn-sm btn-outline-primary" href="/races/#{{ page.race_date | date: '%Y' }}-{{ page.slug }}" data-race-link><i class="fa-solid fa-map-location-dot"></i> Race data, route and other editions</a></p>
+{% endif %}
 
 <div class="post spotlight-group">
   {{ content }}
