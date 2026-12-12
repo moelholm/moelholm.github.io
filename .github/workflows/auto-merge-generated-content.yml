@@ -27,7 +27,7 @@ jobs:
           case "$WORKFLOW_NAME" in
             fetch-toots)
               branch="bot/mastodon-toots"; label="toots"; event="toots-merged"
-              allowed='^site/blog_collections/_toots/(meta|[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]+)\.md$' ;;
+              allowed='^site/(blog_collections/_toots/(meta|[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]+)\.md|assets/toots_media/[0-9]+/thumb_[0-9a-f]{12}\.(jpe?g|png|gif|webp|avif))$' ;;
             fetch-activities)
               branch="bot/strava-activities"; label="activities"; event="activities-merged"
               allowed='^site/(blog_collections/_activities/[^/]+\.md|assets/activities_media/[0-9]+/(large|thumb)_[0-9]+\.jpg|(assets/race-tracks|_data/routes)/[0-9]+\.json|_data/training(_history)?\.json|training/history/[0-9]{4}-[0-9]{2}\.json)$' ;;

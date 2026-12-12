@@ -26,6 +26,7 @@ jobs:
         uses: ./.github/actions/fetch-collection
         with:
           script: tools/fetch_toots.py
+          python_deps: html2text
           collection_dir: site/blog_collections/_toots
           assets_dir: site/assets/toots_media
           pr_branch: bot/mastodon-toots
