@@ -45,10 +45,14 @@ def compact(activity: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
-def photo_renditions(items: Any, aid: str, max_size: int | None = None):
+def photo_renditions(items: Any, activity: dict, max_size: int | None = None):
     """Keep public photo attachments from the requested activity, never image bytes."""
     if not isinstance(items, list):
         raise ValueError("Unexpected Strava photo response")
+    if not is_public(activity):
+        return
+    aid = activity_id(activity)
+    owner = (activity.get("athlete") or {}).get("id")
     for item in items:
         if not isinstance(item, dict) or item.get("private", False) is not False or item.get("hidden", False) is not False:
             continue
@@ -59,7 +63,16 @@ def photo_renditions(items: Any, aid: str, max_size: int | None = None):
         if "visibility" in item:
             if not is_public(item):
                 continue
-        elif str(item.get("activity_id")) != aid or item.get("activity_visibility") != "everyone":
+        else:
+            if str(item.get("activity_id")) != aid:
+                continue
+            # Strava's native attachments normally identify the athlete and parent,
+            # not a separate photo audience. Only inherit for the parent's own photos.
+            if "activity_visibility" not in item and not (
+                owner and str(item.get("athlete_id")) == str(owner) and item.get("source") == 1
+            ):
+                continue
+        if item.get("placeholder_image"):
             continue
         sizes = item.get("urls")
         if not isinstance(sizes, dict) or not sizes:
@@ -75,27 +88,26 @@ def photo_renditions(items: Any, aid: str, max_size: int | None = None):
             yield item.get("unique_id") or item.get("id"), url
 
 
-def fetch_photos(headers: Dict[str, str], act_id: str) -> List[str] | None:
+def fetch_photos(headers: Dict[str, str], activity: dict) -> List[str] | None:
     """None when Strava refuses (e.g. rate limited) so the caller can stop asking."""
-    r = requests.get(f"{API_BASE}/activities/{act_id}/photos", headers=headers, timeout=30,
+    r = requests.get(f"{API_BASE}/activities/{activity_id(activity)}/photos", headers=headers, timeout=30,
                      params={"size": PHOTO_SIZE, "photo_sources": "true"})
-    return [url for _, url in photo_renditions(r.json(), act_id)][:PHOTO_MAX] if r.status_code == 200 else None
+    return [url for _, url in photo_renditions(r.json(), activity)][:PHOTO_MAX] if r.status_code == 200 else None
 
 
 def add_photos(token: str, activities: List[Dict[str, Any]], entries: List[Dict[str, Any]],
                recent_ids: set[str], log=print) -> None:
     """Only attach freshly verified photos. The recent collection supplies its own media."""
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/json"}
-    counts = {str(a.get("id")): int(a.get("total_photo_count") or 0) for a in activities}
+    with_photos = {activity_id(a): a for a in activities if a.get("total_photo_count")}
     budget = PHOTO_FETCHES_PER_RUN
     for e in entries:
-        count = counts.get(e["id"], 0)
-        if not count or e["id"] in recent_ids:
+        if e["id"] not in with_photos or e["id"] in recent_ids:
             continue
         if budget <= 0:
             continue
         budget -= 1
-        urls = fetch_photos(headers, e["id"])
+        urls = fetch_photos(headers, with_photos[e["id"]])
         if urls is None:
             log("photo lookup refused by Strava; the rest waits for the next run")
             budget = 0

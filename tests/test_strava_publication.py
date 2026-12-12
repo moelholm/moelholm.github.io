@@ -28,18 +28,22 @@ class PublicationTest(unittest.TestCase):
 
     def test_checked_recent_activity_and_photos_then_revoke_or_fail(self):
         public = {"id": 1, "visibility": "everyone", "start_date": "2026-12-10T10:30:00Z",
-                  "sport_type": "Run", "total_photo_count": 1, "name": 'Quoted "run"'}
+                  "sport_type": "Run", "total_photo_count": 1, "athlete": {"id": 17}, "name": 'Quoted "run"'}
         rows = [public, {**public, "id": 2, "visibility": "followers_only"}, {"id": 3, "private": False},
                 {**public, "id": 4, "visibility": None}]
         allowed_url = "https://dgtzuqphqg23d.cloudfront.net/photos/public.jpeg"
         def get(url, **kw):
             self.assertTrue(url.endswith("/1/photos"), "Importer must not download CDN image bytes")
             size = kw["params"]["size"]
-            photo = {"unique_id": "matched", "activity_id": 1, "activity_visibility": "everyone",
+            photo = {"unique_id": "matched", "activity_id": 1, "athlete_id": 17, "source": 1,
                      "urls": {str(size): allowed_url + f"?size={size}"}}
             unmatched = {**photo, "unique_id": f"unmatched-{size}"}
             return Mock(json=lambda: [unmatched, photo, {**photo, "activity_id": 2}, {**photo, "hidden": True},
                                       {**photo, "visibility": "only_me"}, {**photo, "activity_visibility": None},
+                                      {**photo, "unique_id": "other", "athlete_id": 42},
+                                      {**photo, "unique_id": "third-party", "source": 2},
+                                      {**photo, "unique_id": "hidden", "hidden": True},
+                                      {**photo, "unique_id": "restricted", "visibility": "only_me"},
                                       {"urls": photo["urls"]}])
 
         with (TemporaryDirectory(dir=".") as work, patch.object(sync, "fetch_since", return_value=rows) as listing,
