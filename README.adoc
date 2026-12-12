@@ -109,7 +109,7 @@ This site uses Jekyll 3.10.0 with GitHub Pages. The build process is fully autom
 * **Collections:** Running and software engineering posts are organized as Jekyll collections
 * **Automated Collections:**
 ** Activities (Strava) fetched via `tools/fetch_strava_activities.py` (latest activities, description + media thumbnails)
-** Updates (Mastodon toots) fetched via `tools/fetch_toots.py` from the public, unauthenticated account endpoint. Only explicitly public, non-boosted statuses by the configured account are imported. Plain text and HTTPS links (including attachment links) are stored as data, not Markdown; no remote media bytes are cached. All configured tag requests must succeed before replacement, including an empty result.
+** Updates (Mastodon toots) fetched via `tools/fetch_toots.py` (tag-filtered statuses with media)
 ** The legacy Mastodon cache had no visibility attestations and was withdrawn, not grandfathered. Discard old pending refreshes and repopulate only from the updated importer. Removing files from the current revision and rebuilding the site does not remove copies from Git history, existing preview deployments, forks, or third-party caches.
 Both are stored under `blog_collections/_activities` and `blog_collections/_toots` respectively and surfaced on the front page (Activities shown before Updates) using a shared section include.
 * **Draft Management:** Uses Jekyll's built-in `published: false` support
