@@ -195,6 +195,14 @@ def fetch_since(token: str, after: int) -> List[Dict[str, Any]]:
         page += 1
 
 
+def race_record(activity, row):
+    start = activity.get("start_latlng") or []
+    return {**{k: row[k] for k in ("id", "name", "date", "time", "sport", "distance", "elevation", "moving", "kudos")},
+            "elapsed": int(activity.get("elapsed_time") or 0),
+            "start": [round(float(x), 3) for x in start] if len(start) == 2 else None,
+            "photos": row.get("photos", [])}
+
+
 def sync_training(token: str, repo_root: Path, log=print, *, today: date | None = None,
                   activities=None, recent_ids=frozenset(), previous_site=None, race_ids=frozenset()) -> int:
     today = today or datetime.now(timezone.utc).date()
@@ -224,6 +232,10 @@ def sync_training(token: str, repo_root: Path, log=print, *, today: date | None 
                     "months": list(months), "by_id": {row["id"]: row["date"][:7] for row in older}}
     target.parent.mkdir(parents=True, exist_ok=True)
     archive.write_text(json.dumps(archive_data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    by_id = {activity_id(a): a for a in activities}
+    races = [race_record(by_id[row["id"]], row) for row in ordered if row["id"] in race_ids]
+    target.with_name("strava_races.json").write_text(
+        json.dumps(races, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     target.write_text(json.dumps(entries, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     log(f"wrote {len(entries)} recent and {len(older)} archived training activities")
     return len(entries) + len(older)

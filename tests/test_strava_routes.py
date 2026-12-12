@@ -29,11 +29,14 @@ class RoutesTest(unittest.TestCase):
                 (posts / f"{i}.md").write_text(f'---\nrace_results_strava: "https://www.strava.com/activities/{i}{suffix}"\n---\n')
             activities = [{"id": i, "visibility": "everyone", "timezone": "(GMT+01:00) Europe/Copenhagen"} for i in ids[:4]]
             activities.append({"id": 5, "visibility": "only_me"})
+            # Strava race flag without a report: public is mapped, private is not.
+            activities += [{"id": 6, "visibility": "everyone", "workout_type": 1},
+                           {"id": 7, "visibility": "only_me", "workout_type": 1}]
             fetch.side_effect = lambda aid: routes.track_from_public_gpx(GPX) if aid != "3" else None
             routes.sync_routes(root, activities, "test")
-            self.assertEqual([c.args[0] for c in fetch.call_args_list], ids[:4])
-            self.assertEqual(sorted(p.stem for p in tracks.glob("*.json")), ["1", "2", "4"])
-            self.assertEqual(sorted(p.stem for p in target.glob("*.json")), ids[:4])
+            self.assertEqual([c.args[0] for c in fetch.call_args_list], ids[:4] + ["6"])
+            self.assertEqual(sorted(p.stem for p in tracks.glob("*.json")), ["1", "2", "4", "6"])
+            self.assertEqual(sorted(p.stem for p in target.glob("*.json")), ids[:4] + ["6"])
             self.assertEqual(json.loads((target / "3.json").read_text())["altitude"], [4, 6, 8])
             profile.assert_called_once_with("test", "3")
             track = json.loads((tracks / "2.json").read_text())

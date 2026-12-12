@@ -41,6 +41,18 @@ class TrainingSyncTest(unittest.TestCase):
         sleep.assert_called_once()
         self.assertEqual(sum("photos" in r for r in history), 3)
 
+    def test_strava_races_are_exported_with_elapsed_time_start_and_photos(self):
+        rows = [{"id": 1, "name": "Mors 100", "start_date_local": "2026-05-30T06:00:00Z", "sport_type": "Run",
+                 "visibility": "everyone", "workout_type": 1, "elapsed_time": 64000, "moving_time": 60000,
+                 "start_latlng": [56.79123, 8.86789], "total_photo_count": 1},
+                {"id": 2, "start_date_local": "2026-05-31T06:00:00Z", "sport_type": "Run", "visibility": "everyone"}]
+        with TemporaryDirectory(dir=".") as work, patch.object(training, "fetch_photos", return_value=[{"thumb": "s", "url": "l"}]):
+            root = Path(work)
+            training.sync_training("test", root, today=date(2026, 12, 12), activities=rows, race_ids={"1"})
+            races = json.loads((root / "site/_data/strava_races.json").read_text())
+        self.assertEqual([(r["id"], r["elapsed"], r["moving"], r["start"], r["photos"]) for r in races],
+                         [("1", 64000, 60000, [56.791, 8.868], [{"thumb": "s", "url": "l"}])])
+
     def test_one_unreadable_photo_response_does_not_block_other_galleries(self):
         with TemporaryDirectory(dir=".") as work, patch.object(training, "fetch_photos",
                                                                side_effect=[ValueError(), [{"thumb": "s", "url": "l"}]]):

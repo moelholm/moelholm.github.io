@@ -19,8 +19,16 @@ TRACK_POINTS = 2000
 MAX_GPX_BYTES = 16 * 1024 * 1024
 
 
-def race_activity_ids(site):
-    ids = set()
+def is_race(activity):
+    try:
+        return int(activity.get("workout_type") or 0) == 1  # Strava's "Race" run type
+    except (TypeError, ValueError):
+        return False
+
+
+def race_activity_ids(site, activities=()):
+    """Strava activities flagged as races, plus any public activity a race report links to."""
+    ids = {activity_id(a) for a in activities if is_public(a) and is_race(a)}
     for post in (site / "blog_collections/_running").glob("*.md"):
         parts = post.read_text().split("---", 2)
         if len(parts) == 3 and not parts[0].strip():
@@ -140,7 +148,7 @@ def sync_routes(repo_root: Path, activities, token, log=print, *, output_root=No
     routes = output / "_data/routes"
     tracks = output / "assets/race-tracks"
     public = {activity_id(a): a for a in activities if is_public(a)}
-    allowed = race_activity_ids(site) & public.keys()
+    allowed = race_activity_ids(site, activities) & public.keys()
     fresh = {}
     for aid in sorted(allowed):
         cached = site / "assets/race-tracks" / f"{aid}.json"
