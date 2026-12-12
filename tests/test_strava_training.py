@@ -25,6 +25,22 @@ class TrainingSyncTest(unittest.TestCase):
             rows[1]["total_photo_count"] = 0
             self.assertNotIn("photos", sync()[1])
 
+    def test_photo_backfill_waits_for_the_next_quota_window_and_keeps_a_daily_reserve(self):
+        left = iter([(16, 900), (90, 900), (90, 151)])
+        def photos(headers, activity, quota):
+            quota["left"] = next(left)
+            return [{"thumb": "s", "url": "l"}]
+        with TemporaryDirectory(dir=".") as work, patch.object(training, "fetch_photos", side_effect=photos) as fetch, \
+                patch.object(training.time, "sleep") as sleep:
+            root = Path(work)
+            rows = [{"id": i, "start_date_local": "2026-05-30T06:00:00Z", "sport_type": "Run",
+                     "total_photo_count": 1, "visibility": "everyone"} for i in range(1, 5)]
+            training.sync_training("test", root, today=date(2026, 12, 12), activities=rows, log=lambda *_: None)
+            history = json.loads((root / "site/training/history/2026-05.json").read_text())
+        self.assertEqual(fetch.call_count, 3)
+        sleep.assert_called_once()
+        self.assertEqual(sum("photos" in r for r in history), 3)
+
     def test_one_unreadable_photo_response_does_not_block_other_galleries(self):
         with TemporaryDirectory(dir=".") as work, patch.object(training, "fetch_photos",
                                                                side_effect=[ValueError(), [{"thumb": "s", "url": "l"}]]):
