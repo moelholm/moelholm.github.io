@@ -1,176 +1,72 @@
-name: 'Fetch Collection'
-description: 'DRY action to fetch/update a generated blog collection and open/update a PR'
+name: Fetch Collection
+description: Regenerate a public collection from the checked-out master revision and propose changed files
 inputs:
   script:
-    description: 'Python script path (relative to repo root) to execute'
+    description: Python fetcher
     required: true
   collection_dir:
-    description: 'Path to collection directory to diff (e.g. site/blog_collections/_toots)'
+    description: Generated collection directory
     required: true
   assets_dir:
-    description: 'Optional assets directory to include in diff (e.g. site/assets/toots_media)'
+    description: Space-separated generated asset paths
     required: false
   pr_branch:
-    description: 'Branch name for PR (e.g. bot/mastodon-toots)'
+    description: Dedicated generated-content branch
     required: true
   pr_title:
-    description: 'Pull request title'
+    description: Generated PR title
     required: true
   pr_body:
-    description: 'Pull request body'
+    description: Generated PR body
     required: true
   pr_label:
-    description: 'Label to apply (will be created if absent)'
+    description: Generated content label
     required: true
   python_deps:
-    description: 'Space separated extra pip dependencies'
+    description: Additional Python dependencies
     required: false
-  base_branch:
-    description: 'Base branch'
-    required: false
-    default: 'master'
-
 runs:
-  using: 'composite'
+  using: composite
   steps:
-    - name: Checkout base branch
-      uses: actions/checkout@v4
-      with:
-        ref: ${{ inputs.base_branch }}
-        fetch-depth: 0
-
-    - name: Configure Git user
-      shell: bash
-      run: |
-        git config user.name 'github-actions[bot]'
-        git config user.email 'github-actions[bot]@users.noreply.github.com'
-
-    - name: Set up Python
-      uses: actions/setup-python@v5
+    - uses: actions/setup-python@v5
       with:
         python-version: '3.x'
-
-    - name: Install dependencies
-      shell: bash
-      run: |
-        set -euxo pipefail
-        python -m pip install --upgrade pip
-        # Base deps
-        pip install requests html2text ${{ inputs.python_deps }} || pip install requests html2text
-
-    - name: Prepare branch
-      shell: bash
-      run: |
-        set -euxo pipefail
-        base="${{ inputs.base_branch }}"
-        pr_branch="${{ inputs.pr_branch }}"
-        # Ensure remote URL is present (some prior actions/checkout combos can leave it detached)
-        if ! git remote get-url origin >/dev/null 2>&1; then
-          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
-        fi
-        echo "Fetching base branch '$base' from origin..."
-        # Fetch just the base branch (shallow is fine); avoid refspec overwriting that can delete tracking ref
-        git fetch --force origin "$base" || {
-          echo "::error::Failed to fetch origin/$base" >&2
-          exit 1
-        }
-        # Determine ref to base
-        if git show-ref --verify --quiet "refs/remotes/origin/$base"; then
-          base_ref="origin/$base"
-        elif git show-ref --verify --quiet "refs/heads/$base"; then
-          base_ref="$base"
-        else
-          echo "::error::Base branch reference '$base' not found locally even after fetch." >&2
-          git show-ref || true
-          exit 1
-        fi
-        # Delete remote branch if it exists to ensure a clean slate
-        echo "Checking if remote branch '$pr_branch' exists..."
-        if git ls-remote --heads origin "$pr_branch" | grep -q "refs/heads/${pr_branch}$"; then
-          echo "Deleting existing remote branch '$pr_branch'..."
-          git push origin --delete "$pr_branch" || {
-            echo "::warning::Failed to delete remote branch '$pr_branch'. The push step will use force push as fallback. If this occurs frequently, check repository permissions."
-          }
-        fi
-        echo "Creating fresh work branch '$pr_branch' from $base_ref"
-        git checkout -B "$pr_branch" "$base_ref"
-
-    - name: Run fetch script
-      shell: bash
-      run: |
-        set -euxo pipefail
-        python ${{ inputs.script }}
-
-    - name: Detect changes
-      id: diff
-      shell: bash
-      run: |
-        set -euo pipefail
-        paths="${{ inputs.collection_dir }}"
-        if [ -n "${{ inputs.assets_dir }}" ]; then
-          paths="$paths ${{ inputs.assets_dir }}"
-        fi
-        # Gather tracked changes (modified/removed) and untracked (new) files
-        tracked_changes=$(git diff --name-only -- $paths || true)
-        untracked_changes=$(git ls-files --others --exclude-standard -- $paths || true)
-        # Combine, de-duplicate, and drop empty lines
-        all_changes=$(printf "%s\n%s\n" "$tracked_changes" "$untracked_changes" | sed '/^$/d' | sort -u)
-        echo "Tracked changes:\n$tracked_changes"
-        echo "Untracked changes:\n$untracked_changes"
-        echo "All relevant changes (deduped):\n$all_changes"
-
-        # Exclude meta-only change: if the only changed file ends with /meta.md (possibly multiple meta files across dirs) treat as no-op
-        non_meta=$(echo "$all_changes" | grep -v '/meta\.md$' || true)
-        if [ -z "$all_changes" ]; then
-          echo "No changes detected in $paths" >> $GITHUB_STEP_SUMMARY
-          echo "has_changes=false" >> $GITHUB_OUTPUT
-        elif [ -z "$non_meta" ]; then
-          echo "meta-only changes detected (ignored)" >> $GITHUB_STEP_SUMMARY
-          echo "has_changes=false" >> $GITHUB_OUTPUT
-        else
-          echo "Detected non-meta changes" >> $GITHUB_STEP_SUMMARY
-          echo "has_changes=true" >> $GITHUB_OUTPUT
-        fi
-
-    - name: Commit & push
-      if: steps.diff.outputs.has_changes == 'true'
-      shell: bash
-      run: |
-        set -euxo pipefail
-        git add ${{ inputs.collection_dir }}
-        if [ -n "${{ inputs.assets_dir }}" ]; then
-          git add ${{ inputs.assets_dir }}
-        fi
-        git commit -m "chore: refresh generated collection ${{ inputs.collection_dir }}"
-        # Try normal push first; if it fails (e.g., branch deletion failure), use force push
-        git push -u origin ${{ inputs.pr_branch }} || {
-          echo "::warning::Normal push failed, likely because remote branch still exists. Using force push as fallback."
-          git push --force -u origin ${{ inputs.pr_branch }}
-        }
-
-    - name: Ensure label exists
-      if: steps.diff.outputs.has_changes == 'true'
+    - name: Fetch and propose generated data
       shell: bash
       env:
-        GH_TOKEN: ${{ github.token }}
-      run: |
-        gh label create ${{ inputs.pr_label }} --color EDEDED --description 'Automated content updates' || true
-
-    - name: Create or update PR
-      if: steps.diff.outputs.has_changes == 'true'
-      shell: bash
-      env:
+        SCRIPT: ${{ inputs.script }}
+        COLLECTION: ${{ inputs.collection_dir }}
+        ASSETS: ${{ inputs.assets_dir }}
+        EXTRA_DEPS: ${{ inputs.python_deps }}
+        BRANCH: ${{ inputs.pr_branch }}
+        TITLE: ${{ inputs.pr_title }}
+        BODY: ${{ inputs.pr_body }}
+        LABEL: ${{ inputs.pr_label }}
         GH_TOKEN: ${{ github.token }}
       run: |
         set -euo pipefail
-        existing=$(gh pr list --head ${{ inputs.pr_branch }} --state open --json number --jq '.[0].number' || true)
-        if [ -z "$existing" ]; then
-          gh pr create \
-            --title "${{ inputs.pr_title }}" \
-            --body "${{ inputs.pr_body }}" \
-            --label "${{ inputs.pr_label }}" \
-            --base "${{ inputs.base_branch }}" \
-            --head "${{ inputs.pr_branch }}"
+        [[ "$GITHUB_REF" == refs/heads/master ]]
+        [[ "$BRANCH" == bot/strava-activities || "$BRANCH" == bot/mastodon-toots ]]
+        old=$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)
+        read -ra deps <<< "$EXTRA_DEPS"
+        python -m pip install requests "${deps[@]}"
+        python "$SCRIPT"
+        read -ra assets <<< "$ASSETS"
+        for path in "$COLLECTION" "${assets[@]}"; do
+          if [[ -e "$path" ]] || [[ -n "$(git ls-files -- "$path")" ]]; then git add -A -- "$path"; fi
+        done
+        if git diff --cached --quiet -- . ':(exclude)**/meta.md'; then
+          echo 'No content changes.' >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+        fi
+        git config user.name 'github-actions[bot]'
+        git config user.email 'github-actions[bot]@users.noreply.github.com'
+        git commit -m "chore: refresh generated collection $COLLECTION" -m "Generated-by-run: $GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT"
+        git push "--force-with-lease=refs/heads/$BRANCH:$old" origin "HEAD:refs/heads/$BRANCH"
+        gh label create "$LABEL" --force --color EDEDED --description 'Automated content updates'
+        existing=$(gh pr list --base master --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+        if [[ -z "$existing" ]]; then
+          gh pr create --title "$TITLE" --body "$BODY" --label "$LABEL" --base master --head "$BRANCH"
         else
-          gh pr edit "$existing" --add-label "${{ inputs.pr_label }}"
+          gh pr edit "$existing" --add-label "$LABEL"
         fi
