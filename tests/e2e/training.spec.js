@@ -53,6 +53,9 @@ test("period overview switches between general, running and precomputed strength
   // A browser may still have the previous release at the old, unversioned URL.
   await page.route(url => url.pathname === "/js/training.js" && !url.search,
     route => route.fulfill({ contentType: "application/javascript", body: 'document.querySelector("[data-stats]").textContent = "Longest run";' }));
+  const digest = require("node:crypto").createHash("sha256").update(recent[5].description).digest("hex");
+  await page.route("**/training/strength/summary/2026-12.json", route =>
+    route.fulfill({ json: { [digest]: { sets: 2, kg: 350, estimates: {} } } }));
   const requests = [];
   page.on("request", req => { if (req.url().includes("/training/strength/")) requests.push(new URL(req.url()).pathname); });
   await page.goto("/training/");
@@ -69,6 +72,7 @@ test("period overview switches between general, running and precomputed strength
   await expect(cards.nth(2).locator("strong")).toHaveText("2");
   await expect(cards.nth(2)).toContainText("From 1 of 3 sessions");
   await expect(cards.nth(3).locator("strong")).toHaveText("350 kg");
+  await expect(page.locator("[data-progress-set]")).toContainText("56.7 kg");
   expect(requests.sort()).toEqual(["/training/strength/records.json", "/training/strength/summary/2026-12.json"]);
 });
 
@@ -238,7 +242,7 @@ test("ignores a non-numeric activity in the URL", async ({ page, problems }) => 
 test("Hevy sets open from All and archived activities retain their structured details", async ({ page, problems }) => {
   let release;
   const gate = new Promise(resolve => { release = resolve; });
-  await page.route("**/training/strength/2026-12.json", async route => { await gate; await route.fallback(); });
+  await page.route(url => url.pathname === "/training/strength/2026-12.json", async route => { await gate; await route.fallback(); });
   await page.route(/cloudfront\.net\/photos\/test-session\.jpg/, route =>
     route.fulfill({ path: "site/img/2016-10-15-gherkin-tests.png", contentType: "image/png" }));
   await page.goto("/training/");
@@ -267,7 +271,7 @@ test("Hevy sets open from All and archived activities retain their structured de
 });
 
 test("stale strength data never replaces the original notes", async ({ page }) => {
-  await page.route("**/training/strength/*.json", route => route.fulfill({ json: {
+  await page.route(url => /^\/training\/strength\/\d{4}-\d{2}\.json$/.test(url.pathname), route => route.fulfill({ json: {
     [recent[1].id]: { digest: "old", workout: { status: "parsed", exercises: [] } }
   } }));
   await page.goto(`/training/?activity=${recent[1].id}`);

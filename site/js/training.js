@@ -146,8 +146,11 @@
 
   var summaryMonths = new Map(), summaryDigests = new WeakMap();
   var recordRequest, records;
+  function fetchStrength(path) {
+    return fetch("/training/strength/" + path + ".json?v=" + encodeURIComponent(root.dataset.build));
+  }
   function loadRecords() {
-    if (!recordRequest) recordRequest = fetch("/training/strength/records.json").then(function (response) {
+    if (!recordRequest) recordRequest = fetchStrength("records").then(function (response) {
       if (!response.ok) throw new Error("Strength records: HTTP " + response.status);
       return response.json();
     }).then(function (data) { records = data; }).catch(function (error) {
@@ -164,7 +167,7 @@
         if (!text) return null;
         var month = a.date.slice(0, 7);
         if (!summaryMonths.has(month)) {
-          summaryMonths.set(month, fetch("/training/strength/summary/" + month + ".json").then(function (response) {
+          summaryMonths.set(month, fetchStrength("summary/" + month).then(function (response) {
             if (!response.ok) throw new Error("Strength summary: HTTP " + response.status);
             return response.json();
           }).catch(function (error) { summaryMonths.delete(month); throw error; }));
@@ -453,7 +456,7 @@
   async function showStrengthDetails(a, text, target, original) {
     var month = a.date.slice(0, 7);
     if (!strengthMonths.has(month)) {
-      strengthMonths.set(month, fetch("/training/strength/" + month + ".json").then(function (response) {
+      strengthMonths.set(month, fetchStrength(month).then(function (response) {
         if (!response.ok) throw new Error("Strength details: HTTP " + response.status);
         return response.json();
       }).catch(function (error) { strengthMonths.delete(month); throw error; }));
