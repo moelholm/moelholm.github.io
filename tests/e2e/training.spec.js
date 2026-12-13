@@ -154,8 +154,11 @@ test("weight and volume share the chart and link archived all-time records to th
   const values = records.getByRole("row", { name: /Max set volume/ }).getByRole("link");
   await expect(values.first()).toContainText("200.0 kg");
   await expect(values.last()).toContainText("720.0 kg");
-  await values.last().click();
+  await values.last().focus();
+  await values.last().press("Enter");
   await expect(page.locator("[data-activity-dialog]")).toContainText("60 kg × 12 reps");
+  await page.keyboard.press("Escape");
+  await expect(values.last()).toBeFocused();
 });
 
 test("run types are deep-linkable from the run type chart", async ({ page, problems }) => {

@@ -236,10 +236,11 @@
   function setLabel(s) { return s.weight + " " + s.weightUnit + " × " + s.reps + (s.reps === 1 ? " rep" : " reps"); }
   function recordCell(point) {
     if (!point) return "—";
-    return '<a href="' + esc(query({ activity: point.id })) + '">' + fmt(point.kg, 1) + ' kg<small>' +
+    return '<a data-record-month="' + esc(point.date.slice(0, 7)) + '" href="' + esc(query({ activity: point.id })) + '">' + fmt(point.kg, 1) + ' kg<small>' +
       esc(setLabel(point.set)) + '<br>' + esc(day(point.date, { day: "numeric", month: "short", year: "numeric" })) + "</small></a>";
   }
   function drawRecords() {
+    $("[data-record-status]").textContent = "";
     var lift = $('[data-record-panel] [data-lift][aria-pressed="true"]').dataset.lift;
     var rows = progressSeries.get(lift), lifetime = records && Object.hasOwn(records, lift) ? records[lift] : {};
     $("[data-record-lift]").textContent = lift;
@@ -603,7 +604,32 @@
     render();
   }
 
+  $("[data-records]").addEventListener("click", async function (event) {
+    var link = event.target.closest("[data-record-month]");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    var id = new URL(link.href).searchParams.get("activity"), status = $("[data-record-status]");
+    link.focus();
+    status.textContent = "";
+    if (!all.some(function (a) { return a.id === id; })) {
+      status.textContent = "Loading session…";
+      try {
+        if (!loaded.has(link.dataset.recordMonth)) await loadFile(link.dataset.recordMonth);
+        if (!all.some(function (a) { return a.id === id; })) throw new Error("Session missing from archive");
+      } catch (error) {
+        console.warn("Could not load record session:", error);
+        if (link.isConnected) status.textContent = "Session unavailable. Select the result to retry.";
+        return;
+      }
+      if (!link.isConnected) return;
+      status.textContent = "";
+      if (document.activeElement !== link) return;
+    }
+    openActivity(id);
+  });
+
   root.addEventListener("click", function (e) {
+    if (e.target.closest("[data-record-month]")) return;
     if (e.target.closest("[data-retry]")) { render(); return; }
     var yearPill = e.target.closest("[data-year]");
     if (yearPill) {
