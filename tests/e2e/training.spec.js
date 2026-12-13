@@ -174,6 +174,8 @@ test("run highlights respect type and open the winning archived run or calendar 
   await page.goto("/training/?sport=Running&type=workout");
   const card = page.locator("[data-run-highlights]");
   const longest = card.getByRole("row", { name: /Longest run/ }).getByRole("link");
+  const elapsed = card.getByRole("row", { name: /Longest elapsed time/ }).getByRole("link");
+  await expect(elapsed.first()).toContainText("0:35:00");
   await expect(longest.first()).toContainText("5.2 km");
   await expect(longest.last()).toContainText("40 km");
   await longest.last().click();
@@ -442,5 +444,17 @@ test("minor sports fold into Other, and the chart switches between time and dist
   await expect(page).toHaveURL(/sport=Running.*metric=distance/);
   await page.locator('[data-views] [data-value="month"]').click();
   await expect(page.locator("[data-volume-title]")).toHaveText("Distance per day");
+  await page.locator('[data-sports] [data-value="Strength"]').click();
+  await expect(page.locator("[data-volume-title]")).toHaveText("Time per day");
+  await expect(page.locator("[data-metric]")).toBeHidden();
+  await expect(page).not.toHaveURL(/metric=distance/);
+  await page.goto("/training/?view=year&sport=Strength&metric=distance");
+  await expect(page.locator("[data-volume-title]")).toHaveText("Time per week");
+  await expect(page).not.toHaveURL(/metric=distance/);
+  await page.locator("[data-volume] .pf-bar").last().focus();
+  await expect(page.locator("[data-volume] .pf-tip")).toContainText("sessions");
+  await expect(page.locator("[data-volume] .pf-tip")).not.toContainText("km");
+  await page.locator('[data-sports] [data-value="Running"]').click();
+  await expect(page.locator('[data-metric] [data-value="distance"]')).toBeVisible();
   expect(problems).toEqual([]);
 });
