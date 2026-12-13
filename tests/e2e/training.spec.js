@@ -1,5 +1,5 @@
 const { test, expect, platformData } = require("./fixtures");
-const { useStravaFixture, archive, today } = require("./strava-fixture");
+const { useStravaFixture, archive, recent, today } = require("./strava-fixture");
 
 const sessions = (page) => page.locator("[data-sessions] .pf-item");
 
@@ -105,11 +105,17 @@ test("a session opens in a dialog with its description, likes, lazy photos and t
     photoRequests++;
     return route.fulfill({ path: "site/img/2016-10-15-gherkin-tests.png", contentType: "image/png" });
   });
+  const photoIndexRequests = [];
+  page.on("request", (req) => { if (req.url().endsWith("/training/photos.json")) photoIndexRequests.push(req.url()); });
   await page.goto("/training/");
   const data = await platformData(page);
-  const withPhotos = data.activities.find((a) => a.photos.length);
+  const embedded = data.activities.find((a) => a.photo_count);
+  expect(embedded.photos).toBeUndefined();
+  const withPhotos = { ...recent.find((a) => a.id === embedded.id), likes: embedded.likes };
+  await expect(page.locator(`[data-activity="${withPhotos.id}"] [title="Photos"]`)).toHaveText(String(withPhotos.photos.length));
   await expect(page.locator("[data-activity-dialog] img")).toHaveCount(0);
   expect(photoRequests).toBe(0);
+  expect(photoIndexRequests).toHaveLength(0);
 
   await page.goto(`/training/?activity=${withPhotos.id}`);
   const dialog = page.locator("[data-activity-dialog]");
@@ -118,6 +124,7 @@ test("a session opens in a dialog with its description, likes, lazy photos and t
   await expect(dialog).toContainText("Synthetic session notes");
   await expect(dialog.locator(".pf-photos img")).toHaveCount(withPhotos.photos.length);
   await expect.poll(() => photoRequests).toBeGreaterThan(0);
+  expect(photoIndexRequests).toHaveLength(1);
   await expect(dialog.locator(`a[href="https://www.strava.com/activities/${withPhotos.id}"]`)).toBeVisible();
   const photo = dialog.locator(".pf-photos a").first();
   await photo.click();

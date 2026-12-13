@@ -28,7 +28,7 @@ function setup() {
   const source = path.join(work, "source"), build = path.join(work, "build");
   process.env.STRAVA_E2E_BUILD = build;
   fs.mkdirSync(source, { recursive: true });
-  for (const file of ["_includes", "_layouts", "_config.yml", "index.md", "races.html", "training.html", "training-history-index.json",
+  for (const file of ["_includes", "_layouts", "_config.yml", "index.md", "races.html", "training.html", "training-history-index.json", "training-photos.json",
     "race_calendar_2026.md", "race_calendar_2027.md"]) {
     fs.cpSync(path.join(repo, "site", file), path.join(source, file), { recursive: true });
   }
@@ -72,7 +72,7 @@ function setup() {
 async function useStravaFixture(page) {
   // Only test browser responses are replaced. Static assets come from the normal preview build.
   await page.route(url => url.hostname === "localhost" && (url.pathname.startsWith("/training/history/") ||
-    ["/", "/training/", "/races/", `/assets/race-tracks/${gpsId}.json`].includes(url.pathname)),
+    ["/", "/training/", "/training/photos.json", "/races/", `/assets/race-tracks/${gpsId}.json`].includes(url.pathname)),
     route => {
       const { pathname } = new URL(route.request().url());
       return route.fulfill({ path: path.join(process.env.STRAVA_E2E_BUILD, pathname, pathname.endsWith("/") ? "index.html" : "") });
@@ -82,4 +82,5 @@ async function useStravaFixture(page) {
 module.exports = setup;
 module.exports.useStravaFixture = useStravaFixture;
 module.exports.archive = archive;
+module.exports.recent = recent;
 module.exports.today = today;
