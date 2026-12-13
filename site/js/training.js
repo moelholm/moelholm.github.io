@@ -11,6 +11,7 @@
   var all = C.prepareTraining(DATA.activities, DATA.races);
   var VIEWS = [["year", "Year"], ["month", "Month"], ["week", "Week"]], METRICS = [["time", "Time"], ["distance", "Distance"]];
   var DEFAULT_VIEW = "month", MAIN_SPORTS = 4, PAGE_SIZE = 12;
+  var liftMetrics = [["estimate", "Estimated 1RM"], ["weight", "Max weight"], ["volume", "Max set volume"]];
   var today = new Date().toISOString().slice(0, 10);
   var window6 = C.rangeOf("all", today);
   var state = {}, archiveMonths = DATA.archiveMonths || [], loaded = new Set(), pending = new Map(), idIndex, revision = 0;
@@ -40,6 +41,8 @@
     state = { view: view, anchor: date, sport: q.get("sport") || "", runType: q.get("type") || "", exercise: q.get("exercise") || "", activity: activity,
       metric: q.get("metric") === "distance" ? "distance" : "time", page: Number.isSafeInteger(page) && page > 0 ? page : 1 };
     if (state.runType) state.sport = "Running";
+    state.recordExercise = q.get("recordExercise") || "";
+    state.liftMetric = liftMetrics.some(function (m) { return m[0] === q.get("measure"); }) ? q.get("measure") : "estimate";
   }
   function query(changes) {
     var s = Object.assign({}, state, changes), q = new URLSearchParams();
@@ -47,6 +50,8 @@
     if (s.view !== DEFAULT_VIEW || s.anchor !== today) q.set("date", s.anchor);
     if (s.sport) q.set("sport", s.sport);
     if (s.sport === "Strength" && s.exercise) q.set("exercise", s.exercise);
+    if (s.sport === "Strength" && s.recordExercise) q.set("recordExercise", s.recordExercise);
+    if (s.sport === "Strength" && s.liftMetric !== "estimate") q.set("measure", s.liftMetric);
     if (s.runType) q.set("type", s.runType);
     if (s.metric === "distance") q.set("metric", s.metric);
     if (s.activity) q.set("activity", s.activity);
@@ -140,8 +145,20 @@
   }
 
   var summaryMonths = new Map(), summaryDigests = new WeakMap();
+  var recordRequest, records;
+  function loadRecords() {
+    if (!recordRequest) recordRequest = fetch("/training/strength/records.json").then(function (response) {
+      if (!response.ok) throw new Error("Strength records: HTTP " + response.status);
+      return response.json();
+    }).then(function (data) { records = data; }).catch(function (error) {
+      console.warn("Could not display all-time strength records:", error);
+      recordRequest = null;
+    });
+    return recordRequest;
+  }
   async function renderStrengthStats(host, base, list, version) {
     try {
+      var index = loadRecords();
       var totals = await Promise.all(list.map(async function (a) {
         var text = a.text || a.description;
         if (!text) return null;
@@ -156,6 +173,7 @@
         var values = await Promise.all([summaryMonths.get(month), summaryDigests.get(a)]);
         return values[0][values[1]];
       }));
+      await index;
       if (version !== revision) return;
       var known = totals.filter(Boolean), loads = known.filter(function (v) { return v.kg !== null; });
       var coverage = known.length === list.length ? "Warm-ups excluded" : "From " + known.length + " of " + list.length + " sessions";
@@ -177,18 +195,32 @@
   function renderProgress(list, totals) {
     progressSeries = new Map();
     totals.forEach(function (summary, i) {
-      Object.entries((summary && summary.estimates) || {}).forEach(function (entry) {
+      Object.entries((summary && summary.lifts) || {}).forEach(function (entry) {
         if (!progressSeries.has(entry[0])) progressSeries.set(entry[0], []);
         progressSeries.get(entry[0]).push({ activity: list[i], best: entry[1] });
       });
+    });
+    Object.keys(records || {}).forEach(function (name) {
+      if (!progressSeries.has(name)) progressSeries.set(name, []);
     });
     var names = Array.from(progressSeries.keys()).sort();
     names = focusLifts.filter(function (name) { return progressSeries.has(name); })
       .concat(names.filter(function (name) { return !focusLifts.includes(name); }));
     $("[data-progress-body]").hidden = !names.length;
-    $("[data-progress-status]").textContent = names.length ? "" : "No weighted working sets of 1–10 reps in this period.";
+    $("[data-progress-status]").innerHTML = !records ? 'All-time records unavailable. <button class="pf-pill" data-retry>Retry</button>' :
+      names.length ? "" : "No weighted working sets recorded.";
     if (!names.length) return;
-    var active = progressSeries.has(state.exercise) ? state.exercise : names[0];
+    var fallback = names.find(function (name) { return progressSeries.get(name).length; }) || names[0];
+    root.querySelectorAll("[data-exercises]").forEach(function (picker) {
+      var choice = state[picker.dataset.exercises];
+      renderLiftPicker(picker, names, progressSeries.has(choice) ? choice : fallback);
+    });
+    pills("[data-lift-metrics]", "liftMetric", liftMetrics);
+    drawProgress();
+    $("[data-record-panel]").hidden = false;
+    drawRecords();
+  }
+  function renderLiftPicker(picker, names, active) {
     function buttons(group) {
       return '<div class="pf-pills">' + group.map(function (name) {
         var index = focusLifts.indexOf(name), on = name === active;
@@ -197,17 +229,45 @@
       }).join("") + "</div>";
     }
     var more = names.slice(5);
-    $("[data-exercises]").innerHTML = buttons(names.slice(0, 5)) + (more.length ?
+    picker.innerHTML = buttons(names.slice(0, 5)) + (more.length ?
       "<details" + (more.includes(active) ? " open" : "") + "><summary>More exercises (" + more.length +
       ")</summary>" + buttons(more) + "</details>" : "");
-    drawProgress();
+  }
+  function setLabel(s) { return s.weight + " " + s.weightUnit + " × " + s.reps + (s.reps === 1 ? " rep" : " reps"); }
+  function recordCell(point) {
+    if (!point) return "—";
+    return '<a data-record-month="' + esc(point.date.slice(0, 7)) + '" href="' + esc(query({ activity: point.id })) + '">' + fmt(point.kg, 1) + ' kg<small>' +
+      esc(setLabel(point.set)) + '<br>' + esc(day(point.date, { day: "numeric", month: "short", year: "numeric" })) + "</small></a>";
+  }
+  function drawRecords() {
+    $("[data-record-status]").textContent = "";
+    var lift = $('[data-record-panel] [data-lift][aria-pressed="true"]').dataset.lift;
+    var rows = progressSeries.get(lift), lifetime = records && Object.hasOwn(records, lift) ? records[lift] : {};
+    $("[data-record-lift]").textContent = lift;
+    $("[data-records]").innerHTML = liftMetrics.map(function (m) {
+      var winner;
+      rows.forEach(function (row) {
+        var point = row.best[m[0]];
+        if (point && (!winner || point.kg > winner.kg)) winner = Object.assign({}, point, { id: row.activity.id, date: row.activity.date });
+      });
+      return "<tr><th scope=\"row\">" + m[1] + "</th><td>" + recordCell(winner) + "</td><td>" +
+        (records ? recordCell(lifetime[m[0]]) : "Unavailable") + "</td></tr>";
+    }).join("");
   }
   function drawProgress() {
-    var active = $('[data-lift][aria-pressed="true"]');
-    var rows = active && progressSeries.get(active.dataset.lift);
+    var active = $('[data-progress] [data-lift][aria-pressed="true"]');
+    var rows = active && progressSeries.get(active.dataset.lift), measure = state.liftMetric;
     if (!rows || $("[data-progress]").hidden || $("[data-progress-body]").hidden) return;
-    rows = rows.slice().reverse();
+    rows = rows.filter(function (row) { return row.best[measure]; }).reverse().map(function (row) {
+      return { activity: row.activity, best: row.best[measure] };
+    });
     $("[data-current-lift]").textContent = active.dataset.lift;
+    $("[data-epley]").hidden = measure !== "estimate";
+    if (!rows.length) {
+      $("[data-progress-chart]").replaceChildren();
+      $("[data-progress-set]").textContent = measure === "estimate" ? "No weighted sets of 1–10 reps in this period." : "No weighted sets in this period.";
+      return;
+    }
     function select(id) {
       var row = rows.find(function (p) { return p.activity.id === id; }) || rows[rows.length - 1];
       selectedSession = row.activity.id;
@@ -215,7 +275,7 @@
         bar.setAttribute("aria-pressed", String(rows[i] === row));
       });
       var set = row.best.set;
-      var calc = set.weight + " " + set.weightUnit + (set.reps === 1 ? " × 1 rep" : " × (1 + " + set.reps + "/30)");
+      var calc = measure === "estimate" && set.reps > 1 ? set.weight + " " + set.weightUnit + " × (1 + " + set.reps + "/30)" : setLabel(set);
       $("[data-progress-set]").innerHTML = "<span><strong>" + esc(day(row.activity.date, { month: "short", day: "numeric", year: "numeric" })) +
         "</strong> · Set " + esc(set.number) + ": " + esc(calc) + " → " + fmt(row.best.kg, 1) +
         ' kg</span><button type="button" class="pf-pill" data-activity="' + esc(row.activity.id) + '">Open session</button>';
@@ -223,24 +283,31 @@
     var points = rows.map(function (row, i) {
       var label = day(row.activity.date, { day: "numeric", month: "short" }), set = row.best.set;
       return { label: label, tick: i % Math.ceil(rows.length / 5) === 0 ? label : "", value: row.best.kg,
-        displayValue: fmt(row.best.kg, 1) + " kg", detail: set.weight + " " + set.weightUnit + " × " + set.reps + " reps",
+        displayValue: fmt(row.best.kg, 1) + " kg", detail: setLabel(set),
         href: row.activity.id };
     });
     PlatformCharts.bars($("[data-progress-chart]"), points, "kg", select);
     select(selectedSession);
   }
-  $("[data-exercises]").addEventListener("click", function (event) {
+  function chooseLift(event) {
     var button = event.target.closest("[data-lift]");
-    if (!button || button.dataset.lift === state.exercise) return;
-    state.exercise = button.dataset.lift;
-    selectedSession = "";
+    var key = event.currentTarget.dataset.exercises;
+    if (!button || button.dataset.lift === state[key]) return;
+    state[key] = button.dataset.lift;
     event.currentTarget.querySelectorAll("[data-lift]").forEach(function (item) {
       item.classList.toggle("is-active", item === button);
       item.setAttribute("aria-pressed", String(item === button));
     });
-    drawProgress();
+    if (key === "exercise") {
+      selectedSession = "";
+      drawProgress();
+    }
+    drawRecords();
     var c = current();
     renderLinkedViews(c, c.period.filter(matches));
+  }
+  root.querySelectorAll("[data-exercises]").forEach(function (picker) {
+    picker.addEventListener("click", chooseLift);
   });
 
   // Weekly buckets for a year, daily ones for a month or week; time or distance.
@@ -514,6 +581,7 @@
     var c = current(), list = c.period.filter(matches);
     $("[data-progress]").hidden = state.sport !== "Strength";
     $("[data-progress-body]").hidden = true;
+    $("[data-record-panel]").hidden = true;
     $("[data-progress-status]").textContent = "Loading exercise progress…";
     renderFilters(c.r, c.groups);
     renderStats(c.r, list);
@@ -536,7 +604,32 @@
     render();
   }
 
+  $("[data-records]").addEventListener("click", async function (event) {
+    var link = event.target.closest("[data-record-month]");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    var id = new URL(link.href).searchParams.get("activity"), status = $("[data-record-status]");
+    link.focus();
+    status.textContent = "";
+    if (!all.some(function (a) { return a.id === id; })) {
+      status.textContent = "Loading session…";
+      try {
+        if (!loaded.has(link.dataset.recordMonth)) await loadFile(link.dataset.recordMonth);
+        if (!all.some(function (a) { return a.id === id; })) throw new Error("Session missing from archive");
+      } catch (error) {
+        console.warn("Could not load record session:", error);
+        if (link.isConnected) status.textContent = "Session unavailable. Select the result to retry.";
+        return;
+      }
+      if (!link.isConnected) return;
+      status.textContent = "";
+      if (document.activeElement !== link) return;
+    }
+    openActivity(id);
+  });
+
   root.addEventListener("click", function (e) {
+    if (e.target.closest("[data-record-month]")) return;
     if (e.target.closest("[data-retry]")) { render(); return; }
     var yearPill = e.target.closest("[data-year]");
     if (yearPill) {
@@ -548,6 +641,19 @@
     if (pill) {
       var key = pill.getAttribute("data-set"), changes = {};
       changes[key] = pill.getAttribute("data-value");
+      if (key === "liftMetric") {
+        state.liftMetric = changes.liftMetric;
+        state.exercise = $('[data-progress] [data-lift][aria-pressed="true"]').dataset.lift;
+        $("[data-lift-metrics]").querySelectorAll("button").forEach(function (item) {
+          item.classList.toggle("is-active", item === pill);
+          item.setAttribute("aria-pressed", String(item === pill));
+        });
+        drawProgress();
+        drawRecords();
+        var c = current();
+        renderLinkedViews(c, c.period.filter(matches));
+        return;
+      }
       if (key === "metric") {
         // Re-render everything so every generated link keeps the measure; the page stays put.
         state.metric = changes.metric;

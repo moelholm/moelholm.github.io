@@ -15,16 +15,19 @@ class StrengthTests(unittest.TestCase):
         totals = strength.working_totals(workout)
         self.assertEqual(totals["sets"], 5)
         self.assertAlmostEqual(totals["kg"], 200 + 20 * 0.45359237)
-        self.assertEqual(strength.working_totals(strength.parse("Carry\nSet 1: 20 kg - 45m")), {"sets": 1, "kg": None, "estimates": {}})
+        self.assertEqual(strength.working_totals(strength.parse("Carry\nSet 1: 20 kg - 45m")), {"sets": 1, "kg": None, "lifts": {}})
 
     def test_best_estimate_per_lift_points_to_the_eligible_set(self):
         result = strength.working_totals(strength.parse(
             "Squat\nSet 1: 130 kg x 2 [Warm-up]\nSet 2: 100 kg x 1\nSet 3: 95 kg x 4\nSet 4: 90 kg x 11\n"
-            "Pause Squat\nSet 1: 200 lb x 1\nAssisted pull up\nSet 1: 10 kg x 5"))["estimates"]
+            "Pause Squat\nSet 1: 200 lb x 1\nAssisted pull up\nSet 1: 10 kg x 5"))["lifts"]
         self.assertEqual(set(result), {"Squat", "Pause Squat"})
-        self.assertEqual(result["Squat"]["set"]["number"], 3)
-        self.assertAlmostEqual(result["Squat"]["kg"], 95 * (1 + 4/30))
-        self.assertAlmostEqual(result["Pause Squat"]["kg"], 200 * 0.45359237)
+        self.assertEqual(result["Squat"]["estimate"]["set"]["number"], 3)
+        self.assertAlmostEqual(result["Squat"]["estimate"]["kg"], 95 * (1 + 4/30))
+        self.assertAlmostEqual(result["Pause Squat"]["weight"]["kg"], 200 * 0.45359237)
+        self.assertEqual(result["Squat"]["weight"]["kg"], 100)
+        self.assertEqual(result["Squat"]["volume"]["kg"], 990)
+        self.assertEqual(result["Squat"]["volume"]["set"]["number"], 4)
 
     def test_sets_and_notes(self):
         result = strength.parse('Yesterday\nSet 1: 80 kg x 4\nLogged with hevyapp.com\n'
@@ -59,6 +62,7 @@ class StrengthTests(unittest.TestCase):
             run([row, dict(row, id="2", public=False), dict(row, id="3", public=None)])
             month = out / "2026-12.json"
             self.assertEqual(list(json.loads(month.read_text())), ["1"])
+            self.assertEqual(json.loads((out / "records.json").read_text())["Deadlift"]["weight"]["id"], "1")
             with patch.object(strength, "parse", wraps=strength.parse) as parse:
                 run([row])
                 parse.assert_not_called()
@@ -67,4 +71,5 @@ class StrengthTests(unittest.TestCase):
             self.assertEqual(json.loads(month.read_text())["1"]["workout"]["exercises"][0]["name"], "Carry")
             run([])
             self.assertFalse(month.exists())
+            self.assertEqual(json.loads((out / "records.json").read_text()), {})
             self.assertEqual(json.loads(cache.read_text())["results"], {})

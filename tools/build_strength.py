@@ -95,18 +95,23 @@ def external_kg(name, s):
 def working_totals(workout):
     working = [(exercise["name"], s) for exercise in workout["exercises"]
                for s in exercise["sets"] if s.get("type") != "warm-up"]
-    loads, estimates = [], {}
+    loads, lifts = [], {}
     for name, s in working:
         kg = external_kg(name, s)
         if kg is None:
             continue
         reps = s["reps"]
         loads.append(kg * reps)
-        if 1 <= reps <= 10:
-            estimate = kg if reps == 1 else kg * (1 + reps / 30)
-            if name not in estimates or estimate > estimates[name]["kg"]:
-                estimates[name] = {"kg": estimate, "set": s}
-    return {"sets": len(working), "kg": sum(loads) if loads else None, "estimates": estimates}
+        if reps < 1:
+            continue
+        values = {"weight": kg, "volume": kg * reps}
+        if reps <= 10:
+            values["estimate"] = kg if reps == 1 else kg * (1 + reps / 30)
+        best = lifts.setdefault(name, {})
+        for metric, value in values.items():
+            if metric not in best or value > best[metric]["kg"]:
+                best[metric] = {"kg": value, "set": s}
+    return {"sets": len(working), "kg": sum(loads) if loads else None, "lifts": lifts}
 
 
 def build(source, destination, cache_path):
@@ -114,7 +119,7 @@ def build(source, destination, cache_path):
     version = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
     previous = cache.get("results", {}) if cache.get("version") == version else {}
-    results, months = {}, {}
+    results, months, dates = {}, {}, {}
     for path in [source / "_data/training.json", *sorted((source / "training/history").glob("????-??.json"))]:
         for row in json.loads(path.read_text()):
             if row.get("public") is not True or row.get("sport") not in ("strength", "workout"):
@@ -130,15 +135,25 @@ def build(source, destination, cache_path):
             if digest not in results:
                 results[digest] = previous[digest] if digest in previous else parse(text)
             if results[digest] is not None:
+                dates[str(row["id"])] = row["date"]
                 entries[str(row["id"])] = {"digest": digest, "workout": results[digest]}
     destination.mkdir(parents=True, exist_ok=True)
     summaries = destination / "summary"
     summaries.mkdir(exist_ok=True)
+    records = {}
     for month, entries in months.items():
         (destination / f"{month}.json").write_text(json.dumps(entries, separators=(",", ":"), allow_nan=False))
         totals = {entry["digest"]: working_totals(entry["workout"]) for entry in entries.values()
                   if entry["workout"]["status"] == "parsed"}
         (summaries / f"{month}.json").write_text(json.dumps(totals, separators=(",", ":"), allow_nan=False))
+        for activity, entry in entries.items():
+            for lift, metrics in totals.get(entry["digest"], {}).get("lifts", {}).items():
+                best = records.setdefault(lift, {})
+                for metric, point in metrics.items():
+                    if metric not in best or (point["kg"], dates[activity], activity) > (
+                            best[metric]["kg"], best[metric]["date"], best[metric]["id"]):
+                        best[metric] = dict(point, date=dates[activity], id=activity)
+    (destination / "records.json").write_text(json.dumps(records, separators=(",", ":"), allow_nan=False))
     for stale in [*destination.glob("????-??.json"), *summaries.glob("????-??.json")]:
         if stale.stem not in months:
             stale.unlink()

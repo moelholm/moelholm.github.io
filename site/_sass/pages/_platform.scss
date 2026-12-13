@@ -54,14 +54,23 @@
 
 .pf-note { margin: 0.6rem 0 0; color: $text-muted; font-size: 0.8rem; }
 .pf-training-stats { margin-bottom: 0.8rem; }
+.pf-exercises {
+  margin-bottom: 0.65rem;
+  .pf-pills { flex-wrap: wrap; overflow: visible; }
+  .pf-pill { white-space: normal; overflow-wrap: anywhere; max-width: 100%; min-height: 2.5rem; }
+  summary { cursor: pointer; color: $text-muted; font-size: 0.85rem; padding: 0.45rem 0; }
+}
 .pf-progress {
   margin-bottom: 0.8rem;
-  [data-exercises] { margin-bottom: 0.65rem; }
-  [data-exercises] .pf-pills { flex-wrap: wrap; overflow: visible; }
-  [data-exercises] .pf-pill { white-space: normal; overflow-wrap: anywhere; max-width: 100%; min-height: 2.5rem; }
-  [data-exercises] summary { cursor: pointer; color: $text-muted; font-size: 0.85rem; padding: 0.45rem 0; }
   [data-progress-set] { display: grid; justify-items: start; gap: 0.75rem; }
+  [data-lift-metrics] { flex-wrap: wrap; }
   .pf-bar[aria-pressed="true"] { stroke: $accent-cyan; stroke-width: 2; }
+}
+.pf-record-panel { margin-bottom: 0.8rem; }
+.pf-records {
+  width: 100%; margin-top: 0.5rem; text-align: left; font-size: 0.85rem;
+  th, td { padding: 0.4rem 0.25rem; }
+  small { display: block; color: $text-muted; }
 }
 .pf-empty { padding: 0.5rem 0; color: $text-muted; }
 

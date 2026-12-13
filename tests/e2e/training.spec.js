@@ -69,7 +69,7 @@ test("period overview switches between general, running and precomputed strength
   await expect(cards.nth(2).locator("strong")).toHaveText("2");
   await expect(cards.nth(2)).toContainText("From 1 of 3 sessions");
   await expect(cards.nth(3).locator("strong")).toHaveText("350 kg");
-  expect(requests).toEqual(["/training/strength/summary/2026-12.json"]);
+  expect(requests.sort()).toEqual(["/training/strength/records.json", "/training/strength/summary/2026-12.json"]);
 });
 
 test("steps through weeks and months, and the heatmap opens a day's week", async ({ page, problems }) => {
@@ -103,21 +103,26 @@ test("steps through weeks and months, and the heatmap opens a day's week", async
 
 test("exercise progress links a period estimate to its source set and session", async ({ page, problems }) => {
   await page.goto("/training/?sport=Strength&exercise=Missing");
-  await page.locator('[data-lift][aria-pressed="true"]').click();
+  await page.locator('[data-progress] [data-lift][aria-pressed="true"]').click();
   await expect(page).toHaveURL(/exercise=Bench\+Press/);
   await page.goto("/training/?view=year&sport=Strength&exercise=Pause+Squat");
   const panel = page.locator("[data-progress]");
   await expect(panel.getByRole("button", { name: "OHP", exact: true })).toBeVisible();
   await expect(panel.locator("details")).toHaveAttribute("open", "");
   await expect(panel.getByRole("button", { name: "Pause Squat" })).toHaveAttribute("aria-pressed", "true");
+  const records = page.locator("[data-record-panel]");
+  await records.getByRole("button", { name: "Deadlift", exact: true }).click();
+  await expect(panel.locator("[data-current-lift]")).toHaveText("Pause Squat");
   await expect(panel.locator("[data-progress-set]")).toContainText("55.0 kg");
   const bench = panel.getByRole("button", { name: "Bench Press", exact: true });
   await bench.focus();
   await bench.press("Enter");
   await expect(bench).toBeFocused();
+  await expect(records.locator("[data-record-lift]")).toHaveText("Deadlift (Barbell)");
   await expect(page).toHaveURL(/exercise=Bench\+Press/);
   await page.locator("[data-sport-split] .pf-legend a", { hasText: "Strength" }).click();
   await expect(panel.getByRole("button", { name: "Bench Press" })).toHaveAttribute("aria-pressed", "true");
+  await expect(records.locator("[data-record-lift]")).toHaveText("Deadlift (Barbell)");
   await expect(panel.locator("[data-progress-set]")).toContainText("Set 2: 50 kg × (1 + 4/30) → 56.7 kg");
   const point = panel.locator(".pf-bar").first();
   await point.focus();
@@ -131,7 +136,29 @@ test("exercise progress links a period estimate to its source set and session", 
   await page.keyboard.press("Escape");
   await page.locator('[data-sports] [data-value="Running"]').click();
   await expect(panel).toBeHidden();
+  await expect(page.locator("[data-record-panel]")).toBeHidden();
   expect(problems).toEqual([]);
+});
+
+test("weight and volume share the chart and link archived all-time records to their session", async ({ page }) => {
+  await page.goto("/training/?sport=Strength&exercise=Bench+Press");
+  const panel = page.locator("[data-progress]");
+  await panel.getByRole("button", { name: "Max weight", exact: true }).click();
+  await expect(panel.locator("[data-progress-set]")).toContainText("50 kg × 4 reps → 50.0 kg");
+  await panel.getByRole("button", { name: "Max set volume" }).click();
+  await expect(page).toHaveURL(/measure=volume/);
+  await page.reload();
+  await expect(panel.locator("[data-progress-set]")).toContainText("50 kg × 4 reps → 200.0 kg");
+  await expect(panel.getByText("Epley formula")).toBeHidden();
+  const records = page.locator("[data-progress] + [data-record-panel]");
+  const values = records.getByRole("row", { name: /Max set volume/ }).getByRole("link");
+  await expect(values.first()).toContainText("200.0 kg");
+  await expect(values.last()).toContainText("720.0 kg");
+  await values.last().focus();
+  await values.last().press("Enter");
+  await expect(page.locator("[data-activity-dialog]")).toContainText("60 kg × 12 reps");
+  await page.keyboard.press("Escape");
+  await expect(values.last()).toBeFocused();
 });
 
 test("run types are deep-linkable from the run type chart", async ({ page, problems }) => {
