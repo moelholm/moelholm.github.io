@@ -7,11 +7,12 @@ eyebrow: Training log
 heading: Training
 lead: Pick a year, then zoom in month by month or week by week. Narrow it down to a sport and, for running, a run type, then tap an activity for details and photos.
 stylesheets: ["/css/platform.css"]
+structured_strength: true
 scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js", "/js/training.js"]
 ---
 {% include platform_data.html details=true %}
 
-<div class="pf" data-training>
+<div class="pf" data-training{% if page.structured_strength %} data-structured-strength{% endif %}>
   <div class="pf-filterbar">
     <div class="pf-pills" data-years role="group" aria-label="Year"></div>
     <div class="pf-timebar">

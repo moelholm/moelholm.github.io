@@ -20,6 +20,9 @@ archive[archive.length - 1].photos = [{ thumb: photo + "?size=400", url: photo }
 recent.push(...[["ride", 900], ["hike", 600], ["walk", 500]].map(([sport, moving], i) =>
   ({ ...row(930000, date(today, -35 - i * 5), 1), id: String(930000 + i), name: `Synthetic ${sport}`, url: `https://www.strava.com/activities/${930000 + i}`, sport, moving })));
 recent[0].description = "Synthetic session notes";
+recent[1].description = 'Morning notes\nLogged with hevyapp.com\n\nCustom carry\nSet 1: 20 kg - 40m\nSet 2: new format\n\nNext time: 60m';
+archive[1].sport = "workout";
+archive[1].description = "Logged with hevyapp.com\n\nBench Press\nSet 1: 30 kg x 4 [Warm-up]";
 recent[0].photos = [{ thumb: photo + "?size=400", url: photo }];
 
 function setup() {
@@ -63,6 +66,8 @@ function setup() {
   const [cmd, ...args] = (process.env.TEST_JEKYLL || "bundle exec jekyll").split(/\s+/);
   execFileSync(cmd, [...args, "build", "--source", source, "--config", path.join(source, "_config.yml"),
     "--destination", build, "--drafts", "--future"], { cwd: path.join(repo, "site"), stdio: "inherit" });
+  execFileSync("python3", [path.join(repo, "tools/build_strength.py"), source,
+    path.join(build, "training/strength"), path.join(work, "strength-cache.json")]);
   for (const file of ["index.html", "training/index.html", "training/history/index.json"]) {
     if (fs.readFileSync(path.join(build, file), "utf8").includes(legacy.name)) throw Error("Rendered an unverified activity");
   }
@@ -71,7 +76,7 @@ function setup() {
 
 async function useStravaFixture(page) {
   // Only test browser responses are replaced. Static assets come from the normal preview build.
-  await page.route(url => url.hostname === "localhost" && (url.pathname.startsWith("/training/history/") ||
+  await page.route(url => url.hostname === "localhost" && (url.pathname.startsWith("/training/history/") || url.pathname.startsWith("/training/strength/") ||
     ["/", "/training/", "/training/photos.json", "/races/", `/assets/race-tracks/${gpsId}.json`].includes(url.pathname)),
     route => {
       const { pathname } = new URL(route.request().url());

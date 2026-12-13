@@ -243,6 +243,55 @@
     }).join("");
     return photos ? '<div class="pf-photos">' + photos + "</div>" : "";
   }
+  function strengthSet(set) {
+    if (set.raw) return '<li class="pf-lift__raw">' + esc(set.raw) + " (unrecognized format)</li>";
+    var parts = [];
+    if (set.weight !== undefined) parts.push(set.weight + " " + set.weightUnit);
+    if (set.reps !== undefined) parts.push(set.reps + (set.reps === 1 ? " rep" : " reps"));
+    if (set.distance !== undefined) parts.push(set.distance + " " + set.distanceUnit);
+    if (set.seconds !== undefined) parts.push(set.seconds + " s");
+    var labels = "";
+    if (set.type) labels += '<span class="pf-tag pf-lift__type">' + esc(set.type) + "</span>";
+    if (set.rpe !== undefined) labels += '<span class="pf-tag pf-lift__rpe">RPE ' + esc(set.rpe) + "</span>";
+    return '<li><span class="pf-lift__index"><span class="sr-only">Set </span>' + esc(set.number) +
+      '</span><strong>' + esc(parts.join(set.reps !== undefined ? " × " : " · ")) + "</strong>" +
+      (labels ? '<span class="pf-tags">' + labels + "</span>" : "") + "</li>";
+  }
+
+  function structuredDescription(workout, original) {
+    if (workout.status === "unparsed") return '<p class="pf-note">Set format not recognized. Original description:</p>' + original;
+    return (workout.status === "partial" ? '<p class="pf-note">Some sets could not be read.</p>' : "") +
+      workout.exercises.map(function (exercise) {
+        var count = exercise.sets.length;
+        return '<section class="pf-lift"><header><i class="fa-solid fa-dumbbell" aria-hidden="true"></i><h3>' +
+          esc(exercise.name) + '</h3><small>' + count + (count === 1 ? " set" : " sets") + "</small></header><ul>" +
+          exercise.sets.map(strengthSet).join("") + "</ul></section>";
+      }).join("") + '<details class="pf-lift-source"><summary>Original description</summary>' + original + "</details>";
+  }
+
+  var strengthMonths = new Map();
+  async function showStrengthDetails(a, text, target) {
+    var month = a.date.slice(0, 7);
+    if (!strengthMonths.has(month)) {
+      strengthMonths.set(month, fetch("/training/strength/" + month + ".json").then(function (response) {
+        if (!response.ok) throw new Error("Strength details: HTTP " + response.status);
+        return response.json();
+      }).catch(function (error) { strengthMonths.delete(month); throw error; }));
+    }
+    try {
+      var entry = (await strengthMonths.get(month))[a.id];
+      if (!entry || !target.isConnected) return;
+      // An old page can fetch a newer deployment. Never pair its sets with different notes.
+      var hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      var digest = Array.from(new Uint8Array(hash), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+      if (digest !== entry.digest) throw new Error("Strength details do not match this description");
+      if (target.isConnected) target.innerHTML = structuredDescription(entry.workout, target.innerHTML);
+    } catch (error) {
+      console.warn("Could not display structured strength details:", error);
+      if (target.isConnected) target.insertAdjacentHTML("afterbegin", '<p class="pf-note">Structured sets unavailable. Original description:</p>');
+    }
+  }
+
   function openActivity(id) {
     var a = all.filter(function (x) { return x.id === id; })[0], dialog = root.querySelector("[data-activity-dialog]");
     if (!a || !dialog) return;
@@ -257,15 +306,18 @@
         }
       });
     }
+    var strength = root.hasAttribute("data-structured-strength") && a.group === "Strength";
+    var text = a.text || a.description;
     body.innerHTML =
       '<p class="pf-meta">' + day(a.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + (a.time ? " · " + esc(a.time) : "") + "</p>" +
       "<h2>" + esc(a.name || a.group) + '</h2><div class="pf-tags">' + typeTag(a) + "</div>" +
-      '<div class="pf-stats">' + stat("Time", C.clock(a.moving)) + stat("Distance", a.distance ? C.km(Math.round(a.km * 10) / 10) : "-", a.runType && a.distance ? C.pace(a.moving, a.km) : "") +
-      stat("Climbing", a.elevation ? fmt(a.elevation) + " m" : "-") + stat("Kudos", fmt(a.likes || 0)) + "</div>" +
-      (a.text ? '<p class="pf-activity-text">' + esc(a.text).replace(/\n+/g, "<br>") + "</p>" : "") +
+      '<div class="pf-stats">' + stat("Time", C.clock(a.moving)) + (strength ? "" : stat("Distance", a.distance ? C.km(Math.round(a.km * 10) / 10) : "-", a.runType && a.distance ? C.pace(a.moving, a.km) : "") +
+      stat("Climbing", a.elevation ? fmt(a.elevation) + " m" : "-")) + stat("Kudos", fmt(a.likes || 0)) + "</div>" +
+      (text ? '<div data-description><p class="pf-activity-text">' + esc(text).replace(/\r?\n/g, "<br>") + "</p></div>" : "") +
       photoGallery(a) +
       '<div class="pf-actions"><a class="pf-btn pf-btn--primary" href="' + esc(a.url) + '" target="_blank" rel="noopener"><i class="fa-brands fa-strava"></i> Open on Strava</a></div>';
     if (!dialog.open) dialog.showModal();
+    if (strength && text) showStrengthDetails(a, text, body.querySelector("[data-description]"));
   }
 
   function renderSessions(list) {

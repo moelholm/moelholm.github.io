@@ -152,6 +152,35 @@ test("ignores a non-numeric activity in the URL", async ({ page, problems }) => 
   expect(problems).toEqual([]);
 });
 
+test("Hevy sets open from All and archived activities retain their structured details", async ({ page, problems }) => {
+  await page.goto("/training/");
+  await page.locator(`[data-activity="${recent[1].id}"]`).click();
+  const dialog = page.locator("[data-activity-dialog]");
+  await expect(dialog.getByRole("heading", { name: "Custom carry" })).toBeVisible();
+  await expect(dialog.getByRole("listitem").first().locator("strong")).toHaveText("20 kg · 40 m");
+  await expect(dialog.locator(".pf-lift header small")).toHaveText("2 sets");
+  await expect(dialog).toContainText("Set 2: new format (unrecognized format)");
+  await expect(dialog.locator(".pf-stat")).toHaveCount(2);
+  await dialog.getByText("Original description").click();
+  await expect(dialog.locator("details p")).toContainText("Next time: 60m");
+  await page.goto(`/training/?activity=${archive[1].id}`);
+  await expect(dialog.getByRole("heading", { name: "Bench Press" })).toBeVisible();
+  await expect(dialog.getByRole("listitem").locator("strong")).toHaveText("30 kg × 4 reps");
+  await expect(dialog.getByRole("listitem").locator(".pf-tag")).toHaveText("warm-up");
+  expect(problems).toEqual([]);
+});
+
+test("stale strength data never replaces the original notes", async ({ page }) => {
+  await page.route("**/training/strength/*.json", route => route.fulfill({ json: {
+    [recent[1].id]: { digest: "old", workout: { status: "parsed", exercises: [] } }
+  } }));
+  await page.goto(`/training/?activity=${recent[1].id}`);
+  const dialog = page.locator("[data-activity-dialog]");
+  await expect(dialog).toContainText("Structured sets unavailable");
+  await expect(dialog).toContainText("Morning notes");
+  await expect(dialog).toContainText("Next time: 60m");
+});
+
 test("loads history only on demand and drills into the first month and week", async ({ page, problems }) => {
   const old = archive[archive.length - 1];
   const requests = [];
