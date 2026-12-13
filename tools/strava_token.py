@@ -32,6 +32,7 @@ Exit codes:
 Usage Examples:
     python tools/strava_token.py               # prints access token only
     python tools/strava_token.py --json        # prints full JSON from Strava
+    python tools/strava_token.py --expires-at  # prints access token, then its expiry (Unix time)
     python tools/strava_token.py --debug --json
     export STRAVA_ACCESS_TOKEN=$(python tools/strava_token.py)
 """
@@ -124,6 +125,8 @@ def maybe_update_refresh_token(ssm_client, old_token: str, new_token: str):
 def parse_args():
     p = argparse.ArgumentParser(description="Get Strava access token via AWS SSM stored credentials")
     p.add_argument("--json", action="store_true", help="Emit full Strava JSON response instead of just access token")
+    p.add_argument("--expires-at", action="store_true",
+                   help="Print the access token's expiry (Unix time) on a second line")
     p.add_argument("--debug", action="store_true", help="Print debug info to stderr")
     return p.parse_args()
 
@@ -171,6 +174,8 @@ def main():
     else:
         # Print only access token for easy capture
         print(access_token)
+        if args.expires_at:
+            print(int(payload.get("expires_at") or 0))
 
 if __name__ == "__main__":
     main()

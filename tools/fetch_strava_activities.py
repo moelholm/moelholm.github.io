@@ -23,7 +23,7 @@ OUTPUTS = ("_data/training.json", "_data/training_history.json", "_data/races.js
            "assets/race-tracks", "_data/routes")
 
 
-def sync(token, root):
+def sync(token, root, token_expires_at=None):
     # Exhaust pagination even across short pages. The same fresh audience snapshot
     # governs training, races and all GPS lookups.
     activities = [a for a in fetch_since(token, 0, print) if is_public(a)]
@@ -31,7 +31,7 @@ def sync(token, root):
         stage = Path(work)
         sync_routes(root, activities, token, output_root=stage)
         sync_training(token, stage, activities=activities, previous_site=root / "site",
-                      race_ids=race_activity_ids(activities))
+                      race_ids=race_activity_ids(activities), token_expires_at=token_expires_at)
         for directory in ("assets/race-tracks", "_data/routes"):
             (stage / "site" / directory / ".gitkeep").touch()
         replace_paths([(stage / "site" / p, root / "site" / p) for p in OUTPUTS], stage)
@@ -43,7 +43,9 @@ def main():
         print("STRAVA_ACCESS_TOKEN is required", file=sys.stderr)
         return 2
     try:
-        sync(token, Path(__file__).resolve().parents[1])
+        # Unix time the token expires; the detail sync stops before then so a long backfill keeps its progress.
+        expires_at = int(os.environ.get("STRAVA_TOKEN_EXPIRES_AT") or 0) or None
+        sync(token, Path(__file__).resolve().parents[1], expires_at)
     except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
         # A CDN URL or provider response can contain identifying details.
         # Only the code location is logged, never the message.

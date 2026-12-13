@@ -73,6 +73,21 @@ class TrainingSyncTest(unittest.TestCase):
         sleep.assert_called_once()
         self.assertEqual(sum("description" in r for r in history), 3)
 
+    def test_backfill_stops_before_the_access_token_expires(self):
+        clock = iter([1000.0, 1000.0, 1000.0, 1000.0 + 3600])
+        with TemporaryDirectory(dir=".") as work, \
+                patch.object(training.time, "monotonic", side_effect=lambda: next(clock)), \
+                patch.object(training.time, "time", return_value=50_000.0):
+            root = Path(work)
+            rows = [{"id": i, "start_date_local": "2026-05-30T06:00:00Z", "sport_type": "Run",
+                     "visibility": "everyone"} for i in range(1, 5)]
+            # One hour of token left: the second check is past expiry minus the margin, so the run ends and publishes.
+            training.sync_training("test", root, today=date(2026, 12, 12), activities=rows, log=lambda *_: None,
+                                   token_expires_at=50_000 + 3600)
+            history = json.loads((root / "site/training/history/2026-05.json").read_text())
+        self.assertEqual(self.describe.call_count, 2)
+        self.assertEqual(sum("description" in r for r in history), 2)
+
     def test_rows_use_the_source_neutral_activity_model(self):
         rows = [{"id": 7, "name": "Tempo", "start_date_local": "2026-12-01T06:00:00Z", "sport_type": "TrailRun",
                  "visibility": "everyone", "workout_type": 3, "distance": 10000.4, "elapsed_time": 3700,
