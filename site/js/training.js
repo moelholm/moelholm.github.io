@@ -231,7 +231,7 @@
   }
   $("[data-exercises]").addEventListener("click", function (event) {
     var button = event.target.closest("[data-lift]");
-    if (!button || button.getAttribute("aria-pressed") === "true") return;
+    if (!button || button.dataset.lift === state.exercise) return;
     state.exercise = button.dataset.lift;
     selectedSession = "";
     event.currentTarget.querySelectorAll("[data-lift]").forEach(function (item) {

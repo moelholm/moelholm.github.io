@@ -102,6 +102,9 @@ test("steps through weeks and months, and the heatmap opens a day's week", async
 });
 
 test("exercise progress links a period estimate to its source set and session", async ({ page, problems }) => {
+  await page.goto("/training/?sport=Strength&exercise=Missing");
+  await page.locator('[data-lift][aria-pressed="true"]').click();
+  await expect(page).toHaveURL(/exercise=Bench\+Press/);
   await page.goto("/training/?view=year&sport=Strength&exercise=Pause+Squat");
   const panel = page.locator("[data-progress]");
   await expect(panel.getByRole("button", { name: "OHP", exact: true })).toBeVisible();
