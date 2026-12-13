@@ -31,6 +31,7 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - uses: ./.github/actions/build-strength
+      - run: node tools/build_run_highlights.js site
       - name: Build Jekyll (from subfolder)
         uses: actions/jekyll-build-pages@v1
         with:

@@ -218,6 +218,27 @@
   }
 
   function isoDate(d) { return d.toISOString().slice(0, 10); }
+  function runHighlights(runs, period, today) {
+    var best = {}, weeks = new Map();
+    function consider(key, value, date, id) {
+      var prev = best[key];
+      if (value > 0 && (!prev || value > prev.value || (value === prev.value && date > prev.date))) {
+        best[key] = { value: value, date: date, id: id };
+      }
+    }
+    runs.forEach(function (a) {
+      ["distance", "moving", "elevation"].forEach(function (key) { consider(key, a[key], a.date, a.id); });
+      var monday = addDays(a.date, -weekday(a.date));
+      weeks.set(monday, (weeks.get(monday) || 0) + a.distance);
+    });
+    weeks.forEach(function (metres, monday) {
+      // Do not rank a clipped week against full weeks. The current week can count to date.
+      if (!period || (monday >= period.from && (addDays(monday, 6) <= period.to || today <= period.to))) {
+        consider("week", metres, monday);
+      }
+    });
+    return best;
+  }
   function addDays(iso, n) { return isoDate(new Date(Date.parse(iso + "T00:00:00Z") + n * 86400000)); }
   function weekday(iso) { return (new Date(iso + "T00:00:00Z").getUTCDay() + 6) % 7; }  // Monday = 0
 
@@ -347,7 +368,7 @@
     prepareRaces: prepareRaces, years: years, inYear: inYear, summarize: summarize,
     monthlyVolume: monthlyVolume, yearlyVolume: yearlyVolume, mix: mix,
     personalRecords: personalRecords, bestPerformances: bestPerformances, sportSplit: sportSplit, sportGroups: sportGroups, OTHER: OTHER, isoWeek: isoWeek, editionsOf: editionsOf,
-    RUN_TYPES: RUN_TYPES, sportLabel: sportLabel, runType: runType, prepareTraining: prepareTraining,
+    RUN_TYPES: RUN_TYPES, sportLabel: sportLabel, runType: runType, prepareTraining: prepareTraining, runHighlights: runHighlights,
     weeklyVolume: weeklyVolume, trainingSummary: trainingSummary, runTypeSplit: runTypeSplit,
     trainingAnchor: trainingAnchor, monthlyTraining: monthlyTraining,
     addDays: addDays, weekday: weekday, rangeOf: rangeOf, shiftAnchor: shiftAnchor, dailyVolume: dailyVolume

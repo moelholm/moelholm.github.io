@@ -75,6 +75,8 @@ test("period overview switches between general, running and precomputed strength
 test("steps through weeks and months, and the heatmap opens a day's week", async ({ page, problems }) => {
   await page.goto("/training/");
   await expect(page.locator('[data-views] [data-value="month"]')).toHaveAttribute("aria-pressed", "true");
+  const headings = page.locator("[data-best-period]");
+  await expect(headings).toHaveText(["Dec 2026", "Dec 2026"]);
   await expect(page.locator("[data-volume] .pf-bar")).toHaveCount(31);
   await expect(page.locator('[data-step="-1"]')).toBeEnabled();
 
@@ -82,6 +84,7 @@ test("steps through weeks and months, and the heatmap opens a day's week", async
   await expect(page.locator("[data-volume] .pf-bar")).toHaveCount(7);
   await expect(page.locator('[data-step="1"]')).toBeDisabled();
   await expect(page.locator("[data-range-label] strong")).toHaveText("Week 50");
+  await expect(headings).toHaveText(["Week 50, 2026", "Week 50, 2026"]);
   await expect(page.locator("[data-range-label] small")).toHaveText("7 – 13 Dec 2026");
   const thisWeek = await page.locator("[data-range-label]").textContent();
   await page.locator('[data-step="-1"]').click();
@@ -98,6 +101,8 @@ test("steps through weeks and months, and the heatmap opens a day's week", async
   await cell.click();
   await expect(page).toHaveURL(new RegExp(`view=week&date=${date}`));
   await expect(page.locator("[data-heatmap] rect.is-in")).toHaveCount(7);
+  await page.locator('[data-views] [data-value="year"]').click();
+  await expect(headings).toHaveText(["2026", "2026"]);
   expect(problems).toEqual([]);
 });
 
@@ -143,11 +148,15 @@ test("exercise progress links a period estimate to its source set and session", 
 test("weight and volume share the chart and link archived all-time records to their session", async ({ page }) => {
   await page.goto("/training/?sport=Strength&exercise=Bench+Press");
   const panel = page.locator("[data-progress]");
+  const caption = panel.locator("[data-progress-caption]");
+  await expect(caption).toHaveText("Highest estimated 1RM per session");
   await panel.getByRole("button", { name: "Max weight", exact: true }).click();
+  await expect(caption).toHaveText("Heaviest weight lifted per session");
   await expect(panel.locator("[data-progress-set]")).toContainText("50 kg × 4 reps → 50.0 kg");
   await panel.getByRole("button", { name: "Max set volume" }).click();
   await expect(page).toHaveURL(/measure=volume/);
   await page.reload();
+  await expect(caption).toHaveText("Highest weight × reps in a single set per session");
   await expect(panel.locator("[data-progress-set]")).toContainText("50 kg × 4 reps → 200.0 kg");
   await expect(panel.getByText("Epley formula")).toBeHidden();
   const records = page.locator("[data-progress] + [data-record-panel]");
@@ -159,6 +168,28 @@ test("weight and volume share the chart and link archived all-time records to th
   await expect(page.locator("[data-activity-dialog]")).toContainText("60 kg × 12 reps");
   await page.keyboard.press("Escape");
   await expect(values.last()).toBeFocused();
+});
+
+test("run highlights respect type and open the winning archived run or calendar week", async ({ page, problems }) => {
+  await page.goto("/training/?sport=Running&type=workout");
+  const card = page.locator("[data-run-highlights]");
+  const longest = card.getByRole("row", { name: /Longest run/ }).getByRole("link");
+  await expect(longest.first()).toContainText("5.2 km");
+  await expect(longest.last()).toContainText("40 km");
+  await longest.last().click();
+  await expect(page.locator("[data-activity-dialog] h2")).toHaveText("Synthetic test session 920016");
+  await page.keyboard.press("Escape");
+  await expect(longest.last()).toBeFocused();
+  const week = card.getByRole("row", { name: /Most km in a week/ }).getByRole("link").last();
+  await expect(week).toContainText("Week 3, 2025");
+  await week.click();
+  await expect(page).toHaveURL(/view=week&date=2025-01-13&sport=Running&type=workout/);
+  await expect(page.locator("[data-stats]")).toContainText("40 km");
+  await page.locator('[data-run-types] [data-value=""]').click();
+  await expect(card.getByRole("row", { name: /Most km in a week/ }).getByRole("link").last()).toContainText("45.2 km");
+  await page.locator('[data-sports] [data-value=""]').click();
+  await expect(card).toBeHidden();
+  expect(problems).toEqual([]);
 });
 
 test("run types are deep-linkable from the run type chart", async ({ page, problems }) => {

@@ -61,6 +61,7 @@ jobs:
         run: npm test
 
       - uses: ./.github/actions/build-strength
+      - run: node tools/build_run_highlights.js site
       - name: Build Jekyll site with drafts and future posts
         run: |
           cd site

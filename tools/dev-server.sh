@@ -31,6 +31,7 @@ echo "Press Ctrl+C to stop the server"
 
 python3 "$SCRIPT_DIR/build_strength.py" "$SITE_DIR" "$SITE_DIR/training/strength" "$REPO_ROOT/.cache/strength.json"
 cd "$SITE_DIR"
+node "$SCRIPT_DIR/build_run_highlights.js" "$SITE_DIR"
 bundle exec jekyll serve \
 	--config _config.yml,_config_dev.yml \
 	--host 0.0.0.0 --port 4000 --livereload
