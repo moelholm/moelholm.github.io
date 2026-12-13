@@ -120,7 +120,10 @@ test("exercise progress links a period estimate to its source set and session", 
   await point.focus();
   await point.press("Enter");
   await expect(panel.locator("[data-progress-set]")).toContainText("Set 1: 40 kg × (1 + 3/30) → 44.0 kg");
-  await panel.getByRole("button", { name: "Open session" }).click();
+  const openSession = panel.getByRole("button", { name: "Open session" });
+  const explanation = await panel.locator("[data-progress-set] > span").boundingBox();
+  expect((await openSession.boundingBox()).y - explanation.y - explanation.height).toBeGreaterThanOrEqual(10);
+  await openSession.click();
   await expect(page.locator("[data-activity-dialog] h2")).toHaveText(recent[17].name);
   await page.keyboard.press("Escape");
   await page.locator('[data-sports] [data-value="Running"]').click();

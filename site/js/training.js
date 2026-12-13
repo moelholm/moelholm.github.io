@@ -216,9 +216,9 @@
       });
       var set = row.best.set;
       var calc = set.weight + " " + set.weightUnit + (set.reps === 1 ? " × 1 rep" : " × (1 + " + set.reps + "/30)");
-      $("[data-progress-set]").innerHTML = "<strong>" + esc(day(row.activity.date, { month: "short", day: "numeric", year: "numeric" })) +
+      $("[data-progress-set]").innerHTML = "<span><strong>" + esc(day(row.activity.date, { month: "short", day: "numeric", year: "numeric" })) +
         "</strong> · Set " + esc(set.number) + ": " + esc(calc) + " → " + fmt(row.best.kg, 1) +
-        ' kg · <button type="button" class="pf-pill" data-activity="' + esc(row.activity.id) + '">Open session</button>';
+        ' kg</span><button type="button" class="pf-pill" data-activity="' + esc(row.activity.id) + '">Open session</button>';
     }
     var points = rows.map(function (row, i) {
       var label = day(row.activity.date, { day: "numeric", month: "short" }), set = row.best.set;
