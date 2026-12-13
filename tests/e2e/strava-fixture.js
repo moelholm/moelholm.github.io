@@ -22,6 +22,7 @@ recent.push(...[["ride", 900], ["hike", 600], ["walk", 500]].map(([sport, moving
 recent[0].description = "Synthetic session notes";
 recent[1].description = 'Morning notes\nLogged with hevyapp.com\n\nCustom carry\nSet 1: 20 kg - 40m\nSet 2: new format\n\nNext time: 60m';
 recent[5].description = "Bench Press\nSet 1: 20 kg x 10 [Warm-up]\nSet 2: 50 kg x 4\nPause Squat\nSet 1: 50 kg x 3";
+recent[17].description = "Bench Press\nSet 1: 40 kg x 3";
 archive[1].sport = "workout";
 archive[1].description = "Logged with hevyapp.com\n\nBench Press\nSet 1: 30 kg x 4 [Warm-up]";
 recent[0].photos = [{ thumb: photo + "?size=400", url: photo }];

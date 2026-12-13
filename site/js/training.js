@@ -220,8 +220,7 @@
   $("[data-exercise]").addEventListener("change", function (event) {
     state.exercise = event.target.value;
     selectedSession = "";
-    history.replaceState(null, "", query({}));
-    drawProgress();
+    render();
   });
 
   // Weekly buckets for a year, daily ones for a month or week; time or distance.
