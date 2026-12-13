@@ -41,6 +41,7 @@
     state = { view: view, anchor: date, sport: q.get("sport") || "", runType: q.get("type") || "", exercise: q.get("exercise") || "", activity: activity,
       metric: q.get("metric") === "distance" ? "distance" : "time", page: Number.isSafeInteger(page) && page > 0 ? page : 1 };
     if (state.runType) state.sport = "Running";
+    state.recordExercise = q.get("recordExercise") || "";
     state.liftMetric = liftMetrics.some(function (m) { return m[0] === q.get("measure"); }) ? q.get("measure") : "estimate";
   }
   function query(changes) {
@@ -49,6 +50,7 @@
     if (s.view !== DEFAULT_VIEW || s.anchor !== today) q.set("date", s.anchor);
     if (s.sport) q.set("sport", s.sport);
     if (s.sport === "Strength" && s.exercise) q.set("exercise", s.exercise);
+    if (s.sport === "Strength" && s.recordExercise) q.set("recordExercise", s.recordExercise);
     if (s.sport === "Strength" && s.liftMetric !== "estimate") q.set("measure", s.liftMetric);
     if (s.runType) q.set("type", s.runType);
     if (s.metric === "distance") q.set("metric", s.metric);
@@ -208,7 +210,17 @@
     $("[data-progress-status]").innerHTML = !records ? 'All-time records unavailable. <button class="pf-pill" data-retry>Retry</button>' :
       names.length ? "" : "No weighted working sets recorded.";
     if (!names.length) return;
-    var active = progressSeries.has(state.exercise) ? state.exercise : names.find(function (name) { return progressSeries.get(name).length; }) || names[0];
+    var fallback = names.find(function (name) { return progressSeries.get(name).length; }) || names[0];
+    root.querySelectorAll("[data-exercises]").forEach(function (picker) {
+      var choice = state[picker.dataset.exercises];
+      renderLiftPicker(picker, names, progressSeries.has(choice) ? choice : fallback);
+    });
+    pills("[data-lift-metrics]", "liftMetric", liftMetrics);
+    drawProgress();
+    $("[data-record-panel]").hidden = false;
+    drawRecords();
+  }
+  function renderLiftPicker(picker, names, active) {
     function buttons(group) {
       return '<div class="pf-pills">' + group.map(function (name) {
         var index = focusLifts.indexOf(name), on = name === active;
@@ -217,11 +229,9 @@
       }).join("") + "</div>";
     }
     var more = names.slice(5);
-    $("[data-exercises]").innerHTML = buttons(names.slice(0, 5)) + (more.length ?
+    picker.innerHTML = buttons(names.slice(0, 5)) + (more.length ?
       "<details" + (more.includes(active) ? " open" : "") + "><summary>More exercises (" + more.length +
       ")</summary>" + buttons(more) + "</details>" : "");
-    pills("[data-lift-metrics]", "liftMetric", liftMetrics);
-    drawProgress();
   }
   function setLabel(s) { return s.weight + " " + s.weightUnit + " × " + s.reps + (s.reps === 1 ? " rep" : " reps"); }
   function recordCell(point) {
@@ -229,13 +239,10 @@
     return '<a href="' + esc(query({ activity: point.id })) + '">' + fmt(point.kg, 1) + ' kg<small>' +
       esc(setLabel(point.set)) + '<br>' + esc(day(point.date, { day: "numeric", month: "short", year: "numeric" })) + "</small></a>";
   }
-  function drawProgress() {
-    var active = $('[data-lift][aria-pressed="true"]');
-    var rows = active && progressSeries.get(active.dataset.lift);
-    if (!rows || $("[data-progress]").hidden || $("[data-progress-body]").hidden) return;
-    $("[data-record-panel]").hidden = false;
-    $("[data-record-lift]").textContent = active.dataset.lift;
-    var measure = state.liftMetric, lifetime = records && Object.hasOwn(records, active.dataset.lift) ? records[active.dataset.lift] : {};
+  function drawRecords() {
+    var lift = $('[data-record-panel] [data-lift][aria-pressed="true"]').dataset.lift;
+    var rows = progressSeries.get(lift), lifetime = records && Object.hasOwn(records, lift) ? records[lift] : {};
+    $("[data-record-lift]").textContent = lift;
     $("[data-records]").innerHTML = liftMetrics.map(function (m) {
       var winner;
       rows.forEach(function (row) {
@@ -245,6 +252,11 @@
       return "<tr><th scope=\"row\">" + m[1] + "</th><td>" + recordCell(winner) + "</td><td>" +
         (records ? recordCell(lifetime[m[0]]) : "Unavailable") + "</td></tr>";
     }).join("");
+  }
+  function drawProgress() {
+    var active = $('[data-progress] [data-lift][aria-pressed="true"]');
+    var rows = active && progressSeries.get(active.dataset.lift), measure = state.liftMetric;
+    if (!rows || $("[data-progress]").hidden || $("[data-progress-body]").hidden) return;
     rows = rows.filter(function (row) { return row.best[measure]; }).reverse().map(function (row) {
       return { activity: row.activity, best: row.best[measure] };
     });
@@ -276,18 +288,25 @@
     PlatformCharts.bars($("[data-progress-chart]"), points, "kg", select);
     select(selectedSession);
   }
-  $("[data-exercises]").addEventListener("click", function (event) {
+  function chooseLift(event) {
     var button = event.target.closest("[data-lift]");
-    if (!button || button.dataset.lift === state.exercise) return;
-    state.exercise = button.dataset.lift;
-    selectedSession = "";
+    var key = event.currentTarget.dataset.exercises;
+    if (!button || button.dataset.lift === state[key]) return;
+    state[key] = button.dataset.lift;
     event.currentTarget.querySelectorAll("[data-lift]").forEach(function (item) {
       item.classList.toggle("is-active", item === button);
       item.setAttribute("aria-pressed", String(item === button));
     });
-    drawProgress();
+    if (key === "exercise") {
+      selectedSession = "";
+      drawProgress();
+    }
+    drawRecords();
     var c = current();
     renderLinkedViews(c, c.period.filter(matches));
+  }
+  root.querySelectorAll("[data-exercises]").forEach(function (picker) {
+    picker.addEventListener("click", chooseLift);
   });
 
   // Weekly buckets for a year, daily ones for a month or week; time or distance.
@@ -598,12 +617,13 @@
       changes[key] = pill.getAttribute("data-value");
       if (key === "liftMetric") {
         state.liftMetric = changes.liftMetric;
-        state.exercise = $('[data-lift][aria-pressed="true"]').dataset.lift;
+        state.exercise = $('[data-progress] [data-lift][aria-pressed="true"]').dataset.lift;
         $("[data-lift-metrics]").querySelectorAll("button").forEach(function (item) {
           item.classList.toggle("is-active", item === pill);
           item.setAttribute("aria-pressed", String(item === pill));
         });
         drawProgress();
+        drawRecords();
         var c = current();
         renderLinkedViews(c, c.period.filter(matches));
         return;

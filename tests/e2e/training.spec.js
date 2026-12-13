@@ -103,23 +103,26 @@ test("steps through weeks and months, and the heatmap opens a day's week", async
 
 test("exercise progress links a period estimate to its source set and session", async ({ page, problems }) => {
   await page.goto("/training/?sport=Strength&exercise=Missing");
-  await page.locator('[data-lift][aria-pressed="true"]').click();
+  await page.locator('[data-progress] [data-lift][aria-pressed="true"]').click();
   await expect(page).toHaveURL(/exercise=Bench\+Press/);
   await page.goto("/training/?view=year&sport=Strength&exercise=Pause+Squat");
   const panel = page.locator("[data-progress]");
   await expect(panel.getByRole("button", { name: "OHP", exact: true })).toBeVisible();
   await expect(panel.locator("details")).toHaveAttribute("open", "");
   await expect(panel.getByRole("button", { name: "Pause Squat" })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("[data-record-lift]")).toHaveText("Pause Squat");
+  const records = page.locator("[data-record-panel]");
+  await records.getByRole("button", { name: "Deadlift", exact: true }).click();
+  await expect(panel.locator("[data-current-lift]")).toHaveText("Pause Squat");
   await expect(panel.locator("[data-progress-set]")).toContainText("55.0 kg");
   const bench = panel.getByRole("button", { name: "Bench Press", exact: true });
   await bench.focus();
   await bench.press("Enter");
   await expect(bench).toBeFocused();
-  await expect(page.locator("[data-record-lift]")).toHaveText("Bench Press");
+  await expect(records.locator("[data-record-lift]")).toHaveText("Deadlift (Barbell)");
   await expect(page).toHaveURL(/exercise=Bench\+Press/);
   await page.locator("[data-sport-split] .pf-legend a", { hasText: "Strength" }).click();
   await expect(panel.getByRole("button", { name: "Bench Press" })).toHaveAttribute("aria-pressed", "true");
+  await expect(records.locator("[data-record-lift]")).toHaveText("Deadlift (Barbell)");
   await expect(panel.locator("[data-progress-set]")).toContainText("Set 2: 50 kg × (1 + 4/30) → 56.7 kg");
   const point = panel.locator(".pf-bar").first();
   await point.focus();

@@ -35,7 +35,7 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
     <header class="pf-panel__head"><h3>Exercise progress</h3></header>
     <p class="pf-note" data-progress-status role="status"></p>
     <div data-progress-body hidden>
-      <div data-exercises role="group" aria-label="Choose exercise"></div>
+      <div class="pf-exercises" data-exercises="exercise" role="group" aria-label="Progress exercise"></div>
       <p class="pf-meta"><strong data-current-lift></strong> · Best set per session</p>
       <div class="pf-pills" data-lift-metrics role="group" aria-label="Exercise measure"></div>
       <div class="pf-chart" id="exercise-progress-chart" data-progress-chart></div>
@@ -46,6 +46,7 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
 
   <article class="pf-panel pf-record-panel" data-record-panel hidden>
     <header class="pf-panel__head"><h3>Records</h3></header>
+    <div class="pf-exercises" data-exercises="recordExercise" role="group" aria-label="Records exercise"></div>
     <p class="pf-meta"><strong data-record-lift></strong> · Weighted working sets</p>
     <table class="pf-records"><thead><tr><th>Measure</th><th>This period</th><th>All time</th></tr></thead><tbody data-records></tbody></table>
     <p class="pf-note">Select a result to open its session.</p>
