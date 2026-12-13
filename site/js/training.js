@@ -157,7 +157,7 @@
       }));
       if (version !== revision) return;
       var known = totals.filter(Boolean), loads = known.filter(function (v) { return v.kg !== null; });
-      var coverage = known.length + " of " + list.length + " sessions fully parsed";
+      var coverage = known.length === list.length ? "Warm-ups excluded" : "From " + known.length + " of " + list.length + " sessions";
       host.innerHTML = base + stat("Working sets", known.length ? fmt(known.reduce(function (n, v) { return n + v.sets; }, 0)) : "—", coverage) +
         stat("Lifted volume", loads.length ? fmt(loads.reduce(function (n, v) { return n + v.kg; }, 0)) + " kg" : "—",
           loads.length + " of " + list.length + " sessions with weighted reps");
@@ -308,7 +308,7 @@
     var hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
     return Array.from(new Uint8Array(hash), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
   }
-  async function showStrengthDetails(a, text, target) {
+  async function showStrengthDetails(a, text, target, original) {
     var month = a.date.slice(0, 7);
     if (!strengthMonths.has(month)) {
       strengthMonths.set(month, fetch("/training/strength/" + month + ".json").then(function (response) {
@@ -318,14 +318,18 @@
     }
     try {
       var entry = (await strengthMonths.get(month))[a.id];
-      if (!entry || !target.isConnected) return;
+      if (!target.isConnected) return;
+      if (!entry) {
+        target.innerHTML = original;
+        return;
+      }
       // An old page can fetch a newer deployment. Never pair its sets with different notes.
       var digest = await descriptionDigest(text);
       if (digest !== entry.digest) throw new Error("Strength details do not match this description");
-      if (target.isConnected) target.innerHTML = structuredDescription(entry.workout, target.innerHTML);
+      if (target.isConnected) target.innerHTML = structuredDescription(entry.workout, original);
     } catch (error) {
       console.warn("Could not display structured strength details:", error);
-      if (target.isConnected) target.insertAdjacentHTML("afterbegin", '<p class="pf-note">Structured sets unavailable. Original description:</p>');
+      if (target.isConnected) target.innerHTML = '<p class="pf-note">Exercise details unavailable. Original description:</p>' + original;
     }
   }
 
@@ -345,16 +349,17 @@
     }
     var strength = root.hasAttribute("data-structured-strength") && a.group === "Strength";
     var text = a.text || a.description;
+    var original = text ? '<p class="pf-activity-text">' + esc(text).replace(/\r?\n/g, "<br>") + "</p>" : "";
     body.innerHTML =
       '<p class="pf-meta">' + day(a.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + (a.time ? " · " + esc(a.time) : "") + "</p>" +
       "<h2>" + esc(a.name || a.group) + '</h2><div class="pf-tags">' + typeTag(a) + "</div>" +
       '<div class="pf-stats">' + stat("Time", C.clock(a.moving)) + (strength ? "" : stat("Distance", a.distance ? C.km(Math.round(a.km * 10) / 10) : "-", a.runType && a.distance ? C.pace(a.moving, a.km) : "") +
       stat("Climbing", a.elevation ? fmt(a.elevation) + " m" : "-")) + stat("Kudos", fmt(a.likes || 0)) + "</div>" +
-      (text ? '<div data-description><p class="pf-activity-text">' + esc(text).replace(/\r?\n/g, "<br>") + "</p></div>" : "") +
+      (text ? '<div data-description>' + (strength ? '<p class="pf-note" role="status">Loading exercises…</p>' : original) + "</div>" : "") +
       photoGallery(a) +
       '<div class="pf-actions"><a class="pf-btn pf-btn--primary" href="' + esc(a.url) + '" target="_blank" rel="noopener"><i class="fa-brands fa-strava"></i> Open on Strava</a></div>';
     if (!dialog.open) dialog.showModal();
-    if (strength && text) showStrengthDetails(a, text, body.querySelector("[data-description]"));
+    if (strength && text) showStrengthDetails(a, text, body.querySelector("[data-description]"), original);
   }
 
   function renderSessions(list) {

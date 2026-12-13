@@ -64,7 +64,7 @@ test("period overview switches between general, running and precomputed strength
   await page.locator('[data-sports] [data-value="Strength"]').click();
   await expect(cards).toHaveCount(4);
   await expect(cards.nth(2).locator("strong")).toHaveText("2");
-  await expect(cards.nth(2)).toContainText("1 of 3 sessions fully parsed");
+  await expect(cards.nth(2)).toContainText("From 1 of 3 sessions");
   await expect(cards.nth(3).locator("strong")).toHaveText("350 kg");
   expect(requests).toEqual(["/training/strength/summary/2026-12.json"]);
 });
@@ -173,9 +173,15 @@ test("ignores a non-numeric activity in the URL", async ({ page, problems }) => 
 });
 
 test("Hevy sets open from All and archived activities retain their structured details", async ({ page, problems }) => {
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await page.route("**/training/strength/2026-12.json", async route => { await gate; await route.fallback(); });
   await page.goto("/training/");
   await page.locator(`[data-activity="${recent[1].id}"]`).click();
   const dialog = page.locator("[data-activity-dialog]");
+  await expect(dialog.getByRole("status")).toHaveText("Loading exercises…");
+  await expect(dialog).not.toContainText("Morning notes");
+  release();
   await expect(dialog.getByRole("heading", { name: "Custom carry" })).toBeVisible();
   await expect(dialog.getByRole("listitem").first().locator("strong")).toHaveText("20 kg · 40 m");
   await expect(dialog.locator(".pf-lift header small")).toHaveText("2 sets");
@@ -196,7 +202,7 @@ test("stale strength data never replaces the original notes", async ({ page }) =
   } }));
   await page.goto(`/training/?activity=${recent[1].id}`);
   const dialog = page.locator("[data-activity-dialog]");
-  await expect(dialog).toContainText("Structured sets unavailable");
+  await expect(dialog).toContainText("Exercise details unavailable");
   await expect(dialog).toContainText("Morning notes");
   await expect(dialog).toContainText("Next time: 60m");
 });
