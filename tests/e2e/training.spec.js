@@ -49,6 +49,26 @@ test("filters by sport and run type", async ({ page, problems }) => {
   expect(problems).toEqual([]);
 });
 
+test("period overview switches between general, running and precomputed strength totals", async ({ page }) => {
+  const requests = [];
+  page.on("request", req => { if (req.url().includes("/training/strength/")) requests.push(new URL(req.url()).pathname); });
+  await page.goto("/training/");
+  const cards = page.locator("[data-stats] .pf-stat");
+  await expect(cards.first().locator("span").first()).toHaveText("Sessions");
+  await expect(cards.nth(2)).toContainText("Per week");
+  await expect(cards.nth(3)).toContainText("Active days");
+  await page.locator('[data-sports] [data-value="Running"]').click();
+  await expect(cards.nth(2)).toContainText("Distance");
+  await expect(cards.nth(3)).toContainText("Climbing");
+  expect(requests).toEqual([]);
+  await page.locator('[data-sports] [data-value="Strength"]').click();
+  await expect(cards).toHaveCount(4);
+  await expect(cards.nth(2).locator("strong")).toHaveText("2");
+  await expect(cards.nth(2)).toContainText("From 1 of 3 sessions");
+  await expect(cards.nth(3).locator("strong")).toHaveText("350 kg");
+  expect(requests).toEqual(["/training/strength/summary/2026-12.json"]);
+});
+
 test("steps through weeks and months, and the heatmap opens a day's week", async ({ page, problems }) => {
   await page.goto("/training/");
   await expect(page.locator('[data-views] [data-value="month"]')).toHaveAttribute("aria-pressed", "true");
@@ -153,9 +173,15 @@ test("ignores a non-numeric activity in the URL", async ({ page, problems }) => 
 });
 
 test("Hevy sets open from All and archived activities retain their structured details", async ({ page, problems }) => {
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await page.route("**/training/strength/2026-12.json", async route => { await gate; await route.fallback(); });
   await page.goto("/training/");
   await page.locator(`[data-activity="${recent[1].id}"]`).click();
   const dialog = page.locator("[data-activity-dialog]");
+  await expect(dialog.getByRole("status")).toHaveText("Loading exercises…");
+  await expect(dialog).not.toContainText("Morning notes");
+  release();
   await expect(dialog.getByRole("heading", { name: "Custom carry" })).toBeVisible();
   await expect(dialog.getByRole("listitem").first().locator("strong")).toHaveText("20 kg · 40 m");
   await expect(dialog.locator(".pf-lift header small")).toHaveText("2 sets");
@@ -176,7 +202,7 @@ test("stale strength data never replaces the original notes", async ({ page }) =
   } }));
   await page.goto(`/training/?activity=${recent[1].id}`);
   const dialog = page.locator("[data-activity-dialog]");
-  await expect(dialog).toContainText("Structured sets unavailable");
+  await expect(dialog).toContainText("Exercise details unavailable");
   await expect(dialog).toContainText("Morning notes");
   await expect(dialog).toContainText("Next time: 60m");
 });

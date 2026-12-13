@@ -129,6 +129,8 @@ Before Jekyll builds, `python3 tools/build_strength.py site site/training/streng
 
 Opening a strength session fetches only its month's details (reused on subsequent opens). The browser verifies the description digest before displaying the prepared sets. Missing, stale or unreadable data leaves the original description available. Toggle `structured_strength` in `site/training.html` to disable this view without modifying the cached activities.
 
+The Training overview always shows sessions and time. Running adds distance and climbing; other sports and All show weekly averages and active days. Strength loads compact monthly summaries only for the selected period. Working sets exclude warm-ups; lifted volume sums positive external weight times reps, converting pounds to kilograms. Partially parsed sessions still count toward sessions and time, but not set totals. Each strength metric reports its coverage.
+
 The Strava sync keeps the latest 183 calendar days in `site/_data/training.json`.
 Every sync exhausts the activity listing and rebuilds the archive from the first recorded activity (activity-local dates), including rides, walks and commutes. An explicit `visibility: everyone` is required; `private: false` is not sufficient. The archive's `through` date records the end of the historical period.
 
