@@ -233,6 +233,8 @@
     var active = $('[data-lift][aria-pressed="true"]');
     var rows = active && progressSeries.get(active.dataset.lift);
     if (!rows || $("[data-progress]").hidden || $("[data-progress-body]").hidden) return;
+    $("[data-record-panel]").hidden = false;
+    $("[data-record-lift]").textContent = active.dataset.lift;
     var measure = state.liftMetric, lifetime = records && Object.hasOwn(records, active.dataset.lift) ? records[active.dataset.lift] : {};
     $("[data-records]").innerHTML = liftMetrics.map(function (m) {
       var winner;
@@ -559,6 +561,7 @@
     var c = current(), list = c.period.filter(matches);
     $("[data-progress]").hidden = state.sport !== "Strength";
     $("[data-progress-body]").hidden = true;
+    $("[data-record-panel]").hidden = true;
     $("[data-progress-status]").textContent = "Loading exercise progress…";
     renderFilters(c.r, c.groups);
     renderStats(c.r, list);

@@ -110,11 +110,13 @@ test("exercise progress links a period estimate to its source set and session", 
   await expect(panel.getByRole("button", { name: "OHP", exact: true })).toBeVisible();
   await expect(panel.locator("details")).toHaveAttribute("open", "");
   await expect(panel.getByRole("button", { name: "Pause Squat" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("[data-record-lift]")).toHaveText("Pause Squat");
   await expect(panel.locator("[data-progress-set]")).toContainText("55.0 kg");
   const bench = panel.getByRole("button", { name: "Bench Press", exact: true });
   await bench.focus();
   await bench.press("Enter");
   await expect(bench).toBeFocused();
+  await expect(page.locator("[data-record-lift]")).toHaveText("Bench Press");
   await expect(page).toHaveURL(/exercise=Bench\+Press/);
   await page.locator("[data-sport-split] .pf-legend a", { hasText: "Strength" }).click();
   await expect(panel.getByRole("button", { name: "Bench Press" })).toHaveAttribute("aria-pressed", "true");
@@ -131,6 +133,7 @@ test("exercise progress links a period estimate to its source set and session", 
   await page.keyboard.press("Escape");
   await page.locator('[data-sports] [data-value="Running"]').click();
   await expect(panel).toBeHidden();
+  await expect(page.locator("[data-record-panel]")).toBeHidden();
   expect(problems).toEqual([]);
 });
 
@@ -144,7 +147,8 @@ test("weight and volume share the chart and link archived all-time records to th
   await page.reload();
   await expect(panel.locator("[data-progress-set]")).toContainText("50 kg × 4 reps → 200.0 kg");
   await expect(panel.getByText("Epley formula")).toBeHidden();
-  const values = panel.getByRole("row", { name: /Max set volume/ }).getByRole("link");
+  const records = page.locator("[data-progress] + [data-record-panel]");
+  const values = records.getByRole("row", { name: /Max set volume/ }).getByRole("link");
   await expect(values.first()).toContainText("200.0 kg");
   await expect(values.last()).toContainText("720.0 kg");
   await values.last().click();
