@@ -31,8 +31,9 @@
     var max = Math.max.apply(null, points.map(function (p) { return p.value; }).concat([1]));
     var step = niceStep(max), top = Math.ceil(max / step) * step;
     var iw = W - L - R, ih = H - T - B, slot = iw / points.length;
-    var svg = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(unit) + ' chart">' +
-      '<defs><linearGradient id="pf-bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10b981" stop-opacity=".95"/>' +
+    var gradient = host.id ? "pf-bar-" + host.id : "pf-bar";
+    var svg = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="group" aria-label="' + esc(unit) + ' chart">' +
+      '<defs><linearGradient id="' + esc(gradient) + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10b981" stop-opacity=".95"/>' +
       '<stop offset="1" stop-color="#10b981" stop-opacity=".25"/></linearGradient></defs>';
     for (var g = 0; g <= top; g += step) {
       var y = T + ih - (g / top) * ih;
@@ -43,7 +44,8 @@
     points.forEach(function (p, i) {
       var h = (p.value / top) * ih, w = Math.min(slot * 0.62, 38), x = L + i * slot + (slot - w) / 2, barTop = T + ih - h;
       svg += '<rect class="pf-bar' + (p.href ? " pf-bar--link" : "") + '" tabindex="0" x="' + x + '" y="' + barTop + '" width="' + w + '" height="' + Math.max(h, p.value ? 2 : 0) +
-        '" rx="4" fill="url(#pf-bar)" data-i="' + i + '"/>' +
+        '" rx="4" fill="url(#' + esc(gradient) + ')" aria-label="' + esc(p.label + ": " + (p.displayValue || p.value + " " + unit)) +
+        '"' + (p.href ? ' role="button"' : "") + ' data-i="' + i + '"/>' +
         '<text x="' + (x + w / 2) + '" y="' + (H - 7) + '" text-anchor="middle" class="pf-axis">' + esc(p.tick == null ? p.label : p.tick) + "</text>";
       line.push([x + w / 2, Math.min(barTop, T + ih - 1)]);
     });
@@ -67,7 +69,9 @@
         else if (navigate) navigate(href);
         else location.href = href;
       });
-      bar.addEventListener("keydown", function (e) { if (e.key === "Enter") bar.dispatchEvent(new MouseEvent("click")); });
+      bar.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); bar.dispatchEvent(new MouseEvent("click")); }
+      });
       ["mouseleave", "blur"].forEach(function (name) { bar.addEventListener(name, function () { tip.hidden = true; }); });
     });
   }

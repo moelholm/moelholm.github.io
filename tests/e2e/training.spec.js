@@ -98,6 +98,25 @@ test("steps through weeks and months, and the heatmap opens a day's week", async
   expect(problems).toEqual([]);
 });
 
+test("exercise progress links a period estimate to its source set and session", async ({ page, problems }) => {
+  await page.goto("/training/?sport=Strength&exercise=Pause+Squat");
+  const panel = page.locator("[data-progress]");
+  await expect(panel.getByRole("combobox", { name: "Exercise" })).toHaveValue("Pause Squat");
+  await expect(panel.locator("[data-progress-set]")).toContainText("55.0 kg");
+  await panel.getByRole("combobox", { name: "Exercise" }).selectOption("Bench Press");
+  await expect(page).toHaveURL(/exercise=Bench\+Press/);
+  const point = panel.locator(".pf-bar");
+  await point.focus();
+  await point.press("Enter");
+  await expect(panel.locator("[data-progress-set]")).toContainText("Set 2: 50 kg × (1 + 4/30) → 56.7 kg");
+  await panel.getByRole("button", { name: "Open session" }).click();
+  await expect(page.locator("[data-activity-dialog] h2")).toHaveText(recent[5].name);
+  await page.keyboard.press("Escape");
+  await page.locator('[data-sports] [data-value="Running"]').click();
+  await expect(panel).toBeHidden();
+  expect(problems).toEqual([]);
+});
+
 test("run types are deep-linkable from the run type chart", async ({ page, problems }) => {
   await page.goto("/training/");
   await page.locator("[data-run-split] .pf-legend a", { hasText: "Workout" }).click();

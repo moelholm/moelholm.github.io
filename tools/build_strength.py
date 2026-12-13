@@ -86,12 +86,27 @@ def parse(description):
     return {"status": "unparsed" if not parsed else "partial" if unread else "parsed", "exercises": exercises}
 
 
+def external_kg(name, s):
+    if s.get("weight", 0) <= 0 or "reps" not in s or re.search(r"\bassisted\b", name, re.I):
+        return None
+    return s["weight"] * (0.45359237 if s["weightUnit"] == "lb" else 1)
+
+
 def working_totals(workout):
     working = [(exercise["name"], s) for exercise in workout["exercises"]
                for s in exercise["sets"] if s.get("type") != "warm-up"]
-    loads = [s["weight"] * s["reps"] * (0.45359237 if s["weightUnit"] == "lb" else 1)
-             for name, s in working if s.get("weight", 0) > 0 and "reps" in s and not re.search(r"\bassisted\b", name, re.I)]
-    return {"sets": len(working), "kg": sum(loads) if loads else None}
+    loads, estimates = [], {}
+    for name, s in working:
+        kg = external_kg(name, s)
+        if kg is None:
+            continue
+        reps = s["reps"]
+        loads.append(kg * reps)
+        if 1 <= reps <= 10:
+            estimate = kg if reps == 1 else kg * (1 + reps / 30)
+            if name not in estimates or estimate > estimates[name]["kg"]:
+                estimates[name] = {"kg": estimate, "set": s}
+    return {"sets": len(working), "kg": sum(loads) if loads else None, "estimates": estimates}
 
 
 def build(source, destination, cache_path):

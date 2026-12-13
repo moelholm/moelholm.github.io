@@ -131,6 +131,8 @@ Opening a strength session fetches only its month's details (reused on subsequen
 
 The Training overview always shows sessions and time. Running adds distance and climbing; other sports and All show weekly averages and active days. Strength loads compact monthly summaries only for the selected period. Working sets exclude warm-ups; lifted volume sums positive external weight times reps, converting pounds to kilograms. Partially parsed sessions still count toward sessions and time, but not set totals. Each strength metric reports its coverage.
 
+Under Strength, Exercise progress uses the same monthly summaries to plot each lift's best estimated one-rep max per session in the selected period. Sets of 2–10 reps use Epley; a single uses the lifted weight. Warm-ups and assisted lifts are excluded, and variants stay separate. Select a point to see its set and open the session; the exercise selection is shareable in the URL.
+
 The Strava sync keeps the latest 183 calendar days in `site/_data/training.json`.
 Every sync exhausts the activity listing and rebuilds the archive from the first recorded activity (activity-local dates), including rides, walks and commutes. An explicit `visibility: everyone` is required; `private: false` is not sufficient. The archive's `through` date records the end of the historical period.
 

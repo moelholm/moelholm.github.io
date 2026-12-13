@@ -15,7 +15,16 @@ class StrengthTests(unittest.TestCase):
         totals = strength.working_totals(workout)
         self.assertEqual(totals["sets"], 5)
         self.assertAlmostEqual(totals["kg"], 200 + 20 * 0.45359237)
-        self.assertEqual(strength.working_totals(strength.parse("Carry\nSet 1: 20 kg - 45m")), {"sets": 1, "kg": None})
+        self.assertEqual(strength.working_totals(strength.parse("Carry\nSet 1: 20 kg - 45m")), {"sets": 1, "kg": None, "estimates": {}})
+
+    def test_best_estimate_per_lift_points_to_the_eligible_set(self):
+        result = strength.working_totals(strength.parse(
+            "Squat\nSet 1: 130 kg x 2 [Warm-up]\nSet 2: 100 kg x 1\nSet 3: 95 kg x 4\nSet 4: 90 kg x 11\n"
+            "Pause Squat\nSet 1: 200 lb x 1\nAssisted pull up\nSet 1: 10 kg x 5"))["estimates"]
+        self.assertEqual(set(result), {"Squat", "Pause Squat"})
+        self.assertEqual(result["Squat"]["set"]["number"], 3)
+        self.assertAlmostEqual(result["Squat"]["kg"], 95 * (1 + 4/30))
+        self.assertAlmostEqual(result["Pause Squat"]["kg"], 200 * 0.45359237)
 
     def test_sets_and_notes(self):
         result = strength.parse('Yesterday\nSet 1: 80 kg x 4\nLogged with hevyapp.com\n'
