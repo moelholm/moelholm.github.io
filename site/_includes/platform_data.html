@@ -1,6 +1,7 @@
 {%- comment -%}
 Emits all race data and the six-month training base (_data/training.json, written by tools/strava_training.py) as JSON for the dashboard (home), the races page and the training page.
-Route polylines and altitude profiles are only included with routes=true (races page); activity descriptions and photos with details=true (training page).
+Route polylines and altitude profiles are only included with routes=true (races page); activity descriptions and photo counts with details=true (training page).
+The photos themselves are in /training/photos.json (training-photos.json), which the training page fetches when a session opens.
 Races are the activities the source flags as races (_data/races.json); a race report linked through race_results_strava only adds
 links, position and place. See platform_race.html.
 {%- endcomment -%}
@@ -33,10 +34,7 @@ links, position and place. See platform_race.html.
     {"id":{{ a.id | jsonify }},"name":{{ a.name | jsonify }},"date":{{ a.date | jsonify }},"time":{{ a.time | jsonify }},
      "url":{{ a.url | jsonify }},"sport":{{ a.sport | jsonify }},"run_type":{{ a.run_type | default: "" | jsonify }},"distance":{{ a.distance | jsonify }},
      "elevation":{{ a.elevation | jsonify }},"moving":{{ a.moving | jsonify }},"likes":{{ a.likes | default: 0 | jsonify }},
-      "text": {{ a.description | default: "" | jsonify }},
-      "photos": [
-        {%- for p in a.photos -%}{"thumb":{{ p.thumb | jsonify }},"url":{{ p.url | jsonify }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}
-      ]
+      "text": {{ a.description | default: "" | jsonify }},"photo_count":{{ a.photos | size }}
     }
     {%- else -%}
     {"date":{{ a.date | jsonify }},"sport":{{ a.sport | jsonify }},"moving":{{ a.moving | jsonify }},"distance":{{ a.distance | jsonify }}}

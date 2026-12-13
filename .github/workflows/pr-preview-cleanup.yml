@@ -1,62 +1,86 @@
 # pr-preview.yml builds the site; publish-preview.yml updates one Netlify URL per PR.
-# Closing the PR (including a merge) triggers this workflow independently of the build.
-# Delete only that PR's Netlify deployments; leave production and other previews alone.
-name: "PR preview 3 · Remove from Netlify when the PR closes"
+# Closing the PR (including a merge) runs pr-closed.yml, which triggers this workflow
+# on master. Delete only that PR's Netlify deployments; leave production and other previews alone.
+name: "PR preview 4 · Remove from Netlify when the PR closes"
 on:
-  pull_request_target:
-    branches: [master]
-    types: [closed]
+  workflow_run:
+    workflows: ["PR preview 3 · Signal that the PR closed"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       pr_number:
         description: Closed pull request number whose preview should be removed
         required: true
-        type: number
+        # A number input is rendered as e.g. "4092.0"; keep the digits as typed.
+        type: string
 
 permissions:
   contents: read
   pull-requests: read
 
 jobs:
-  cleanup-preview:
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+  resolve:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
-    environment: netlify-preview
-    concurrency: preview-publish-${{ inputs.pr_number || github.event.pull_request.number }}
-    timeout-minutes: 10
+    timeout-minutes: 5
+    outputs:
+      pr_number: ${{ steps.check.outputs.pr_number }}
     steps:
       - name: Verify the pull request is closed
         id: check
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ inputs.pr_number || github.event.pull_request.number }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          RUN_TITLE: ${{ github.event.workflow_run.display_title }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
+          if [[ -z "$PR_NUMBER" ]]; then
+            # workflow_run.pull_requests is empty once a PR is closed, and the commit-to-PR lookup
+            # omits PRs closed without merging, so read the number from pr-closed.yml's run-name.
+            [[ "$RUN_TITLE" =~ ^PR\ \#([1-9][0-9]*)\ closed$ ]] && PR_NUMBER="${BASH_REMATCH[1]}"
+          fi
           if [[ ! "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]; then
-            echo "::error::Invalid pull request number"
+            echo "::error::Invalid or unknown pull request number"
             exit 1
           fi
           pr=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER")
-          jq -e --arg repo "$GITHUB_REPOSITORY" '
+          jq -e --arg repo "$GITHUB_REPOSITORY" --arg sha "$HEAD_SHA" '
             .state == "closed" and .base.ref == "master" and
-            .base.repo.full_name == $repo and .head.repo.full_name == $repo
+            .base.repo.full_name == $repo and .head.repo.full_name == $repo and
+            ($sha == "" or .head.sha == $sha)
           ' <<< "$pr" >/dev/null || {
             echo "::error::Only closed pull requests from this repository targeting master can be cleaned up"
             exit 1
           }
           echo "pr_number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
+
+  cleanup-preview:
+    needs: resolve
+    runs-on: ubuntu-latest
+    environment: netlify-preview
+    concurrency: preview-publish-${{ needs.resolve.outputs.pr_number }}
+    timeout-minutes: 10
+    steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha || github.sha }}
           persist-credentials: false
           sparse-checkout: tools/netlify_preview.py
           sparse-checkout-cone-mode: false
       - name: Delete all preview deployments for the closed PR
         env:
-          ALIAS: pr-${{ steps.check.outputs.pr_number }}
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ needs.resolve.outputs.pr_number }}
+          ALIAS: pr-${{ needs.resolve.outputs.pr_number }}
           SITE_ID: ${{ secrets.PREVIEW_SITE_ID }}
           TOKEN: ${{ secrets.PREVIEW_AUTH_TOKEN }}
         run: |
           set -euo pipefail
           : "${SITE_ID:?Set PREVIEW_SITE_ID}" "${TOKEN:?Set PREVIEW_AUTH_TOKEN}"
+          # Recheck under the shared publish lock: a PR reopened while this job waited keeps its new preview.
+          state=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq .state)
+          if [[ "$state" != "closed" ]]; then
+            echo "::notice::PR #$PR_NUMBER is $state again; keeping its preview"
+            exit 0
+          fi
           python3 tools/netlify_preview.py cleanup

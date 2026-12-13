@@ -1,0 +1,10 @@
+---
+layout: null
+permalink: /training/photos.json
+---
+{%- comment -%}Photos of the recent public sessions, by activity id. Kept out of the training page's inline data to keep its first load small.{%- endcomment -%}
+{%- assign _public_training = site.data.training | where: "public", true -%}
+{%- assign _sep = "" -%}
+{ {%- for a in _public_training -%}{%- if a.photos.size > 0 -%}{{ _sep }}{{ a.id | append: "" | jsonify }}:[
+  {%- for p in a.photos -%}{"thumb":{{ p.thumb | jsonify }},"url":{{ p.url | jsonify }}}{% unless forloop.last %},{% endunless %}{%- endfor -%}
+]{%- assign _sep = "," -%}{%- endif -%}{%- endfor -%} }

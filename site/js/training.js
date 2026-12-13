@@ -14,6 +14,7 @@
   var today = new Date().toISOString().slice(0, 10);
   var window6 = C.rangeOf("all", today);
   var state = {}, archiveMonths = DATA.archiveMonths || [], loaded = new Set(), pending = new Map(), idIndex, revision = 0;
+  var photoIndex = null, photoRequest = null;
   // The main sports come from the embedded recent training, which never changes during a visit; every other sport,
   // including ones only found in loaded history, is "Other". So the group means the same in every period.
   var main = new Set(C.sportGroups(all, MAIN_SPORTS).parts.map(function (g) { return g.label; }).filter(function (l) { return l !== C.OTHER; }));
@@ -216,7 +217,7 @@
     return a.runType ? '<span class="pf-tag pf-tag--run-' + a.runType + '">' + C.RUN_TYPES[a.runType] + "</span>" : '<span class="pf-tag">' + esc(a.group) + "</span>";
   }
   function engagement(a) {
-    var n = (a.photos || []).length;
+    var n = a.photos ? a.photos.length : a.photo_count || 0;
     return (a.likes ? '<span title="Kudos"><i class="fa-solid fa-thumbs-up"></i> ' + a.likes + "</span>" : "") +
       (n ? '<span title="Photos"><i class="fa-solid fa-camera"></i> ' + n + "</span>" : "");
   }
@@ -228,22 +229,41 @@
       "</strong><small>" + facts(a).join(" · ") + '</small></span><span class="pf-item__side">' + typeTag(a) + '<span class="pf-engage">' + engagement(a) + "</span></span></button></li>";
   }
 
-  // Details open in a dialog; photos are only requested when it opens.
+  // Details open in a dialog. Recent sessions only embed a photo count; their photos are fetched on the first open.
+  function loadPhotos() {
+    photoRequest = photoRequest || fetch("/training/photos.json").then(function (response) {
+      if (!response.ok) throw new Error("Photos unavailable");
+      return response.json();
+    }).then(function (index) { photoIndex = index; }).catch(function () { photoRequest = null; });
+    return photoRequest;
+  }
+  function photoGallery(a) {
+    var photos = (a.photos || (photoIndex && photoIndex[a.id]) || []).map(function (p) {
+      return '<a data-session-photo href="' + esc(p.url) + '"><img src="' + esc(p.thumb || p.url) + '" alt="Photo from ' + esc(a.name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>';
+    }).join("");
+    return photos ? '<div class="pf-photos">' + photos + "</div>" : "";
+  }
   function openActivity(id) {
     var a = all.filter(function (x) { return x.id === id; })[0], dialog = root.querySelector("[data-activity-dialog]");
     if (!a || !dialog) return;
     state.activity = id;
     history.replaceState(null, "", query({}));
-    var photos = (a.photos || []).map(function (p) {
-      return '<a data-session-photo href="' + esc(p.url) + '"><img src="' + esc(p.thumb || p.url) + '" alt="Photo from ' + esc(a.name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>';
-    }).join("");
-    dialog.querySelector("[data-activity-body]").innerHTML =
+    var body = dialog.querySelector("[data-activity-body]");
+    if (!a.photos && a.photo_count && !photoIndex) {
+      // Only add the photos, so keyboard focus elsewhere in the open dialog stays put.
+      loadPhotos().then(function () {
+        if (photoIndex && state.activity === id && dialog.open && !body.querySelector(".pf-photos")) {
+          body.querySelector(".pf-actions").insertAdjacentHTML("beforebegin", photoGallery(a));
+        }
+      });
+    }
+    body.innerHTML =
       '<p class="pf-meta">' + day(a.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + (a.time ? " · " + esc(a.time) : "") + "</p>" +
       "<h2>" + esc(a.name || a.group) + '</h2><div class="pf-tags">' + typeTag(a) + "</div>" +
       '<div class="pf-stats">' + stat("Time", C.clock(a.moving)) + stat("Distance", a.distance ? C.km(Math.round(a.km * 10) / 10) : "-", a.runType && a.distance ? C.pace(a.moving, a.km) : "") +
       stat("Climbing", a.elevation ? fmt(a.elevation) + " m" : "-") + stat("Kudos", fmt(a.likes || 0)) + "</div>" +
       (a.text ? '<p class="pf-activity-text">' + esc(a.text).replace(/\n+/g, "<br>") + "</p>" : "") +
-      (photos ? '<div class="pf-photos">' + photos + "</div>" : "") +
+      photoGallery(a) +
       '<div class="pf-actions"><a class="pf-btn pf-btn--primary" href="' + esc(a.url) + '" target="_blank" rel="noopener"><i class="fa-brands fa-strava"></i> Open on Strava</a></div>';
     if (!dialog.open) dialog.showModal();
   }
