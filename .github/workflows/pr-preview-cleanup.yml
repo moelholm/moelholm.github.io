@@ -69,10 +69,18 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Delete all preview deployments for the closed PR
         env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ needs.resolve.outputs.pr_number }}
           ALIAS: pr-${{ needs.resolve.outputs.pr_number }}
           SITE_ID: ${{ secrets.PREVIEW_SITE_ID }}
           TOKEN: ${{ secrets.PREVIEW_AUTH_TOKEN }}
         run: |
           set -euo pipefail
           : "${SITE_ID:?Set PREVIEW_SITE_ID}" "${TOKEN:?Set PREVIEW_AUTH_TOKEN}"
+          # Recheck under the shared publish lock: a PR reopened while this job waited keeps its new preview.
+          state=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq .state)
+          if [[ "$state" != "closed" ]]; then
+            echo "::notice::PR #$PR_NUMBER is $state again; keeping its preview"
+            exit 0
+          fi
           python3 tools/netlify_preview.py cleanup

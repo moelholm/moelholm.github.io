@@ -237,26 +237,33 @@
     }).then(function (index) { photoIndex = index; }).catch(function () { photoRequest = null; });
     return photoRequest;
   }
+  function photoGallery(a) {
+    var photos = (a.photos || (photoIndex && photoIndex[a.id]) || []).map(function (p) {
+      return '<a data-session-photo href="' + esc(p.url) + '"><img src="' + esc(p.thumb || p.url) + '" alt="Photo from ' + esc(a.name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>';
+    }).join("");
+    return photos ? '<div class="pf-photos">' + photos + "</div>" : "";
+  }
   function openActivity(id) {
     var a = all.filter(function (x) { return x.id === id; })[0], dialog = root.querySelector("[data-activity-dialog]");
     if (!a || !dialog) return;
     state.activity = id;
     history.replaceState(null, "", query({}));
+    var body = dialog.querySelector("[data-activity-body]");
     if (!a.photos && a.photo_count && !photoIndex) {
+      // Only add the photos, so keyboard focus elsewhere in the open dialog stays put.
       loadPhotos().then(function () {
-        if (photoIndex && state.activity === id && dialog.open) openActivity(id);
+        if (photoIndex && state.activity === id && dialog.open && !body.querySelector(".pf-photos")) {
+          body.querySelector(".pf-actions").insertAdjacentHTML("beforebegin", photoGallery(a));
+        }
       });
     }
-    var photos = (a.photos || (photoIndex && photoIndex[a.id]) || []).map(function (p) {
-      return '<a data-session-photo href="' + esc(p.url) + '"><img src="' + esc(p.thumb || p.url) + '" alt="Photo from ' + esc(a.name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>';
-    }).join("");
-    dialog.querySelector("[data-activity-body]").innerHTML =
+    body.innerHTML =
       '<p class="pf-meta">' + day(a.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + (a.time ? " · " + esc(a.time) : "") + "</p>" +
       "<h2>" + esc(a.name || a.group) + '</h2><div class="pf-tags">' + typeTag(a) + "</div>" +
       '<div class="pf-stats">' + stat("Time", C.clock(a.moving)) + stat("Distance", a.distance ? C.km(Math.round(a.km * 10) / 10) : "-", a.runType && a.distance ? C.pace(a.moving, a.km) : "") +
       stat("Climbing", a.elevation ? fmt(a.elevation) + " m" : "-") + stat("Kudos", fmt(a.likes || 0)) + "</div>" +
       (a.text ? '<p class="pf-activity-text">' + esc(a.text).replace(/\n+/g, "<br>") + "</p>" : "") +
-      (photos ? '<div class="pf-photos">' + photos + "</div>" : "") +
+      photoGallery(a) +
       '<div class="pf-actions"><a class="pf-btn pf-btn--primary" href="' + esc(a.url) + '" target="_blank" rel="noopener"><i class="fa-brands fa-strava"></i> Open on Strava</a></div>';
     if (!dialog.open) dialog.showModal();
   }

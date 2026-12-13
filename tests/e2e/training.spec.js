@@ -204,6 +204,23 @@ test("loads history only on demand and drills into the first month and week", as
   expect(problems).toEqual([]);
 });
 
+test("photos arriving late keep keyboard focus in the session dialog", async ({ page, problems }) => {
+  let release;
+  const gate = new Promise((resolve) => { release = resolve; });
+  await page.route("**/training/photos.json", async (route) => { await gate; await route.fallback(); });
+  const withPhotos = recent.find((a) => a.photos);
+  await page.goto(`/training/?activity=${withPhotos.id}`);
+  const dialog = page.locator("[data-activity-dialog]");
+  const strava = dialog.getByRole("link", { name: "Open on Strava" });
+  await expect(strava).toBeVisible();
+  await expect(dialog.locator(".pf-photos")).toHaveCount(0);
+  await strava.focus();
+  release();
+  await expect(dialog.locator(".pf-photos img")).toHaveCount(withPhotos.photos.length);
+  await expect(strava).toBeFocused();
+  expect(problems).toEqual([]);
+});
+
 test("historical fetch failures can be retried without losing the selected range", async ({ page, problems }) => {
   let requests = 0;
   await page.route("**/training/history/2025-01.json", route => ++requests === 1 ? route.abort() : route.fulfill({ json: [] }));
