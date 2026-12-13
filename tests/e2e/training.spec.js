@@ -224,7 +224,11 @@ test("minor sports fold into Other, and the chart switches between time and dist
   await expect(page.locator("[data-summary]")).toHaveText("1 session");
   await expect(page.locator('[data-sports] [data-value="Other"]')).toHaveAttribute("aria-pressed", "true");
 
+  // Loading older history (with a bigger, history-only sport) does not change what Other holds.
+  await page.locator('[data-years] [data-year="2025"]').click();
+  await expect(page.locator("[data-sport-split] .pf-legend strong")).toHaveText([/^Swimming/]);
   await page.locator('[data-years] [data-year="2026"]').click();
+  await expect(page.locator("[data-summary]")).toHaveText("2 sessions");
   await page.locator("[data-sport-split] .pf-legend a", { hasText: "Walk" }).click();
   await expect(sessions(page)).toHaveCount(1);
   await expect(page.locator('[data-sports] [data-value="Walk"]')).toHaveAttribute("aria-pressed", "true");

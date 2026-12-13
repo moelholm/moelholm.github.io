@@ -14,7 +14,9 @@
   var today = new Date().toISOString().slice(0, 10);
   var window6 = C.rangeOf("all", today);
   var state = {}, archiveMonths = DATA.archiveMonths || [], loaded = new Set(), pending = new Map(), idIndex, revision = 0;
-  var minor = new Set();  // sports folded into "Other"
+  // The main sports come from the embedded recent training, which never changes during a visit; every other sport,
+  // including ones only found in loaded history, is "Other". So the group means the same in every period.
+  var main = new Set(C.sportGroups(all, MAIN_SPORTS).parts.map(function (g) { return g.label; }).filter(function (l) { return l !== C.OTHER; }));
   var start = archiveMonths.length ? archiveMonths.slice().sort()[0] + "-01" : window6.from;
   var formatters = {};
 
@@ -58,7 +60,7 @@
     return r;
   }
   function within(r) { return function (a) { return a.date >= r.from && a.date <= r.to; }; }
-  function inSport(a) { return !state.sport || (state.sport === C.OTHER ? minor.has(a.group) : a.group === state.sport); }
+  function inSport(a) { return !state.sport || (state.sport === C.OTHER ? !main.has(a.group) : a.group === state.sport); }
   function matches(a) { return inSport(a) && (!state.runType || a.runType === state.runType); }
 
   function dateSpan(from, to) {
@@ -263,9 +265,9 @@
   }
 
   function current() {
-    // "Other" is decided over all loaded training, so drilling into a quiet week keeps its sports.
-    var other = C.sportGroups(all, MAIN_SPORTS).other, r = range(), period = all.filter(within(r)), groups = C.sportGroups(period, MAIN_SPORTS, other);
-    minor = new Set(other);
+    var r = range(), period = all.filter(within(r));
+    var other = C.sportSplit(period).map(function (g) { return g.label; }).filter(function (l) { return !main.has(l); });
+    var groups = C.sportGroups(period, MAIN_SPORTS, other);
     groups.period = period;
     return { r: r, period: period, groups: groups };
   }
