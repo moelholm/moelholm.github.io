@@ -108,7 +108,10 @@ test("exercise progress links a period estimate to its source set and session", 
   await expect(panel.locator("details")).toHaveAttribute("open", "");
   await expect(panel.getByRole("button", { name: "Pause Squat" })).toHaveAttribute("aria-pressed", "true");
   await expect(panel.locator("[data-progress-set]")).toContainText("55.0 kg");
-  await panel.getByRole("button", { name: "Bench Press" }).click();
+  const bench = panel.getByRole("button", { name: "Bench Press", exact: true });
+  await bench.focus();
+  await bench.press("Enter");
+  await expect(bench).toBeFocused();
   await expect(page).toHaveURL(/exercise=Bench\+Press/);
   await page.locator("[data-sport-split] .pf-legend a", { hasText: "Strength" }).click();
   await expect(panel.getByRole("button", { name: "Bench Press" })).toHaveAttribute("aria-pressed", "true");
