@@ -174,8 +174,9 @@ test("run highlights respect type and open the winning archived run or calendar 
   await page.goto("/training/?sport=Running&type=workout");
   const card = page.locator("[data-run-highlights]");
   const longest = card.getByRole("row", { name: /Longest run/ }).getByRole("link");
-  const elapsed = card.getByRole("row", { name: /Longest elapsed time/ }).getByRole("link");
-  await expect(elapsed.first()).toContainText("0:35:00");
+  const elapsed = card.getByRole("row", { name: /Longest elapsed time/ }).getByRole("cell");
+  await expect(elapsed.nth(0).getByRole("link")).toContainText("0:35:00");
+  await expect(elapsed.nth(1).getByRole("link")).toContainText("0:35:00");
   await expect(longest.first()).toContainText("5.2 km");
   await expect(longest.last()).toContainText("40 km");
   await longest.last().click();
