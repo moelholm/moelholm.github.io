@@ -135,7 +135,7 @@ Under Strength, Exercise progress plots the selected lift's best set per session
 
 Exercise progress and Personal bests have independent exercise selectors. The period filter applies to both cards; a shared Training URL preserves each card's selection.
 
-Under Running, Run highlights compares the longest distance, longest moving time, most climbing and highest weekly distance for the selected period against all time, using the same run-type filter for both. Weekly totals cover Monday–Sunday, excluding weeks cut off by a period boundary; the current week can count to date. Results open the contributing activity or filtered week. Before Jekyll builds, `node tools/build_run_highlights.js site` computes only the all-time winners from public recent and archived runs.
+Under Running, Personal bests compares the longest distance, longest moving time, most climbing and highest weekly distance for the selected period against all time, using the same run-type filter for both. Weekly totals cover Monday–Sunday, excluding weeks cut off by a period boundary; the current week can count to date. Results open the contributing activity or filtered week. Before Jekyll builds, `node tools/build_run_highlights.js site` computes only the all-time winners from public recent and archived runs.
 
 The Strava sync keeps the latest 183 calendar days in `site/_data/training.json`.
 Every sync exhausts the activity listing and rebuilds the archive from the first recorded activity (activity-local dates), including rides, walks and commutes. An explicit `visibility: everyone` is required; `private: false` is not sufficient. The archive's `through` date records the end of the historical period.
