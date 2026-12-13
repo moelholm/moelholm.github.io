@@ -50,6 +50,9 @@ test("filters by sport and run type", async ({ page, problems }) => {
 });
 
 test("period overview switches between general, running and precomputed strength totals", async ({ page }) => {
+  // A browser may still have the previous release at the old, unversioned URL.
+  await page.route(url => url.pathname === "/js/training.js" && !url.search,
+    route => route.fulfill({ contentType: "application/javascript", body: 'document.querySelector("[data-stats]").textContent = "Longest run";' }));
   const requests = [];
   page.on("request", req => { if (req.url().includes("/training/strength/")) requests.push(new URL(req.url()).pathname); });
   await page.goto("/training/");
@@ -95,6 +98,39 @@ test("steps through weeks and months, and the heatmap opens a day's week", async
   await cell.click();
   await expect(page).toHaveURL(new RegExp(`view=week&date=${date}`));
   await expect(page.locator("[data-heatmap] rect.is-in")).toHaveCount(7);
+  expect(problems).toEqual([]);
+});
+
+test("exercise progress links a period estimate to its source set and session", async ({ page, problems }) => {
+  await page.goto("/training/?sport=Strength&exercise=Missing");
+  await page.locator('[data-lift][aria-pressed="true"]').click();
+  await expect(page).toHaveURL(/exercise=Bench\+Press/);
+  await page.goto("/training/?view=year&sport=Strength&exercise=Pause+Squat");
+  const panel = page.locator("[data-progress]");
+  await expect(panel.getByRole("button", { name: "OHP", exact: true })).toBeVisible();
+  await expect(panel.locator("details")).toHaveAttribute("open", "");
+  await expect(panel.getByRole("button", { name: "Pause Squat" })).toHaveAttribute("aria-pressed", "true");
+  await expect(panel.locator("[data-progress-set]")).toContainText("55.0 kg");
+  const bench = panel.getByRole("button", { name: "Bench Press", exact: true });
+  await bench.focus();
+  await bench.press("Enter");
+  await expect(bench).toBeFocused();
+  await expect(page).toHaveURL(/exercise=Bench\+Press/);
+  await page.locator("[data-sport-split] .pf-legend a", { hasText: "Strength" }).click();
+  await expect(panel.getByRole("button", { name: "Bench Press" })).toHaveAttribute("aria-pressed", "true");
+  await expect(panel.locator("[data-progress-set]")).toContainText("Set 2: 50 kg × (1 + 4/30) → 56.7 kg");
+  const point = panel.locator(".pf-bar").first();
+  await point.focus();
+  await point.press("Enter");
+  await expect(panel.locator("[data-progress-set]")).toContainText("Set 1: 40 kg × (1 + 3/30) → 44.0 kg");
+  const openSession = panel.getByRole("button", { name: "Open session" });
+  const explanation = await panel.locator("[data-progress-set] > span").boundingBox();
+  expect((await openSession.boundingBox()).y - explanation.y - explanation.height).toBeGreaterThanOrEqual(10);
+  await openSession.click();
+  await expect(page.locator("[data-activity-dialog] h2")).toHaveText(recent[17].name);
+  await page.keyboard.press("Escape");
+  await page.locator('[data-sports] [data-value="Running"]').click();
+  await expect(panel).toBeHidden();
   expect(problems).toEqual([]);
 });
 
@@ -176,13 +212,20 @@ test("Hevy sets open from All and archived activities retain their structured de
   let release;
   const gate = new Promise(resolve => { release = resolve; });
   await page.route("**/training/strength/2026-12.json", async route => { await gate; await route.fallback(); });
+  await page.route(/cloudfront\.net\/photos\/test-session\.jpg/, route =>
+    route.fulfill({ path: "site/img/2016-10-15-gherkin-tests.png", contentType: "image/png" }));
   await page.goto("/training/");
   await page.locator(`[data-activity="${recent[1].id}"]`).click();
   const dialog = page.locator("[data-activity-dialog]");
   await expect(dialog.getByRole("status")).toHaveText("Loading exercises…");
   await expect(dialog).not.toContainText("Morning notes");
+  const photo = dialog.locator(".pf-photos img");
+  await expect(photo).toHaveCount(1);
+  await expect(photo).toBeHidden();
+  await expect(dialog.getByRole("link", { name: "Open on Strava" })).toBeHidden();
   release();
   await expect(dialog.getByRole("heading", { name: "Custom carry" })).toBeVisible();
+  await expect(photo).toBeVisible();
   await expect(dialog.getByRole("listitem").first().locator("strong")).toHaveText("20 kg · 40 m");
   await expect(dialog.locator(".pf-lift header small")).toHaveText("2 sets");
   await expect(dialog).toContainText("Set 2: new format (unrecognized format)");
@@ -203,6 +246,7 @@ test("stale strength data never replaces the original notes", async ({ page }) =
   await page.goto(`/training/?activity=${recent[1].id}`);
   const dialog = page.locator("[data-activity-dialog]");
   await expect(dialog).toContainText("Exercise details unavailable");
+  await expect(dialog.getByRole("link", { name: "Open on Strava" })).toBeVisible();
   await expect(dialog).toContainText("Morning notes");
   await expect(dialog).toContainText("Next time: 60m");
 });

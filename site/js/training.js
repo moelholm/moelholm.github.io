@@ -37,7 +37,7 @@
     if (q.get("view") === "history") { view = "year"; date = start; }
     var activity = /^\d+$/.test(q.get("activity") || "") ? q.get("activity") : "";
     var page = Number(q.get("page"));
-    state = { view: view, anchor: date, sport: q.get("sport") || "", runType: q.get("type") || "", activity: activity,
+    state = { view: view, anchor: date, sport: q.get("sport") || "", runType: q.get("type") || "", exercise: q.get("exercise") || "", activity: activity,
       metric: q.get("metric") === "distance" ? "distance" : "time", page: Number.isSafeInteger(page) && page > 0 ? page : 1 };
     if (state.runType) state.sport = "Running";
   }
@@ -46,6 +46,7 @@
     if (s.view !== DEFAULT_VIEW) q.set("view", s.view);
     if (s.view !== DEFAULT_VIEW || s.anchor !== today) q.set("date", s.anchor);
     if (s.sport) q.set("sport", s.sport);
+    if (s.sport === "Strength" && s.exercise) q.set("exercise", s.exercise);
     if (s.runType) q.set("type", s.runType);
     if (s.metric === "distance") q.set("metric", s.metric);
     if (s.activity) q.set("activity", s.activity);
@@ -161,12 +162,86 @@
       host.innerHTML = base + stat("Working sets", known.length ? fmt(known.reduce(function (n, v) { return n + v.sets; }, 0)) : "—", coverage) +
         stat("Lifted volume", loads.length ? fmt(loads.reduce(function (n, v) { return n + v.kg; }, 0)) + " kg" : "—",
           loads.length + " of " + list.length + " sessions with weighted reps");
+      renderProgress(list, totals);
     } catch (error) {
       if (version !== revision) return;
       console.warn("Could not display strength totals:", error);
+      $("[data-progress-status]").textContent = "Exercise progress unavailable.";
       host.innerHTML = base + stat("Working sets", "—", 'Unavailable · <button class="pf-pill" data-retry>Retry</button>') + stat("Lifted volume", "—", "Unavailable");
     }
   }
+
+  var focusLifts = ["Squat (Barbell)", "Deadlift (Barbell)", "Bench Press (Barbell)", "Overhead Press (Barbell)", "Bent Over Row (Barbell)"];
+  var focusLabels = ["Squat", "Deadlift", "Bench", "OHP", "Row"];
+  var progressSeries = new Map(), selectedSession = "";
+  function renderProgress(list, totals) {
+    progressSeries = new Map();
+    totals.forEach(function (summary, i) {
+      Object.entries((summary && summary.estimates) || {}).forEach(function (entry) {
+        if (!progressSeries.has(entry[0])) progressSeries.set(entry[0], []);
+        progressSeries.get(entry[0]).push({ activity: list[i], best: entry[1] });
+      });
+    });
+    var names = Array.from(progressSeries.keys()).sort();
+    names = focusLifts.filter(function (name) { return progressSeries.has(name); })
+      .concat(names.filter(function (name) { return !focusLifts.includes(name); }));
+    $("[data-progress-body]").hidden = !names.length;
+    $("[data-progress-status]").textContent = names.length ? "" : "No weighted working sets of 1–10 reps in this period.";
+    if (!names.length) return;
+    var active = progressSeries.has(state.exercise) ? state.exercise : names[0];
+    function buttons(group) {
+      return '<div class="pf-pills">' + group.map(function (name) {
+        var index = focusLifts.indexOf(name), on = name === active;
+        return '<button type="button" class="pf-pill' + (on ? " is-active" : "") + '" data-lift="' + esc(name) +
+          '" aria-pressed="' + on + '">' + esc(index < 0 ? name : focusLabels[index]) + '</button>';
+      }).join("") + "</div>";
+    }
+    var more = names.slice(5);
+    $("[data-exercises]").innerHTML = buttons(names.slice(0, 5)) + (more.length ?
+      "<details" + (more.includes(active) ? " open" : "") + "><summary>More exercises (" + more.length +
+      ")</summary>" + buttons(more) + "</details>" : "");
+    drawProgress();
+  }
+  function drawProgress() {
+    var active = $('[data-lift][aria-pressed="true"]');
+    var rows = active && progressSeries.get(active.dataset.lift);
+    if (!rows || $("[data-progress]").hidden || $("[data-progress-body]").hidden) return;
+    rows = rows.slice().reverse();
+    $("[data-current-lift]").textContent = active.dataset.lift;
+    function select(id) {
+      var row = rows.find(function (p) { return p.activity.id === id; }) || rows[rows.length - 1];
+      selectedSession = row.activity.id;
+      $("[data-progress-chart]").querySelectorAll(".pf-bar").forEach(function (bar, i) {
+        bar.setAttribute("aria-pressed", String(rows[i] === row));
+      });
+      var set = row.best.set;
+      var calc = set.weight + " " + set.weightUnit + (set.reps === 1 ? " × 1 rep" : " × (1 + " + set.reps + "/30)");
+      $("[data-progress-set]").innerHTML = "<span><strong>" + esc(day(row.activity.date, { month: "short", day: "numeric", year: "numeric" })) +
+        "</strong> · Set " + esc(set.number) + ": " + esc(calc) + " → " + fmt(row.best.kg, 1) +
+        ' kg</span><button type="button" class="pf-pill" data-activity="' + esc(row.activity.id) + '">Open session</button>';
+    }
+    var points = rows.map(function (row, i) {
+      var label = day(row.activity.date, { day: "numeric", month: "short" }), set = row.best.set;
+      return { label: label, tick: i % Math.ceil(rows.length / 5) === 0 ? label : "", value: row.best.kg,
+        displayValue: fmt(row.best.kg, 1) + " kg", detail: set.weight + " " + set.weightUnit + " × " + set.reps + " reps",
+        href: row.activity.id };
+    });
+    PlatformCharts.bars($("[data-progress-chart]"), points, "kg", select);
+    select(selectedSession);
+  }
+  $("[data-exercises]").addEventListener("click", function (event) {
+    var button = event.target.closest("[data-lift]");
+    if (!button || button.dataset.lift === state.exercise) return;
+    state.exercise = button.dataset.lift;
+    selectedSession = "";
+    event.currentTarget.querySelectorAll("[data-lift]").forEach(function (item) {
+      item.classList.toggle("is-active", item === button);
+      item.setAttribute("aria-pressed", String(item === button));
+    });
+    drawProgress();
+    var c = current();
+    renderLinkedViews(c, c.period.filter(matches));
+  });
 
   // Weekly buckets for a year, daily ones for a month or week; time or distance.
   function renderVolume(r, list) {
@@ -356,10 +431,15 @@
       '<div class="pf-stats">' + stat("Time", C.clock(a.moving)) + (strength ? "" : stat("Distance", a.distance ? C.km(Math.round(a.km * 10) / 10) : "-", a.runType && a.distance ? C.pace(a.moving, a.km) : "") +
       stat("Climbing", a.elevation ? fmt(a.elevation) + " m" : "-")) + stat("Kudos", fmt(a.likes || 0)) + "</div>" +
       (text ? '<div data-description>' + (strength ? '<p class="pf-note" role="status">Loading exercises…</p>' : original) + "</div>" : "") +
-      photoGallery(a) +
-      '<div class="pf-actions"><a class="pf-btn pf-btn--primary" href="' + esc(a.url) + '" target="_blank" rel="noopener"><i class="fa-brands fa-strava"></i> Open on Strava</a></div>';
+      '<div data-session-footer' + (strength && text ? " hidden" : "") + '>' + photoGallery(a) +
+      '<div class="pf-actions"><a class="pf-btn pf-btn--primary" href="' + esc(a.url) + '" target="_blank" rel="noopener"><i class="fa-brands fa-strava"></i> Open on Strava</a></div></div>';
     if (!dialog.open) dialog.showModal();
-    if (strength && text) showStrengthDetails(a, text, body.querySelector("[data-description]"), original);
+    if (strength && text) {
+      var footer = body.querySelector("[data-session-footer]");
+      showStrengthDetails(a, text, body.querySelector("[data-description]"), original).then(function () {
+        footer.hidden = false;
+      });
+    }
   }
 
   function renderSessions(list) {
@@ -432,14 +512,21 @@
       return;
     }
     var c = current(), list = c.period.filter(matches);
+    $("[data-progress]").hidden = state.sport !== "Strength";
+    $("[data-progress-body]").hidden = true;
+    $("[data-progress-status]").textContent = "Loading exercise progress…";
     renderFilters(c.r, c.groups);
     renderStats(c.r, list);
+    renderHeatmap(c.r);
+    renderLinkedViews(c, list);
+    if (state.activity && !$("[data-activity-dialog]").open) openActivity(state.activity);
+  }
+
+  function renderLinkedViews(c, list) {
     renderVolume(c.r, list);
     renderSplits(c.groups, list);
-    renderHeatmap(c.r);
     renderSessions(list);
     history.replaceState(null, "", query({}));
-    if (state.activity && !$("[data-activity-dialog]").open) openActivity(state.activity);
   }
 
   function update(changes) {
@@ -523,5 +610,6 @@
   PlatformCharts.onResize($("[data-volume]"), function () {
     if ($("[data-training-results]").hidden) return;
     var c = current(); renderVolume(c.r, c.period.filter(matches));
+    drawProgress();
   });
 })();

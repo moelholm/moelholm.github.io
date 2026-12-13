@@ -31,6 +31,18 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
   <div data-training-results>
   <div class="pf-stats pf-training-stats" data-stats aria-live="polite"></div>
 
+  <article class="pf-panel pf-progress" data-progress hidden>
+    <header class="pf-panel__head"><h3>Exercise progress</h3></header>
+    <p class="pf-note" data-progress-status role="status"></p>
+    <div data-progress-body hidden>
+      <div data-exercises role="group" aria-label="Choose exercise"></div>
+      <p class="pf-meta"><strong data-current-lift></strong> · Estimated 1-rep max per session</p>
+      <div class="pf-chart" id="exercise-progress-chart" data-progress-chart></div>
+      <p class="pf-note" data-progress-set aria-live="polite"></p>
+      <p class="pf-note"><a href="https://en.wikipedia.org/wiki/One-repetition_maximum#Epley">Epley formula</a>: weight × (1 + reps / 30) for 2–10 reps. Singles use the weight lifted.</p>
+    </div>
+  </article>
+
   <article class="pf-panel pf-volume">
     <header class="pf-panel__head"><h3 data-volume-title>Time per day</h3><div class="pf-pills pf-pills--compact" data-metric role="group" aria-label="Measure"></div></header>
     <div class="pf-chart" data-volume></div>
