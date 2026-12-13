@@ -345,9 +345,9 @@
       var key = pill.getAttribute("data-set"), changes = {};
       changes[key] = pill.getAttribute("data-value");
       if (key === "metric") {
+        // Re-render everything so every generated link keeps the measure; the page stays put.
         state.metric = changes.metric;
-        history.replaceState(null, "", query({}));
-        var c = current(); renderVolume(c.r, c.period.filter(matches));
+        render();
         return;
       }
       if (key === "sport" && changes.sport !== "Running") changes.runType = "";

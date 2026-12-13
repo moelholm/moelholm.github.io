@@ -227,6 +227,9 @@ test("minor sports fold into Other, and the chart switches between time and dist
   await page.locator('[data-metric] [data-value="distance"]').click();
   await expect(page.locator("[data-volume-title]")).toHaveText("Distance per day");
   await expect(page).toHaveURL(/metric=distance/);
+  await page.locator("[data-sport-split] .pf-legend a", { hasText: "Running" }).click();
+  await expect(page).toHaveURL(/sport=Running.*metric=distance/);
+  await expect(page.locator("[data-volume-title]")).toHaveText("Distance per day");
   await page.locator('[data-years] [data-year="2026"]').click();
   await expect(page.locator("[data-volume-title]")).toHaveText("Distance per week");
   await page.locator("[data-volume] .pf-bar").last().focus();
