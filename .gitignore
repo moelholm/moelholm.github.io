@@ -20,6 +20,9 @@ __pycache__/
 # Publication staging and rollback data must never enter a commit.
 /.strava-sync-*/
 /.collection-backup-*/
+/.cache/strength.json
+/.cache/strength.tmp
+/site/training/strength/
 
 # Local env for fetch-toots.sh
 .env.local

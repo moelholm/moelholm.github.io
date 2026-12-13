@@ -168,6 +168,17 @@ test("Hevy sets open from All and archived activities retain their structured de
   expect(problems).toEqual([]);
 });
 
+test("stale strength data never replaces the original notes", async ({ page }) => {
+  await page.route("**/training/strength/*.json", route => route.fulfill({ json: {
+    [recent[1].id]: { digest: "old", workout: { status: "parsed", exercises: [] } }
+  } }));
+  await page.goto(`/training/?activity=${recent[1].id}`);
+  const dialog = page.locator("[data-activity-dialog]");
+  await expect(dialog).toContainText("Structured sets unavailable");
+  await expect(dialog).toContainText("Morning notes");
+  await expect(dialog).toContainText("Next time: 60m");
+});
+
 test("loads history only on demand and drills into the first month and week", async ({ page, problems }) => {
   const old = archive[archive.length - 1];
   const requests = [];

@@ -66,6 +66,8 @@ function setup() {
   const [cmd, ...args] = (process.env.TEST_JEKYLL || "bundle exec jekyll").split(/\s+/);
   execFileSync(cmd, [...args, "build", "--source", source, "--config", path.join(source, "_config.yml"),
     "--destination", build, "--drafts", "--future"], { cwd: path.join(repo, "site"), stdio: "inherit" });
+  execFileSync("python3", [path.join(repo, "tools/build_strength.py"), source,
+    path.join(build, "training/strength"), path.join(work, "strength-cache.json")]);
   for (const file of ["index.html", "training/index.html", "training/history/index.json"]) {
     if (fs.readFileSync(path.join(build, file), "utf8").includes(legacy.name)) throw Error("Rendered an unverified activity");
   }
@@ -74,7 +76,7 @@ function setup() {
 
 async function useStravaFixture(page) {
   // Only test browser responses are replaced. Static assets come from the normal preview build.
-  await page.route(url => url.hostname === "localhost" && (url.pathname.startsWith("/training/history/") ||
+  await page.route(url => url.hostname === "localhost" && (url.pathname.startsWith("/training/history/") || url.pathname.startsWith("/training/strength/") ||
     ["/", "/training/", "/training/photos.json", "/races/", `/assets/race-tracks/${gpsId}.json`].includes(url.pathname)),
     route => {
       const { pathname } = new URL(route.request().url());

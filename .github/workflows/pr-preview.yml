@@ -60,6 +60,7 @@ jobs:
         if: hashFiles('package-lock.json') != ''
         run: npm test
 
+      - uses: ./.github/actions/build-strength
       - name: Build Jekyll site with drafts and future posts
         run: |
           cd site

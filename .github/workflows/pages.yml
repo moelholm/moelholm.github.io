@@ -30,6 +30,7 @@ jobs:
           ref: master
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - uses: ./.github/actions/build-strength
       - name: Build Jekyll (from subfolder)
         uses: actions/jekyll-build-pages@v1
         with:
