@@ -37,7 +37,11 @@ TRAINING_DAYS = 183
 PER_PAGE = 200
 EXCLUDED = ("Walk", "Handcycle", "Velomobile")
 RECHECK_DAYS = 7
-DETAIL_BUDGET_SECONDS = 50 * 60
+# Long enough to spend a whole day's read quota in one run (about 2.5 h at the 15-minute limit), since
+# scheduled runs are sparse; the read reserve, not this budget, normally ends a backlog run.
+DETAIL_BUDGET_SECONDS = 5 * 60 * 60
+# Stop this long before the access token expires; the token is not renewed during a sync.
+TOKEN_MARGIN_SECONDS = 5 * 60
 # Read requests kept free in the 15-minute window and for the rest of the day's syncs.
 READ_RESERVE = (15, 150)
 SOURCE = "strava"
@@ -167,7 +171,7 @@ def fetch_description(headers: Dict[str, str], activity: dict, quota: dict | Non
     return str(detail.get("description") or "").strip()
 
 
-def add_details(token, activities, rows, previous_site, race_ids, today, log):
+def add_details(token, activities, rows, previous_site, race_ids, today, log, token_expires_at=None):
     """Add descriptions and photo links, which the listing lacks, reusing earlier imports where possible.
 
     Descriptions and photos are refreshed every sync for the last RECHECK_DAYS and otherwise fetched once, or
@@ -201,15 +205,18 @@ def add_details(token, activities, rows, previous_site, race_ids, today, log):
     queue.sort(key=lambda q: q[:4])
     done = skipped = 0
     quota, started = {}, time.monotonic()
+    deadline = started + DETAIL_BUDGET_SECONDS
+    if token_expires_at:
+        deadline = min(deadline, started + token_expires_at - time.time() - TOKEN_MARGIN_SECONDS)
     for rank, _, _, _, row, photos in queue:
         cost = 3 if photos else 1
         window, daily = (n - cost for n in quota.get("left", (READ_RESERVE[0] + cost, READ_RESERVE[1] + cost)))
-        if daily < READ_RESERVE[1] or time.monotonic() - started > DETAIL_BUDGET_SECONDS:
+        if daily < READ_RESERVE[1] or time.monotonic() > deadline:
             break
         if window < READ_RESERVE[0]:
             # Strava resets the short window on quarter hours; wait for it only for new or changed activities.
             wait = 900 - time.time() % 900 + 5
-            if rank == 2 or time.monotonic() - started + wait > DETAIL_BUDGET_SECONDS:
+            if rank == 2 or time.monotonic() + wait > deadline:
                 break
             time.sleep(wait)
             quota.clear()
@@ -276,7 +283,7 @@ def race_record(activity, row):
 
 
 def sync_training(token: str, repo_root: Path, log=print, *, today: date | None = None,
-                  activities=None, previous_site=None, race_ids=frozenset()) -> int:
+                  activities=None, previous_site=None, race_ids=frozenset(), token_expires_at=None) -> int:
     today = today or datetime.now(timezone.utc).date()
     recent_from = today - timedelta(days=TRAINING_DAYS - 1)
     target = repo_root / "site" / "_data" / "training.json"
@@ -287,7 +294,7 @@ def sync_training(token: str, repo_root: Path, log=print, *, today: date | None 
     ordered = sorted((compact(a) for a in activities), key=lambda e: (e["date"], e["time"]), reverse=True)
     entries = [e for e in ordered if e["date"] >= recent_from.isoformat()]
     older = [e for e in ordered if e["date"] < recent_from.isoformat()]
-    add_details(token, activities, entries + older, previous_site, race_ids, today, log)
+    add_details(token, activities, entries + older, previous_site, race_ids, today, log, token_expires_at)
     months = {}
     for row in older:
         month = date.fromisoformat(row["date"]).strftime("%Y-%m")

@@ -18,6 +18,8 @@ jobs:
   fetch:
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    # The detail sync may spend up to 5 h waiting on Strava's 15-minute read window.
+    timeout-minutes: 340
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -48,11 +50,14 @@ jobs:
           AWS_SSM_APP_PATH: ${{ secrets.AWS_SSM_APP_PATH }}
         run: |
           set -euo pipefail
-          token=$(python tools/strava_token.py)
+          out=$(python tools/strava_token.py --expires-at)
+          token=${out%%$'\n'*}
+          expires_at=${out##*$'\n'}
           # Mask immediately so it never appears in logs (past this point any occurrence is redacted)
           echo "::add-mask::$token"
           # Write output WITHOUT printing the value to the log (redirect only)
           echo "token=$token" >> "$GITHUB_OUTPUT"
+          echo "expires_at=$expires_at" >> "$GITHUB_OUTPUT"
 
       - name: Fetch Strava activities (composite)
         uses: ./.github/actions/fetch-collection
@@ -66,4 +71,5 @@ jobs:
           python_deps: boto3 Pillow
         env:
           STRAVA_ACCESS_TOKEN: ${{ steps.token.outputs.token }}
+          STRAVA_TOKEN_EXPIRES_AT: ${{ steps.token.outputs.expires_at }}
           AWS_SSM_APP_PATH: ${{ secrets.AWS_SSM_APP_PATH }}
