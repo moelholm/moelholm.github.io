@@ -9,11 +9,14 @@
   var C = PlatformCore, esc = PlatformCharts.esc, stat = PlatformCharts.stat, fmt = C.fmt;
   var DATA = JSON.parse(dataEl.textContent);
   var all = C.prepareTraining(DATA.activities, DATA.races);
-  var VIEWS = [["week", "Week"], ["month", "Month"], ["all", "6 months"], ["year", "Year"]];
-  var PAGE_SIZE = 12;
+  var VIEWS = [["year", "Year"], ["month", "Month"], ["week", "Week"]], METRICS = [["time", "Time"], ["distance", "Distance"]];
+  var DEFAULT_VIEW = "month", MAIN_SPORTS = 4, PAGE_SIZE = 12;
   var today = new Date().toISOString().slice(0, 10);
   var window6 = C.rangeOf("all", today);
   var state = {}, archiveMonths = DATA.archiveMonths || [], loaded = new Set(), pending = new Map(), idIndex, revision = 0;
+  // The main sports come from the embedded recent training, which never changes during a visit; every other sport,
+  // including ones only found in loaded history, is "Other". So the group means the same in every period.
+  var main = new Set(C.sportGroups(all, MAIN_SPORTS).parts.map(function (g) { return g.label; }).filter(function (l) { return l !== C.OTHER; }));
   var start = archiveMonths.length ? archiveMonths.slice().sort()[0] + "-01" : window6.from;
   var formatters = {};
 
@@ -23,26 +26,27 @@
     var f = formatters[key] || (formatters[key] = new Intl.DateTimeFormat("en-GB", Object.assign({ timeZone: "UTC" }, opts)));
     return f.format(new Date(iso + "T12:00:00Z"));
   }
-  function overview() { return state.view === "all" || state.view === "year"; }
+  function overview() { return state.view === "year"; }
 
   // State <-> address, so every view can be linked to and the browser's back button works.
   function fromQuery(search) {
     var q = new URLSearchParams(search);
-    var view = VIEWS.some(function (v) { return v[0] === q.get("view"); }) ? q.get("view") : "all";
+    var view = VIEWS.some(function (v) { return v[0] === q.get("view"); }) ? q.get("view") : DEFAULT_VIEW;
     var date = C.trainingAnchor(q.get("date"), today, start);
     if (q.get("view") === "history") { view = "year"; date = start; }
     var activity = /^\d+$/.test(q.get("activity") || "") ? q.get("activity") : "";
     var page = Number(q.get("page"));
     state = { view: view, anchor: date, sport: q.get("sport") || "", runType: q.get("type") || "", activity: activity,
-      page: Number.isSafeInteger(page) && page > 0 ? page : 1 };
+      metric: q.get("metric") === "distance" ? "distance" : "time", page: Number.isSafeInteger(page) && page > 0 ? page : 1 };
     if (state.runType) state.sport = "Running";
   }
   function query(changes) {
     var s = Object.assign({}, state, changes), q = new URLSearchParams();
-    if (s.view !== "all") q.set("view", s.view);
-    if (s.view !== "all" || s.anchor !== today) q.set("date", s.anchor);
+    if (s.view !== DEFAULT_VIEW) q.set("view", s.view);
+    if (s.view !== DEFAULT_VIEW || s.anchor !== today) q.set("date", s.anchor);
     if (s.sport) q.set("sport", s.sport);
     if (s.runType) q.set("type", s.runType);
+    if (s.metric === "distance") q.set("metric", s.metric);
     if (s.activity) q.set("activity", s.activity);
     if (s.page > 1 && !("view" in changes || "sport" in changes)) q.set("page", s.page);
     var text = q.toString();
@@ -56,13 +60,19 @@
     return r;
   }
   function within(r) { return function (a) { return a.date >= r.from && a.date <= r.to; }; }
-  function matches(a) { return (!state.sport || a.group === state.sport) && (!state.runType || a.runType === state.runType); }
+  function inSport(a) { return !state.sport || (state.sport === C.OTHER ? !main.has(a.group) : a.group === state.sport); }
+  function matches(a) { return inSport(a) && (!state.runType || a.runType === state.runType); }
 
+  function dateSpan(from, to) {
+    var sameMonth = from.slice(0, 7) === to.slice(0, 7);
+    return day(from, sameMonth ? { day: "numeric" } : { day: "numeric", month: "short" }) + " – " + day(to, { day: "numeric", month: "short", year: "numeric" });
+  }
+  // Weeks lead with their number; the dates follow as secondary detail.
   function rangeLabel(r) {
-    if (state.view === "year") return r.from.slice(0, 4);
-    if (state.view === "month") return day(r.from, { month: "long", year: "numeric" });
-    var sameMonth = r.from.slice(0, 7) === r.to.slice(0, 7);
-    return day(r.from, sameMonth ? { day: "numeric" } : { day: "numeric", month: "short" }) + " – " + day(r.to, { day: "numeric", month: "short", year: "numeric" });
+    if (state.view === "year") return "<strong>" + r.from.slice(0, 4) + "</strong>";
+    if (state.view === "month") return "<strong>" + day(r.from, { month: "long", year: "numeric" }) + "</strong>";
+    var from = C.rangeOf("week", state.anchor).from;
+    return "<strong>Week " + C.isoWeek(from).week + "</strong><small>" + dateSpan(from, C.addDays(from, 6)) + "</small>";
   }
 
   function pills(selector, key, options, swatch) {
@@ -73,14 +83,28 @@
     }).join("");
   }
 
-  function renderFilters(r, period) {
+  // Years work like the races page; within a year, step month by month or week by week.
+  function years() {
+    var out = [];
+    for (var y = Number(today.slice(0, 4)); y >= Number(start.slice(0, 4)); y--) out.push(String(y));
+    return out;
+  }
+  function renderFilters(r, groups) {
+    var year = state.anchor.slice(0, 4);
+    $("[data-years]").innerHTML = years().map(function (y) {
+      return '<button type="button" class="pf-pill' + (y === year ? " is-active" : "") + '" data-year="' + y + '" aria-pressed="' + (y === year) + '">' + y + "</button>";
+    }).join("");
     pills("[data-views]", "view", VIEWS);
-    $("[data-range-label]").textContent = rangeLabel(r);
+    $("[data-stepper]").hidden = state.view === "year";
+    $("[data-range-label]").innerHTML = rangeLabel(r);
     $('[data-step="-1"]').disabled = r.from <= start;
     $('[data-step="1"]').disabled = r.to >= today;
-    pills("[data-sports]", "sport", [["", "All"]].concat(C.sportSplit(period).map(function (g) { return [g.label, g.label]; })));
-    var runTypes = state.sport === "Running" || state.sport === "" ? C.runTypeSplit(period) : [];
-    $("[data-run-types]").hidden = !runTypes.length;
+    var sports = [["", "All"]].concat(groups.parts.map(function (g) { return [g.label, g.label]; }));
+    if (state.sport && !sports.some(function (o) { return o[0] === state.sport; })) sports.push([state.sport, state.sport]);
+    pills("[data-sports]", "sport", sports);
+    // Run types only make sense once running is picked.
+    var runTypes = state.sport === "Running" ? C.runTypeSplit(groups.period) : [];
+    $("[data-run-types]").hidden = state.sport !== "Running";
     pills("[data-run-types]", "runType", [["", "All runs"]].concat(runTypes.map(function (g) { return [g.type, g.label]; })), true);
   }
 
@@ -109,50 +133,53 @@
       stat("Longest run", s.longestRun ? C.km(Math.round(s.longestRun.km * 10) / 10) : "-", s.longestRun ? day(s.longestRun.date, { day: "numeric", month: "short" }) : "");
   }
 
-  // Daily, weekly or monthly buckets keep the chart usable at each scale.
+  // Weekly buckets for a year, daily ones for a month or week; time or distance.
   function renderVolume(r, list) {
+    var distance = state.metric === "distance";
+    function point(b, label, tick, prefix, href) {
+      return { label: label, tick: tick, value: distance ? b.km : b.secs / 3600, displayValue: distance ? fmt(b.km, 1) + " km" : C.hoursMinutes(b.secs),
+        detail: prefix + b.count + " sessions · " + (distance ? C.hoursMinutes(b.secs) : fmt(b.km, 1) + " km"), href: href };
+    }
     var points;
     if (state.view === "year") {
-      points = C.monthlyTraining(list, r.from, r.to).map(function (m, i, months) {
-        var label = day(m.start, { month: "short", year: "numeric" });
-        return { label: label, tick: i % Math.ceil(months.length / 5) ? "" : label, value: m.secs / 3600, displayValue: C.hoursMinutes(m.secs),
-          detail: m.count + " sessions · " + fmt(m.km, 1) + " km", href: query({ view: "month", anchor: m.start }) };
-      });
-    } else if (state.view === "all") {
-      var weeks = C.weeklyVolume(list, 27, r.to);
-      points = weeks.map(function (w, i) {
-        var label = day(w.start, { day: "numeric", month: "short" });
-        return { label: "Week of " + label, tick: (weeks.length - 1 - i) % 4 ? "" : label, value: w.secs / 3600, displayValue: C.hoursMinutes(w.secs),
-          detail: w.count + " sessions · " + fmt(w.km, 1) + " km", href: query({ view: "week", anchor: w.start }) };
+      var first = C.addDays(r.from, -C.weekday(r.from)), count = Math.ceil(((Date.parse(r.to) - Date.parse(first)) / 864e5 + 1) / 7), lastMonth = "";
+      points = C.weeklyVolume(list, count, r.to).map(function (w) {
+        var shown = w.start < r.from ? r.from : w.start, month = shown.slice(5, 7), tick = "";
+        if (month !== lastMonth) { tick = Number(month) % 2 ? day(shown, { month: "short" }) : ""; lastMonth = month; }
+        return point(w, "Week " + C.isoWeek(w.start).week, tick, dateSpan(w.start, C.addDays(w.start, 6)) + " · ", query({ view: "week", anchor: shown }));
       });
     } else {
       points = C.dailyVolume(list, r.from, r.to).map(function (d, i) {
         var label = state.view === "week" ? day(d.date, { weekday: "short" }) : String(i + 1);
-        return { label: day(d.date, { weekday: "short", day: "numeric", month: "short" }), tick: state.view === "week" || i % 5 === 0 ? label : "",
-          value: d.secs / 3600, displayValue: C.hoursMinutes(d.secs), detail: d.count + " sessions · " + fmt(d.km, 1) + " km" };
+        return point(d, day(d.date, { weekday: "short", day: "numeric", month: "short" }), state.view === "week" || i % 5 === 0 ? label : "", "");
       });
     }
-    $("[data-volume-title]").textContent = state.view === "year" ? "Hours per month" : state.view === "all" ? "Hours per week" : "Hours per day";
-    PlatformCharts.bars($("[data-volume]"), points, "h", function (href) {
+    pills("[data-metric]", "metric", METRICS);
+    $("[data-volume-title]").textContent = (distance ? "Distance" : "Time") + " per " + (state.view === "year" ? "week" : "day");
+    PlatformCharts.bars($("[data-volume]"), points, distance ? "km" : "h", function (href) {
       history.pushState(null, "", href);
       fromQuery(location.search);
       render();
     });
   }
 
-  function renderSplits(period, list) {
-    var runs = C.runTypeSplit(state.sport && state.sport !== "Running" ? [] : list.filter(function (a) { return a.runType; }));
+  // Sports first, then run types: each step down the page is more specific, and both follow the filters.
+  function renderSplits(groups, list) {
+    var sports = state.sport ? C.sportSplit(list) : groups.parts;
+    $("[data-sport-split]").innerHTML = PlatformCharts.donut(sports.map(function (g) {
+      return { label: g.label, value: g.secs, sub: g.count + " sessions · " + C.hoursMinutes(g.secs) + (g.km >= 1 ? " · " + fmt(g.km) + " km" : ""), href: query({ sport: g.label, runType: "" }) };
+    }), String(list.length), "sessions");
+    var runPanel = $("[data-run-panel]");
+    runPanel.hidden = Boolean(state.sport) && state.sport !== "Running";
+    var runs = C.runTypeSplit(runPanel.hidden ? [] : list);
     $("[data-run-split]").innerHTML = PlatformCharts.donut(runs.map(function (g) {
       return { label: g.label, value: g.secs, swatch: "run-" + g.type, sub: g.count + " runs · " + fmt(g.km) + " km · " + C.hoursMinutes(g.secs), href: query({ sport: "Running", runType: g.type }) };
     }), String(runs.reduce(function (n, g) { return n + g.count; }, 0)), "runs");
-    var sports = C.sportSplit(period);
-    $("[data-sport-split]").innerHTML = PlatformCharts.donut(sports.map(function (g) {
-      return { label: g.label, value: g.secs, sub: g.count + " sessions · " + C.hoursMinutes(g.secs) + (g.km >= 1 ? " · " + fmt(g.km) + " km" : ""), href: query({ sport: g.label, runType: "" }) };
-    }), String(period.length), "sessions");
   }
 
-  // GitHub-style calendar of the six months: one column per week, one cell per day, shaded by training time.
+  // GitHub-style calendar of the year, or of the six months up to a month or week: one column per week, one cell per day.
   function heatRange(r) {
+    if (state.view === "year") return { from: r.from, to: r.to };
     var end = r.from < window6.from && r.to < today ? r.to : today;
     var from = C.rangeOf("all", end).from;
     if (from < start) from = start;
@@ -237,7 +264,13 @@
     }).join("");
   }
 
-  function current() { var r = range(); return { r: r, period: all.filter(within(r)) }; }
+  function current() {
+    var r = range(), period = all.filter(within(r));
+    var other = C.sportSplit(period).map(function (g) { return g.label; }).filter(function (l) { return !main.has(l); });
+    var groups = C.sportGroups(period, MAIN_SPORTS, other);
+    groups.period = period;
+    return { r: r, period: period, groups: groups };
+  }
 
   function missingFiles() {
     var r = range(), ranges = [r, heatRange(r)];
@@ -275,7 +308,7 @@
     $("[data-training-results]").hidden = Boolean(wait);
     status.hidden = !wait;
     if (wait) {
-      renderFilters(range(), []);
+      renderFilters(range(), { parts: [], other: [], period: [] });
       status.textContent = "Loading older sessions…";
       Promise.all(files.map(loadFile)).then(function () {
         if (version === revision) render();
@@ -285,10 +318,10 @@
       return;
     }
     var c = current(), list = c.period.filter(matches);
-    renderFilters(c.r, c.period);
+    renderFilters(c.r, c.groups);
     renderStats(c.r, list);
     renderVolume(c.r, list);
-    renderSplits(c.period, list);
+    renderSplits(c.groups, list);
     renderHeatmap(c.r);
     renderSessions(list);
     history.replaceState(null, "", query({}));
@@ -304,10 +337,22 @@
 
   root.addEventListener("click", function (e) {
     if (e.target.closest("[data-retry]")) { render(); return; }
+    var yearPill = e.target.closest("[data-year]");
+    if (yearPill) {
+      var y = yearPill.getAttribute("data-year");
+      update({ view: "year", anchor: y === today.slice(0, 4) ? today : y + "-12-31" });
+      return;
+    }
     var pill = e.target.closest("[data-set]");
     if (pill) {
       var key = pill.getAttribute("data-set"), changes = {};
       changes[key] = pill.getAttribute("data-value");
+      if (key === "metric") {
+        // Re-render everything so every generated link keeps the measure; the page stays put.
+        state.metric = changes.metric;
+        render();
+        return;
+      }
       if (key === "sport" && changes.sport !== "Running") changes.runType = "";
       if (key === "runType" && changes.runType) changes.sport = "Running";
       update(changes);

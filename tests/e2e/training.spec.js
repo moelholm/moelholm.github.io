@@ -9,10 +9,10 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("filters by sport and run type", async ({ page, problems }) => {
-  await page.goto("/training/");
+  await page.goto("/training/?view=year");
   const data = await platformData(page);
   const recent = await page.evaluate(rows => {
-    const r = PlatformCore.rangeOf("all", new Date().toISOString().slice(0, 10));
+    const r = PlatformCore.rangeOf("year", new Date().toISOString().slice(0, 10));
     return rows.filter(a => a.date >= r.from && a.date <= r.to).length;
   }, data.activities);
   await expect(page.locator("[data-summary]")).toHaveText(`${recent} sessions`);
@@ -32,12 +32,17 @@ test("filters by sport and run type", async ({ page, problems }) => {
   await page.goForward();
   await expect(page.getByRole("link", { name: "Page 2" })).toHaveAttribute("aria-current", "page");
 
+  await expect(page.locator("[data-run-types]")).toBeHidden();
   await page.locator('[data-sports] [data-value="Strength"]').click();
   await expect(page).not.toHaveURL(/page=2/);
   await expect(page.locator("[data-run-types]")).toBeHidden();
   await expect(sessions(page).locator(".pf-tag").first()).toHaveText("Strength");
+  await expect(page.locator("[data-sport-split] .pf-legend li")).toHaveText([/^Strength · 100%/]);
+  await expect(page.locator("[data-run-panel]")).toBeHidden();
 
   await page.locator('[data-sports] [data-value="Running"]').click();
+  await expect(page.locator("[data-run-types]")).toBeVisible();
+  await expect(page.locator("[data-run-panel]")).toBeVisible();
   await page.locator('[data-run-types] [data-value="long"]').click();
   await expect(sessions(page).locator(".pf-tag").first()).toHaveText("Long run");
   await expect(page).toHaveURL(/sport=Running&type=long/);
@@ -46,12 +51,15 @@ test("filters by sport and run type", async ({ page, problems }) => {
 
 test("steps through weeks and months, and the heatmap opens a day's week", async ({ page, problems }) => {
   await page.goto("/training/");
-  await expect(page.locator("[data-volume] .pf-bar")).toHaveCount(27);
+  await expect(page.locator('[data-views] [data-value="month"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("[data-volume] .pf-bar")).toHaveCount(31);
   await expect(page.locator('[data-step="-1"]')).toBeEnabled();
 
   await page.locator('[data-views] [data-value="week"]').click();
   await expect(page.locator("[data-volume] .pf-bar")).toHaveCount(7);
   await expect(page.locator('[data-step="1"]')).toBeDisabled();
+  await expect(page.locator("[data-range-label] strong")).toHaveText("Week 50");
+  await expect(page.locator("[data-range-label] small")).toHaveText("7 – 13 Dec 2026");
   const thisWeek = await page.locator("[data-range-label]").textContent();
   await page.locator('[data-step="-1"]').click();
   await expect(page.locator("[data-range-label]")).not.toHaveText(thisWeek);
@@ -79,12 +87,13 @@ test("run types are deep-linkable from the run type chart", async ({ page, probl
   expect(problems).toEqual([]);
 });
 
-test("unknown view or date in the address falls back to the six-month view", async ({ page, problems }) => {
+test("unknown view or date in the address falls back to the month view", async ({ page, problems }) => {
   await page.goto("/training/");
   const latest = (await platformData(page)).activities.map((a) => a.date).sort().pop();
   const later = new Date(Date.parse(latest) + 10 * 864e5).toISOString().slice(0, 10);
   await page.goto(`/training/?view=${encodeURIComponent("<img src=x onerror=window.__pwn=1>")}&date=${later}`);
-  await expect(page.locator('[data-views] [data-value="all"]')).toHaveClass(/is-active/);
+  await expect(page.locator('[data-views] [data-value="month"]')).toHaveClass(/is-active/);
+  await expect(page.locator('[data-views] [data-value="all"]')).toHaveCount(0);
   await expect(page.locator("[data-stats] img")).toHaveCount(0);
   expect(await page.evaluate(() => window.__pwn)).toBeUndefined();
   expect(problems).toEqual([]);
@@ -150,18 +159,23 @@ test("loads history only on demand and drills into the first month and week", as
   await page.goto("/training/");
   await expect(sessions(page).first()).toBeVisible();
   expect(requests).toEqual([]);
-  await page.getByRole("button", { name: "Year", exact: true }).click();
-  while (await page.locator('[data-step="-1"]').isEnabled()) await page.locator('[data-step="-1"]').click();
-  await expect(page.locator("[data-range-label]")).toHaveText("2025");
-  await expect(page.locator("[data-volume-title]")).toHaveText("Hours per month");
+  await page.locator('[data-years] [data-year="2025"]').click();
+  await expect(page).toHaveURL(/view=year&date=2025-12-31/);
+  await expect(page.locator('[data-years] [data-year="2025"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("[data-stepper]")).toBeHidden();
+  await expect(page.locator("[data-volume-title]")).toHaveText("Time per week");
+  await expect(page.locator("[data-volume] .pf-bar")).toHaveCount(53);
   await page.locator("[data-volume] .pf-bar").first().focus();
-  await expect(page.locator("[data-volume] .pf-tip")).toContainText("17 h 13 min");
+  await expect(page.locator("[data-volume] .pf-tip")).toContainText("Week 1 · 2 h 47 min");
   await expect(sessions(page)).toHaveCount(12);
   await page.getByRole("link", { name: "Page 2" }).click();
   await expect(sessions(page)).toHaveCount(Math.min(12, archive.length - 12));
   expect(requests.slice().sort()).toEqual(["2025-01.json", "2025-02.json"]);
   await page.locator("[data-volume] .pf-bar").first().click();
-  await expect(page).toHaveURL(/view=month&date=2025-01-01/);
+  await expect(page).toHaveURL(/view=week&date=2025-01-01/);
+  await expect(page.locator('[data-step="-1"]')).toBeDisabled();
+  await page.locator('[data-views] [data-value="month"]').click();
+  await expect(page.locator("[data-range-label]")).toHaveText("January 2025");
   await expect(page.locator('[data-step="-1"]')).toBeDisabled();
   await page.locator('[data-step="1"]').click();
   await expect(page.locator("[data-range-label]")).toHaveText("February 2025");
@@ -192,5 +206,43 @@ test("historical fetch failures can be retried without losing the selected range
   await expect(page.locator("[data-range-label]")).toHaveText("January 2025");
   await expect(page.locator("[data-summary]")).toHaveText("0 sessions");
   expect(requests).toBe(2);
+  expect(problems).toEqual([]);
+});
+
+test("minor sports fold into Other, and the chart switches between time and distance", async ({ page, problems }) => {
+  await page.goto("/training/?view=year");
+  const sports = page.locator("[data-sports] .pf-pill");
+  await expect(sports).toHaveText(["All", "HYROX training", "Running", "Strength", "Ride", "Other"]);
+  await expect(page.locator("[data-sport-split] .pf-legend li").last()).toContainText("Other");
+  await page.locator('[data-sports] [data-value="Other"]').click();
+  await expect(page).toHaveURL(/sport=Other/);
+  await expect(page.locator("[data-sport-split] .pf-legend strong")).toHaveText([/^Hiking/, /^Walk/]);
+  await expect(page.locator("[data-summary]")).toHaveText("2 sessions");
+  // A week with a single minor sport still finds it under Other.
+  await page.locator('[data-day="2026-11-02"]').click();
+  await expect(page).toHaveURL(/view=week&date=2026-11-02&sport=Other/);
+  await expect(page.locator("[data-summary]")).toHaveText("1 session");
+  await expect(page.locator('[data-sports] [data-value="Other"]')).toHaveAttribute("aria-pressed", "true");
+
+  // Loading older history (with a bigger, history-only sport) does not change what Other holds.
+  await page.locator('[data-years] [data-year="2025"]').click();
+  await expect(page.locator("[data-sport-split] .pf-legend strong")).toHaveText([/^Swimming/]);
+  await page.locator('[data-years] [data-year="2026"]').click();
+  await expect(page.locator("[data-summary]")).toHaveText("2 sessions");
+  await page.locator("[data-sport-split] .pf-legend a", { hasText: "Walk" }).click();
+  await expect(sessions(page)).toHaveCount(1);
+  await expect(page.locator('[data-sports] [data-value="Walk"]')).toHaveAttribute("aria-pressed", "true");
+
+  await page.locator('[data-sports] [data-value=""]').click();
+  await expect(page.locator("[data-volume-title]")).toHaveText("Time per week");
+  await page.locator('[data-metric] [data-value="distance"]').click();
+  await expect(page.locator("[data-volume-title]")).toHaveText("Distance per week");
+  await expect(page).toHaveURL(/metric=distance/);
+  await page.locator("[data-volume] .pf-bar").last().focus();
+  await expect(page.locator("[data-volume] .pf-tip")).toContainText(" km");
+  await page.locator("[data-sport-split] .pf-legend a", { hasText: "Running" }).click();
+  await expect(page).toHaveURL(/sport=Running.*metric=distance/);
+  await page.locator('[data-views] [data-value="month"]').click();
+  await expect(page.locator("[data-volume-title]")).toHaveText("Distance per day");
   expect(problems).toEqual([]);
 });

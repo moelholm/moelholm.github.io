@@ -139,6 +139,23 @@ test("sport split groups strength workouts and HYROX/HIIT and sorts by time", ()
     [["Strength", 3600, 2], ["Running", 1000, 1], ["HYROX training", 900, 2], ["Gravel ride", 300, 1]]);
 });
 
+test("minor sports fold into Other only when at least two would", () => {
+  const rows = ["run", "strength", "ride", "hike", "walk"].map((sport, i) => ({ sport, moving: 1000 - i * 100, distance: 1000 }));
+  const folded = Core.sportGroups(rows, 3);
+  assert.deepEqual(folded.parts.map((g) => [g.label, g.secs, g.count]),
+    [["Running", 1000, 1], ["Strength", 900, 1], ["Ride", 800, 1], ["Other", 1300, 2]]);
+  assert.deepEqual(folded.other, ["Hiking", "Walk"]);
+  assert.deepEqual(Core.sportGroups(rows.slice(0, 4), 3).parts.map((g) => g.label), ["Running", "Strength", "Ride", "Hiking"]);
+  assert.deepEqual(Core.sportGroups(rows.slice(3), 3, folded.other).parts.map((g) => [g.label, g.count]), [["Other", 2]]);
+});
+
+test("ISO week numbers follow the week's Thursday across year ends", () => {
+  assert.deepEqual(Core.isoWeek("2026-12-09"), { year: 2026, week: 50 });
+  assert.deepEqual(Core.isoWeek("2025-12-29"), { year: 2026, week: 1 });
+  assert.deepEqual(Core.isoWeek("2027-01-03"), { year: 2026, week: 53 });
+  assert.deepEqual(Core.isoWeek("2025-01-05"), { year: 2025, week: 1 });
+});
+
 test("decodePolyline decodes the reference encoded polyline", () => {
   const pts = Core.decodePolyline("_p~iF~ps|U_ulLnnqC_mqNvxq`@");
   assert.deepEqual(pts, [[38.5, -120.2], [40.7, -120.95], [43.252, -126.453]]);

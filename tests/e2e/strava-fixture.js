@@ -14,7 +14,11 @@ const row = (id, day, i) => ({
 });
 const recent = Array.from({ length: 60 }, (_, i) => row(910000, date(today, -i), i));
 const archive = Array.from({ length: 35 }, (_, i) => row(920000, date("2025-01-01", i), i)).reverse();
+archive[0].sport = "swim";  // a sport only in history, bigger than the recent minor ones
 archive[archive.length - 1].photos = [{ thumb: photo + "?size=400", url: photo }];
+// A few minor sports, older than the dashboard's four weeks, for the "Other" group.
+recent.push(...[["ride", 900], ["hike", 600], ["walk", 500]].map(([sport, moving], i) =>
+  ({ ...row(930000, date(today, -35 - i * 5), 1), id: String(930000 + i), name: `Synthetic ${sport}`, url: `https://www.strava.com/activities/${930000 + i}`, sport, moving })));
 recent[0].description = "Synthetic session notes";
 recent[0].photos = [{ thumb: photo + "?size=400", url: photo }];
 

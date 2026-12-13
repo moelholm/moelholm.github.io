@@ -636,9 +636,21 @@ $run-type-colors: (easy: #10b981, long: #22b8cf, workout: #f59e0b, race: #f43f5e
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  strong { min-width: 9.5rem; color: #fff; font-size: 0.9rem; text-align: center; }
+  &[hidden] { display: none; }
   .pf-pill { min-width: 2.4rem; &:disabled { opacity: 0.3; cursor: default; } }
 }
+.pf-stepper__label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 9.5rem;
+  line-height: 1.2;
+  strong { color: #fff; font-size: 0.9rem; }
+  small { color: $text-muted; font-size: 0.75rem; }
+}
+.pf-pills--compact { padding-bottom: 0; .pf-pill { padding: 0.2rem 0.7rem; font-size: 0.8rem; } }
+.pf-volume, .pf-heatpanel, .pf-sessions { margin-bottom: 0.8rem; }
+.pf-splits:has(> [hidden]) { grid-template-columns: minmax(0, 1fr); }
 .pf-heatmap svg { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
 .pf-heatmap rect { cursor: pointer; }
 $heat-levels: ($surface-3, rgba(16, 185, 129, 0.3), rgba(16, 185, 129, 0.55), rgba(16, 185, 129, 0.8), #34d399);
