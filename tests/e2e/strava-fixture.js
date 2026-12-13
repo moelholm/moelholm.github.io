@@ -26,6 +26,7 @@ recent[17].description = "Bench Press\nSet 1: 40 kg x 3";
 recent[21].description = ["Squat", "Deadlift", "Bench Press", "Overhead Press", "Bent Over Row"]
   .map(name => `${name} (Barbell)\nSet 1: 30 kg x 3`).join("\n\n");
 archive[1].sport = "workout";
+archive.find(a => a.sport === "strength" && a !== archive[1]).description = "Bench Press\nSet 1: 60 kg x 12";
 archive[1].description = "Logged with hevyapp.com\n\nBench Press\nSet 1: 30 kg x 4 [Warm-up]";
 recent[0].photos = [{ thumb: photo + "?size=400", url: photo }];
 recent[1].photos = recent[0].photos;

@@ -69,7 +69,7 @@ test("period overview switches between general, running and precomputed strength
   await expect(cards.nth(2).locator("strong")).toHaveText("2");
   await expect(cards.nth(2)).toContainText("From 1 of 3 sessions");
   await expect(cards.nth(3).locator("strong")).toHaveText("350 kg");
-  expect(requests).toEqual(["/training/strength/summary/2026-12.json"]);
+  expect(requests.sort()).toEqual(["/training/strength/records.json", "/training/strength/summary/2026-12.json"]);
 });
 
 test("steps through weeks and months, and the heatmap opens a day's week", async ({ page, problems }) => {
@@ -132,6 +132,23 @@ test("exercise progress links a period estimate to its source set and session", 
   await page.locator('[data-sports] [data-value="Running"]').click();
   await expect(panel).toBeHidden();
   expect(problems).toEqual([]);
+});
+
+test("weight and volume share the chart and link archived all-time records to their session", async ({ page }) => {
+  await page.goto("/training/?sport=Strength&exercise=Bench+Press");
+  const panel = page.locator("[data-progress]");
+  await panel.getByRole("button", { name: "Max weight", exact: true }).click();
+  await expect(panel.locator("[data-progress-set]")).toContainText("50 kg × 4 reps → 50.0 kg");
+  await panel.getByRole("button", { name: "Max set volume" }).click();
+  await expect(page).toHaveURL(/measure=volume/);
+  await page.reload();
+  await expect(panel.locator("[data-progress-set]")).toContainText("50 kg × 4 reps → 200.0 kg");
+  await expect(panel.getByText("Epley formula")).toBeHidden();
+  const values = panel.getByRole("row", { name: /Max set volume/ }).getByRole("link");
+  await expect(values.first()).toContainText("200.0 kg");
+  await expect(values.last()).toContainText("720.0 kg");
+  await values.last().click();
+  await expect(page.locator("[data-activity-dialog]")).toContainText("60 kg × 12 reps");
 });
 
 test("run types are deep-linkable from the run type chart", async ({ page, problems }) => {

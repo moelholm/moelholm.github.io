@@ -11,6 +11,7 @@
   var all = C.prepareTraining(DATA.activities, DATA.races);
   var VIEWS = [["year", "Year"], ["month", "Month"], ["week", "Week"]], METRICS = [["time", "Time"], ["distance", "Distance"]];
   var DEFAULT_VIEW = "month", MAIN_SPORTS = 4, PAGE_SIZE = 12;
+  var liftMetrics = [["estimate", "Estimated 1RM"], ["weight", "Max weight"], ["volume", "Max set volume"]];
   var today = new Date().toISOString().slice(0, 10);
   var window6 = C.rangeOf("all", today);
   var state = {}, archiveMonths = DATA.archiveMonths || [], loaded = new Set(), pending = new Map(), idIndex, revision = 0;
@@ -40,6 +41,7 @@
     state = { view: view, anchor: date, sport: q.get("sport") || "", runType: q.get("type") || "", exercise: q.get("exercise") || "", activity: activity,
       metric: q.get("metric") === "distance" ? "distance" : "time", page: Number.isSafeInteger(page) && page > 0 ? page : 1 };
     if (state.runType) state.sport = "Running";
+    state.liftMetric = liftMetrics.some(function (m) { return m[0] === q.get("measure"); }) ? q.get("measure") : "estimate";
   }
   function query(changes) {
     var s = Object.assign({}, state, changes), q = new URLSearchParams();
@@ -47,6 +49,7 @@
     if (s.view !== DEFAULT_VIEW || s.anchor !== today) q.set("date", s.anchor);
     if (s.sport) q.set("sport", s.sport);
     if (s.sport === "Strength" && s.exercise) q.set("exercise", s.exercise);
+    if (s.sport === "Strength" && s.liftMetric !== "estimate") q.set("measure", s.liftMetric);
     if (s.runType) q.set("type", s.runType);
     if (s.metric === "distance") q.set("metric", s.metric);
     if (s.activity) q.set("activity", s.activity);
@@ -140,8 +143,20 @@
   }
 
   var summaryMonths = new Map(), summaryDigests = new WeakMap();
+  var recordRequest, records;
+  function loadRecords() {
+    if (!recordRequest) recordRequest = fetch("/training/strength/records.json").then(function (response) {
+      if (!response.ok) throw new Error("Strength records: HTTP " + response.status);
+      return response.json();
+    }).then(function (data) { records = data; }).catch(function (error) {
+      console.warn("Could not display all-time strength records:", error);
+      recordRequest = null;
+    });
+    return recordRequest;
+  }
   async function renderStrengthStats(host, base, list, version) {
     try {
+      var index = loadRecords();
       var totals = await Promise.all(list.map(async function (a) {
         var text = a.text || a.description;
         if (!text) return null;
@@ -156,6 +171,7 @@
         var values = await Promise.all([summaryMonths.get(month), summaryDigests.get(a)]);
         return values[0][values[1]];
       }));
+      await index;
       if (version !== revision) return;
       var known = totals.filter(Boolean), loads = known.filter(function (v) { return v.kg !== null; });
       var coverage = known.length === list.length ? "Warm-ups excluded" : "From " + known.length + " of " + list.length + " sessions";
@@ -177,18 +193,22 @@
   function renderProgress(list, totals) {
     progressSeries = new Map();
     totals.forEach(function (summary, i) {
-      Object.entries((summary && summary.estimates) || {}).forEach(function (entry) {
+      Object.entries((summary && summary.lifts) || {}).forEach(function (entry) {
         if (!progressSeries.has(entry[0])) progressSeries.set(entry[0], []);
         progressSeries.get(entry[0]).push({ activity: list[i], best: entry[1] });
       });
+    });
+    Object.keys(records || {}).forEach(function (name) {
+      if (!progressSeries.has(name)) progressSeries.set(name, []);
     });
     var names = Array.from(progressSeries.keys()).sort();
     names = focusLifts.filter(function (name) { return progressSeries.has(name); })
       .concat(names.filter(function (name) { return !focusLifts.includes(name); }));
     $("[data-progress-body]").hidden = !names.length;
-    $("[data-progress-status]").textContent = names.length ? "" : "No weighted working sets of 1–10 reps in this period.";
+    $("[data-progress-status]").innerHTML = !records ? 'All-time records unavailable. <button class="pf-pill" data-retry>Retry</button>' :
+      names.length ? "" : "No weighted working sets recorded.";
     if (!names.length) return;
-    var active = progressSeries.has(state.exercise) ? state.exercise : names[0];
+    var active = progressSeries.has(state.exercise) ? state.exercise : names.find(function (name) { return progressSeries.get(name).length; }) || names[0];
     function buttons(group) {
       return '<div class="pf-pills">' + group.map(function (name) {
         var index = focusLifts.indexOf(name), on = name === active;
@@ -200,14 +220,39 @@
     $("[data-exercises]").innerHTML = buttons(names.slice(0, 5)) + (more.length ?
       "<details" + (more.includes(active) ? " open" : "") + "><summary>More exercises (" + more.length +
       ")</summary>" + buttons(more) + "</details>" : "");
+    pills("[data-lift-metrics]", "liftMetric", liftMetrics);
     drawProgress();
+  }
+  function setLabel(s) { return s.weight + " " + s.weightUnit + " × " + s.reps + (s.reps === 1 ? " rep" : " reps"); }
+  function recordCell(point) {
+    if (!point) return "—";
+    return '<a href="' + esc(query({ activity: point.id })) + '">' + fmt(point.kg, 1) + ' kg<small>' +
+      esc(setLabel(point.set)) + '<br>' + esc(day(point.date, { day: "numeric", month: "short", year: "numeric" })) + "</small></a>";
   }
   function drawProgress() {
     var active = $('[data-lift][aria-pressed="true"]');
     var rows = active && progressSeries.get(active.dataset.lift);
     if (!rows || $("[data-progress]").hidden || $("[data-progress-body]").hidden) return;
-    rows = rows.slice().reverse();
+    var measure = state.liftMetric, lifetime = records && Object.hasOwn(records, active.dataset.lift) ? records[active.dataset.lift] : {};
+    $("[data-records]").innerHTML = liftMetrics.map(function (m) {
+      var winner;
+      rows.forEach(function (row) {
+        var point = row.best[m[0]];
+        if (point && (!winner || point.kg > winner.kg)) winner = Object.assign({}, point, { id: row.activity.id, date: row.activity.date });
+      });
+      return "<tr><th scope=\"row\">" + m[1] + "</th><td>" + recordCell(winner) + "</td><td>" +
+        (records ? recordCell(lifetime[m[0]]) : "Unavailable") + "</td></tr>";
+    }).join("");
+    rows = rows.filter(function (row) { return row.best[measure]; }).reverse().map(function (row) {
+      return { activity: row.activity, best: row.best[measure] };
+    });
     $("[data-current-lift]").textContent = active.dataset.lift;
+    $("[data-epley]").hidden = measure !== "estimate";
+    if (!rows.length) {
+      $("[data-progress-chart]").replaceChildren();
+      $("[data-progress-set]").textContent = measure === "estimate" ? "No weighted sets of 1–10 reps in this period." : "No weighted sets in this period.";
+      return;
+    }
     function select(id) {
       var row = rows.find(function (p) { return p.activity.id === id; }) || rows[rows.length - 1];
       selectedSession = row.activity.id;
@@ -215,7 +260,7 @@
         bar.setAttribute("aria-pressed", String(rows[i] === row));
       });
       var set = row.best.set;
-      var calc = set.weight + " " + set.weightUnit + (set.reps === 1 ? " × 1 rep" : " × (1 + " + set.reps + "/30)");
+      var calc = measure === "estimate" && set.reps > 1 ? set.weight + " " + set.weightUnit + " × (1 + " + set.reps + "/30)" : setLabel(set);
       $("[data-progress-set]").innerHTML = "<span><strong>" + esc(day(row.activity.date, { month: "short", day: "numeric", year: "numeric" })) +
         "</strong> · Set " + esc(set.number) + ": " + esc(calc) + " → " + fmt(row.best.kg, 1) +
         ' kg</span><button type="button" class="pf-pill" data-activity="' + esc(row.activity.id) + '">Open session</button>';
@@ -223,7 +268,7 @@
     var points = rows.map(function (row, i) {
       var label = day(row.activity.date, { day: "numeric", month: "short" }), set = row.best.set;
       return { label: label, tick: i % Math.ceil(rows.length / 5) === 0 ? label : "", value: row.best.kg,
-        displayValue: fmt(row.best.kg, 1) + " kg", detail: set.weight + " " + set.weightUnit + " × " + set.reps + " reps",
+        displayValue: fmt(row.best.kg, 1) + " kg", detail: setLabel(set),
         href: row.activity.id };
     });
     PlatformCharts.bars($("[data-progress-chart]"), points, "kg", select);
@@ -548,6 +593,18 @@
     if (pill) {
       var key = pill.getAttribute("data-set"), changes = {};
       changes[key] = pill.getAttribute("data-value");
+      if (key === "liftMetric") {
+        state.liftMetric = changes.liftMetric;
+        state.exercise = $('[data-lift][aria-pressed="true"]').dataset.lift;
+        $("[data-lift-metrics]").querySelectorAll("button").forEach(function (item) {
+          item.classList.toggle("is-active", item === pill);
+          item.setAttribute("aria-pressed", String(item === pill));
+        });
+        drawProgress();
+        var c = current();
+        renderLinkedViews(c, c.period.filter(matches));
+        return;
+      }
       if (key === "metric") {
         // Re-render everything so every generated link keeps the measure; the page stays put.
         state.metric = changes.metric;

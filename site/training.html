@@ -36,10 +36,14 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
     <p class="pf-note" data-progress-status role="status"></p>
     <div data-progress-body hidden>
       <div data-exercises role="group" aria-label="Choose exercise"></div>
-      <p class="pf-meta"><strong data-current-lift></strong> · Estimated 1-rep max per session</p>
+      <p class="pf-meta"><strong data-current-lift></strong> · Best set per session</p>
+      <div class="pf-pills" data-lift-metrics role="group" aria-label="Exercise measure"></div>
       <div class="pf-chart" id="exercise-progress-chart" data-progress-chart></div>
       <p class="pf-note" data-progress-set aria-live="polite"></p>
-      <p class="pf-note"><a href="https://en.wikipedia.org/wiki/One-repetition_maximum#Epley">Epley formula</a>: weight × (1 + reps / 30) for 2–10 reps. Singles use the weight lifted.</p>
+      <p class="pf-note" data-epley><a href="https://en.wikipedia.org/wiki/One-repetition_maximum#Epley">Epley formula</a>: weight × (1 + reps / 30) for 2–10 reps. Singles use the weight lifted.</p>
+      <h4>Records</h4>
+      <p class="pf-note">Weighted working sets from recorded workouts. Select a result to open its session.</p>
+      <table class="pf-records"><thead><tr><th>Measure</th><th>This period</th><th>All time</th></tr></thead><tbody data-records></tbody></table>
     </div>
   </article>
 
