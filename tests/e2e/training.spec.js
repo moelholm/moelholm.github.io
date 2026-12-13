@@ -63,13 +63,13 @@ test("period overview switches between general, running and precomputed strength
   await page.locator('[data-sports] [data-value="Running"]').click();
   await expect(cards.nth(2)).toContainText("Distance");
   await expect(cards.nth(3)).toContainText("Climbing");
-  expect(requests).toEqual([]);
+  expect(requests).toEqual(["/training/strength/2026-12.json"]);
   await page.locator('[data-sports] [data-value="Strength"]').click();
   await expect(cards).toHaveCount(4);
   await expect(cards.nth(2).locator("strong")).toHaveText("2");
   await expect(cards.nth(2)).toContainText("From 1 of 3 sessions");
   await expect(cards.nth(3).locator("strong")).toHaveText("350 kg");
-  expect(requests.sort()).toEqual(["/training/strength/records.json", "/training/strength/summary/2026-12.json"]);
+  expect(requests.sort()).toEqual(["/training/strength/2026-12.json", "/training/strength/records.json", "/training/strength/summary/2026-12.json"]);
 });
 
 test("steps through weeks and months, and the heatmap opens a day's week", async ({ page, problems }) => {
@@ -264,6 +264,23 @@ test("ignores a non-numeric activity in the URL", async ({ page, problems }) => 
   await page.goto("/training/?activity=<img>");
   await expect(page.locator("[data-activity-dialog]")).toBeHidden();
   expect(problems).toEqual([]);
+});
+
+test("the first click on a preloaded strength session opens with sets already in the dialog", async ({ page }) => {
+  const months = [];
+  page.on("request", req => {
+    const path = new URL(req.url()).pathname;
+    if (/^\/training\/strength\/\d{4}-\d{2}\.json$/.test(path)) months.push(path);
+  });
+  await page.goto("/training/", { waitUntil: "networkidle" });
+  expect(months).toEqual(["/training/strength/2026-12.json"]);
+  const firstFrame = await page.locator(`[data-activity="${recent[5].id}"]`).evaluate(button => {
+    button.click();
+    const dialog = document.querySelector("[data-activity-dialog]");
+    return [dialog.open, dialog.querySelector(".pf-lift h3")?.textContent, dialog.querySelector("[data-session-footer]").hidden];
+  });
+  expect(firstFrame).toEqual([true, "Bench Press", false]);
+  expect(months).toHaveLength(1);
 });
 
 test("Hevy sets open from All and archived activities retain their structured details", async ({ page, problems }) => {
