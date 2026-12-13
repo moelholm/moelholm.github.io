@@ -227,7 +227,7 @@
       }
     }
     runs.forEach(function (a) {
-      ["distance", "moving", "elevation"].forEach(function (key) { consider(key, a[key], a.date, a.id); });
+      ["distance", "elapsed", "elevation"].forEach(function (key) { consider(key, a[key], a.date, a.id); });
       var monday = addDays(a.date, -weekday(a.date));
       weeks.set(monday, (weeks.get(monday) || 0) + a.distance);
     });

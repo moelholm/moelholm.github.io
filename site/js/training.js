@@ -57,7 +57,7 @@
     if (s.sport === "Strength" && s.recordExercise) q.set("recordExercise", s.recordExercise);
     if (s.sport === "Strength" && s.liftMetric !== "estimate") q.set("measure", s.liftMetric);
     if (s.runType) q.set("type", s.runType);
-    if (s.metric === "distance") q.set("metric", s.metric);
+    if (s.sport !== "Strength" && s.metric === "distance") q.set("metric", s.metric);
     if (s.activity) q.set("activity", s.activity);
     if (s.page > 1 && !("view" in changes || "sport" in changes)) q.set("page", s.page);
     var text = q.toString();
@@ -164,13 +164,13 @@
       if (!point) return "—";
       var isWeek = key === "week";
       var label = isWeek ? weekLabel(point.date) : day(point.date, { day: "numeric", month: "short", year: "numeric" });
-      var value = key === "moving" ? C.clock(point.value) : key === "elevation" ? fmt(point.value) + " m" : C.km(point.value / 1000);
+      var value = key === "elapsed" ? C.clock(point.value) : key === "elevation" ? fmt(point.value) + " m" : C.km(point.value / 1000);
       var href = isWeek ? query({ view: "week", anchor: point.date, activity: "", page: 1 }) : query({ activity: point.id });
       return '<a href="' + esc(href) + '"' + (isWeek ? "" : ' data-record-month="' + esc(point.date.slice(0, 7)) + '"') + '>' +
         esc(value) + "<small>" + esc(label) + "</small></a>";
     }
     panel.querySelector("[data-record-status]").textContent = "";
-    $("[data-run-records]").innerHTML = [["distance", "Longest run"], ["moving", "Longest moving time"], ["elevation", "Most climbing"],
+    $("[data-run-records]").innerHTML = [["distance", "Longest run"], ["elapsed", "Longest elapsed time"], ["elevation", "Most climbing"],
       ["week", "Most km in a week"]].map(function (row) {
       return '<tr><th scope="row">' + row[1] + "</th><td>" + cell(row[0], period[row[0]]) + "</td><td>" +
         (lifetime ? cell(row[0], lifetime[row[0]]) : "Unavailable") + "</td></tr>";
@@ -346,10 +346,10 @@
 
   // Weekly buckets for a year, daily ones for a month or week; time or distance.
   function renderVolume(r, list) {
-    var distance = state.metric === "distance";
+    var strength = state.sport === "Strength", distance = state.metric === "distance";
     function point(b, label, tick, prefix, href) {
       return { label: label, tick: tick, value: distance ? b.km : b.secs / 3600, displayValue: distance ? fmt(b.km, 1) + " km" : C.hoursMinutes(b.secs),
-        detail: prefix + b.count + " sessions · " + (distance ? C.hoursMinutes(b.secs) : fmt(b.km, 1) + " km"), href: href };
+        detail: prefix + b.count + " sessions" + (strength ? "" : " · " + (distance ? C.hoursMinutes(b.secs) : fmt(b.km, 1) + " km")), href: href };
     }
     var points;
     if (state.view === "year") {
@@ -365,7 +365,8 @@
         return point(d, day(d.date, { weekday: "short", day: "numeric", month: "short" }), state.view === "week" || i % 5 === 0 ? label : "", "");
       });
     }
-    pills("[data-metric]", "metric", METRICS);
+    $("[data-metric]").hidden = strength;
+    if (!strength) pills("[data-metric]", "metric", METRICS);
     $("[data-volume-title]").textContent = (distance ? "Distance" : "Time") + " per " + (state.view === "year" ? "week" : "day");
     PlatformCharts.bars($("[data-volume]"), points, distance ? "km" : "h", function (href) {
       history.pushState(null, "", href);
@@ -378,7 +379,7 @@
   function renderSplits(groups, list) {
     var sports = state.sport ? C.sportSplit(list) : groups.parts;
     $("[data-sport-split]").innerHTML = PlatformCharts.donut(sports.map(function (g) {
-      return { label: g.label, value: g.secs, sub: g.count + " sessions · " + C.hoursMinutes(g.secs) + (g.km >= 1 ? " · " + fmt(g.km) + " km" : ""), href: query({ sport: g.label, runType: "" }) };
+      return { label: g.label, value: g.secs, sub: g.count + " sessions · " + C.hoursMinutes(g.secs) + (g.label !== "Strength" && g.km >= 1 ? " · " + fmt(g.km) + " km" : ""), href: query({ sport: g.label, runType: "" }) };
     }), String(list.length), "sessions");
     var runPanel = $("[data-run-panel]");
     runPanel.hidden = Boolean(state.sport) && state.sport !== "Running";
@@ -614,6 +615,7 @@
   }
 
   function render() {
+    if (state.sport === "Strength") state.metric = "time";
     var version = ++revision, files = missingFiles(), wait = files.length > 0, status = $("[data-history-status]");
     $("[data-training-results]").hidden = Boolean(wait);
     status.hidden = !wait;
