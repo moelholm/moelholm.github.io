@@ -15,4 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:
-      - run: echo "PR #${{ github.event.pull_request.number }} closed at ${{ github.event.pull_request.head.sha }}"
+      - env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          echo "PR #$PR_NUMBER closed at $HEAD_SHA"
