@@ -50,6 +50,9 @@ test("filters by sport and run type", async ({ page, problems }) => {
 });
 
 test("period overview switches between general, running and precomputed strength totals", async ({ page }) => {
+  // A browser may still have the previous release at the old, unversioned URL.
+  await page.route(url => url.pathname === "/js/training.js" && !url.search,
+    route => route.fulfill({ contentType: "application/javascript", body: 'document.querySelector("[data-stats]").textContent = "Longest run";' }));
   const requests = [];
   page.on("request", req => { if (req.url().includes("/training/strength/")) requests.push(new URL(req.url()).pathname); });
   await page.goto("/training/");
