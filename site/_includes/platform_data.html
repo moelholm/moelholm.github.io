@@ -24,6 +24,7 @@ links, position and place. See platform_race.html.
   {%- if include.details -%}
   "archiveMonths": {{ site.data.training_history.months | jsonify }},
   "archiveThrough": {{ site.data.training_history.through | jsonify }},
+  "runHighlights": {{ site.data.run_highlights | jsonify }},
   {%- endif -%}
   "activities": [
   {%- if include.details or include.training -%}

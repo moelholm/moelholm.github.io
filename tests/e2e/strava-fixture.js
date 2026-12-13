@@ -14,6 +14,7 @@ const row = (id, day, i) => ({
 });
 const recent = Array.from({ length: 60 }, (_, i) => row(910000, date(today, -i), i));
 const archive = Array.from({ length: 35 }, (_, i) => row(920000, date("2025-01-01", i), i)).reverse();
+archive.find(a => a.id === "920016").distance = 40000;
 archive[0].sport = "swim";  // a sport only in history, bigger than the recent minor ones
 archive[archive.length - 1].photos = [{ thumb: photo + "?size=400", url: photo }];
 // A few minor sports, older than the dashboard's four weeks, for the "Other" group.
@@ -46,7 +47,7 @@ function setup() {
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, typeof content === "string" ? content : JSON.stringify(content));
   }
-  const legacy = { ...recent[0], id: "999999", public: undefined, name: "unverified-legacy-sentinel" };
+  const legacy = { ...recent[0], id: "999999", public: undefined, distance: 1000000, name: "unverified-legacy-sentinel" };
   write("_data/training.json", [legacy, ...recent]);
   const months = [...new Set(archive.map(a => a.date.slice(0, 7)))];
   write("_data/training_history.json", { through, months, by_id: Object.fromEntries(archive.map(a => [a.id, a.date.slice(0, 7)])) });
@@ -70,6 +71,7 @@ function setup() {
   write(`assets/race-tracks/${gpsId}.json`, { start: "2025-09-06T08:00:00Z", zone: "Europe/Copenhagen",
     points: [[56.8, 8.8, 0, 5, 0], [56.81, 8.81, 1200, 9, 600], [56.82, 8.8, 2400, 7, 1200]] });
   const [cmd, ...args] = (process.env.TEST_JEKYLL || "bundle exec jekyll").split(/\s+/);
+  execFileSync(process.execPath, [path.join(repo, "tools/build_run_highlights.js"), source]);
   execFileSync(cmd, [...args, "build", "--source", source, "--config", path.join(source, "_config.yml"),
     "--destination", build, "--drafts", "--future"], { cwd: path.join(repo, "site"), stdio: "inherit" });
   execFileSync("python3", [path.join(repo, "tools/build_strength.py"), source,

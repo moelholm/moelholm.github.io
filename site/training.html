@@ -31,6 +31,13 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
   <div data-training-results>
   <div class="pf-stats pf-training-stats" data-stats aria-live="polite"></div>
 
+  <article class="pf-panel pf-record-panel" data-run-highlights hidden>
+    <header class="pf-panel__head"><h3>Run highlights</h3></header>
+    <table class="pf-records"><thead><tr><th>Highlight</th><th>This period</th><th>All time</th></tr></thead><tbody data-run-records></tbody></table>
+    <p class="pf-note">Select a result to open the run or week. Weeks start on Monday; the current week counts so far.</p>
+    <span class="pf-note" data-record-status role="status"></span>
+  </article>
+
   <article class="pf-panel pf-progress" data-progress hidden>
     <header class="pf-panel__head"><h3>Exercise progress</h3></header>
     <p class="pf-note" data-progress-status role="status"></p>
@@ -45,8 +52,8 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
   </article>
 
   <article class="pf-panel pf-record-panel" data-record-panel hidden>
-    <header class="pf-panel__head"><h3>Records</h3></header>
-    <div class="pf-exercises" data-exercises="recordExercise" role="group" aria-label="Records exercise"></div>
+    <header class="pf-panel__head"><h3>Personal bests</h3></header>
+    <div class="pf-exercises" data-exercises="recordExercise" role="group" aria-label="Personal bests exercise"></div>
     <p class="pf-meta"><strong data-record-lift></strong> · Weighted working sets</p>
     <table class="pf-records"><thead><tr><th>Measure</th><th>This period</th><th>All time</th></tr></thead><tbody data-records></tbody></table>
     <p class="pf-note">Select a result to open its session.</p>

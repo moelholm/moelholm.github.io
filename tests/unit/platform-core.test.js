@@ -3,6 +3,22 @@ const assert = require("node:assert/strict");
 const RaceTypes = require("../../site/js/race-types.js");
 const Core = require("../../site/js/platform-core.js");
 
+test("run highlights distinguish distance, moving time, climbing and Monday-based week totals", () => {
+  const runs = [
+    { id: "a", date: "2026-12-01", distance: 25000, moving: 4000, elevation: 80 },
+    { id: "b", date: "2026-12-07", distance: 12000, moving: 5000, elevation: 50 },
+    { id: "c", date: "2026-12-09", distance: 15000, moving: 3000, elevation: 400 },
+    { id: "d", date: "2026-12-31", distance: 30000, moving: 4000, elevation: 60 }
+  ];
+  const best = Core.runHighlights(runs, { from: "2026-12-01", to: "2026-12-31" }, "2027-01-10");
+  assert.deepEqual([best.distance.id, best.moving.id, best.elevation.id], ["d", "b", "c"]);
+  assert.equal(best.week.date, "2026-12-07");
+  assert.equal(best.week.value, 27000);
+  assert.equal(Core.runHighlights(runs).week.value, 30000);
+  assert.equal(Core.runHighlights(runs.slice(0, 3), { from: "2026-12-07", to: "2026-12-09" }, "2026-12-09").week.value, 27000);
+  assert.deepEqual(Core.runHighlights([]), {});
+});
+
 test("training split times use minutes and carry rounded minutes into hours", () => {
   assert.equal(Core.hoursMinutes(720), "12 min");
   assert.equal(Core.hoursMinutes(4500), "1 h 15 min");

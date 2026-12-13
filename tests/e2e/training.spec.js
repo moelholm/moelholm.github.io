@@ -161,6 +161,28 @@ test("weight and volume share the chart and link archived all-time records to th
   await expect(values.last()).toBeFocused();
 });
 
+test("run highlights respect type and open the winning archived run or calendar week", async ({ page, problems }) => {
+  await page.goto("/training/?sport=Running&type=workout");
+  const card = page.locator("[data-run-highlights]");
+  const longest = card.getByRole("row", { name: /Longest run/ }).getByRole("link");
+  await expect(longest.first()).toContainText("5.2 km");
+  await expect(longest.last()).toContainText("40 km");
+  await longest.last().click();
+  await expect(page.locator("[data-activity-dialog] h2")).toHaveText("Synthetic test session 920016");
+  await page.keyboard.press("Escape");
+  await expect(longest.last()).toBeFocused();
+  const week = card.getByRole("row", { name: /Most km in a week/ }).getByRole("link").last();
+  await expect(week).toContainText("Week 3, 2025");
+  await week.click();
+  await expect(page).toHaveURL(/view=week&date=2025-01-13&sport=Running&type=workout/);
+  await expect(page.locator("[data-stats]")).toContainText("40 km");
+  await page.locator('[data-run-types] [data-value=""]').click();
+  await expect(card.getByRole("row", { name: /Most km in a week/ }).getByRole("link").last()).toContainText("45.2 km");
+  await page.locator('[data-sports] [data-value=""]').click();
+  await expect(card).toBeHidden();
+  expect(problems).toEqual([]);
+});
+
 test("run types are deep-linkable from the run type chart", async ({ page, problems }) => {
   await page.goto("/training/");
   await page.locator("[data-run-split] .pf-legend a", { hasText: "Workout" }).click();

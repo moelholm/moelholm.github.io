@@ -23,6 +23,7 @@ __pycache__/
 /.cache/strength.json
 /.cache/strength.tmp
 /site/training/strength/
+/site/_data/run_highlights.json
 
 # Local env for fetch-toots.sh
 .env.local

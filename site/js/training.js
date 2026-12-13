@@ -144,6 +144,28 @@
     }
   }
 
+  function renderRunHighlights(r, list) {
+    var panel = $("[data-run-highlights]");
+    panel.hidden = state.sport !== "Running";
+    if (panel.hidden) return;
+    var period = C.runHighlights(list, r, today), lifetime = DATA.runHighlights && DATA.runHighlights[state.runType];
+    function cell(key, point) {
+      if (!point) return "—";
+      var isWeek = key === "week", week = isWeek && C.isoWeek(point.date);
+      var label = isWeek ? "Week " + week.week + ", " + week.year : day(point.date, { day: "numeric", month: "short", year: "numeric" });
+      var value = key === "moving" ? C.clock(point.value) : key === "elevation" ? fmt(point.value) + " m" : C.km(point.value / 1000);
+      var href = isWeek ? query({ view: "week", anchor: point.date, activity: "", page: 1 }) : query({ activity: point.id });
+      return '<a href="' + esc(href) + '"' + (isWeek ? "" : ' data-record-month="' + esc(point.date.slice(0, 7)) + '"') + '>' +
+        esc(value) + "<small>" + esc(label) + "</small></a>";
+    }
+    panel.querySelector("[data-record-status]").textContent = "";
+    $("[data-run-records]").innerHTML = [["distance", "Longest run"], ["moving", "Longest moving time"], ["elevation", "Most climbing"],
+      ["week", "Most km in a week"]].map(function (row) {
+      return '<tr><th scope="row">' + row[1] + "</th><td>" + cell(row[0], period[row[0]]) + "</td><td>" +
+        (lifetime ? cell(row[0], lifetime[row[0]]) : "Unavailable") + "</td></tr>";
+    }).join("");
+  }
+
   var summaryMonths = new Map(), summaryDigests = new WeakMap();
   var recordRequest, records;
   function loadRecords() {
@@ -207,7 +229,7 @@
     names = focusLifts.filter(function (name) { return progressSeries.has(name); })
       .concat(names.filter(function (name) { return !focusLifts.includes(name); }));
     $("[data-progress-body]").hidden = !names.length;
-    $("[data-progress-status]").innerHTML = !records ? 'All-time records unavailable. <button class="pf-pill" data-retry>Retry</button>' :
+    $("[data-progress-status]").innerHTML = !records ? 'All-time personal bests unavailable. <button class="pf-pill" data-retry>Retry</button>' :
       names.length ? "" : "No weighted working sets recorded.";
     if (!names.length) return;
     var fallback = names.find(function (name) { return progressSeries.get(name).length; }) || names[0];
@@ -240,7 +262,7 @@
       esc(setLabel(point.set)) + '<br>' + esc(day(point.date, { day: "numeric", month: "short", year: "numeric" })) + "</small></a>";
   }
   function drawRecords() {
-    $("[data-record-status]").textContent = "";
+    $("[data-record-panel] [data-record-status]").textContent = "";
     var lift = $('[data-record-panel] [data-lift][aria-pressed="true"]').dataset.lift;
     var rows = progressSeries.get(lift), lifetime = records && Object.hasOwn(records, lift) ? records[lift] : {};
     $("[data-record-lift]").textContent = lift;
@@ -585,6 +607,7 @@
     $("[data-progress-status]").textContent = "Loading exercise progress…";
     renderFilters(c.r, c.groups);
     renderStats(c.r, list);
+    renderRunHighlights(c.r, list);
     renderHeatmap(c.r);
     renderLinkedViews(c, list);
     if (state.activity && !$("[data-activity-dialog]").open) openActivity(state.activity);
@@ -604,11 +627,11 @@
     render();
   }
 
-  $("[data-records]").addEventListener("click", async function (event) {
+  async function openRecord(event) {
     var link = event.target.closest("[data-record-month]");
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    var id = new URL(link.href).searchParams.get("activity"), status = $("[data-record-status]");
+    var id = new URL(link.href).searchParams.get("activity"), status = link.closest("article").querySelector("[data-record-status]");
     link.focus();
     status.textContent = "";
     if (!all.some(function (a) { return a.id === id; })) {
@@ -626,7 +649,9 @@
       if (document.activeElement !== link) return;
     }
     openActivity(id);
-  });
+  }
+  $("[data-records]").addEventListener("click", openRecord);
+  $("[data-run-records]").addEventListener("click", openRecord);
 
   root.addEventListener("click", function (e) {
     if (e.target.closest("[data-record-month]")) return;
