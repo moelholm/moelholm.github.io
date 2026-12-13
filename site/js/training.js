@@ -244,24 +244,29 @@
     return photos ? '<div class="pf-photos">' + photos + "</div>" : "";
   }
   function strengthSet(set) {
-    if (set.raw) return esc(set.raw) + " (unrecognized format)";
+    if (set.raw) return '<li class="pf-lift__raw">' + esc(set.raw) + " (unrecognized format)</li>";
     var parts = [];
     if (set.weight !== undefined) parts.push(set.weight + " " + set.weightUnit);
-    if (set.reps !== undefined) parts.push((parts.length ? "× " : "") + set.reps + " reps");
+    if (set.reps !== undefined) parts.push(set.reps + (set.reps === 1 ? " rep" : " reps"));
     if (set.distance !== undefined) parts.push(set.distance + " " + set.distanceUnit);
     if (set.seconds !== undefined) parts.push(set.seconds + " s");
-    if (set.rpe !== undefined) parts.push("RPE " + set.rpe);
-    if (set.type) parts.push(set.type);
-    return "Set " + set.number + ": " + parts.join(" · ").replace(" · ×", " ×");
+    var labels = "";
+    if (set.type) labels += '<span class="pf-tag pf-lift__type">' + esc(set.type) + "</span>";
+    if (set.rpe !== undefined) labels += '<span class="pf-tag pf-lift__rpe">RPE ' + esc(set.rpe) + "</span>";
+    return '<li><span class="pf-lift__index"><span class="sr-only">Set </span>' + esc(set.number) +
+      '</span><strong>' + esc(parts.join(set.reps !== undefined ? " × " : " · ")) + "</strong>" +
+      (labels ? '<span class="pf-tags">' + labels + "</span>" : "") + "</li>";
   }
 
   function structuredDescription(workout, original) {
     if (workout.status === "unparsed") return '<p class="pf-note">Set format not recognized. Original description:</p>' + original;
     return (workout.status === "partial" ? '<p class="pf-note">Some sets could not be read.</p>' : "") +
       workout.exercises.map(function (exercise) {
-        return "<section><h3>" + esc(exercise.name) + "</h3><ul>" +
-          exercise.sets.map(function (set) { return "<li>" + strengthSet(set) + "</li>"; }).join("") + "</ul></section>";
-      }).join("") + "<details><summary>Original description</summary>" + original + "</details>";
+        var count = exercise.sets.length;
+        return '<section class="pf-lift"><header><i class="fa-solid fa-dumbbell" aria-hidden="true"></i><h3>' +
+          esc(exercise.name) + '</h3><small>' + count + (count === 1 ? " set" : " sets") + "</small></header><ul>" +
+          exercise.sets.map(strengthSet).join("") + "</ul></section>";
+      }).join("") + '<details class="pf-lift-source"><summary>Original description</summary>' + original + "</details>";
   }
 
   var strengthMonths = new Map();

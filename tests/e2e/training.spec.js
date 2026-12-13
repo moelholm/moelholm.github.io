@@ -157,14 +157,16 @@ test("Hevy sets open from All and archived activities retain their structured de
   await page.locator(`[data-activity="${recent[1].id}"]`).click();
   const dialog = page.locator("[data-activity-dialog]");
   await expect(dialog.getByRole("heading", { name: "Custom carry" })).toBeVisible();
-  await expect(dialog.getByRole("listitem").first()).toHaveText("Set 1: 20 kg · 40 m");
+  await expect(dialog.getByRole("listitem").first().locator("strong")).toHaveText("20 kg · 40 m");
+  await expect(dialog.locator(".pf-lift header small")).toHaveText("2 sets");
   await expect(dialog).toContainText("Set 2: new format (unrecognized format)");
   await expect(dialog.locator(".pf-stat")).toHaveCount(2);
   await dialog.getByText("Original description").click();
   await expect(dialog.locator("details p")).toContainText("Next time: 60m");
   await page.goto(`/training/?activity=${archive[1].id}`);
   await expect(dialog.getByRole("heading", { name: "Bench Press" })).toBeVisible();
-  await expect(dialog.getByRole("listitem")).toHaveText("Set 1: 30 kg × 4 reps · warm-up");
+  await expect(dialog.getByRole("listitem").locator("strong")).toHaveText("30 kg × 4 reps");
+  await expect(dialog.getByRole("listitem").locator(".pf-tag")).toHaveText("warm-up");
   expect(problems).toEqual([]);
 });
 

@@ -630,6 +630,27 @@ $run-type-colors: (easy: #10b981, long: #22b8cf, workout: #f59e0b, race: #f43f5e
   &:hover { border-color: $trail-green; }
 }
 .pf-activity-text { color: $text-body; font-size: 0.88rem; white-space: normal; }
+.pf-lift {
+  margin-top: 0.8rem;
+  border: 1px solid $border-color;
+  border-radius: 12px;
+  overflow: hidden;
+  header, li { display: flex; align-items: center; gap: 0.55rem; padding: 0.35rem 0.7rem; }
+  header { padding-block: 0.55rem; background: $surface-2; }
+  header i { color: $accent-cyan; font-size: 0.75rem; }
+  h3 { margin: 0; font-size: 0.88rem; line-height: 1.3; overflow-wrap: anywhere; }
+  small { flex: none; margin-left: auto; font-size: 0.72rem; color: $text-muted; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { border-top: 1px solid $border-color; font-size: 0.8rem; }
+  strong { font-family: $font-mono; font-weight: 500; }
+  .pf-tags { margin-left: auto; justify-content: flex-end; gap: 0.25rem; }
+  .pf-tag { font-size: 0.7rem; padding: 0.05rem 0.42rem; }
+  .pf-lift__raw { display: block; color: $text-muted; overflow-wrap: anywhere; }
+}
+.pf-lift__index { min-width: 2ch; color: $text-muted; font: 0.72rem $font-mono; }
+.pf-lift__type { color: #fcd69a; background: rgba(#f59e0b, 0.11); }
+.pf-lift__rpe { color: mix(#fff, $accent-cyan, 35%); background: rgba($accent-cyan, 0.11); }
+.pf-lift-source { margin-top: 0.8rem; color: $text-muted; font-size: 0.8rem; }
 .pf-session-pages { flex-wrap: wrap; justify-content: center; margin-top: 0.8rem; .pf-pager__gap { align-self: center; color: $text-muted; } }
 .pf-timebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
 .pf-stepper {
