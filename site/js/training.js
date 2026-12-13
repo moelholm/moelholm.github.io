@@ -172,6 +172,7 @@
   }
 
   var focusLifts = ["Squat (Barbell)", "Deadlift (Barbell)", "Bench Press (Barbell)", "Overhead Press (Barbell)", "Bent Over Row (Barbell)"];
+  var focusLabels = ["Squat", "Deadlift", "Bench", "OHP", "Row"];
   var progressSeries = new Map(), selectedSession = "";
   function renderProgress(list, totals) {
     progressSeries = new Map();
@@ -187,15 +188,26 @@
     $("[data-progress-body]").hidden = !names.length;
     $("[data-progress-status]").textContent = names.length ? "" : "No weighted working sets of 1–10 reps in this period.";
     if (!names.length) return;
-    var select = $("[data-exercise]");
-    select.innerHTML = names.map(function (name) { return "<option>" + esc(name) + "</option>"; }).join("");
-    select.value = progressSeries.has(state.exercise) ? state.exercise : names[0];
+    var active = progressSeries.has(state.exercise) ? state.exercise : names[0];
+    function buttons(group) {
+      return '<div class="pf-pills">' + group.map(function (name) {
+        var index = focusLifts.indexOf(name), on = name === active;
+        return '<button type="button" class="pf-pill' + (on ? " is-active" : "") + '" data-lift="' + esc(name) +
+          '" aria-pressed="' + on + '">' + esc(index < 0 ? name : focusLabels[index]) + '</button>';
+      }).join("") + "</div>";
+    }
+    var more = names.slice(5);
+    $("[data-exercises]").innerHTML = buttons(names.slice(0, 5)) + (more.length ?
+      "<details" + (more.includes(active) ? " open" : "") + "><summary>More exercises (" + more.length +
+      ")</summary>" + buttons(more) + "</details>" : "");
     drawProgress();
   }
   function drawProgress() {
-    var rows = progressSeries.get($("[data-exercise]").value);
+    var active = $('[data-lift][aria-pressed="true"]');
+    var rows = active && progressSeries.get(active.dataset.lift);
     if (!rows || $("[data-progress]").hidden || $("[data-progress-body]").hidden) return;
     rows = rows.slice().reverse();
+    $("[data-current-lift]").textContent = active.dataset.lift;
     function select(id) {
       var row = rows.find(function (p) { return p.activity.id === id; }) || rows[rows.length - 1];
       selectedSession = row.activity.id;
@@ -217,10 +229,18 @@
     PlatformCharts.bars($("[data-progress-chart]"), points, "kg", select);
     select(selectedSession);
   }
-  $("[data-exercise]").addEventListener("change", function (event) {
-    state.exercise = event.target.value;
+  $("[data-exercises]").addEventListener("click", function (event) {
+    var button = event.target.closest("[data-lift]");
+    if (!button || button.getAttribute("aria-pressed") === "true") return;
+    state.exercise = button.dataset.lift;
     selectedSession = "";
-    render();
+    event.currentTarget.querySelectorAll("[data-lift]").forEach(function (item) {
+      item.classList.toggle("is-active", item === button);
+      item.setAttribute("aria-pressed", String(item === button));
+    });
+    drawProgress();
+    var c = current();
+    renderLinkedViews(c, c.period.filter(matches));
   });
 
   // Weekly buckets for a year, daily ones for a month or week; time or distance.
@@ -492,12 +512,16 @@
     $("[data-progress-status]").textContent = "Loading exercise progress…";
     renderFilters(c.r, c.groups);
     renderStats(c.r, list);
+    renderHeatmap(c.r);
+    renderLinkedViews(c, list);
+    if (state.activity && !$("[data-activity-dialog]").open) openActivity(state.activity);
+  }
+
+  function renderLinkedViews(c, list) {
     renderVolume(c.r, list);
     renderSplits(c.groups, list);
-    renderHeatmap(c.r);
     renderSessions(list);
     history.replaceState(null, "", query({}));
-    if (state.activity && !$("[data-activity-dialog]").open) openActivity(state.activity);
   }
 
   function update(changes) {

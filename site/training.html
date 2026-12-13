@@ -35,8 +35,8 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
     <header class="pf-panel__head"><h3>Exercise progress</h3></header>
     <p class="pf-note" data-progress-status role="status"></p>
     <div data-progress-body hidden>
-      <label>Exercise <select class="pf-pill" data-exercise></select></label>
-      <p class="pf-meta">Estimated 1-rep max · best working set per session</p>
+      <div data-exercises role="group" aria-label="Choose exercise"></div>
+      <p class="pf-meta"><strong data-current-lift></strong> · Estimated 1-rep max per session</p>
       <div class="pf-chart" id="exercise-progress-chart" data-progress-chart></div>
       <p class="pf-note" data-progress-set aria-live="polite"></p>
       <p class="pf-note"><a href="https://en.wikipedia.org/wiki/One-repetition_maximum#Epley">Epley formula</a>: weight × (1 + reps / 30) for 2–10 reps. Singles use the weight lifted.</p>
