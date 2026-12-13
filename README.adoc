@@ -135,6 +135,8 @@ Under Strength, Exercise progress plots the selected lift's best set per session
 
 Exercise progress and Records have independent exercise selectors. The period filter applies to both cards; a shared Training URL preserves each card's selection.
 
+Training preloads exercise details for strength sessions on the displayed list page, sharing one request per month. Once the description matches, the first click opens the session with its sets already in place. Photos remain on demand.
+
 The Strava sync keeps the latest 183 calendar days in `site/_data/training.json`.
 Every sync exhausts the activity listing and rebuilds the archive from the first recorded activity (activity-local dates), including rides, walks and commutes. An explicit `visibility: everyone` is required; `private: false` is not sufficient. The archive's `through` date records the end of the historical period.
 
