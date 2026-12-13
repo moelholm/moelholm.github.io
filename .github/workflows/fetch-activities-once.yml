@@ -1,0 +1,29 @@
+name: fetch-activities-once
+
+# One-shot: start fetch-activities right after Strava's daily read quota resets (00:00 UTC) on 14 December,
+# then disable this workflow. Several slots, because GitHub may drop scheduled runs; the first one wins.
+on:
+  schedule:
+  - cron: '5,35 0-3 14 12 *'
+  workflow_dispatch: {}
+
+permissions:
+  actions: write
+
+concurrency:
+  group: fetch-activities-once
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Start fetch-activities and disable this workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh workflow run fetch-activities.yml --ref master
+          gh workflow disable fetch-activities-once.yml
