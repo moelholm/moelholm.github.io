@@ -75,6 +75,8 @@ test("period overview switches between general, running and precomputed strength
 test("steps through weeks and months, and the heatmap opens a day's week", async ({ page, problems }) => {
   await page.goto("/training/");
   await expect(page.locator('[data-views] [data-value="month"]')).toHaveAttribute("aria-pressed", "true");
+  const headings = page.locator("[data-best-period]");
+  await expect(headings).toHaveText(["Dec 2026", "Dec 2026"]);
   await expect(page.locator("[data-volume] .pf-bar")).toHaveCount(31);
   await expect(page.locator('[data-step="-1"]')).toBeEnabled();
 
@@ -82,6 +84,7 @@ test("steps through weeks and months, and the heatmap opens a day's week", async
   await expect(page.locator("[data-volume] .pf-bar")).toHaveCount(7);
   await expect(page.locator('[data-step="1"]')).toBeDisabled();
   await expect(page.locator("[data-range-label] strong")).toHaveText("Week 50");
+  await expect(headings).toHaveText(["Week 50, 2026", "Week 50, 2026"]);
   await expect(page.locator("[data-range-label] small")).toHaveText("7 – 13 Dec 2026");
   const thisWeek = await page.locator("[data-range-label]").textContent();
   await page.locator('[data-step="-1"]').click();
@@ -98,6 +101,8 @@ test("steps through weeks and months, and the heatmap opens a day's week", async
   await cell.click();
   await expect(page).toHaveURL(new RegExp(`view=week&date=${date}`));
   await expect(page.locator("[data-heatmap] rect.is-in")).toHaveCount(7);
+  await page.locator('[data-views] [data-value="year"]').click();
+  await expect(headings).toHaveText(["2026", "2026"]);
   expect(problems).toEqual([]);
 });
 

@@ -74,6 +74,10 @@
     var sameMonth = from.slice(0, 7) === to.slice(0, 7);
     return day(from, sameMonth ? { day: "numeric" } : { day: "numeric", month: "short" }) + " – " + day(to, { day: "numeric", month: "short", year: "numeric" });
   }
+  function weekLabel(date) {
+    var week = C.isoWeek(date);
+    return "Week " + week.week + ", " + week.year;
+  }
   // Weeks lead with their number; the dates follow as secondary detail.
   function rangeLabel(r) {
     if (state.view === "year") return "<strong>" + r.from.slice(0, 4) + "</strong>";
@@ -104,6 +108,9 @@
     pills("[data-views]", "view", VIEWS);
     $("[data-stepper]").hidden = state.view === "year";
     $("[data-range-label]").innerHTML = rangeLabel(r);
+    var period = state.view === "year" ? year : state.view === "week" ? weekLabel(state.anchor) :
+      day(state.anchor, { month: "short", year: "numeric" });
+    root.querySelectorAll("[data-best-period]").forEach(function (heading) { heading.textContent = period; });
     $('[data-step="-1"]').disabled = r.from <= start;
     $('[data-step="1"]').disabled = r.to >= today;
     var sports = [["", "All"]].concat(groups.parts.map(function (g) { return [g.label, g.label]; }));
@@ -151,8 +158,8 @@
     var period = C.runHighlights(list, r, today), lifetime = DATA.runHighlights && DATA.runHighlights[state.runType];
     function cell(key, point) {
       if (!point) return "—";
-      var isWeek = key === "week", week = isWeek && C.isoWeek(point.date);
-      var label = isWeek ? "Week " + week.week + ", " + week.year : day(point.date, { day: "numeric", month: "short", year: "numeric" });
+      var isWeek = key === "week";
+      var label = isWeek ? weekLabel(point.date) : day(point.date, { day: "numeric", month: "short", year: "numeric" });
       var value = key === "moving" ? C.clock(point.value) : key === "elevation" ? fmt(point.value) + " m" : C.km(point.value / 1000);
       var href = isWeek ? query({ view: "week", anchor: point.date, activity: "", page: 1 }) : query({ activity: point.id });
       return '<a href="' + esc(href) + '"' + (isWeek ? "" : ' data-record-month="' + esc(point.date.slice(0, 7)) + '"') + '>' +
