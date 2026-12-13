@@ -243,6 +243,32 @@
     }).join("");
     return photos ? '<div class="pf-photos">' + photos + "</div>" : "";
   }
+  function strengthSet(set) {
+    if (set.raw) return esc(set.raw) + " (unrecognized format)";
+    var parts = [];
+    if (set.weight !== undefined) parts.push(set.weight + " " + set.weightUnit);
+    if (set.reps !== undefined) parts.push((parts.length ? "× " : "") + set.reps + " reps");
+    if (set.distance !== undefined) parts.push(set.distance + " " + set.distanceUnit);
+    if (set.seconds !== undefined) parts.push(set.seconds + " s");
+    if (set.rpe !== undefined) parts.push("RPE " + set.rpe);
+    if (set.type) parts.push(set.type);
+    return "Set " + set.number + ": " + parts.join(" · ").replace(" · ×", " ×");
+  }
+
+  function activityDescription(a, strength) {
+    var text = a.text || a.description;
+    if (!text) return "";
+    var original = '<p class="pf-activity-text">' + esc(text).replace(/\r?\n/g, "<br>") + "</p>";
+    var workout = strength && Hevy.parse(text);
+    if (!workout) return original;
+    if (workout.status === "unparsed") return '<p class="pf-note">Set format not recognized. Original description:</p>' + original;
+    return (workout.status === "partial" ? '<p class="pf-note">Some sets could not be read.</p>' : "") +
+      workout.exercises.map(function (exercise) {
+        return "<section><h3>" + esc(exercise.name) + "</h3><ul>" +
+          exercise.sets.map(function (set) { return "<li>" + strengthSet(set) + "</li>"; }).join("") + "</ul></section>";
+      }).join("") + "<details><summary>Original description</summary>" + original + "</details>";
+  }
+
   function openActivity(id) {
     var a = all.filter(function (x) { return x.id === id; })[0], dialog = root.querySelector("[data-activity-dialog]");
     if (!a || !dialog) return;
@@ -257,12 +283,13 @@
         }
       });
     }
+    var strength = root.hasAttribute("data-structured-strength") && a.group === "Strength";
     body.innerHTML =
       '<p class="pf-meta">' + day(a.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + (a.time ? " · " + esc(a.time) : "") + "</p>" +
       "<h2>" + esc(a.name || a.group) + '</h2><div class="pf-tags">' + typeTag(a) + "</div>" +
-      '<div class="pf-stats">' + stat("Time", C.clock(a.moving)) + stat("Distance", a.distance ? C.km(Math.round(a.km * 10) / 10) : "-", a.runType && a.distance ? C.pace(a.moving, a.km) : "") +
-      stat("Climbing", a.elevation ? fmt(a.elevation) + " m" : "-") + stat("Kudos", fmt(a.likes || 0)) + "</div>" +
-      (a.text ? '<p class="pf-activity-text">' + esc(a.text).replace(/\n+/g, "<br>") + "</p>" : "") +
+      '<div class="pf-stats">' + stat("Time", C.clock(a.moving)) + (strength ? "" : stat("Distance", a.distance ? C.km(Math.round(a.km * 10) / 10) : "-", a.runType && a.distance ? C.pace(a.moving, a.km) : "") +
+      stat("Climbing", a.elevation ? fmt(a.elevation) + " m" : "-")) + stat("Kudos", fmt(a.likes || 0)) + "</div>" +
+      activityDescription(a, strength) +
       photoGallery(a) +
       '<div class="pf-actions"><a class="pf-btn pf-btn--primary" href="' + esc(a.url) + '" target="_blank" rel="noopener"><i class="fa-brands fa-strava"></i> Open on Strava</a></div>';
     if (!dialog.open) dialog.showModal();
