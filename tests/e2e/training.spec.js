@@ -148,11 +148,15 @@ test("exercise progress links a period estimate to its source set and session", 
 test("weight and volume share the chart and link archived all-time records to their session", async ({ page }) => {
   await page.goto("/training/?sport=Strength&exercise=Bench+Press");
   const panel = page.locator("[data-progress]");
+  const caption = panel.locator("[data-progress-caption]");
+  await expect(caption).toHaveText("Highest estimated 1RM per session");
   await panel.getByRole("button", { name: "Max weight", exact: true }).click();
+  await expect(caption).toHaveText("Heaviest weight lifted per session");
   await expect(panel.locator("[data-progress-set]")).toContainText("50 kg × 4 reps → 50.0 kg");
   await panel.getByRole("button", { name: "Max set volume" }).click();
   await expect(page).toHaveURL(/measure=volume/);
   await page.reload();
+  await expect(caption).toHaveText("Highest weight × reps in a single set per session");
   await expect(panel.locator("[data-progress-set]")).toContainText("50 kg × 4 reps → 200.0 kg");
   await expect(panel.getByText("Epley formula")).toBeHidden();
   const records = page.locator("[data-progress] + [data-record-panel]");

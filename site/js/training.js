@@ -11,7 +11,11 @@
   var all = C.prepareTraining(DATA.activities, DATA.races);
   var VIEWS = [["year", "Year"], ["month", "Month"], ["week", "Week"]], METRICS = [["time", "Time"], ["distance", "Distance"]];
   var DEFAULT_VIEW = "month", MAIN_SPORTS = 4, PAGE_SIZE = 12;
-  var liftMetrics = [["estimate", "Estimated 1RM"], ["weight", "Max weight"], ["volume", "Max set volume"]];
+  var liftMetrics = [
+    ["estimate", "Estimated 1RM", "Highest estimated 1RM per session"],
+    ["weight", "Max weight", "Heaviest weight lifted per session"],
+    ["volume", "Max set volume", "Highest weight × reps in a single set per session"]
+  ];
   var today = new Date().toISOString().slice(0, 10);
   var window6 = C.rangeOf("all", today);
   var state = {}, archiveMonths = DATA.archiveMonths || [], loaded = new Set(), pending = new Map(), idIndex, revision = 0;
@@ -291,6 +295,7 @@
       return { activity: row.activity, best: row.best[measure] };
     });
     $("[data-current-lift]").textContent = active.dataset.lift;
+    $("[data-progress-caption]").textContent = liftMetrics.find(function (m) { return m[0] === measure; })[2];
     $("[data-epley]").hidden = measure !== "estimate";
     if (!rows.length) {
       $("[data-progress-chart]").replaceChildren();
