@@ -212,13 +212,20 @@ test("Hevy sets open from All and archived activities retain their structured de
   let release;
   const gate = new Promise(resolve => { release = resolve; });
   await page.route("**/training/strength/2026-12.json", async route => { await gate; await route.fallback(); });
+  await page.route(/cloudfront\.net\/photos\/test-session\.jpg/, route =>
+    route.fulfill({ path: "site/img/2016-10-15-gherkin-tests.png", contentType: "image/png" }));
   await page.goto("/training/");
   await page.locator(`[data-activity="${recent[1].id}"]`).click();
   const dialog = page.locator("[data-activity-dialog]");
   await expect(dialog.getByRole("status")).toHaveText("Loading exercises…");
   await expect(dialog).not.toContainText("Morning notes");
+  const photo = dialog.locator(".pf-photos img");
+  await expect(photo).toHaveCount(1);
+  await expect(photo).toBeHidden();
+  await expect(dialog.getByRole("link", { name: "Open on Strava" })).toBeHidden();
   release();
   await expect(dialog.getByRole("heading", { name: "Custom carry" })).toBeVisible();
+  await expect(photo).toBeVisible();
   await expect(dialog.getByRole("listitem").first().locator("strong")).toHaveText("20 kg · 40 m");
   await expect(dialog.locator(".pf-lift header small")).toHaveText("2 sets");
   await expect(dialog).toContainText("Set 2: new format (unrecognized format)");
@@ -239,6 +246,7 @@ test("stale strength data never replaces the original notes", async ({ page }) =
   await page.goto(`/training/?activity=${recent[1].id}`);
   const dialog = page.locator("[data-activity-dialog]");
   await expect(dialog).toContainText("Exercise details unavailable");
+  await expect(dialog.getByRole("link", { name: "Open on Strava" })).toBeVisible();
   await expect(dialog).toContainText("Morning notes");
   await expect(dialog).toContainText("Next time: 60m");
 });

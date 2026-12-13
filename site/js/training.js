@@ -431,10 +431,15 @@
       '<div class="pf-stats">' + stat("Time", C.clock(a.moving)) + (strength ? "" : stat("Distance", a.distance ? C.km(Math.round(a.km * 10) / 10) : "-", a.runType && a.distance ? C.pace(a.moving, a.km) : "") +
       stat("Climbing", a.elevation ? fmt(a.elevation) + " m" : "-")) + stat("Kudos", fmt(a.likes || 0)) + "</div>" +
       (text ? '<div data-description>' + (strength ? '<p class="pf-note" role="status">Loading exercises…</p>' : original) + "</div>" : "") +
-      photoGallery(a) +
-      '<div class="pf-actions"><a class="pf-btn pf-btn--primary" href="' + esc(a.url) + '" target="_blank" rel="noopener"><i class="fa-brands fa-strava"></i> Open on Strava</a></div>';
+      '<div data-session-footer' + (strength && text ? " hidden" : "") + '>' + photoGallery(a) +
+      '<div class="pf-actions"><a class="pf-btn pf-btn--primary" href="' + esc(a.url) + '" target="_blank" rel="noopener"><i class="fa-brands fa-strava"></i> Open on Strava</a></div></div>';
     if (!dialog.open) dialog.showModal();
-    if (strength && text) showStrengthDetails(a, text, body.querySelector("[data-description]"), original);
+    if (strength && text) {
+      var footer = body.querySelector("[data-session-footer]");
+      showStrengthDetails(a, text, body.querySelector("[data-description]"), original).then(function () {
+        footer.hidden = false;
+      });
+    }
   }
 
   function renderSessions(list) {

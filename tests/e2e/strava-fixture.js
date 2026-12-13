@@ -28,6 +28,7 @@ recent[21].description = ["Squat", "Deadlift", "Bench Press", "Overhead Press", 
 archive[1].sport = "workout";
 archive[1].description = "Logged with hevyapp.com\n\nBench Press\nSet 1: 30 kg x 4 [Warm-up]";
 recent[0].photos = [{ thumb: photo + "?size=400", url: photo }];
+recent[1].photos = recent[0].photos;
 
 function setup() {
   fs.mkdirSync(cache, { recursive: true });
