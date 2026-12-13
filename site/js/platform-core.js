@@ -172,6 +172,18 @@
     return Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return b.secs - a.secs; });
   }
 
+  // The biggest sports by time; the rest fold into one "Other" part once there are at least two of them.
+  var OTHER = "Other";
+  function sportGroups(activities, max) {
+    var split = sportSplit(activities), rest = split.length > max + 1 ? split.slice(max) : [];
+    var parts = split.slice(0, split.length - rest.length);
+    if (rest.length) {
+      parts.push(rest.reduce(function (o, g) { o.secs += g.secs; o.km += g.km; o.count += g.count; return o; },
+        { label: OTHER, secs: 0, km: 0, count: 0 }));
+    }
+    return { parts: parts, other: rest.map(function (g) { return g.label; }) };
+  }
+
   // Training ---------------------------------------------------------------------------------------
 
   // Neutral sport names from the activity model; unknown ones read as words ("gravel_ride" -> "Gravel ride").
@@ -205,6 +217,12 @@
   function isoDate(d) { return d.toISOString().slice(0, 10); }
   function addDays(iso, n) { return isoDate(new Date(Date.parse(iso + "T00:00:00Z") + n * 86400000)); }
   function weekday(iso) { return (new Date(iso + "T00:00:00Z").getUTCDay() + 6) % 7; }  // Monday = 0
+
+  // ISO 8601 week number: Monday-based weeks, week 1 holds the year's first Thursday.
+  function isoWeek(iso) {
+    var thursday = addDays(iso, 3 - weekday(iso)), year = thursday.slice(0, 4);
+    return { year: Number(year), week: Math.floor((Date.parse(thursday) - Date.parse(year + "-01-01")) / 864e5 / 7) + 1 };
+  }
 
   function trainingAnchor(iso, today, start) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return today;
@@ -325,7 +343,7 @@
     seriesName: seriesName, decodePolyline: decodePolyline,
     prepareRaces: prepareRaces, years: years, inYear: inYear, summarize: summarize,
     monthlyVolume: monthlyVolume, yearlyVolume: yearlyVolume, mix: mix,
-    personalRecords: personalRecords, bestPerformances: bestPerformances, sportSplit: sportSplit, editionsOf: editionsOf,
+    personalRecords: personalRecords, bestPerformances: bestPerformances, sportSplit: sportSplit, sportGroups: sportGroups, OTHER: OTHER, isoWeek: isoWeek, editionsOf: editionsOf,
     RUN_TYPES: RUN_TYPES, sportLabel: sportLabel, runType: runType, prepareTraining: prepareTraining,
     weeklyVolume: weeklyVolume, trainingSummary: trainingSummary, runTypeSplit: runTypeSplit,
     trainingAnchor: trainingAnchor, monthlyTraining: monthlyTraining,
