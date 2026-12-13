@@ -37,7 +37,9 @@ TRAINING_DAYS = 183
 PER_PAGE = 200
 EXCLUDED = ("Walk", "Handcycle", "Velomobile")
 RECHECK_DAYS = 7
-DETAIL_BUDGET_SECONDS = 50 * 60
+# Long enough to spend a whole day's read quota in one run (about 2.5 h at the 15-minute limit), since
+# scheduled runs are sparse; the read reserve, not this budget, normally ends a backlog run.
+DETAIL_BUDGET_SECONDS = 5 * 60 * 60
 # Read requests kept free in the 15-minute window and for the rest of the day's syncs.
 READ_RESERVE = (15, 150)
 SOURCE = "strava"
