@@ -8,6 +8,15 @@ from tools import build_strength as strength
 
 
 class StrengthTests(unittest.TestCase):
+    def test_working_totals_use_only_working_reps_with_external_load_for_volume(self):
+        workout = strength.parse("Bench\nSet 1: 20 kg x 10 [Warm-up]\nSet 2: 40 kg x 5\n"
+                                 "Press\nSet 1: 10 lb x 2 [Drop]\nCarry\nSet 1: 20 kg - 45m\nPull Up\nSet 1: 6 reps\n"
+                                 "Pull Up (Assisted)\nSet 1: 15 kg x 4")
+        totals = strength.working_totals(workout)
+        self.assertEqual(totals["sets"], 5)
+        self.assertAlmostEqual(totals["kg"], 200 + 20 * 0.45359237)
+        self.assertEqual(strength.working_totals(strength.parse("Carry\nSet 1: 20 kg - 45m")), {"sets": 1, "kg": None})
+
     def test_sets_and_notes(self):
         result = strength.parse('Yesterday\nSet 1: 80 kg x 4\nLogged with hevyapp.com\n'
                                 'New squat\n“Next week:\nSet 1: 60 kg x 5\nAim for six”\nSet 1: 42,5 KG × 4 [Warm-up]\n'

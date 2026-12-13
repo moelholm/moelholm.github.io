@@ -86,6 +86,14 @@ def parse(description):
     return {"status": "unparsed" if not parsed else "partial" if unread else "parsed", "exercises": exercises}
 
 
+def working_totals(workout):
+    working = [(exercise["name"], s) for exercise in workout["exercises"]
+               for s in exercise["sets"] if s.get("type") != "warm-up"]
+    loads = [s["weight"] * s["reps"] * (0.45359237 if s["weightUnit"] == "lb" else 1)
+             for name, s in working if s.get("weight", 0) > 0 and "reps" in s and not re.search(r"\bassisted\b", name, re.I)]
+    return {"sets": len(working), "kg": sum(loads) if loads else None}
+
+
 def build(source, destination, cache_path):
     # Invalidate derived results on any parser change, without a manual schema-version bump.
     version = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
@@ -109,9 +117,14 @@ def build(source, destination, cache_path):
             if results[digest] is not None:
                 entries[str(row["id"])] = {"digest": digest, "workout": results[digest]}
     destination.mkdir(parents=True, exist_ok=True)
+    summaries = destination / "summary"
+    summaries.mkdir(exist_ok=True)
     for month, entries in months.items():
         (destination / f"{month}.json").write_text(json.dumps(entries, separators=(",", ":"), allow_nan=False))
-    for stale in destination.glob("????-??.json"):
+        totals = {entry["digest"]: working_totals(entry["workout"]) for entry in entries.values()
+                  if entry["workout"]["status"] == "parsed"}
+        (summaries / f"{month}.json").write_text(json.dumps(totals, separators=(",", ":"), allow_nan=False))
+    for stale in [*destination.glob("????-??.json"), *summaries.glob("????-??.json")]:
         if stale.stem not in months:
             stale.unlink()
     cache_path.parent.mkdir(parents=True, exist_ok=True)

@@ -49,6 +49,26 @@ test("filters by sport and run type", async ({ page, problems }) => {
   expect(problems).toEqual([]);
 });
 
+test("period overview switches between general, running and precomputed strength totals", async ({ page }) => {
+  const requests = [];
+  page.on("request", req => { if (req.url().includes("/training/strength/")) requests.push(new URL(req.url()).pathname); });
+  await page.goto("/training/");
+  const cards = page.locator("[data-stats] .pf-stat");
+  await expect(cards.first().locator("span").first()).toHaveText("Sessions");
+  await expect(cards.nth(2)).toContainText("Per week");
+  await expect(cards.nth(3)).toContainText("Active days");
+  await page.locator('[data-sports] [data-value="Running"]').click();
+  await expect(cards.nth(2)).toContainText("Distance");
+  await expect(cards.nth(3)).toContainText("Climbing");
+  expect(requests).toEqual([]);
+  await page.locator('[data-sports] [data-value="Strength"]').click();
+  await expect(cards).toHaveCount(4);
+  await expect(cards.nth(2).locator("strong")).toHaveText("2");
+  await expect(cards.nth(2)).toContainText("1 of 3 sessions fully parsed");
+  await expect(cards.nth(3).locator("strong")).toHaveText("350 kg");
+  expect(requests).toEqual(["/training/strength/summary/2026-12.json"]);
+});
+
 test("steps through weeks and months, and the heatmap opens a day's week", async ({ page, problems }) => {
   await page.goto("/training/");
   await expect(page.locator('[data-views] [data-value="month"]')).toHaveAttribute("aria-pressed", "true");
