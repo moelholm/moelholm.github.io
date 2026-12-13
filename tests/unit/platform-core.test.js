@@ -146,6 +146,7 @@ test("minor sports fold into Other only when at least two would", () => {
     [["Running", 1000, 1], ["Strength", 900, 1], ["Ride", 800, 1], ["Other", 1300, 2]]);
   assert.deepEqual(folded.other, ["Hiking", "Walk"]);
   assert.deepEqual(Core.sportGroups(rows.slice(0, 4), 3).parts.map((g) => g.label), ["Running", "Strength", "Ride", "Hiking"]);
+  assert.deepEqual(Core.sportGroups(rows.slice(3), 3, folded.other).parts.map((g) => [g.label, g.count]), [["Other", 2]]);
 });
 
 test("ISO week numbers follow the week's Thursday across year ends", () => {

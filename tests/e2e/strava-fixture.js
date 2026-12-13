@@ -17,7 +17,7 @@ const archive = Array.from({ length: 35 }, (_, i) => row(920000, date("2025-01-0
 archive[archive.length - 1].photos = [{ thumb: photo + "?size=400", url: photo }];
 // A few minor sports, older than the dashboard's four weeks, for the "Other" group.
 recent.push(...[["ride", 900], ["hike", 600], ["walk", 500]].map(([sport, moving], i) =>
-  ({ ...row(930000, date(today, -35 - i), 1), id: String(930000 + i), name: `Synthetic ${sport}`, url: `https://www.strava.com/activities/${930000 + i}`, sport, moving })));
+  ({ ...row(930000, date(today, -35 - i * 5), 1), id: String(930000 + i), name: `Synthetic ${sport}`, url: `https://www.strava.com/activities/${930000 + i}`, sport, moving })));
 recent[0].description = "Synthetic session notes";
 recent[0].photos = [{ thumb: photo + "?size=400", url: photo }];
 

@@ -173,15 +173,18 @@
   }
 
   // The biggest sports by time; the rest fold into one "Other" part once there are at least two of them.
+  // Pass `other` (labels) to fold a fixed set instead, so the group means the same in every period.
   var OTHER = "Other";
-  function sportGroups(activities, max) {
-    var split = sportSplit(activities), rest = split.length > max + 1 ? split.slice(max) : [];
-    var parts = split.slice(0, split.length - rest.length);
+  function sportGroups(activities, max, other) {
+    var split = sportSplit(activities);
+    if (!other) other = split.length > max + 1 ? split.slice(max).map(function (g) { return g.label; }) : [];
+    var parts = split.filter(function (g) { return other.indexOf(g.label) < 0; });
+    var rest = split.filter(function (g) { return other.indexOf(g.label) > -1; });
     if (rest.length) {
       parts.push(rest.reduce(function (o, g) { o.secs += g.secs; o.km += g.km; o.count += g.count; return o; },
         { label: OTHER, secs: 0, km: 0, count: 0 }));
     }
-    return { parts: parts, other: rest.map(function (g) { return g.label; }) };
+    return { parts: parts, other: other };
   }
 
   // Training ---------------------------------------------------------------------------------------

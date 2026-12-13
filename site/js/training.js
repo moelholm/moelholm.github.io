@@ -14,7 +14,7 @@
   var today = new Date().toISOString().slice(0, 10);
   var window6 = C.rangeOf("all", today);
   var state = {}, archiveMonths = DATA.archiveMonths || [], loaded = new Set(), pending = new Map(), idIndex, revision = 0;
-  var minor = new Set();  // sports folded into "Other" for the current period
+  var minor = new Set();  // sports folded into "Other"
   var start = archiveMonths.length ? archiveMonths.slice().sort()[0] + "-01" : window6.from;
   var formatters = {};
 
@@ -263,8 +263,9 @@
   }
 
   function current() {
-    var r = range(), period = all.filter(within(r)), groups = C.sportGroups(period, MAIN_SPORTS);
-    minor = new Set(groups.other);
+    // "Other" is decided over all loaded training, so drilling into a quiet week keeps its sports.
+    var other = C.sportGroups(all, MAIN_SPORTS).other, r = range(), period = all.filter(within(r)), groups = C.sportGroups(period, MAIN_SPORTS, other);
+    minor = new Set(other);
     groups.period = period;
     return { r: r, period: period, groups: groups };
   }
