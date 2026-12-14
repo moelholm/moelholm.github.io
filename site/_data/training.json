@@ -1,5 +1,23 @@
 [
  {
+  "id": "21338778942",
+  "source": "strava",
+  "url": "https://www.strava.com/activities/21338778942",
+  "public": true,
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-12-14",
+  "time": "06:58",
+  "sport": "ride",
+  "distance": 2854,
+  "elevation": 9,
+  "moving": 791,
+  "elapsed": 791,
+  "likes": 1,
+  "description": "",
+  "checked": "2026-12-14"
+ },
+ {
   "id": "21330448245",
   "source": "strava",
   "url": "https://www.strava.com/activities/21330448245",
@@ -13,10 +31,10 @@
   "elevation": 38,
   "moving": 7760,
   "elapsed": 7765,
-  "likes": 8,
+  "likes": 10,
   "run_type": "long",
   "description": "",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/NrMSz-7hULMrQ-igOV1L0iC_vBdLw853IAiRes9fTw8-512x384.jpg",
@@ -58,7 +76,7 @@
   "likes": 7,
   "run_type": "workout",
   "description": "",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/0-a5O94QxQmbxP7qqaMimzgWUZZ7Q9Ku3Ua7IuT9sc4-512x384.jpg",
@@ -83,7 +101,7 @@
   "elapsed": 430,
   "likes": 2,
   "description": "",
-  "checked": "2026-12-13"
+  "checked": "2026-12-14"
  },
  {
   "id": "21317695122",
@@ -101,7 +119,7 @@
   "elapsed": 108,
   "likes": 1,
   "description": "",
-  "checked": "2026-12-13"
+  "checked": "2026-12-14"
  },
  {
   "id": "21317467787",
@@ -119,7 +137,7 @@
   "elapsed": 463,
   "likes": 2,
   "description": "Logged with hevyapp.com\n\nFarmers Walk\nSet 1: 24 kg - 78m\nSet 2: 24 kg - 78m\nSet 3: 24 kg - 78m",
-  "checked": "2026-12-13"
+  "checked": "2026-12-14"
  },
  {
   "id": "21317363339",
@@ -137,7 +155,7 @@
   "elapsed": 4264,
   "likes": 3,
   "description": "Logged with hevyapp.com\n\nDeadlift (Barbell)\n\"NEXT Week: 96 x 3\"\nSet 1: 20 kg x 10 [Warm-up]\nSet 2: 40 kg x 5 [Warm-up]\nSet 3: 60 kg x 4 [Warm-up]\nSet 4: 80 kg x 2 [Warm-up]\nSet 5: 90 kg x 1 [Warm-up]\nSet 6: 95 kg x 4 @ 9 rpe \nSet 7: 85 kg x 5 @ 7.5 rpe \nSet 8: 85 kg x 5 @ 7.5 rpe \n\nOverhead Press (Barbell)\nSet 1: 20 kg x 8 [Warm-up]\nSet 2: 30 kg x 5 [Warm-up]\nSet 3: 40 kg x 1 [Warm-up]\nSet 4: 45 kg x 4 \nSet 5: 40 kg x 4 \nSet 6: 40 kg x 4 \nSet 7: 40 kg x 4 \n\nPause Squat (Barbell)\n\"NEXT: 50kg x 3\"\nSet 1: 20 kg x 8 [Warm-up]\nSet 2: 40 kg x 5 [Warm-up]\nSet 3: 48 kg x 4 \nSet 4: 48 kg x 4 \nSet 5: 48 kg x 4 \n\nBench Press (Barbell)\n\"Next: 4 reps\"\nSet 1: 20 kg x 8 [Warm-up]\nSet 2: 30 kg x 5 [Warm-up]\nSet 3: 40 kg x 3 [Warm-up]\nSet 4: 58 kg x 5 @ 8 rpe \nSet 5: 58 kg x 5 @ 8 rpe \nSet 6: 58 kg x 5 @ 8.5 rpe \n\nPull Up\nSet 1: 7 reps @ 9.5 rpe \nSet 2: 6 reps @ 9.5 rpe \nSet 3: 5 reps @ 9.5 rpe",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/NNR9IeIVsXnbeUVFfujdgPLg6eZA7q24fZku5RamQrQ-512x341.jpg",
@@ -170,7 +188,7 @@
   "elapsed": 602,
   "likes": 1,
   "description": "",
-  "checked": "2026-12-13"
+  "checked": "2026-12-14"
  },
  {
   "id": "21309061213",
@@ -188,7 +206,7 @@
   "elapsed": 3573,
   "likes": 7,
   "description": "",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/gmDwXMuJtP-Ey8QvFs-5g0Jp19iuwr8-KJXmSy6y10g-512x384.jpg",
@@ -213,7 +231,7 @@
   "elapsed": 500,
   "likes": 0,
   "description": "",
-  "checked": "2026-12-13"
+  "checked": "2026-12-14"
  },
  {
   "id": "21309056501",
@@ -231,7 +249,7 @@
   "elapsed": 538,
   "likes": 0,
   "description": "",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/pjNWiTXe3IYAfPEJMqapmKKXXBo0fJ91_dQv66V1j7U-512x384.jpg",
@@ -260,7 +278,7 @@
   "elapsed": 472,
   "likes": 0,
   "description": "",
-  "checked": "2026-12-13"
+  "checked": "2026-12-14"
  },
  {
   "id": "21298457329",
@@ -278,7 +296,7 @@
   "elapsed": 1679,
   "likes": 7,
   "description": "",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/HpYeZcxUdNOk-7LMV7YHWKT9GwvaNQ8VymwIp8ENtOA-512x384.jpg",
@@ -303,7 +321,7 @@
   "elapsed": 2714,
   "likes": 4,
   "description": "",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/UoHsS4tFE1-rN0scx6OEJ8dF1W_XdM7YaxbsbATW6QU-512x384.jpg",
@@ -344,7 +362,7 @@
   "elapsed": 578,
   "likes": 0,
   "description": "",
-  "checked": "2026-12-13"
+  "checked": "2026-12-14"
  },
  {
   "id": "21286692900",
@@ -362,7 +380,7 @@
   "elapsed": 2251,
   "likes": 10,
   "description": "",
-  "checked": "2026-12-13"
+  "checked": "2026-12-14"
  },
  {
   "id": "21286195997",
@@ -380,7 +398,7 @@
   "elapsed": 515,
   "likes": 0,
   "description": "",
-  "checked": "2026-12-13"
+  "checked": "2026-12-14"
  },
  {
   "id": "21282180227",
@@ -398,7 +416,7 @@
   "elapsed": 2930,
   "likes": 4,
   "description": "",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/m_dlzKEfbrnRbS_0v2k8Vz7gsCzaxPvj6gGS7wlSuig-512x384.jpg",
@@ -435,7 +453,7 @@
   "elapsed": 594,
   "likes": 1,
   "description": "",
-  "checked": "2026-12-13"
+  "checked": "2026-12-14"
  },
  {
   "id": "21274245267",
@@ -454,7 +472,7 @@
   "likes": 7,
   "run_type": "workout",
   "description": "",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/sEwVDFUIg32kxMcae0eZUeTQec1THtjKt2Updio0Zjc-512x384.jpg",
@@ -487,7 +505,7 @@
   "elapsed": 469,
   "likes": 1,
   "description": "",
-  "checked": "2026-12-13"
+  "checked": "2026-12-14"
  },
  {
   "id": "21269007741",
@@ -505,7 +523,7 @@
   "elapsed": 557,
   "likes": 1,
   "description": "",
-  "checked": "2026-12-13"
+  "checked": "2026-12-14"
  },
  {
   "id": "21262704774",
@@ -523,7 +541,7 @@
   "elapsed": 645,
   "likes": 1,
   "description": "",
-  "checked": "2026-12-13"
+  "checked": "2026-12-14"
  },
  {
   "id": "21262363192",
@@ -541,7 +559,7 @@
   "elapsed": 2035,
   "likes": 2,
   "description": "",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/ceHjimh1URi8wbWp5CbJCJB01HuYUGXnCqVpKeqKa1s-512x384.jpg",
@@ -566,7 +584,7 @@
   "elapsed": 4005,
   "likes": 1,
   "description": "Logged with hevyapp.com\n\nSquat (Barbell)\nSet 1: 20 kg x 8 [Warm-up]\nSet 2: 40 kg x 5 [Warm-up]\nSet 3: 50 kg x 3 [Warm-up]\nSet 4: 58 kg x 2 [Warm-up]\nSet 5: 60 kg x 4 \nSet 6: 53 kg x 5 \nSet 7: 53 kg x 5 \nSet 8: 53 kg x 5 \n\nBench Press (Barbell)\n\"NEXT 65kg back off\"\nSet 1: 20 kg x 12 [Warm-up]\nSet 2: 40 kg x 5 [Warm-up]\nSet 3: 63 kg x 2 [Warm-up]\nSet 4: 73 kg x 3 @ 9 rpe \nSet 5: 63 kg x 5 \nSet 6: 63 kg x 5 \nSet 7: 63 kg x 5 \n\nBent Over Row (Barbell)\nSet 1: 60 kg x 3 [Warm-up]\nSet 2: 65 kg x 8 \nSet 3: 65 kg x 8 \nSet 4: 65 kg x 8 \n\nBulgarian Split Squat (Dumbbell)\nSet 1: 8 kg x 3 [Warm-up]\nSet 2: 8 kg x 7 \nSet 3: 8 kg x 7 \n\nBicep Curl (Dumbbell)\n\"Target: 10 reps\"\nSet 1: 18 kg x 8 \nSet 2: 18 kg x 8 \nSet 3: 18 kg x 8",
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/SvLGB5NKPYSrkzZ-N7xYM_WsRGTQ8xDmoPgNH8KohNA-512x341.jpg",
@@ -599,7 +617,7 @@
   "elapsed": 614,
   "likes": 2,
   "description": "",
-  "checked": "2026-12-13"
+  "checked": "2026-12-14"
  },
  {
   "id": "21247711934",
@@ -922,7 +940,7 @@
   "date": "2026-12-02",
   "time": "07:13",
   "sport": "hyrox",
-  "distance": 500,
+  "distance": 0,
   "elevation": 0,
   "moving": 2489,
   "elapsed": 2489,
@@ -10355,79 +10373,5 @@
    }
   ],
   "photo_count": 2
- },
- {
-  "id": "18913869354",
-  "source": "strava",
-  "url": "https://www.strava.com/activities/18913869354",
-  "public": true,
-  "non_training": false,
-  "name": "Bestseller Aarhus City Half 2026",
-  "date": "2026-06-14",
-  "time": "10:00",
-  "sport": "run",
-  "distance": 21371,
-  "elevation": 95,
-  "moving": 5327,
-  "elapsed": 5327,
-  "likes": 30,
-  "run_type": "race",
-  "description": "Official Time: 1:28:32\nPosition: 773 of 13375\n\nOnce again back in Aarhus 💚 - 3rd time in a row. Same superb big city experience- fantastic vibes. Lots and lots of super engaged supporters 🤗👌🏻. This time I ran faster than any of the previous years - resulted in a new 2nd fastest all time half result. My strategy was to follow the 1:29 pacers - and I managed to. With 500m to go I ran a bit faster than the group - but it wasn’t super impressive 😂 … I was reaching capacity towards the end. I used my fast plate shoes (last time in use was for the Copenhagen Marathon a month back) … and they were great again 👌🏻🤩.",
-  "checked": "2026-12-13",
-  "photos": [
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/r3p3Hbrx0kmR9K8HbgJmFNDGfgK_ORNho5uBVPigTbQ-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/r3p3Hbrx0kmR9K8HbgJmFNDGfgK_ORNho5uBVPigTbQ-2048x1536.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/YeXF48Wd3y9qKR9Ws_5zAA15iwqxJu8YfV9AWYt0h2k-296x512.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/YeXF48Wd3y9qKR9Ws_5zAA15iwqxJu8YfV9AWYt0h2k-1187x2048.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/KrCp0F731AR2gZluB4iFcyg6ZC8jLMuXQiQjjvYZmvE-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/KrCp0F731AR2gZluB4iFcyg6ZC8jLMuXQiQjjvYZmvE-2048x1536.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/ukA12yyd46VVbdLHwz782ImvesxLW_ZUjhxPgbjluRk-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/ukA12yyd46VVbdLHwz782ImvesxLW_ZUjhxPgbjluRk-2048x1536.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/EbGT2OoV_5xQqlPh-Ffo0I7hrVgT3bJsOwqMl4ABDsU-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/EbGT2OoV_5xQqlPh-Ffo0I7hrVgT3bJsOwqMl4ABDsU-2048x1536.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/RIHLcjP77bILIX03DyzUnFQI8sVEIKulgAwKMqj7-Dw-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/RIHLcjP77bILIX03DyzUnFQI8sVEIKulgAwKMqj7-Dw-2048x1536.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/ZDAGzpUK821_trSPrI84q1mjW6-_GprVkcY98dUdQZM-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/ZDAGzpUK821_trSPrI84q1mjW6-_GprVkcY98dUdQZM-2048x1536.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/uQXk1388nGZNU9lQ1QNNp4OxEProH1IAWGq2YHOKLmQ-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/uQXk1388nGZNU9lQ1QNNp4OxEProH1IAWGq2YHOKLmQ-2048x1536.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/_aK0WWIl5A3aB33IdKn0FJAvsLXZq2-lhVOwCX3ow5o-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/_aK0WWIl5A3aB33IdKn0FJAvsLXZq2-lhVOwCX3ow5o-2048x1536.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/I5v7_axlpdEHQ5yHqiY9qbGP8HPviVVn0EbdUldZmZE-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/I5v7_axlpdEHQ5yHqiY9qbGP8HPviVVn0EbdUldZmZE-2048x1536.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/AVIIpUEmAtNrJ_T_s4zbi_Rt_X2fo9Xq5OQFmd7xU3M-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/AVIIpUEmAtNrJ_T_s4zbi_Rt_X2fo9Xq5OQFmd7xU3M-2048x1536.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/_5V4qpCZEg4mVNvDQIeNy3vyYPKeRPElMUMai79NMJY-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/_5V4qpCZEg4mVNvDQIeNy3vyYPKeRPElMUMai79NMJY-2048x1536.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/3t6wUkcHrLYcqyUyqW3jyMtXqdKCrv4OZvcQPPqy8tU-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/3t6wUkcHrLYcqyUyqW3jyMtXqdKCrv4OZvcQPPqy8tU-2048x1536.jpg"
-   }
-  ],
-  "photo_count": 13
  }
 ]
