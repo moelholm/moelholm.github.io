@@ -1,5 +1,55 @@
 [
  {
+  "id": "21343956083",
+  "source": "strava",
+  "url": "https://www.strava.com/activities/21343956083",
+  "public": true,
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-12-14",
+  "time": "17:35",
+  "sport": "ride",
+  "distance": 2905,
+  "elevation": 9,
+  "moving": 635,
+  "elapsed": 656,
+  "likes": 0,
+  "description": "",
+  "checked": "2026-12-14"
+ },
+ {
+  "id": "21342926605",
+  "source": "strava",
+  "url": "https://www.strava.com/activities/21342926605",
+  "public": true,
+  "non_training": false,
+  "name": "Afternoon Run @ Treadmill",
+  "date": "2026-12-14",
+  "time": "15:22",
+  "sport": "run",
+  "distance": 5052,
+  "elevation": 0,
+  "moving": 2030,
+  "elapsed": 2030,
+  "likes": 3
+ },
+ {
+  "id": "21342606214",
+  "source": "strava",
+  "url": "https://www.strava.com/activities/21342606214",
+  "public": true,
+  "non_training": false,
+  "name": "Squat & Bench",
+  "date": "2026-12-14",
+  "time": "14:06",
+  "sport": "strength",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 4391,
+  "elapsed": 4391,
+  "likes": 0
+ },
+ {
   "id": "21338778942",
   "source": "strava",
   "url": "https://www.strava.com/activities/21338778942",
@@ -5120,14 +5170,7 @@
   "elapsed": 2417,
   "likes": 8,
   "description": "",
-  "checked": "2026-12-13",
-  "photos": [
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/3GovX_w3Ixqo0BttUx9ZpRymcas8MJju83A5pPgSmP8-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/3GovX_w3Ixqo0BttUx9ZpRymcas8MJju83A5pPgSmP8-2048x1536.jpg"
-   }
-  ],
-  "photo_count": 1
+  "checked": "2026-12-13"
  },
  {
   "id": "20474762600",
@@ -5163,14 +5206,7 @@
   "elapsed": 2840,
   "likes": 4,
   "description": "",
-  "checked": "2026-12-13",
-  "photos": [
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/7HjIT7XszDeQmKE0oDykXur_3gZvaPz3N5TqVDO4ZnI-512x309.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/7HjIT7XszDeQmKE0oDykXur_3gZvaPz3N5TqVDO4ZnI-2048x1237.jpg"
-   }
-  ],
-  "photo_count": 1
+  "checked": "2026-12-13"
  },
  {
   "id": "20469153059",
