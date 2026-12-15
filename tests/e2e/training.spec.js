@@ -17,7 +17,7 @@ test("hybrid bars show the weekly mix and open the corresponding week", async ({
   await weeks.last().focus();
   await expect(panel.locator(".pf-tip")).toContainText("Running 1 h 7 min");
   await expect(panel.locator(".pf-tip")).toContainText("Strength 1 h 7 min");
-  await expect(panel.locator(".pf-tip")).toContainText("Conditioning 1 h 7 min");
+  await expect(panel.locator(".pf-tip")).toContainText("Conditioning (HYROX) 1 h 7 min");
   await weeks.last().press("Enter");
   await expect(page).toHaveURL(/view=week&date=2026-12-07/);
   await expect(panel).toBeVisible();
@@ -27,7 +27,7 @@ test("hybrid bars show the weekly mix and open the corresponding week", async ({
   await expect(weeks.last()).toHaveAttribute("aria-label", /^Sun 13 Dec/);
   await weeks.nth(3).click();
   await expect(panel.locator(".pf-tip")).toContainText("Running 33 min");
-  await expect(panel.locator(".pf-tip")).toContainText("Conditioning 1 h 7 min");
+  await expect(panel.locator(".pf-tip")).toContainText("Conditioning (HYROX) 1 h 7 min");
   await expect(page).toHaveURL(/view=week&date=2026-12-07/);
   await page.goBack();
   await expect(panel).toContainText("Hours per week");
@@ -56,6 +56,13 @@ test("commute is an extra tag, not a replacement for the sport or long run", asy
   await page.goto("/training/?activity=920004");
   await expect(tags).toHaveText(["Long run", "Commute"]);
   expect(problems).toEqual([]);
+});
+
+test("old HYROX links select the same Conditioning group as the charts", async ({ page }) => {
+  await page.goto("/training/?sport=HYROX%20training");
+  await expect(page.locator('[data-sports] [aria-pressed="true"]')).toHaveText("Conditioning (HYROX)");
+  await expect(page.locator("[data-sport-split] .pf-legend strong")).toHaveText("Conditioning (HYROX) · 100%");
+  await expect(page.locator("[data-summary]")).toHaveText("6 sessions");
 });
 
 test("filters by sport and run type", async ({ page, problems }) => {
@@ -476,7 +483,7 @@ test("historical fetch failures can be retried without losing the selected range
 test("minor sports fold into Other, and the chart switches between time and distance", async ({ page, problems }) => {
   await page.goto("/training/?view=year");
   const sports = page.locator("[data-sports] .pf-pill");
-  await expect(sports).toHaveText(["All", "HYROX training", "Running", "Strength", "Ride", "Other"]);
+  await expect(sports).toHaveText(["All", "Conditioning (HYROX)", "Running", "Strength", "Ride", "Other"]);
   await expect(page.locator("[data-sport-split] .pf-legend li").last()).toContainText("Other");
   await page.locator('[data-sports] [data-value="Other"]').click();
   await expect(page).toHaveURL(/sport=Other/);

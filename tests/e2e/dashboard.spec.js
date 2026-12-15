@@ -29,11 +29,15 @@ test("hybrid donut covers the last full month and only the three training catego
   await expect(page.getByRole("link", { name: "November 2026" })).toHaveAttribute("href", "/training/?date=2026-11-01");
   const chart = page.locator("[data-sports]");
   await expect(chart.locator("svg")).toHaveAttribute("aria-label", "16h 40m 30 sessions");
-  await expect(chart.locator(".pf-legend strong")).toHaveText(["Running · 27%", "Strength · 27%", "Conditioning · 47%"]);
+  await expect(chart.locator(".pf-legend strong")).toHaveText(["Running · 27%", "Strength · 27%", "Conditioning (HYROX) · 47%"]);
   await expect(chart.locator(".pf-legend small")).toHaveText(["4 h 27 min · 8 sessions", "4 h 27 min · 8 sessions", "7 h 47 min · 14 sessions"]);
   await chart.getByRole("link", { name: /Conditioning/ }).click();
   await expect(page.locator("[data-range-label]")).toHaveText("November 2026");
-  await expect(page.locator('[data-sports] [data-value="HYROX training"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Conditioning (HYROX)", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("[data-summary]")).toHaveText("14 sessions");
+  await page.locator('[data-sports] [data-value="Strength"]').click();
+  await expect(page.locator("[data-summary]")).toHaveText("8 sessions");
+  await expect(page.locator("[data-sessions]")).toContainText("HYROX WOD");
   expect(problems).toEqual([]);
 });
 

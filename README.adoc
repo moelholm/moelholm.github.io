@@ -131,7 +131,7 @@ Opening a strength session fetches only its month's details (reused on subsequen
 
 The Training overview always shows sessions and time. Running adds distance and climbing; other sports and All show weekly averages and active days. Strength loads compact monthly summaries only for the selected period. Working sets exclude warm-ups; lifted volume sums positive external weight times reps, converting pounds to kilograms. Partially parsed sessions still count toward sessions and time, but not set totals. Each strength metric reports its coverage.
 
-In All, the month and year views show Hybrid training as weekly stacked bars of moving time. Each session contributes once: runs to Running, HIIT and HYROX to Conditioning, and strength or workout sessions to Strength unless named WOD, HIIT or HYROX (Conditioning). Other sports are omitted. Weeks start on Monday and count only dates in the selected period through today. Select a bar to open the full week.
+In All, the month and year views show Hybrid training as weekly stacked bars of moving time. Both hybrid charts use the Training sport groups, never activity titles. Conditioning (HYROX) includes only Strava HIIT and Hybrid Racing. Existing HYROX training links select this same filter. Weight Training and Workout always count as Strength, and runs count as Running. Other sports are omitted. Weeks start on Monday and count only dates in the selected period through today. Select a bar to open the full week.
 
 In Week view with All selected, Hybrid training shows seven daily stacked bars. Select a day for its breakdown.
 
@@ -154,7 +154,7 @@ Recent and archived activities use Strava CDN thumbnails and full-size viewer li
 
 These are public Git files as well as website assets. Withholding unverified legacy snapshots removes them from new builds, not from Git history, open branches, previously deployed previews, forks, caches or downloads. For prior exposure, review those copies and request removal or history cleanup separately.
 
-Home shows a Hybrid training donut for the last complete calendar month. Its center gives total moving time and session count. The legend links to the corresponding month and sport in Training. Home embeds recent training dates, sports and moving time, plus strength and workout names for identifying conditioning sessions. Races embeds no training sessions.
+Home shows a Hybrid training donut for the last complete calendar month. Its center gives total moving time and session count. The legend links to the corresponding month and sport in Training. Home embeds only recent training dates, sports and moving time for the chart. Races embeds no training sessions.
 Training embeds six months of recent sessions. Older views fetch `/training/history/YYYY-MM.json` only for populated months needed by the selected period, previous-period comparison and six-month heatmap. The browser keeps these newest-first months separate and reads only the months in each range, without re-sorting the full history. An older session deep link uses `/training/history/index.json` to find its month without downloading unrelated sessions.
 The session list shows up to 20 entries per page. Numbered links preserve the selected period and filters; charts and totals still cover the whole selection.
 The year chart links each month to its sessions. Views and filters can be shared via their URLs, for example `/training/?view=month&date=2025-01-01&sport=Running`.

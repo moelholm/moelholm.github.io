@@ -120,11 +120,11 @@
     var groups = {
       running: { label: "Running", value: 0, count: 0 },
       strength: { label: "Strength", value: 0, count: 0 },
-      conditioning: { label: "Conditioning", value: 0, count: 0 }
+      conditioning: { label: C.sportLabel("hyrox"), value: 0, count: 0 }
     };
     DATA.activities.forEach(function (a) {
       if (a.date < month.from || a.date > month.to) return;
-      var group = groups[C.hybridCategory(a)];
+      var group = groups[C.hybridCategory(a.sport)];
       if (!group) return;
       group.value += a.moving;
       group.count++;
@@ -132,8 +132,7 @@
       count++;
     });
     var parts = Object.values(groups).map(function (g) {
-      var sport = g === groups.conditioning ? "HYROX training" : g.label;
-      return { label: g.label, value: g.value, href: url + "&sport=" + encodeURIComponent(sport),
+      return { label: g.label, value: g.value, href: url + "&sport=" + encodeURIComponent(g.label),
         sub: C.hoursMinutes(g.value) + " · " + g.count + (g.count === 1 ? " session" : " sessions") };
     });
     var duration = C.hoursMinutes(total).replace(" h", "h").replace(" min", "m");

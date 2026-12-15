@@ -46,6 +46,7 @@
     var page = Number(q.get("page"));
     state = { view: view, anchor: date, sport: q.get("sport") || "", runType: q.get("type") || "", exercise: q.get("exercise") || "", activity: activity,
       metric: q.get("metric") === "distance" ? "distance" : "time", page: Number.isSafeInteger(page) && page > 0 ? page : 1 };
+    if (state.sport === "HYROX training") state.sport = C.sportLabel("hyrox");
     if (state.runType) state.sport = "Running";
     state.recordExercise = q.get("recordExercise") || "";
     state.liftMetric = liftMetrics.some(function (m) { return m[0] === q.get("measure"); }) ? q.get("measure") : "estimate";
@@ -368,7 +369,7 @@
     var panel = $("[data-hybrid]"), daily = state.view === "week";
     panel.hidden = Boolean(state.sport);
     if (panel.hidden) return;
-    var labels = ["Running", "Strength", "Conditioning"], totals = [0, 0, 0];
+    var labels = ["Running", "Strength", C.sportLabel("hyrox")], totals = [0, 0, 0];
     var end = daily || r.to < today ? r.to : today, lastMonth = "";
     var points = C.hybridVolume(list, r.from, end, daily).map(function (bucket) {
       var from = daily || bucket.start >= r.from ? bucket.start : r.from;

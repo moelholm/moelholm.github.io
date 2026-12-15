@@ -72,7 +72,7 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
         <ul class="pf-racelist pf-racelist--flat">
           {%- assign public_training = site.data.training | where: "public", true | where_exp: "a", "a.non_training != true" -%}
           {%- for t in public_training limit: 5 -%}
-          {%- case t.sport -%}{%- when "strength", "workout" -%}{%- assign sport = "Strength" -%}{%- when "virtual_run" -%}{%- assign sport = "Treadmill" -%}{%- when "hiit", "hyrox" -%}{%- assign sport = "HYROX training" -%}{%- else -%}{%- assign sport = t.sport | replace: "_", " " | capitalize -%}{%- endcase -%}
+          {%- case t.sport -%}{%- when "strength", "workout" -%}{%- assign sport = "Strength" -%}{%- when "virtual_run" -%}{%- assign sport = "Treadmill" -%}{%- when "hiit", "hyrox" -%}{%- assign sport = "Conditioning (HYROX)" -%}{%- else -%}{%- assign sport = t.sport | replace: "_", " " | capitalize -%}{%- endcase -%}
           <li class="pf-racerow"><a class="pf-racerow__main" href="/training/?activity={{ t.id | url_encode }}"><span class="pf-racerow__date">{{ t.date | date: "%b %-d" }}</span><strong>{{ t.name | default: sport | escape }}</strong><small>{{ sport | escape }}{% if t.distance > 0 %} · {{ t.distance | divided_by: 1000.0 | round: 1 }} km{% endif %} · {{ t.moving | divided_by: 60 }} min{% if t.likes > 0 %} · <i class="fa-solid fa-thumbs-up"></i> {{ t.likes }}{% endif %}</small></a></li>
           {%- else -%}
           <li class="pf-empty">No public sessions available.</li>

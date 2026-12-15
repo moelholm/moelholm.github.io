@@ -7,7 +7,8 @@
 
   var HALF_KM = 21.0975;
   var MARATHON_KM = 42.195;
-  var SPORT_LABELS = { run: "Running", trail_run: "Running", virtual_run: "Running", hyrox: "HYROX training", hiit: "HYROX training", swim: "Swimming", hike: "Hiking", strength: "Strength", workout: "Strength" };
+  var CONDITIONING = "Conditioning (HYROX)";
+  var SPORT_LABELS = { run: "Running", trail_run: "Running", virtual_run: "Running", hyrox: CONDITIONING, hiit: CONDITIONING, swim: "Swimming", hike: "Hiking", strength: "Strength", workout: "Strength" };
   var RUN_TYPES = { easy: "Easy run", long: "Long run", workout: "Workout", race: "Race" };
   var LONG_RUN_M = 18000;
   var WORKOUT_NAME = /tempo|interval|repeat|progressi|fartlek|threshold|compromised|\d+\s*x\s*(?!strides)\d/i;
@@ -297,11 +298,10 @@
     return rows;
   }
 
-  function hybridCategory(a) {
-    var group = sportLabel(a.sport);
+  function hybridCategory(sport) {
+    var group = sportLabel(sport);
     if (group === "Running") return "running";
-    if (group === "HYROX training" ||
-      (group === "Strength" && /\b(wod|hiit|hyrox)\b/i.test(a.name))) return "conditioning";
+    if (group === CONDITIONING) return "conditioning";
     return group === "Strength" ? "strength" : "";
   }
 
@@ -314,7 +314,7 @@
     list.forEach(function (a) {
       if (a.date < from || a.date > to) return;
       var bucket = buckets[Math.floor((Date.parse(a.date) - start) / (step * 864e5))];
-      var category = hybridCategory(a);
+      var category = hybridCategory(a.sport);
       if (category) bucket[category] += a.moving;
     });
     return buckets;
