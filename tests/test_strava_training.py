@@ -48,6 +48,19 @@ class TrainingSyncTest(unittest.TestCase):
             rows[0]["total_photo_count"] = 0
             self.assertNotIn("photos", sync(date(2026, 12, 13))[0])
 
+    def test_hevy_gallery_is_checked_even_without_a_listing_count(self):
+        self.describe.return_value = "Logged with hevyapp.com\n\nFarmers Walk"
+        activity = {"id": 1, "sport_type": "Workout", "visibility": "everyone",
+                    "start_date_local": "2026-12-12T06:00:00Z", "total_photo_count": 0}
+        gallery = [{"thumb": "small", "url": "large"}]
+        with TemporaryDirectory(dir=".") as work, patch.object(training, "fetch_photos", side_effect=[gallery, []]):
+            root = Path(work)
+            for expected in [gallery, []]:
+                training.sync_training("test", root, today=date(2026, 12, 12), activities=[activity],
+                                       previous_site=root / "site", log=lambda *_: None)
+                row = json.loads((root / "site/_data/training.json").read_text())[0]
+                self.assertEqual(row["photos"], expected)
+
     def test_activity_made_private_during_the_sync_aborts_the_export(self):
         self.describe.side_effect = training.AudienceRevoked("no longer public")
         with TemporaryDirectory(dir=".") as work:

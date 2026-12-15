@@ -297,6 +297,29 @@
     return rows;
   }
 
+  function hybridCategory(a) {
+    var group = sportLabel(a.sport);
+    if (group === "Running") return "running";
+    if (group === "HYROX training" ||
+      (group === "Strength" && /\b(wod|hiit|hyrox)\b/i.test(a.name))) return "conditioning";
+    return group === "Strength" ? "strength" : "";
+  }
+
+  function hybridWeeks(list, from, to) {
+    var first = rangeOf("week", from).from, weeks = [];
+    for (var d = first; d <= to; d = addDays(d, 7)) {
+      weeks.push({ start: d, running: 0, strength: 0, conditioning: 0 });
+    }
+    var start = Date.parse(first);
+    list.forEach(function (a) {
+      if (a.date < from || a.date > to) return;
+      var week = weeks[Math.floor((Date.parse(a.date) - start) / (7 * 864e5))];
+      var category = hybridCategory(a);
+      if (category) week[category] += a.moving;
+    });
+    return weeks;
+  }
+
   // Totals per Monday-based week, oldest first, for the `weeks` weeks up to and including `today`.
   function weeklyVolume(list, weeks, today) {
     var end = new Date(today + "T00:00:00Z"), monday = new Date(end.getTime() - ((end.getUTCDay() + 6) % 7) * 86400000);
@@ -369,7 +392,8 @@
     monthlyVolume: monthlyVolume, yearlyVolume: yearlyVolume, mix: mix,
     personalRecords: personalRecords, bestPerformances: bestPerformances, sportSplit: sportSplit, sportGroups: sportGroups, OTHER: OTHER, isoWeek: isoWeek, editionsOf: editionsOf,
     RUN_TYPES: RUN_TYPES, sportLabel: sportLabel, runType: runType, prepareTraining: prepareTraining, runHighlights: runHighlights,
-    weeklyVolume: weeklyVolume, trainingSummary: trainingSummary, runTypeSplit: runTypeSplit,
+    weeklyVolume: weeklyVolume, hybridWeeks: hybridWeeks, hybridCategory: hybridCategory,
+    trainingSummary: trainingSummary, runTypeSplit: runTypeSplit,
     trainingAnchor: trainingAnchor, monthlyTraining: monthlyTraining,
     addDays: addDays, weekday: weekday, rangeOf: rangeOf, shiftAnchor: shiftAnchor, dailyVolume: dailyVolume
   };

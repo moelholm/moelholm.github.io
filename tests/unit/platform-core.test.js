@@ -3,6 +3,20 @@ const assert = require("node:assert/strict");
 const RaceTypes = require("../../site/js/race-types.js");
 const Core = require("../../site/js/platform-core.js");
 
+test("hybrid weeks count moving time once, clip partial weeks and keep rest weeks", () => {
+  const sessions = [
+    ["2026-11-30", "run"], ["2026-12-01", "trail_run"], ["2026-12-02", "virtual_run"],
+    ["2026-12-03", "strength"], ["2026-12-04", "workout"], ["2026-12-05", "hiit"],
+    ["2026-12-06", "hyrox"], ["2026-12-06", "workout", "WOD 🏋️"], ["2026-12-07", "ride"],
+    ["2026-12-14", "run"], ["2026-12-15", "strength"]
+  ].map(([date, sport, name]) => ({ date, sport, name, moving: 600, elapsed: 900 }));
+  assert.deepEqual(Core.hybridWeeks(sessions, "2026-12-01", "2026-12-14"), [
+    { start: "2026-11-30", running: 1200, strength: 1200, conditioning: 1800 },
+    { start: "2026-12-07", running: 0, strength: 0, conditioning: 0 },
+    { start: "2026-12-14", running: 600, strength: 0, conditioning: 0 }
+  ]);
+});
+
 test("run highlights distinguish distance, elapsed time, climbing and Monday-based week totals", () => {
   const runs = [
     { id: "a", date: "2026-12-01", distance: 25000, moving: 4000, elapsed: 6000, elevation: 80 },

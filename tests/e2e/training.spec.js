@@ -8,6 +8,44 @@ test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date(today + "T12:00:00Z"));
 });
 
+test("hybrid bars show the weekly mix and open the corresponding week", async ({ page, problems }) => {
+  await page.goto("/training/");
+  const panel = page.locator("[data-hybrid]");
+  const weeks = panel.locator(".pf-bar");
+  await expect(weeks).toHaveCount(2);
+  await expect(weeks.last().locator("rect")).toHaveCount(3);
+  await weeks.last().focus();
+  await expect(panel.locator(".pf-tip")).toContainText("Running 1 h 7 min");
+  await expect(panel.locator(".pf-tip")).toContainText("Strength 1 h 7 min");
+  await expect(panel.locator(".pf-tip")).toContainText("Conditioning 1 h 7 min");
+  await weeks.last().press("Enter");
+  await expect(page).toHaveURL(/view=week&date=2026-12-07/);
+  await expect(panel).toBeHidden();
+  await page.goBack();
+  await expect(panel).toBeVisible();
+  await page.locator('[data-sports] [data-value="Strength"]').click();
+  await expect(panel).toBeHidden();
+  expect(problems).toEqual([]);
+});
+
+test("week calendar stacks local starts, opens sessions and follows filters", async ({ page, problems }) => {
+  await page.goto("/training/?view=week&date=2026-12-12");
+  const calendar = page.locator("[data-week-calendar]");
+  const thursday = calendar.locator('[data-date="2026-12-10"]');
+  await expect(calendar.locator("[data-date]")).toHaveCount(7);
+  await expect(thursday.locator('[data-period="AM"] button')).toHaveText([/07:30/, /11:59/]);
+  await expect(thursday.locator('[data-period="PM"] button')).toHaveText([/12:00/]);
+  expect(await calendar.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await thursday.locator("button").first().click();
+  await expect(page.locator("[data-activity-dialog] h2")).toHaveText(recent[4].name);
+  await page.keyboard.press("Escape");
+  await page.locator('[data-sports] [data-value="Running"]').click();
+  await expect(thursday.locator("button")).toHaveCount(1);
+  await page.locator('[data-views] [data-value="month"]').click();
+  await expect(calendar).toBeHidden();
+  expect(problems).toEqual([]);
+});
+
 test("filters by sport and run type", async ({ page, problems }) => {
   await page.goto("/training/?view=year");
   const data = await platformData(page);
@@ -299,11 +337,12 @@ test("Hevy sets open from All and archived activities retain their structured de
   await expect(dialog).not.toContainText("Morning notes");
   const photo = dialog.locator(".pf-photos img");
   await expect(photo).toHaveCount(1);
-  await expect(photo).toBeHidden();
-  await expect(dialog.getByRole("link", { name: "Open on Strava" })).toBeHidden();
+  await expect(photo).toBeInViewport();
+  await expect(dialog.getByRole("link", { name: "Open on Strava" })).toBeVisible();
   release();
   await expect(dialog.getByRole("heading", { name: "Custom carry" })).toBeVisible();
-  await expect(photo).toBeVisible();
+  await expect(dialog.locator(".pf-photos ~ [data-description] .pf-lift")).toHaveCount(1);
+  await expect(photo.locator("..")).toHaveAttribute("href", recent[1].photos[0].url);
   await expect(dialog.getByRole("listitem").first().locator("strong")).toHaveText("20 kg · 40 m");
   await expect(dialog.locator(".pf-lift header small")).toHaveText("2 sets");
   await expect(dialog).toContainText("Set 2: new format (unrecognized format)");
@@ -315,6 +354,17 @@ test("Hevy sets open from All and archived activities retain their structured de
   await expect(dialog.getByRole("listitem").locator("strong")).toHaveText("30 kg × 4 reps");
   await expect(dialog.getByRole("listitem").locator(".pf-tag")).toHaveText("warm-up");
   expect(problems).toEqual([]);
+});
+
+test("a failed gallery leaves the Hevy sets available and retries on reopen", async ({ page }) => {
+  await page.route("**/training/photos.json", route => route.abort(), { times: 1 });
+  await page.goto(`/training/?activity=${recent[1].id}`);
+  const dialog = page.locator("[data-activity-dialog]");
+  await expect(dialog).toContainText("Photos unavailable");
+  await expect(dialog.locator(".pf-lift h3")).toHaveText("Custom carry");
+  await dialog.locator("[data-close]").click();
+  await page.locator(`[data-activity="${recent[1].id}"]`).click();
+  await expect(dialog.locator("[data-session-photo]")).toHaveAttribute("href", recent[1].photos[0].url);
 });
 
 test("stale strength data never replaces the original notes", async ({ page }) => {
@@ -352,6 +402,7 @@ test("loads history only on demand and drills into the first month and week", as
   await page.locator("[data-volume] .pf-bar").first().focus();
   await expect(page.locator("[data-volume] .pf-tip")).toContainText("Week 1 · 2 h 47 min");
   await expect(sessions(page)).toHaveCount(12);
+  await expect(sessions(page).first()).toHaveAttribute("data-activity", archive[0].id);
   await page.getByRole("link", { name: "Page 2" }).click();
   await expect(sessions(page)).toHaveCount(Math.min(12, archive.length - 12));
   expect(requests.slice().sort()).toEqual(["2025-01.json", "2025-02.json"]);
@@ -370,7 +421,7 @@ test("loads history only on demand and drills into the first month and week", as
   await page.locator('[data-day="2025-01-01"]').click();
   await expect(page).toHaveURL(/view=week&date=2025-01-01/);
   await expect(page.locator('[data-step="-1"]')).toBeDisabled();
-  await page.locator(`[data-activity="${old.id}"]`).click();
+  await page.locator(`[data-week-calendar] [data-activity="${old.id}"]`).click();
   await expect(page.locator("[data-activity-dialog] h2")).toHaveText(old.name);
   expect(requests).toHaveLength(2);
   await page.goto(`/training/?activity=${old.id}`);

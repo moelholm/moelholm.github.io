@@ -54,6 +54,48 @@
 
 .pf-note { margin: 0.6rem 0 0; color: $text-muted; font-size: 0.8rem; }
 .pf-training-stats { margin-bottom: 0.8rem; }
+.pf-week { margin-bottom: 0.8rem; }
+.pf-week__grid {
+  display: grid;
+  grid-template-columns: 3rem repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: $text-muted;
+  text-align: center;
+  [data-date] { display: contents; }
+  [data-date] > span { align-self: center; }
+  [data-period] {
+    display: grid;
+    align-content: start;
+    gap: 0.3rem;
+    min-height: 2rem;
+    background: $surface-1;
+    border-radius: 6px;
+  }
+  button {
+    min-width: 0;
+    padding: 0.4rem;
+    border: 0;
+    border-left: 3px solid $text-muted;
+    border-radius: 6px;
+    background: $surface-3;
+    color: $text-body;
+    text-align: left;
+    cursor: pointer;
+    &:hover, &:focus-visible { outline: 2px solid $text-body; }
+    strong { color: #fff; }
+    small { color: $text-muted; font-size: 0.72rem; }
+    span { display: block; overflow-wrap: anywhere; }
+    &[data-category="running"] { border-color: $trail-green; }
+    &[data-category="strength"] { border-color: $accent-cyan; }
+    &[data-category="conditioning"] { border-color: $accent-violet; }
+  }
+  @media (min-width: $bp-ipad-min) {
+    grid-auto-flow: column;
+    grid-template-columns: 2rem repeat(7, minmax(0, 1fr));
+    grid-template-rows: auto repeat(2, minmax(4rem, auto));
+  }
+}
 .pf-exercises {
   margin-bottom: 0.65rem;
   .pf-pills { flex-wrap: wrap; overflow: visible; }
@@ -690,6 +732,11 @@ $run-type-colors: (easy: #10b981, long: #22b8cf, workout: #f59e0b, race: #f43f5e
 }
 .pf-pills--compact { padding-bottom: 0; .pf-pill { padding: 0.2rem 0.7rem; font-size: 0.8rem; } }
 .pf-volume, .pf-heatpanel, .pf-sessions { margin-bottom: 0.8rem; }
+[data-hybrid] {
+  .pf-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-bottom: 0.75rem; }
+  .pf-tip { white-space: pre-line; width: 155px; }
+  .pf-bar:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+}
 .pf-splits:has(> [hidden]) { grid-template-columns: minmax(0, 1fr); }
 .pf-heatmap svg { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
 .pf-heatmap rect { cursor: pointer; }

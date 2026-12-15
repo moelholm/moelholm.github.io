@@ -13,6 +13,7 @@ const row = (id, day, i) => ({
   ...(i % 4 === 0 ? { run_type: i % 8 ? "long" : "workout" } : {}), distance: 5200, moving: 2000, elapsed: 2100, elevation: 40, likes: 7
 });
 const recent = Array.from({ length: 60 }, (_, i) => row(910000, date(today, -i), i));
+["12:00", "11:59", "07:30"].forEach((time, i) => Object.assign(recent[i + 2], { date: "2026-12-10", time }));
 const archive = Array.from({ length: 35 }, (_, i) => row(920000, date("2025-01-01", i), i)).reverse();
 archive.find(a => a.id === "920016").distance = 40000;
 archive[0].sport = "swim";  // a sport only in history, bigger than the recent minor ones
