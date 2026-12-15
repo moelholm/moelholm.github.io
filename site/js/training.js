@@ -8,7 +8,9 @@
 
   var C = PlatformCore, esc = PlatformCharts.esc, stat = PlatformCharts.stat, fmt = C.fmt;
   var DATA = JSON.parse(dataEl.textContent);
-  var all = C.prepareTraining(DATA.activities, DATA.races);
+  var recent = C.prepareTraining(DATA.activities, DATA.races);
+  var byId = new Map(recent.map(function (a) { return [a.id, a]; }));
+  var historyMonths = new Map();
   var VIEWS = [["year", "Year"], ["month", "Month"], ["week", "Week"]], METRICS = [["time", "Time"], ["distance", "Distance"]];
   var DEFAULT_VIEW = "month", MAIN_SPORTS = 4, PAGE_SIZE = 12;
   var liftMetrics = [
@@ -18,12 +20,12 @@
   ];
   var today = new Date().toISOString().slice(0, 10);
   var window6 = C.rangeOf("all", today);
-  var state = {}, archiveMonths = DATA.archiveMonths || [], loaded = new Set(), pending = new Map(), idIndex, revision = 0;
+  var state = {}, archiveMonths = (DATA.archiveMonths || []).slice().sort().reverse(), pending = new Map(), idIndex, revision = 0;
   var photoIndex = null, photoRequest = null;
   // The main sports come from the embedded recent training, which never changes during a visit; every other sport,
   // including ones only found in loaded history, is "Other". So the group means the same in every period.
-  var main = new Set(C.sportGroups(all, MAIN_SPORTS).parts.map(function (g) { return g.label; }).filter(function (l) { return l !== C.OTHER; }));
-  var start = archiveMonths.length ? archiveMonths.slice().sort()[0] + "-01" : window6.from;
+  var main = new Set(C.sportGroups(recent, MAIN_SPORTS).parts.map(function (g) { return g.label; }).filter(function (l) { return l !== C.OTHER; }));
+  var start = archiveMonths.length ? archiveMonths[archiveMonths.length - 1] + "-01" : window6.from;
   var formatters = {};
 
   function $(selector) { return root.querySelector(selector); }
@@ -44,6 +46,7 @@
     var page = Number(q.get("page"));
     state = { view: view, anchor: date, sport: q.get("sport") || "", runType: q.get("type") || "", exercise: q.get("exercise") || "", activity: activity,
       metric: q.get("metric") === "distance" ? "distance" : "time", page: Number.isSafeInteger(page) && page > 0 ? page : 1 };
+    if (state.sport === "HYROX training") state.sport = C.sportLabel("hyrox");
     if (state.runType) state.sport = "Running";
     state.recordExercise = q.get("recordExercise") || "";
     state.liftMetric = liftMetrics.some(function (m) { return m[0] === q.get("measure"); }) ? q.get("measure") : "estimate";
@@ -70,7 +73,20 @@
     if (state.view === "year" && r.to > today) r.to = today;
     return r;
   }
-  function within(r) { return function (a) { return a.date >= r.from && a.date <= r.to; }; }
+  function sessionsIn(r) {
+    function within(a) { return a.date >= r.from && a.date <= r.to; }
+    var rows = recent.filter(within);
+    // Each shard is already newest first. Read in calendar order, not request completion order.
+    if (r.from <= DATA.archiveThrough) {
+      var first = r.from.slice(0, 7), last = r.to.slice(0, 7);
+      archiveMonths.forEach(function (month) {
+        if (month >= first && month <= last && historyMonths.has(month)) {
+          historyMonths.get(month).forEach(function (a) { if (within(a)) rows.push(a); });
+        }
+      });
+    }
+    return rows;
+  }
   function inSport(a) { return !state.sport || (state.sport === C.OTHER ? !main.has(a.group) : a.group === state.sport); }
   function matches(a) { return inSport(a) && (!state.runType || a.runType === state.runType); }
 
@@ -141,7 +157,7 @@
 
   function renderStats(r, list) {
     var s = C.trainingSummary(list), days = C.dailyVolume(list, r.from, r.to > today ? today : r.to), active = days.filter(function (d) { return d.count; }).length;
-    var prev = overview() ? null : C.trainingSummary(all.filter(matches).filter(within(previous(r))));
+    var prev = overview() ? null : C.trainingSummary(sessionsIn(previous(r)).filter(matches));
     var weeks = days.length / 7;
     var host = $("[data-stats]"), base = stat("Sessions", fmt(s.count)) + stat("Time", C.hoursMinutes(s.secs), prev ? delta(s.secs, prev.secs) : "");
     if (state.sport === "Running") {
@@ -177,7 +193,7 @@
     }).join("");
   }
 
-  var summaryMonths = new Map(), summaryDigests = new WeakMap();
+  var summaryMonths = new Map(), digests = new WeakMap();
   var recordRequest, records;
   function loadRecords() {
     if (!recordRequest) recordRequest = fetch("/training/strength/records.json").then(function (response) {
@@ -202,8 +218,7 @@
             return response.json();
           }).catch(function (error) { summaryMonths.delete(month); throw error; }));
         }
-        if (!summaryDigests.has(a)) summaryDigests.set(a, descriptionDigest(text));
-        var values = await Promise.all([summaryMonths.get(month), summaryDigests.get(a)]);
+        var values = await Promise.all([summaryMonths.get(month), descriptionDigest(a)]);
         return values[0][values[1]];
       }));
       await index;
@@ -344,6 +359,48 @@
     picker.addEventListener("click", chooseLift);
   });
 
+  function openWeek(href) {
+    history.pushState(null, "", href);
+    fromQuery(location.search);
+    render();
+  }
+
+  function renderHybrid(r, list) {
+    var panel = $("[data-hybrid]"), daily = state.view === "week";
+    panel.hidden = Boolean(state.sport);
+    if (panel.hidden) return;
+    var labels = ["Running", "Strength", C.sportLabel("hyrox")], totals = [0, 0, 0];
+    var end = daily || r.to < today ? r.to : today, lastMonth = "";
+    var points = C.hybridVolume(list, r.from, end, daily).map(function (bucket) {
+      var from = daily || bucket.start >= r.from ? bucket.start : r.from;
+      var values = [bucket.running, bucket.strength, bucket.conditioning], sum = 0;
+      var detail = values.map(function (secs, i) {
+        totals[i] += secs;
+        sum += secs;
+        return labels[i] + " " + C.hoursMinutes(secs);
+      }).join("\n");
+      var tick = daily ? day(from, { weekday: "short" }) : "W" + C.isoWeek(from).week;
+      if (overview()) {
+        var month = from.slice(5, 7);
+        tick = month !== lastMonth && Number(month) % 2 ? day(from, { month: "short" }) : "";
+        lastMonth = month;
+      }
+      var to = C.addDays(bucket.start, 6);
+      var label = daily ? day(from, { weekday: "short", day: "numeric", month: "short" }) : dateSpan(from, to > end ? end : to);
+      return { label: label, tick: tick, detail: detail, value: sum / 3600,
+        segments: values.map(function (secs) { return secs / 3600; }), displayValue: C.hoursMinutes(sum),
+        href: daily ? null : query({ view: "week", anchor: from }) };
+    });
+    panel.hidden = !daily && !totals.some(Boolean);
+    if (panel.hidden) return;
+    $("[data-hybrid-unit]").textContent = daily ? "Hours per day" : "Hours per week";
+    $("[data-hybrid-hint]").textContent = daily ? "Select a day for the breakdown." : "Select a bar to open the full week.";
+    $("[data-hybrid-legend]").innerHTML = labels.map(function (label, i) {
+      return '<li><i style="background:' + PlatformCharts.palette[i] + '"></i><strong>' + label + " · " + C.hoursMinutes(totals[i]) + "</strong></li>";
+    }).join("");
+    PlatformCharts.bars($("#hybrid-chart"), points, "h", openWeek);
+  }
+
   // Weekly buckets for a year, daily ones for a month or week; time or distance.
   function renderVolume(r, list) {
     var strength = state.sport === "Strength", distance = state.metric === "distance";
@@ -368,11 +425,8 @@
     $("[data-metric]").hidden = strength;
     if (!strength) pills("[data-metric]", "metric", METRICS);
     $("[data-volume-title]").textContent = (distance ? "Distance" : "Time") + " per " + (state.view === "year" ? "week" : "day");
-    PlatformCharts.bars($("[data-volume]"), points, distance ? "km" : "h", function (href) {
-      history.pushState(null, "", href);
-      fromQuery(location.search);
-      render();
-    });
+    PlatformCharts.bars($("[data-volume]"), points, distance ? "km" : "h", openWeek);
+    renderHybrid(r, list);
   }
 
   // Sports first, then run types: each step down the page is more specific, and both follow the filters.
@@ -400,7 +454,7 @@
   function renderHeatmap(r) {
     var heat = heatRange(r), from = heat.from, end = heat.to;
     var start = C.addDays(from, -C.weekday(from));
-    var days = C.dailyVolume(all.filter(matches), start, end), S = 14, L = 22, T = 16, cols = Math.ceil(days.length / 7);
+    var days = C.dailyVolume(sessionsIn(heat).filter(matches), start, end), S = 14, L = 22, T = 16, cols = Math.ceil(days.length / 7);
     var W = L + Math.max(cols, 26) * S, H = T + 7 * S, svg = "";
     days.forEach(function (d, i) {
       if (d.date < from) return;
@@ -425,7 +479,8 @@
     return list;
   }
   function typeTag(a) {
-    return a.runType ? '<span class="pf-tag pf-tag--run-' + a.runType + '">' + C.RUN_TYPES[a.runType] + "</span>" : '<span class="pf-tag">' + esc(a.group) + "</span>";
+    var type = a.runType ? '<span class="pf-tag pf-tag--run-' + a.runType + '">' + C.RUN_TYPES[a.runType] + "</span>" : '<span class="pf-tag">' + esc(a.group) + "</span>";
+    return type + (a.commute === true ? '<span class="pf-tag pf-tag--commute">Commute</span>' : "");
   }
   function engagement(a) {
     var n = a.photos ? a.photos.length : a.photo_count || 0;
@@ -445,7 +500,10 @@
     photoRequest = photoRequest || fetch("/training/photos.json").then(function (response) {
       if (!response.ok) throw new Error("Photos unavailable");
       return response.json();
-    }).then(function (index) { photoIndex = index; }).catch(function () { photoRequest = null; });
+    }).then(function (index) { photoIndex = index; }).catch(function (error) {
+      console.warn("Could not load session photos:", error);
+      photoRequest = null;
+    });
     return photoRequest;
   }
   function photoGallery(a) {
@@ -481,11 +539,16 @@
   }
 
   var strengthMonths = new Map(), pendingDetails = new WeakMap(), readyDetails = new WeakMap();
-  async function descriptionDigest(text) {
-    var hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-    return Array.from(new Uint8Array(hash), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+  function descriptionDigest(a) {
+    if (!digests.has(a)) {
+      var bytes = new TextEncoder().encode(a.text || a.description);
+      digests.set(a, crypto.subtle.digest("SHA-256", bytes).then(function (hash) {
+        return Array.from(new Uint8Array(hash), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+      }).catch(function (error) { digests.delete(a); throw error; }));
+    }
+    return digests.get(a);
   }
-  function prepareStrengthDetails(a, text) {
+  function prepareStrengthDetails(a) {
     if (pendingDetails.has(a)) return pendingDetails.get(a);
     var month = a.date.slice(0, 7);
     if (!strengthMonths.has(month)) {
@@ -497,7 +560,7 @@
     var pending = strengthMonths.get(month).then(async function (entries) {
       var entry = entries[a.id];
       // An old page can fetch a newer deployment. Never pair its sets with different notes.
-      if (entry && await descriptionDigest(text) !== entry.digest) throw new Error("Strength details do not match this description");
+      if (entry && await descriptionDigest(a) !== entry.digest) throw new Error("Strength details do not match this description");
       var workout = entry ? entry.workout : null;
       readyDetails.set(a, workout);
       return workout;
@@ -505,9 +568,9 @@
     pendingDetails.set(a, pending);
     return pending;
   }
-  async function showStrengthDetails(a, text, target, original) {
+  async function showStrengthDetails(a, target, original) {
     try {
-      var workout = await prepareStrengthDetails(a, text);
+      var workout = await prepareStrengthDetails(a);
       if (target.isConnected) target.innerHTML = workout ? structuredDescription(workout, original) : original;
     } catch (error) {
       console.warn("Could not display structured strength details:", error);
@@ -516,40 +579,38 @@
   }
 
   function openActivity(id) {
-    var a = all.filter(function (x) { return x.id === id; })[0], dialog = root.querySelector("[data-activity-dialog]");
+    var a = byId.get(id), dialog = root.querySelector("[data-activity-dialog]");
     if (!a || !dialog) return;
     state.activity = id;
     history.replaceState(null, "", query({}));
     var body = dialog.querySelector("[data-activity-body]");
-    if (!a.photos && a.photo_count && !photoIndex) {
-      // Only add the photos, so keyboard focus elsewhere in the open dialog stays put.
-      loadPhotos().then(function () {
-        if (photoIndex && state.activity === id && dialog.open && !body.querySelector(".pf-photos")) {
-          body.querySelector(".pf-actions").insertAdjacentHTML("beforebegin", photoGallery(a));
-        }
-      });
-    }
     var strength = root.hasAttribute("data-structured-strength") && a.group === "Strength";
     var text = a.text || a.description;
     var original = text ? '<p class="pf-activity-text">' + esc(text).replace(/\r?\n/g, "<br>") + "</p>" : "";
     var waiting = strength && text && !readyDetails.has(a);
     var workout = readyDetails.get(a);
+    var gallery = !a.photos && a.photo_count ? '<div data-gallery></div>' : photoGallery(a);
     body.innerHTML =
       '<p class="pf-meta">' + day(a.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + (a.time ? " · " + esc(a.time) : "") + "</p>" +
       "<h2>" + esc(a.name || a.group) + '</h2><div class="pf-tags">' + typeTag(a) + "</div>" +
       '<div class="pf-stats">' + stat("Time", C.clock(a.moving)) + (strength ? "" : stat("Distance", a.distance ? C.km(Math.round(a.km * 10) / 10) : "-", a.runType && a.distance ? C.pace(a.moving, a.km) : "") +
       stat("Climbing", a.elevation ? fmt(a.elevation) + " m" : "-")) + stat("Kudos", fmt(a.likes || 0)) + "</div>" +
+      (a.group === "Strength" ? gallery : "") +
       (text ? '<div data-description>' + (waiting ? '<p class="pf-note" role="status">Loading exercises…</p>' :
         workout ? structuredDescription(workout, original) : original) + "</div>" : "") +
-      '<div data-session-footer' + (waiting ? " hidden" : "") + '>' + photoGallery(a) +
-      '<div class="pf-actions"><a class="pf-btn pf-btn--primary" href="' + esc(a.url) + '" target="_blank" rel="noopener"><i class="fa-brands fa-strava"></i> Open on Strava</a></div></div>';
+      (a.group === "Strength" ? "" : gallery) +
+      '<div class="pf-actions" data-session-footer><a class="pf-btn pf-btn--primary" href="' + esc(a.url) + '" target="_blank" rel="noopener"><i class="fa-brands fa-strava"></i> Open on Strava</a></div>';
     if (!dialog.open) dialog.showModal();
-    if (waiting) {
-      var footer = body.querySelector("[data-session-footer]");
-      showStrengthDetails(a, text, body.querySelector("[data-description]"), original).then(function () {
-        footer.hidden = false;
+    dialog.scrollTop = 0;
+    var slot = body.querySelector("[data-gallery]");
+    if (slot) {
+      // Replace only this session's placeholder, preserving focus while the gallery loads.
+      loadPhotos().then(function () {
+        if (slot.isConnected) slot.outerHTML = photoGallery(a) ||
+          '<p class="pf-note">Photos unavailable. Open on Strava to view the session.</p>';
       });
     }
+    if (waiting) showStrengthDetails(a, body.querySelector("[data-description]"), original);
   }
 
   function renderSessions(list) {
@@ -562,7 +623,7 @@
     if (root.hasAttribute("data-structured-strength")) visible.forEach(function (a) {
       var text = a.text || a.description;
       if (a.group === "Strength" && text && !readyDetails.has(a) && !pendingDetails.has(a)) {
-        prepareStrengthDetails(a, text).catch(function (error) { console.warn("Could not preload strength details:", error); });
+        prepareStrengthDetails(a).catch(function (error) { console.warn("Could not preload strength details:", error); });
       }
     });
     var nav = $("[data-pages]");
@@ -576,7 +637,7 @@
   }
 
   function current() {
-    var r = range(), period = all.filter(within(r));
+    var r = range(), period = sessionsIn(r);
     var other = C.sportSplit(period).map(function (g) { return g.label; }).filter(function (l) { return !main.has(l); });
     var groups = C.sportGroups(period, MAIN_SPORTS, other);
     groups.period = period;
@@ -591,11 +652,11 @@
         return period.from <= DATA.archiveThrough && month >= period.from.slice(0, 7) && month <= period.to.slice(0, 7);
       });
     });
-    if (state.activity && archiveMonths.length && !all.some(function (a) { return a.id === state.activity; })) {
+    if (state.activity && archiveMonths.length && !byId.has(state.activity)) {
       if (!idIndex) files.push("index");
       else if (archiveMonths.includes(idIndex[state.activity])) files.push(idIndex[state.activity]);
     }
-    return Array.from(new Set(files)).filter(function (key) { return !loaded.has(key); });
+    return Array.from(new Set(files)).filter(function (key) { return !historyMonths.has(key); });
   }
 
   function loadFile(key) {
@@ -605,10 +666,11 @@
       return response.json();
     }).then(function (rows) {
       if (key === "index") idIndex = rows;
-      else all = all.concat(C.prepareTraining(rows, DATA.races)).sort(function (a, b) {
-        return b.date.localeCompare(a.date) || b.time.localeCompare(a.time);
-      });
-      loaded.add(key);
+      else {
+        var month = C.prepareTraining(rows, DATA.races);
+        month.forEach(function (a) { byId.set(a.id, a); });
+        historyMonths.set(key, month);
+      }
     }).finally(function () { pending.delete(key); });
     pending.set(key, request);
     return request;
@@ -663,11 +725,11 @@
     var id = new URL(link.href).searchParams.get("activity"), status = link.closest("article").querySelector("[data-record-status]");
     link.focus();
     status.textContent = "";
-    if (!all.some(function (a) { return a.id === id; })) {
+    if (!byId.has(id)) {
       status.textContent = "Loading session…";
       try {
-        if (!loaded.has(link.dataset.recordMonth)) await loadFile(link.dataset.recordMonth);
-        if (!all.some(function (a) { return a.id === id; })) throw new Error("Session missing from archive");
+        if (!historyMonths.has(link.dataset.recordMonth)) await loadFile(link.dataset.recordMonth);
+        if (!byId.has(id)) throw new Error("Session missing from archive");
       } catch (error) {
         console.warn("Could not load record session:", error);
         if (link.isConnected) status.textContent = "Session unavailable. Select the result to retry.";

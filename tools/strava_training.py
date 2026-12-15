@@ -5,6 +5,7 @@ race_record(), so another source only has to produce the same rows:
 
   id, source, url           the activity at its source
   public, non_training      only public activities are written; non_training marks commutes, rides and walks
+  commute                   true only when explicitly marked as a commute
   name, date, time          local start date and time
   sport                     run, trail_run, virtual_run, ride, gravel_ride, swim, hike, strength, hiit, hyrox, ...
   run_type                  race, long or workout, for runs only and only when the source says so
@@ -28,8 +29,10 @@ from urllib.parse import urlsplit
 
 import requests
 if __package__:
+    from .build_strength import MARKER as HEVY_MARKER
     from .strava_publication import activity_id, is_public
 else:
+    from build_strength import MARKER as HEVY_MARKER
     from strava_publication import activity_id, is_public
 
 API_BASE = "https://www.strava.com/api/v3"
@@ -90,6 +93,8 @@ def compact(activity: Dict[str, Any]) -> Dict[str, Any]:
         "elapsed": int(activity.get("elapsed_time") or 0),
         "likes": int(activity.get("kudos_count") or 0),
     }
+    if activity.get("commute") is True:
+        row["commute"] = True
     run_type = RUN_TYPES.get(int(activity.get("workout_type") or 0)) if row["sport"].endswith("run") else None
     if run_type:
         row["run_type"] = run_type
@@ -171,6 +176,10 @@ def fetch_description(headers: Dict[str, str], activity: dict, quota: dict | Non
     return str(detail.get("description") or "").strip()
 
 
+def is_hevy(row):
+    return row["sport"] in ("strength", "workout") and bool(HEVY_MARKER.search(row.get("description", "")))
+
+
 def add_details(token, activities, rows, previous_site, race_ids, today, log, token_expires_at=None):
     """Add descriptions and photo links, which the listing lacks, reusing earlier imports where possible.
 
@@ -193,8 +202,9 @@ def add_details(token, activities, rows, previous_site, race_ids, today, log, to
         old = prior.get(row["id"], {})
         row.update({k: old[k] for k in ("description", "checked") if k in old})
         count = by_id[row["id"]].get("total_photo_count") or 0
-        changed = bool(count) and old.get("photo_count") != count
-        if count and not changed:
+        check_gallery = bool(count) or is_hevy(row)
+        changed = check_gallery and old.get("photo_count") != count
+        if check_gallery and not changed:
             row.update(photos=old["photos"], photo_count=count)
         describe = "description" not in row
         # 0: recent, 1: new or changed, 2: spare-quota recheck of the oldest ones.
@@ -209,7 +219,9 @@ def add_details(token, activities, rows, previous_site, race_ids, today, log, to
     if token_expires_at:
         deadline = min(deadline, started + token_expires_at - time.time() - TOKEN_MARGIN_SECONDS)
     for rank, _, _, _, row, photos in queue:
-        cost = 3 if photos else 1
+        # Reserve both renditions before the detail request can reveal a Hevy workout.
+        strength = row["sport"] in ("strength", "workout")
+        cost = 3 if photos or strength else 1
         window, daily = (n - cost for n in quota.get("left", (READ_RESERVE[0] + cost, READ_RESERVE[1] + cost)))
         if daily < READ_RESERVE[1] or time.monotonic() > deadline:
             break
@@ -223,8 +235,12 @@ def add_details(token, activities, rows, previous_site, race_ids, today, log, to
         activity = by_id[row["id"]]
         try:
             row["description"] = fetch_description(headers, activity, quota)
-            if photos:
-                row.update(photos=fetch_photos(headers, activity, quota), photo_count=activity["total_photo_count"])
+            count = activity.get("total_photo_count") or 0
+            if photos or (not count and is_hevy(row)):
+                row.update(photos=fetch_photos(headers, activity, quota), photo_count=count)
+            elif not count:
+                row.pop("photos", None)
+                row.pop("photo_count", None)
         except requests.HTTPError as error:
             if error.response.status_code != 429:
                 raise

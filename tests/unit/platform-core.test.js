@@ -3,6 +3,20 @@ const assert = require("node:assert/strict");
 const RaceTypes = require("../../site/js/race-types.js");
 const Core = require("../../site/js/platform-core.js");
 
+test("hybrid weeks count moving time once, clip partial weeks and keep rest weeks", () => {
+  const sessions = [
+    ["2026-11-30", "run"], ["2026-12-01", "trail_run"], ["2026-12-02", "virtual_run"],
+    ["2026-12-03", "strength", "HYROX HIIT"], ["2026-12-04", "workout"], ["2026-12-05", "hiit"],
+    ["2026-12-06", "hyrox"], ["2026-12-06", "workout", "WOD 🏋️"], ["2026-12-07", "ride"],
+    ["2026-12-14", "run"], ["2026-12-15", "strength"]
+  ].map(([date, sport, name]) => ({ date, sport, name, moving: 600, elapsed: 900 }));
+  assert.deepEqual(Core.hybridVolume(sessions, "2026-12-01", "2026-12-14", false), [
+    { start: "2026-11-30", running: 1200, strength: 1800, conditioning: 1200 },
+    { start: "2026-12-07", running: 0, strength: 0, conditioning: 0 },
+    { start: "2026-12-14", running: 600, strength: 0, conditioning: 0 }
+  ]);
+});
+
 test("run highlights distinguish distance, elapsed time, climbing and Monday-based week totals", () => {
   const runs = [
     { id: "a", date: "2026-12-01", distance: 25000, moving: 4000, elapsed: 6000, elevation: 80 },
@@ -152,7 +166,7 @@ test("sport split groups strength workouts and HYROX/HIIT and sorts by time", ()
     { sport: "gravel_ride", moving: 300, distance: 9000 }
   ]);
   assert.deepEqual(split.map((g) => [g.label, g.secs, g.count]),
-    [["Strength", 3600, 2], ["Running", 1000, 1], ["HYROX training", 900, 2], ["Gravel ride", 300, 1]]);
+    [["Strength", 3600, 2], ["Running", 1000, 1], ["Conditioning (HYROX)", 900, 2], ["Gravel ride", 300, 1]]);
 });
 
 test("minor sports fold into Other only when at least two would", () => {
@@ -203,7 +217,7 @@ test("training is prepared with sport group and run type, and summed per Monday-
     run({ date: "2026-11-30", sport: "hiit", distance: 0, moving: 1800 }),
     run({ date: "2026-11-01", distance: 5000 })
   ], [{ date: "2026-12-06" }]);
-  assert.deepEqual(list.map((a) => a.group + "/" + a.runType), ["Running/easy", "Running/race", "HYROX training/", "Running/easy"]);
+  assert.deepEqual(list.map((a) => a.group + "/" + a.runType), ["Running/easy", "Running/race", "Conditioning (HYROX)/", "Running/easy"]);
   assert.deepEqual(Core.weeklyVolume(list, 2, "2026-12-09"), [
     { start: "2026-11-30", secs: 12600, km: 30, count: 2 },
     { start: "2026-12-07", secs: 3600, km: 10, count: 1 }

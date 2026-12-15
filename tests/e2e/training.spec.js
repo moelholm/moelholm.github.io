@@ -8,6 +8,63 @@ test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date(today + "T12:00:00Z"));
 });
 
+test("hybrid bars show the weekly mix and open the corresponding week", async ({ page, problems }) => {
+  await page.goto("/training/");
+  const panel = page.locator("[data-hybrid]");
+  const weeks = panel.locator(".pf-bar");
+  await expect(weeks).toHaveCount(2);
+  await expect(weeks.last().locator("rect")).toHaveCount(3);
+  await weeks.last().focus();
+  await expect(panel.locator(".pf-tip")).toContainText("Running 1 h 7 min");
+  await expect(panel.locator(".pf-tip")).toContainText("Strength 1 h 7 min");
+  await expect(panel.locator(".pf-tip")).toContainText("Conditioning (HYROX) 1 h 7 min");
+  await weeks.last().press("Enter");
+  await expect(page).toHaveURL(/view=week&date=2026-12-07/);
+  await expect(panel).toBeVisible();
+  await expect(panel).toContainText("Hours per day");
+  await expect(weeks).toHaveCount(7);
+  await expect(weeks.first()).toHaveAttribute("aria-label", /^Mon 7 Dec/);
+  await expect(weeks.last()).toHaveAttribute("aria-label", /^Sun 13 Dec/);
+  await weeks.nth(3).click();
+  await expect(panel.locator(".pf-tip")).toContainText("Running 33 min");
+  await expect(panel.locator(".pf-tip")).toContainText("Conditioning (HYROX) 1 h 7 min");
+  await expect(page).toHaveURL(/view=week&date=2026-12-07/);
+  await page.goBack();
+  await expect(panel).toContainText("Hours per week");
+  await page.locator('[data-sports] [data-value="Strength"]').click();
+  await expect(panel).toBeHidden();
+  expect(problems).toEqual([]);
+});
+
+test("a week without hybrid time can still be opened from the chart", async ({ page }) => {
+  await page.goto("/training/?view=year&date=2025-12-31");
+  const empty = page.locator("#hybrid-chart .pf-bar").nth(6);
+  await empty.focus();
+  await expect(page.locator("#hybrid-chart .pf-tip")).toContainText("Running 0 min");
+  await empty.press("Enter");
+  await expect(page).toHaveURL(/view=week&date=2025-02-10/);
+  await expect(page.locator("#hybrid-chart .pf-bar")).toHaveCount(7);
+});
+
+test("commute is an extra tag, not a replacement for the sport or long run", async ({ page, problems }) => {
+  await page.goto("/training/?view=week&date=2026-11-07");
+  const ride = page.locator('[data-sessions] [data-activity="930000"]');
+  await expect(ride.locator(".pf-tag")).toHaveText(["Ride", "Commute"]);
+  await ride.click();
+  const tags = page.locator("[data-activity-dialog] .pf-tags .pf-tag");
+  await expect(tags).toHaveText(["Ride", "Commute"]);
+  await page.goto("/training/?activity=920004");
+  await expect(tags).toHaveText(["Long run", "Commute"]);
+  expect(problems).toEqual([]);
+});
+
+test("old HYROX links select the same Conditioning group as the charts", async ({ page }) => {
+  await page.goto("/training/?sport=HYROX%20training");
+  await expect(page.locator('[data-sports] [aria-pressed="true"]')).toHaveText("Conditioning (HYROX)");
+  await expect(page.locator("[data-sport-split] .pf-legend strong")).toHaveText("Conditioning (HYROX) · 100%");
+  await expect(page.locator("[data-summary]")).toHaveText("6 sessions");
+});
+
 test("filters by sport and run type", async ({ page, problems }) => {
   await page.goto("/training/?view=year");
   const data = await platformData(page);
@@ -299,11 +356,12 @@ test("Hevy sets open from All and archived activities retain their structured de
   await expect(dialog).not.toContainText("Morning notes");
   const photo = dialog.locator(".pf-photos img");
   await expect(photo).toHaveCount(1);
-  await expect(photo).toBeHidden();
-  await expect(dialog.getByRole("link", { name: "Open on Strava" })).toBeHidden();
+  await expect(photo).toBeInViewport();
+  await expect(dialog.getByRole("link", { name: "Open on Strava" })).toBeVisible();
   release();
   await expect(dialog.getByRole("heading", { name: "Custom carry" })).toBeVisible();
-  await expect(photo).toBeVisible();
+  await expect(dialog.locator(".pf-photos ~ [data-description] .pf-lift")).toHaveCount(1);
+  await expect(photo.locator("..")).toHaveAttribute("href", recent[1].photos[0].url);
   await expect(dialog.getByRole("listitem").first().locator("strong")).toHaveText("20 kg · 40 m");
   await expect(dialog.locator(".pf-lift header small")).toHaveText("2 sets");
   await expect(dialog).toContainText("Set 2: new format (unrecognized format)");
@@ -315,6 +373,17 @@ test("Hevy sets open from All and archived activities retain their structured de
   await expect(dialog.getByRole("listitem").locator("strong")).toHaveText("30 kg × 4 reps");
   await expect(dialog.getByRole("listitem").locator(".pf-tag")).toHaveText("warm-up");
   expect(problems).toEqual([]);
+});
+
+test("a failed gallery leaves the Hevy sets available and retries on reopen", async ({ page }) => {
+  await page.route("**/training/photos.json", route => route.abort(), { times: 1 });
+  await page.goto(`/training/?activity=${recent[1].id}`);
+  const dialog = page.locator("[data-activity-dialog]");
+  await expect(dialog).toContainText("Photos unavailable");
+  await expect(dialog.locator(".pf-lift h3")).toHaveText("Custom carry");
+  await dialog.locator("[data-close]").click();
+  await page.locator(`[data-activity="${recent[1].id}"]`).click();
+  await expect(dialog.locator("[data-session-photo]")).toHaveAttribute("href", recent[1].photos[0].url);
 });
 
 test("stale strength data never replaces the original notes", async ({ page }) => {
@@ -352,6 +421,7 @@ test("loads history only on demand and drills into the first month and week", as
   await page.locator("[data-volume] .pf-bar").first().focus();
   await expect(page.locator("[data-volume] .pf-tip")).toContainText("Week 1 · 2 h 47 min");
   await expect(sessions(page)).toHaveCount(12);
+  await expect(sessions(page).first()).toHaveAttribute("data-activity", archive[0].id);
   await page.getByRole("link", { name: "Page 2" }).click();
   await expect(sessions(page)).toHaveCount(Math.min(12, archive.length - 12));
   expect(requests.slice().sort()).toEqual(["2025-01.json", "2025-02.json"]);
@@ -370,7 +440,7 @@ test("loads history only on demand and drills into the first month and week", as
   await page.locator('[data-day="2025-01-01"]').click();
   await expect(page).toHaveURL(/view=week&date=2025-01-01/);
   await expect(page.locator('[data-step="-1"]')).toBeDisabled();
-  await page.locator(`[data-activity="${old.id}"]`).click();
+  await page.locator(`[data-sessions] [data-activity="${old.id}"]`).click();
   await expect(page.locator("[data-activity-dialog] h2")).toHaveText(old.name);
   expect(requests).toHaveLength(2);
   await page.goto(`/training/?activity=${old.id}`);
@@ -413,7 +483,7 @@ test("historical fetch failures can be retried without losing the selected range
 test("minor sports fold into Other, and the chart switches between time and distance", async ({ page, problems }) => {
   await page.goto("/training/?view=year");
   const sports = page.locator("[data-sports] .pf-pill");
-  await expect(sports).toHaveText(["All", "HYROX training", "Running", "Strength", "Ride", "Other"]);
+  await expect(sports).toHaveText(["All", "Conditioning (HYROX)", "Running", "Strength", "Ride", "Other"]);
   await expect(page.locator("[data-sport-split] .pf-legend li").last()).toContainText("Other");
   await page.locator('[data-sports] [data-value="Other"]').click();
   await expect(page).toHaveURL(/sport=Other/);

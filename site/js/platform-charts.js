@@ -25,7 +25,7 @@
   }
 
   // points: [{label, value, detail, tick?, href?}]; `tick` overrides the axis label (e.g. "" to thin out dense axes) and
-  // clicking a bar with an href follows it. The chart is drawn at the host's real width so text never scales.
+  // clicking a bar with an href follows it. Optional segments stack in palette order, in the same units as value.
   function bars(host, points, unit, navigate) {
     var W = Math.max(host.clientWidth, 260), H = 220, L = 36, B = 26, T = 12, R = 6;
     var max = Math.max.apply(null, points.map(function (p) { return p.value; }).concat([1]));
@@ -43,13 +43,32 @@
     var line = [];
     points.forEach(function (p, i) {
       var h = (p.value / top) * ih, w = Math.min(slot * 0.62, 38), x = L + i * slot + (slot - w) / 2, barTop = T + ih - h;
-      svg += '<rect class="pf-bar' + (p.href ? " pf-bar--link" : "") + '" tabindex="0" x="' + x + '" y="' + barTop + '" width="' + w + '" height="' + Math.max(h, p.value ? 2 : 0) +
-        '" rx="4" fill="url(#' + esc(gradient) + ')" aria-label="' + esc(p.label + ": " + (p.displayValue || p.value + " " + unit)) +
-        '"' + (p.href ? ' role="button"' : "") + ' data-i="' + i + '"/>' +
-        '<text x="' + (x + w / 2) + '" y="' + (H - 7) + '" text-anchor="middle" class="pf-axis">' + esc(p.tick == null ? p.label : p.tick) + "</text>";
-      line.push([x + w / 2, Math.min(barTop, T + ih - 1)]);
+      var attrs = ' class="pf-bar' + (p.href ? " pf-bar--link" : "") + '" tabindex="0" aria-label="' +
+        esc(p.label + ": " + (p.displayValue || p.value + " " + unit) + (p.segments ? ". " + p.detail : "")) +
+        '"' + (p.href ? ' role="button"' : "") + ' data-i="' + i + '"';
+      if (p.segments) {
+        var bottom = T + ih;
+        svg += "<g" + attrs + ">";
+        if (!p.value) {
+          svg += '<rect x="' + x + '" y="' + (bottom - 8) + '" width="' + w + '" height="12" fill="transparent"/>' +
+            '<rect x="' + x + '" y="' + (bottom - 1) + '" width="' + w + '" height="2" fill="' + PALETTE[5] + '"/>';
+        }
+        p.segments.forEach(function (value, j) {
+          if (!value) return;
+          var height = value / top * ih;
+          bottom -= height;
+          svg += '<rect x="' + x + '" y="' + bottom + '" width="' + w + '" height="' + height + '" fill="' + PALETTE[j] + '"/>';
+        });
+        svg += "</g>";
+      } else {
+        svg += "<rect" + attrs + ' x="' + x + '" y="' + barTop + '" width="' + w + '" height="' + Math.max(h, p.value ? 2 : 0) +
+          '" rx="4" fill="url(#' + esc(gradient) + ')"/>';
+        line.push([x + w / 2, Math.min(barTop, T + ih - 1)]);
+      }
+      svg += '<text x="' + (x + w / 2) + '" y="' + (H - 7) + '" text-anchor="middle" class="pf-axis">' + esc(p.tick == null ? p.label : p.tick) + "</text>";
     });
-    svg += '<path d="' + smoothPath(line) + '" class="pf-line"/></svg>';
+    if (line.length) svg += '<path d="' + smoothPath(line) + '" class="pf-line"/>';
+    svg += "</svg>";
     host.innerHTML = svg + '<div class="pf-tip" hidden></div>';
 
     var tip = host.querySelector(".pf-tip");
@@ -129,5 +148,5 @@
     return '<div class="pf-stat"><span>' + label + "</span><strong>" + value + "</strong>" + (sub ? "<small>" + sub + "</small>" : "") + "</div>";
   }
 
-  window.PlatformCharts = { esc: esc, stat: stat, bars: bars, donut: donut, profile: profile, onResize: onResize };
+  window.PlatformCharts = { esc: esc, stat: stat, bars: bars, palette: PALETTE, donut: donut, profile: profile, onResize: onResize };
 })();

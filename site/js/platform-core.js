@@ -7,7 +7,8 @@
 
   var HALF_KM = 21.0975;
   var MARATHON_KM = 42.195;
-  var SPORT_LABELS = { run: "Running", trail_run: "Running", virtual_run: "Running", hyrox: "HYROX training", hiit: "HYROX training", swim: "Swimming", hike: "Hiking", strength: "Strength", workout: "Strength" };
+  var CONDITIONING = "Conditioning (HYROX)";
+  var SPORT_LABELS = { run: "Running", trail_run: "Running", virtual_run: "Running", hyrox: CONDITIONING, hiit: CONDITIONING, swim: "Swimming", hike: "Hiking", strength: "Strength", workout: "Strength" };
   var RUN_TYPES = { easy: "Easy run", long: "Long run", workout: "Workout", race: "Race" };
   var LONG_RUN_M = 18000;
   var WORKOUT_NAME = /tempo|interval|repeat|progressi|fartlek|threshold|compromised|\d+\s*x\s*(?!strides)\d/i;
@@ -297,6 +298,28 @@
     return rows;
   }
 
+  function hybridCategory(sport) {
+    var group = sportLabel(sport);
+    if (group === "Running") return "running";
+    if (group === CONDITIONING) return "conditioning";
+    return group === "Strength" ? "strength" : "";
+  }
+
+  function hybridVolume(list, from, to, daily) {
+    var first = rangeOf("week", from).from, buckets = [], step = daily ? 1 : 7;
+    for (var d = first; d <= to; d = addDays(d, step)) {
+      buckets.push({ start: d, running: 0, strength: 0, conditioning: 0 });
+    }
+    var start = Date.parse(first);
+    list.forEach(function (a) {
+      if (a.date < from || a.date > to) return;
+      var bucket = buckets[Math.floor((Date.parse(a.date) - start) / (step * 864e5))];
+      var category = hybridCategory(a.sport);
+      if (category) bucket[category] += a.moving;
+    });
+    return buckets;
+  }
+
   // Totals per Monday-based week, oldest first, for the `weeks` weeks up to and including `today`.
   function weeklyVolume(list, weeks, today) {
     var end = new Date(today + "T00:00:00Z"), monday = new Date(end.getTime() - ((end.getUTCDay() + 6) % 7) * 86400000);
@@ -369,7 +392,8 @@
     monthlyVolume: monthlyVolume, yearlyVolume: yearlyVolume, mix: mix,
     personalRecords: personalRecords, bestPerformances: bestPerformances, sportSplit: sportSplit, sportGroups: sportGroups, OTHER: OTHER, isoWeek: isoWeek, editionsOf: editionsOf,
     RUN_TYPES: RUN_TYPES, sportLabel: sportLabel, runType: runType, prepareTraining: prepareTraining, runHighlights: runHighlights,
-    weeklyVolume: weeklyVolume, trainingSummary: trainingSummary, runTypeSplit: runTypeSplit,
+    weeklyVolume: weeklyVolume, hybridVolume: hybridVolume, hybridCategory: hybridCategory,
+    trainingSummary: trainingSummary, runTypeSplit: runTypeSplit,
     trainingAnchor: trainingAnchor, monthlyTraining: monthlyTraining,
     addDays: addDays, weekday: weekday, rangeOf: rangeOf, shiftAnchor: shiftAnchor, dailyVolume: dailyVolume
   };

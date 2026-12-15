@@ -13,13 +13,18 @@ const row = (id, day, i) => ({
   ...(i % 4 === 0 ? { run_type: i % 8 ? "long" : "workout" } : {}), distance: 5200, moving: 2000, elapsed: 2100, elevation: 40, likes: 7
 });
 const recent = Array.from({ length: 60 }, (_, i) => row(910000, date(today, -i), i));
+recent[13].name = "HYROX WOD";
+// Stack two conditioning sessions and a run in the same daily hybrid bar.
+recent[3].date = recent[4].date = recent[2].date;
 const archive = Array.from({ length: 35 }, (_, i) => row(920000, date("2025-01-01", i), i)).reverse();
 archive.find(a => a.id === "920016").distance = 40000;
 archive[0].sport = "swim";  // a sport only in history, bigger than the recent minor ones
 archive[archive.length - 1].photos = [{ thumb: photo + "?size=400", url: photo }];
-// A few minor sports, older than the dashboard's four weeks, for the "Other" group.
+archive.find(a => a.id === "920004").commute = true;
+// A few minor sports for the "Other" group, outside the hybrid categories.
 recent.push(...[["ride", 900], ["hike", 600], ["walk", 500]].map(([sport, moving], i) =>
   ({ ...row(930000, date(today, -35 - i * 5), 1), id: String(930000 + i), name: `Synthetic ${sport}`, url: `https://www.strava.com/activities/${930000 + i}`, sport, moving })));
+recent.find(a => a.sport === "ride").commute = true;
 recent[0].description = "Synthetic session notes";
 recent[1].description = 'Morning notes\nLogged with hevyapp.com\n\nCustom carry\nSet 1: 20 kg - 40m\nSet 2: new format\n\nNext time: 60m';
 recent[5].description = "Bench Press\nSet 1: 20 kg x 10 [Warm-up]\nSet 2: 50 kg x 4\nPause Squat\nSet 1: 50 kg x 3";

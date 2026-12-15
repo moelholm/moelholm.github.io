@@ -312,6 +312,7 @@
 .pf-donut { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.25rem; }
 .pf-donut__svg { flex: none; width: 160px; height: 160px; }
 .pf-donut__num { fill: #fff; font-size: 20px; font-weight: 700; font-family: $font-mono; }
+[data-dashboard] [data-sports] .pf-donut__num { font-size: 15px; }
 .pf-donut__cap { fill: $text-muted; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; }
 .pf-legend {
   display: grid;
@@ -620,6 +621,8 @@ $run-type-colors: (easy: #10b981, long: #22b8cf, workout: #f59e0b, race: #f43f5e
   b { color: #fff; font-size: 1.05rem; }
 }
 .pf-item__side { display: grid; flex: none; justify-items: end; gap: 0.25rem; }
+.pf-item__side .pf-tag { max-width: 8rem; white-space: normal; text-align: center; }
+.pf-tag--commute { background: rgba($accent-violet, 0.14); color: mix(#fff, $accent-violet, 55%); border-color: rgba($accent-violet, 0.35); }
 .pf-engage { display: flex; gap: 0.6rem; color: $text-muted; font-size: 0.72rem; white-space: nowrap; i { margin-right: 0.15rem; } }
 .pf-modal {
   width: min(680px, calc(100vw - 1.5rem));
@@ -690,6 +693,11 @@ $run-type-colors: (easy: #10b981, long: #22b8cf, workout: #f59e0b, race: #f43f5e
 }
 .pf-pills--compact { padding-bottom: 0; .pf-pill { padding: 0.2rem 0.7rem; font-size: 0.8rem; } }
 .pf-volume, .pf-heatpanel, .pf-sessions { margin-bottom: 0.8rem; }
+[data-hybrid] {
+  .pf-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-bottom: 0.75rem; }
+  .pf-tip { white-space: pre-line; width: 155px; }
+  .pf-bar:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+}
 .pf-splits:has(> [hidden]) { grid-template-columns: minmax(0, 1fr); }
 .pf-heatmap svg { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
 .pf-heatmap rect { cursor: pointer; }
