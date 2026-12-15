@@ -108,15 +108,36 @@
     return years.map(function (y) { return { label: y.year, value: y.km, detail: y.count + " races", href: RACES + "?year=" + y.year }; });
   }
 
-  function sports() {
+  function hybridTraining() {
     var today = new Date().toISOString().slice(0, 10);
-    var start = C.addDays(today, -27);
-    var recent = DATA.activities.filter(function (a) { return a.date >= start && a.date <= today; });
-    var split = C.sportSplit(recent);
-    var parts = split.map(function (g) {
-      return { label: g.label, value: g.secs, sub: C.hoursMinutes(g.secs) + " · " + fmt(g.km, 1) + " km", href: "/training/?sport=" + encodeURIComponent(g.label) };
+    var month = C.rangeOf("month", C.shiftAnchor("month", today, -1));
+    var url = "/training/?date=" + month.from;
+    $("[data-hybrid-month]").href = url;
+    $("[data-hybrid-month] span").textContent = new Intl.DateTimeFormat("en-GB", {
+      month: "long", year: "numeric", timeZone: "UTC"
+    }).format(new Date(month.from));
+    var total = 0, count = 0;
+    var groups = {
+      running: { label: "Running", value: 0, count: 0 },
+      strength: { label: "Strength", value: 0, count: 0 },
+      conditioning: { label: "Conditioning", value: 0, count: 0 }
+    };
+    DATA.activities.forEach(function (a) {
+      if (a.date < month.from || a.date > month.to) return;
+      var group = groups[C.hybridCategory(a)];
+      if (!group) return;
+      group.value += a.moving;
+      group.count++;
+      total += a.moving;
+      count++;
     });
-    html("[data-sports]", PlatformCharts.donut(parts, String(recent.length), "activities"));
+    var parts = Object.values(groups).map(function (g) {
+      var sport = g === groups.conditioning ? "HYROX training" : g.label;
+      return { label: g.label, value: g.value, href: url + "&sport=" + encodeURIComponent(sport),
+        sub: C.hoursMinutes(g.value) + " · " + g.count + (g.count === 1 ? " session" : " sessions") };
+    });
+    var duration = C.hoursMinutes(total).replace(" h", "h").replace(" min", "m");
+    html("[data-sports]", PlatformCharts.donut(parts, duration, count + (count === 1 ? " session" : " sessions")));
   }
 
   var yearPoints = allTime();
@@ -132,6 +153,6 @@
 
   renderSeason();
   PlatformCharts.bars($("[data-year-chart]"), yearPoints, "km");
-  sports();
+  hybridTraining();
   PlatformCharts.onResize($("[data-year-chart]"), renderCharts);
 })();

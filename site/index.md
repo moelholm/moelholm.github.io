@@ -64,7 +64,7 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
 
     <div class="pf-grid pf-grid--even pf-latest">
       <article class="pf-panel">
-        <header class="pf-panel__head"><h3>Training split</h3><a class="pf-more" href="/training/">Last 4 weeks <i class="fa-solid fa-arrow-right"></i></a></header>
+        <header class="pf-panel__head"><h3>Hybrid training</h3><a class="pf-more" data-hybrid-month href="/training/"><span>Last month</span> <i class="fa-solid fa-arrow-right"></i></a></header>
         <div class="pf-donut" data-sports></div>
       </article>
       <article class="pf-panel">

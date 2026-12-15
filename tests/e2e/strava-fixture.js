@@ -19,7 +19,7 @@ archive.find(a => a.id === "920016").distance = 40000;
 archive[0].sport = "swim";  // a sport only in history, bigger than the recent minor ones
 archive[archive.length - 1].photos = [{ thumb: photo + "?size=400", url: photo }];
 archive.find(a => a.id === "920004").commute = true;
-// A few minor sports, older than the dashboard's four weeks, for the "Other" group.
+// A few minor sports for the "Other" group, outside the hybrid categories.
 recent.push(...[["ride", 900], ["hike", 600], ["walk", 500]].map(([sport, moving], i) =>
   ({ ...row(930000, date(today, -35 - i * 5), 1), id: String(930000 + i), name: `Synthetic ${sport}`, url: `https://www.strava.com/activities/${930000 + i}`, sport, moving })));
 recent.find(a => a.sport === "ride").commute = true;

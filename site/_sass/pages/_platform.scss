@@ -355,6 +355,7 @@
 .pf-donut { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.25rem; }
 .pf-donut__svg { flex: none; width: 160px; height: 160px; }
 .pf-donut__num { fill: #fff; font-size: 20px; font-weight: 700; font-family: $font-mono; }
+[data-dashboard] [data-sports] .pf-donut__num { font-size: 15px; }
 .pf-donut__cap { fill: $text-muted; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; }
 .pf-legend {
   display: grid;
