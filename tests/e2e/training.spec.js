@@ -20,9 +20,17 @@ test("hybrid bars show the weekly mix and open the corresponding week", async ({
   await expect(panel.locator(".pf-tip")).toContainText("Conditioning 1 h 7 min");
   await weeks.last().press("Enter");
   await expect(page).toHaveURL(/view=week&date=2026-12-07/);
-  await expect(panel).toBeHidden();
+  await expect(page.locator("[data-hybrid] + [data-week-calendar]")).toBeVisible();
+  await expect(panel).toContainText("Hours per day");
+  await expect(weeks).toHaveCount(7);
+  await expect(weeks.first()).toHaveAttribute("aria-label", /^Mon 7 Dec/);
+  await expect(weeks.last()).toHaveAttribute("aria-label", /^Sun 13 Dec/);
+  await weeks.nth(3).click();
+  await expect(panel.locator(".pf-tip")).toContainText("Running 33 min");
+  await expect(panel.locator(".pf-tip")).toContainText("Conditioning 1 h 7 min");
+  await expect(page).toHaveURL(/view=week&date=2026-12-07/);
   await page.goBack();
-  await expect(panel).toBeVisible();
+  await expect(panel).toContainText("Hours per week");
   await page.locator('[data-sports] [data-value="Strength"]').click();
   await expect(panel).toBeHidden();
   expect(problems).toEqual([]);
@@ -36,6 +44,7 @@ test("a week without hybrid time can still be opened from the chart", async ({ p
   await empty.press("Enter");
   await expect(page).toHaveURL(/view=week&date=2025-02-10/);
   await expect(page.locator("[data-week-calendar]")).toBeVisible();
+  await expect(page.locator("#hybrid-chart .pf-bar")).toHaveCount(7);
 });
 
 test("week calendar stacks local starts, opens sessions and follows filters", async ({ page, problems }) => {
@@ -43,8 +52,12 @@ test("week calendar stacks local starts, opens sessions and follows filters", as
   const calendar = page.locator("[data-week-calendar]");
   const thursday = calendar.locator('[data-date="2026-12-10"]');
   await expect(calendar.locator("[data-date]")).toHaveCount(7);
-  await expect(thursday.locator('[data-period="AM"] button')).toHaveText([/07:30/, /11:59/]);
-  await expect(thursday.locator('[data-period="PM"] button')).toHaveText([/12:00/]);
+  await expect(calendar.getByText(/^(AM|PM)$/)).toHaveCount(0);
+  const times = thursday.locator("button strong");
+  await expect(times).toHaveText(["07:30", "11:59", "12:00"]);
+  const colors = await times.evaluateAll(nodes => nodes.map(node => getComputedStyle(node).color));
+  expect(colors[0]).toBe(colors[1]);
+  expect(colors[1]).not.toBe(colors[2]);
   expect(await calendar.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   await thursday.locator("button").first().click();
   await expect(page.locator("[data-activity-dialog] h2")).toHaveText(recent[4].name);
@@ -60,7 +73,7 @@ test("commute is an extra tag, not a replacement for the sport or long run", asy
   await page.goto("/training/?view=week&date=2026-11-07");
   const ride = page.locator('[data-sessions] [data-activity="930000"]');
   await expect(ride.locator(".pf-tag")).toHaveText(["Ride", "Commute"]);
-  await expect(page.locator("[data-week-calendar] .pf-tag--commute")).toHaveCount(1);
+  await expect(page.locator('[data-week-calendar] [data-activity="930000"]')).toHaveCount(0);
   await ride.click();
   const tags = page.locator("[data-activity-dialog] .pf-tags .pf-tag");
   await expect(tags).toHaveText(["Ride", "Commute"]);

@@ -133,9 +133,9 @@ The Training overview always shows sessions and time. Running adds distance and 
 
 In All, the month and year views show Hybrid training as weekly stacked bars of moving time. Each session contributes once: runs to Running, HIIT and HYROX to Conditioning, and strength or workout sessions to Strength unless named WOD, HIIT or HYROX (Conditioning). Other sports are omitted. Weeks start on Monday and count only dates in the selected period through today. Select a bar to open the full week.
 
-Week at a glance shows the filtered sessions Monday through Sunday, grouped by local AM/PM start time and sorted earliest first. Each block shows moving time and opens the session dialog. On phones, days run down the page with AM and PM side by side.
+In Week view with All selected, Hybrid training shows seven daily stacked bars above Week at a glance. Select a day for its breakdown. The calendar lists each day's sessions in chronological order, with local start times in gold before noon and blue from noon onward. Each block shows moving time and opens the session dialog. On phones, days run down the page.
 
-The Commute tag appears in the calendar, session list and dialog only when Strava explicitly marks the activity as a commute. It complements rather than replaces the sport or run type. A ride alone does not imply a commute.
+Week at a glance omits rides explicitly marked as commutes by Strava. They remain in the session list and dialog with a Commute tag alongside the sport. Other commutes, including runs, remain tagged in all three views.
 
 Under Strength, Exercise progress plots the selected lift's best set per session: estimated one-rep max (Epley for 2–10 reps, actual weight for singles), heaviest weight, or largest single-set volume (weight × reps). The last two measures include sets above 10 reps. Warm-ups and assisted lifts are excluded, and variants stay separate. Select a point to inspect the set; both lift and measure are shareable in the URL. Records compare the selected period with all recorded public workouts with complete set details. A compact build-generated `/training/strength/records.json` stores just the winning sets and activity references, so opening an archived record does not require loading years of history.
 

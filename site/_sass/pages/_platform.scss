@@ -57,14 +57,14 @@
 .pf-week { margin-bottom: 0.8rem; }
 .pf-week__grid {
   display: grid;
-  grid-template-columns: 3rem repeat(2, minmax(0, 1fr));
+  grid-template-columns: 3rem minmax(0, 1fr);
   gap: 0.35rem;
   font-size: 0.78rem;
   color: $text-muted;
   text-align: center;
   [data-date] { display: contents; }
   [data-date] > span { align-self: center; }
-  [data-period] {
+  [data-date] > div {
     display: grid;
     align-content: start;
     gap: 0.3rem;
@@ -83,7 +83,8 @@
     text-align: left;
     cursor: pointer;
     &:hover, &:focus-visible { outline: 2px solid $text-body; }
-    strong { color: #fff; }
+    .pf-morning { color: mix(#fff, $accent-amber, 30%); }
+    .pf-afternoon { color: #8fcaff; }
     small { color: $text-muted; font-size: 0.72rem; }
     span { display: block; overflow-wrap: anywhere; }
     &[data-category="running"] { border-color: $trail-green; }
@@ -92,8 +93,8 @@
   }
   @media (min-width: $bp-ipad-min) {
     grid-auto-flow: column;
-    grid-template-columns: 2rem repeat(7, minmax(0, 1fr));
-    grid-template-rows: auto repeat(2, minmax(4rem, auto));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: auto minmax(4rem, auto);
   }
 }
 .pf-exercises {

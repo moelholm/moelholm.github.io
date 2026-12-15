@@ -369,51 +369,55 @@
     panel.hidden = state.view !== "week";
     if (panel.hidden) return;
     var monday = C.rangeOf("week", state.anchor).from;
-    var days = Array.from({ length: 7 }, function () { return { AM: [], PM: [] }; });
+    var days = Array.from({ length: 7 }, function () { return []; });
     list.forEach(function (a) {
-      days[C.weekday(a.date)][a.time < "12:00" ? "AM" : "PM"].push(a);
+      if (a.commute === true && /(^|_)ride$/.test(a.sport)) return;
+      days[C.weekday(a.date)].push(a);
     });
-    $("[data-week-grid]").innerHTML = "<span></span><span>AM</span><span>PM</span>" + days.map(function (slots, i) {
+    $("[data-week-grid]").innerHTML = days.map(function (sessions, i) {
       var date = C.addDays(monday, i), label = day(date, { weekday: "short", day: "numeric" });
-      return '<div data-date="' + date + '"><span>' + label + "</span>" + ["AM", "PM"].map(function (period) {
-        var blocks = slots[period].sort(function (a, b) { return a.time.localeCompare(b.time); }).map(function (a) {
-          var category = C.hybridCategory(a), duration = C.hoursMinutes(a.moving);
-          var name = a.name || a.group;
-          return '<button type="button" data-activity="' + esc(a.id) + '" data-category="' + category +
-            '" aria-label="' + esc(label + ", " + a.time + ", " + name + ", " + duration + (a.commute ? ", Commute" : "")) + '">' +
-            '<strong>' + esc(a.time) + '</strong> <small>' + duration + '</small><span>' + esc(name) + '</span>' + commuteTag(a) + '</button>';
-        }).join("");
-        return '<div data-period="' + period + '">' + blocks + "</div>";
-      }).join("") + "</div>";
+      var blocks = sessions.sort(function (a, b) { return a.time.localeCompare(b.time); }).map(function (a) {
+        var category = C.hybridCategory(a), duration = C.hoursMinutes(a.moving);
+        var name = a.name || a.group;
+        return '<button type="button" data-activity="' + esc(a.id) + '" data-category="' + category +
+          '" aria-label="' + esc(label + ", " + a.time + ", " + name + ", " + duration + (a.commute ? ", Commute" : "")) + '">' +
+          '<strong class="' + (a.time < "12:00" ? "pf-morning" : "pf-afternoon") + '">' + esc(a.time) + '</strong> <small>' +
+          duration + '</small><span>' + esc(name) + '</span>' + commuteTag(a) + '</button>';
+      }).join("");
+      return '<div data-date="' + date + '"><span>' + label + "</span><div>" + blocks + "</div></div>";
     }).join("");
   }
 
   function renderHybrid(r, list) {
-    var panel = $("[data-hybrid]");
-    panel.hidden = Boolean(state.sport) || state.view === "week";
+    var panel = $("[data-hybrid]"), daily = state.view === "week";
+    panel.hidden = Boolean(state.sport);
     if (panel.hidden) return;
     var labels = ["Running", "Strength", "Conditioning"], totals = [0, 0, 0];
-    var end = r.to < today ? r.to : today, lastMonth = "";
-    var points = C.hybridWeeks(list, r.from, end).map(function (week) {
-      var from = week.start < r.from ? r.from : week.start, to = C.addDays(week.start, 6);
-      var values = [week.running, week.strength, week.conditioning], sum = 0;
+    var end = daily || r.to < today ? r.to : today, lastMonth = "";
+    var points = C.hybridVolume(list, r.from, end, daily).map(function (bucket) {
+      var from = daily || bucket.start >= r.from ? bucket.start : r.from;
+      var values = [bucket.running, bucket.strength, bucket.conditioning], sum = 0;
       var detail = values.map(function (secs, i) {
         totals[i] += secs;
         sum += secs;
         return labels[i] + " " + C.hoursMinutes(secs);
       }).join("\n");
-      var tick = "W" + C.isoWeek(from).week;
+      var tick = daily ? day(from, { weekday: "short" }) : "W" + C.isoWeek(from).week;
       if (overview()) {
         var month = from.slice(5, 7);
         tick = month !== lastMonth && Number(month) % 2 ? day(from, { month: "short" }) : "";
         lastMonth = month;
       }
-      return { label: dateSpan(from, to > end ? end : to), tick: tick, detail: detail, value: sum / 3600,
+      var to = C.addDays(bucket.start, 6);
+      var label = daily ? day(from, { weekday: "short", day: "numeric", month: "short" }) : dateSpan(from, to > end ? end : to);
+      return { label: label, tick: tick, detail: detail, value: sum / 3600,
         segments: values.map(function (secs) { return secs / 3600; }), displayValue: C.hoursMinutes(sum),
-        href: query({ view: "week", anchor: from }) };
+        href: daily ? null : query({ view: "week", anchor: from }) };
     });
-    panel.hidden = !totals.some(Boolean);
+    panel.hidden = !daily && !totals.some(Boolean);
     if (panel.hidden) return;
+    $("[data-hybrid-unit]").textContent = daily ? "Hours per day" : "Hours per week";
+    $("[data-hybrid-hint]").textContent = daily ? "Select a day for the breakdown." : "Select a bar to open the full week.";
     $("[data-hybrid-legend]").innerHTML = labels.map(function (label, i) {
       return '<li><i style="background:' + PlatformCharts.palette[i] + '"></i><strong>' + label + " · " + C.hoursMinutes(totals[i]) + "</strong></li>";
     }).join("");
