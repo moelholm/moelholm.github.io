@@ -46,9 +46,13 @@
       var attrs = ' class="pf-bar' + (p.href ? " pf-bar--link" : "") + '" tabindex="0" aria-label="' +
         esc(p.label + ": " + (p.displayValue || p.value + " " + unit) + (p.segments ? ". " + p.detail : "")) +
         '"' + (p.href ? ' role="button"' : "") + ' data-i="' + i + '"';
-      if (p.segments && p.value) {
+      if (p.segments) {
         var bottom = T + ih;
         svg += "<g" + attrs + ">";
+        if (!p.value) {
+          svg += '<rect x="' + x + '" y="' + (bottom - 8) + '" width="' + w + '" height="12" fill="transparent"/>' +
+            '<rect x="' + x + '" y="' + (bottom - 1) + '" width="' + w + '" height="2" fill="' + PALETTE[5] + '"/>';
+        }
         p.segments.forEach(function (value, j) {
           if (!value) return;
           var height = value / top * ih;
@@ -56,7 +60,7 @@
           svg += '<rect x="' + x + '" y="' + bottom + '" width="' + w + '" height="' + height + '" fill="' + PALETTE[j] + '"/>';
         });
         svg += "</g>";
-      } else if (!p.segments) {
+      } else {
         svg += "<rect" + attrs + ' x="' + x + '" y="' + barTop + '" width="' + w + '" height="' + Math.max(h, p.value ? 2 : 0) +
           '" rx="4" fill="url(#' + esc(gradient) + ')"/>';
         line.push([x + w / 2, Math.min(barTop, T + ih - 1)]);

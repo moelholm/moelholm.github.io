@@ -35,7 +35,7 @@ links, position and place. See platform_race.html.
     {"id":{{ a.id | jsonify }},"name":{{ a.name | jsonify }},"date":{{ a.date | jsonify }},"time":{{ a.time | jsonify }},
      "url":{{ a.url | jsonify }},"sport":{{ a.sport | jsonify }},"run_type":{{ a.run_type | default: "" | jsonify }},"distance":{{ a.distance | jsonify }},
      "elevation":{{ a.elevation | jsonify }},"moving":{{ a.moving | jsonify }},"elapsed":{{ a.elapsed | jsonify }},"likes":{{ a.likes | default: 0 | jsonify }},
-      "text": {{ a.description | default: "" | jsonify }},"photo_count":{{ a.photos | size }}
+      {% if a.commute == true %}"commute":true,{% endif %}"text": {{ a.description | default: "" | jsonify }},"photo_count":{{ a.photos | size }}
     }
     {%- else -%}
     {"date":{{ a.date | jsonify }},"sport":{{ a.sport | jsonify }},"moving":{{ a.moving | jsonify }},"distance":{{ a.distance | jsonify }}}

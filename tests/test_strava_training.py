@@ -120,6 +120,7 @@ class TrainingSyncTest(unittest.TestCase):
                                     "moving": 3600, "elapsed": 3700, "likes": 4, "run_type": "workout"})
         self.assertEqual((out["8"]["sport"], "run_type" in out["8"]), ("strength", False))
         self.assertEqual(out["9"]["sport"], "gravel_ride")
+        self.assertNotIn("commute", out["9"])
 
     def test_photo_cache_from_files_before_the_neutral_model_is_reused(self):
         with TemporaryDirectory(dir=".") as work, patch.object(training, "fetch_photos") as fetch:
@@ -193,6 +194,7 @@ class TrainingSyncTest(unittest.TestCase):
             recent, old = sync(rows)
             self.assertEqual([e["id"] for e in old], ["3", "2", "1"])
             self.assertTrue(old[-1]["non_training"])
+            self.assertIs(old[-1]["commute"], True)
             self.assertTrue(all(e["photos"] == photos.return_value for e in old))
             self.assertEqual([e["id"] for e in recent], ["5", "4"])
             photos.reset_mock()

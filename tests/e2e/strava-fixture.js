@@ -18,9 +18,11 @@ const archive = Array.from({ length: 35 }, (_, i) => row(920000, date("2025-01-0
 archive.find(a => a.id === "920016").distance = 40000;
 archive[0].sport = "swim";  // a sport only in history, bigger than the recent minor ones
 archive[archive.length - 1].photos = [{ thumb: photo + "?size=400", url: photo }];
+archive.find(a => a.id === "920004").commute = true;
 // A few minor sports, older than the dashboard's four weeks, for the "Other" group.
 recent.push(...[["ride", 900], ["hike", 600], ["walk", 500]].map(([sport, moving], i) =>
   ({ ...row(930000, date(today, -35 - i * 5), 1), id: String(930000 + i), name: `Synthetic ${sport}`, url: `https://www.strava.com/activities/${930000 + i}`, sport, moving })));
+recent.find(a => a.sport === "ride").commute = true;
 recent[0].description = "Synthetic session notes";
 recent[1].description = 'Morning notes\nLogged with hevyapp.com\n\nCustom carry\nSet 1: 20 kg - 40m\nSet 2: new format\n\nNext time: 60m';
 recent[5].description = "Bench Press\nSet 1: 20 kg x 10 [Warm-up]\nSet 2: 50 kg x 4\nPause Squat\nSet 1: 50 kg x 3";

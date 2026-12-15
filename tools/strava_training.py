@@ -5,6 +5,7 @@ race_record(), so another source only has to produce the same rows:
 
   id, source, url           the activity at its source
   public, non_training      only public activities are written; non_training marks commutes, rides and walks
+  commute                   true only when explicitly marked as a commute
   name, date, time          local start date and time
   sport                     run, trail_run, virtual_run, ride, gravel_ride, swim, hike, strength, hiit, hyrox, ...
   run_type                  race, long or workout, for runs only and only when the source says so
@@ -92,6 +93,8 @@ def compact(activity: Dict[str, Any]) -> Dict[str, Any]:
         "elapsed": int(activity.get("elapsed_time") or 0),
         "likes": int(activity.get("kudos_count") or 0),
     }
+    if activity.get("commute") is True:
+        row["commute"] = True
     run_type = RUN_TYPES.get(int(activity.get("workout_type") or 0)) if row["sport"].endswith("run") else None
     if run_type:
         row["run_type"] = run_type

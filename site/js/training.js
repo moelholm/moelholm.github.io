@@ -380,8 +380,8 @@
           var category = C.hybridCategory(a), duration = C.hoursMinutes(a.moving);
           var name = a.name || a.group;
           return '<button type="button" data-activity="' + esc(a.id) + '" data-category="' + category +
-            '" aria-label="' + esc(label + ", " + a.time + ", " + name + ", " + duration) + '">' +
-            '<strong>' + esc(a.time) + '</strong> <small>' + duration + '</small><span>' + esc(name) + '</span></button>';
+            '" aria-label="' + esc(label + ", " + a.time + ", " + name + ", " + duration + (a.commute ? ", Commute" : "")) + '">' +
+            '<strong>' + esc(a.time) + '</strong> <small>' + duration + '</small><span>' + esc(name) + '</span>' + commuteTag(a) + '</button>';
         }).join("");
         return '<div data-period="' + period + '">' + blocks + "</div>";
       }).join("") + "</div>";
@@ -497,8 +497,12 @@
     if (a.runType && a.distance) list.push(C.pace(a.moving, a.km));
     return list;
   }
+  function commuteTag(a) {
+    return a.commute === true ? '<span class="pf-tag pf-tag--commute">Commute</span>' : "";
+  }
   function typeTag(a) {
-    return a.runType ? '<span class="pf-tag pf-tag--run-' + a.runType + '">' + C.RUN_TYPES[a.runType] + "</span>" : '<span class="pf-tag">' + esc(a.group) + "</span>";
+    var type = a.runType ? '<span class="pf-tag pf-tag--run-' + a.runType + '">' + C.RUN_TYPES[a.runType] + "</span>" : '<span class="pf-tag">' + esc(a.group) + "</span>";
+    return type + commuteTag(a);
   }
   function engagement(a) {
     var n = a.photos ? a.photos.length : a.photo_count || 0;
