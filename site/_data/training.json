@@ -1,5 +1,23 @@
 [
  {
+  "id": "21350122734",
+  "source": "strava",
+  "url": "https://www.strava.com/activities/21350122734",
+  "public": true,
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-12-15",
+  "time": "06:51",
+  "sport": "ride",
+  "distance": 2654,
+  "elevation": 13,
+  "moving": 594,
+  "elapsed": 594,
+  "likes": 0,
+  "description": "",
+  "checked": "2026-12-15"
+ },
+ {
   "id": "21343956083",
   "source": "strava",
   "url": "https://www.strava.com/activities/21343956083",
@@ -13,9 +31,9 @@
   "elevation": 9,
   "moving": 635,
   "elapsed": 656,
-  "likes": 0,
+  "likes": 2,
   "description": "",
-  "checked": "2026-12-14"
+  "checked": "2026-12-15"
  },
  {
   "id": "21342926605",
@@ -31,7 +49,16 @@
   "elevation": 0,
   "moving": 2030,
   "elapsed": 2030,
-  "likes": 3
+  "likes": 6,
+  "description": "",
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/3pt04K1VicNiLqixjzmpsjaWeroAnc5YaD9hCAqVtdg-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/3pt04K1VicNiLqixjzmpsjaWeroAnc5YaD9hCAqVtdg-2048x1536.jpg"
+   }
+  ],
+  "photo_count": 1,
+  "checked": "2026-12-15"
  },
  {
   "id": "21342606214",
@@ -47,7 +74,24 @@
   "elevation": 0,
   "moving": 4391,
   "elapsed": 4391,
-  "likes": 0
+  "likes": 3,
+  "description": "Logged with hevyapp.com\n\nSquat (Barbell)\nSet 1: 20 kg x 8 [Warm-up]\nSet 2: 40 kg x 5 [Warm-up]\nSet 3: 50 kg x 3 [Warm-up]\nSet 4: 60 kg x 2 [Warm-up]\nSet 5: 63 kg x 4 @ 9.5 rpe \nSet 6: 55 kg x 3 @ 8.5 rpe \nSet 7: 55 kg x 3 @ 8.5 rpe \nSet 8: 55 kg x 3 @ 8.5 rpe \n\nBench Press (Barbell)\nSet 1: 20 kg x 12 [Warm-up]\nSet 2: 40 kg x 5 [Warm-up]\nSet 3: 63 kg x 2 [Warm-up]\nSet 4: 73 kg x 4 @ 9.5 rpe \nSet 5: 65 kg x 5 @ 8.5 rpe \nSet 6: 65 kg x 5 @ 8.5 rpe \nSet 7: 65 kg x 5 @ 8.5 rpe \n\nBent Over Row (Barbell)\nSet 1: 60 kg x 3 [Warm-up]\nSet 2: 67 kg x 6 \nSet 3: 67 kg x 6 \nSet 4: 67 kg x 6 \n\nBulgarian Split Squat (Dumbbell)\nSet 1: 8 kg x 3 [Warm-up]\nSet 2: 8 kg x 8 @ 9 rpe \nSet 3: 8 kg x 8 @ 9 rpe \n\nBicep Curl (Dumbbell)\nSet 1: 18 kg x 9 @ 9.5 rpe \nSet 2: 18 kg x 8 @ 9.5 rpe \nSet 3: 18 kg x 8 @ 9.5 rpe",
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/eDAo7bFdeUO18dUPmasB-jiZaZVKtTpeW64qhkF61I8-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/eDAo7bFdeUO18dUPmasB-jiZaZVKtTpeW64qhkF61I8-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/3L7oLSxQI7vlqXesh8HZGisYryKo6PoH-XYKrq55t20-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/3L7oLSxQI7vlqXesh8HZGisYryKo6PoH-XYKrq55t20-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/h0yjJ14uCbXI7j4GKF_F5k0uw31hbl-QY0FPQ_Dgbb8-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/h0yjJ14uCbXI7j4GKF_F5k0uw31hbl-QY0FPQ_Dgbb8-2048x1365.jpg"
+   }
+  ],
+  "photo_count": 3,
+  "checked": "2026-12-15"
  },
  {
   "id": "21338778942",
@@ -65,7 +109,7 @@
   "elapsed": 791,
   "likes": 1,
   "description": "",
-  "checked": "2026-12-14"
+  "checked": "2026-12-15"
  },
  {
   "id": "21330448245",
@@ -81,10 +125,10 @@
   "elevation": 38,
   "moving": 7760,
   "elapsed": 7765,
-  "likes": 10,
+  "likes": 11,
   "run_type": "long",
   "description": "",
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/NrMSz-7hULMrQ-igOV1L0iC_vBdLw853IAiRes9fTw8-512x384.jpg",
@@ -123,10 +167,10 @@
   "elevation": 18,
   "moving": 2926,
   "elapsed": 2926,
-  "likes": 7,
+  "likes": 8,
   "run_type": "workout",
   "description": "",
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/0-a5O94QxQmbxP7qqaMimzgWUZZ7Q9Ku3Ua7IuT9sc4-512x384.jpg",
@@ -151,7 +195,7 @@
   "elapsed": 430,
   "likes": 2,
   "description": "",
-  "checked": "2026-12-14"
+  "checked": "2026-12-15"
  },
  {
   "id": "21317695122",
@@ -169,7 +213,7 @@
   "elapsed": 108,
   "likes": 1,
   "description": "",
-  "checked": "2026-12-14"
+  "checked": "2026-12-15"
  },
  {
   "id": "21317467787",
@@ -187,7 +231,7 @@
   "elapsed": 463,
   "likes": 2,
   "description": "Logged with hevyapp.com\n\nFarmers Walk\nSet 1: 24 kg - 78m\nSet 2: 24 kg - 78m\nSet 3: 24 kg - 78m",
-  "checked": "2026-12-14"
+  "checked": "2026-12-15"
  },
  {
   "id": "21317363339",
@@ -205,7 +249,7 @@
   "elapsed": 4264,
   "likes": 3,
   "description": "Logged with hevyapp.com\n\nDeadlift (Barbell)\n\"NEXT Week: 96 x 3\"\nSet 1: 20 kg x 10 [Warm-up]\nSet 2: 40 kg x 5 [Warm-up]\nSet 3: 60 kg x 4 [Warm-up]\nSet 4: 80 kg x 2 [Warm-up]\nSet 5: 90 kg x 1 [Warm-up]\nSet 6: 95 kg x 4 @ 9 rpe \nSet 7: 85 kg x 5 @ 7.5 rpe \nSet 8: 85 kg x 5 @ 7.5 rpe \n\nOverhead Press (Barbell)\nSet 1: 20 kg x 8 [Warm-up]\nSet 2: 30 kg x 5 [Warm-up]\nSet 3: 40 kg x 1 [Warm-up]\nSet 4: 45 kg x 4 \nSet 5: 40 kg x 4 \nSet 6: 40 kg x 4 \nSet 7: 40 kg x 4 \n\nPause Squat (Barbell)\n\"NEXT: 50kg x 3\"\nSet 1: 20 kg x 8 [Warm-up]\nSet 2: 40 kg x 5 [Warm-up]\nSet 3: 48 kg x 4 \nSet 4: 48 kg x 4 \nSet 5: 48 kg x 4 \n\nBench Press (Barbell)\n\"Next: 4 reps\"\nSet 1: 20 kg x 8 [Warm-up]\nSet 2: 30 kg x 5 [Warm-up]\nSet 3: 40 kg x 3 [Warm-up]\nSet 4: 58 kg x 5 @ 8 rpe \nSet 5: 58 kg x 5 @ 8 rpe \nSet 6: 58 kg x 5 @ 8.5 rpe \n\nPull Up\nSet 1: 7 reps @ 9.5 rpe \nSet 2: 6 reps @ 9.5 rpe \nSet 3: 5 reps @ 9.5 rpe",
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/NNR9IeIVsXnbeUVFfujdgPLg6eZA7q24fZku5RamQrQ-512x341.jpg",
@@ -238,7 +282,7 @@
   "elapsed": 602,
   "likes": 1,
   "description": "",
-  "checked": "2026-12-14"
+  "checked": "2026-12-15"
  },
  {
   "id": "21309061213",
@@ -256,7 +300,7 @@
   "elapsed": 3573,
   "likes": 7,
   "description": "",
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/gmDwXMuJtP-Ey8QvFs-5g0Jp19iuwr8-KJXmSy6y10g-512x384.jpg",
@@ -281,7 +325,7 @@
   "elapsed": 500,
   "likes": 0,
   "description": "",
-  "checked": "2026-12-14"
+  "checked": "2026-12-15"
  },
  {
   "id": "21309056501",
@@ -299,7 +343,7 @@
   "elapsed": 538,
   "likes": 0,
   "description": "",
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/pjNWiTXe3IYAfPEJMqapmKKXXBo0fJ91_dQv66V1j7U-512x384.jpg",
@@ -328,7 +372,7 @@
   "elapsed": 472,
   "likes": 0,
   "description": "",
-  "checked": "2026-12-14"
+  "checked": "2026-12-15"
  },
  {
   "id": "21298457329",
@@ -346,7 +390,7 @@
   "elapsed": 1679,
   "likes": 7,
   "description": "",
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/HpYeZcxUdNOk-7LMV7YHWKT9GwvaNQ8VymwIp8ENtOA-512x384.jpg",
@@ -371,7 +415,7 @@
   "elapsed": 2714,
   "likes": 4,
   "description": "",
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/UoHsS4tFE1-rN0scx6OEJ8dF1W_XdM7YaxbsbATW6QU-512x384.jpg",
@@ -412,7 +456,7 @@
   "elapsed": 578,
   "likes": 0,
   "description": "",
-  "checked": "2026-12-14"
+  "checked": "2026-12-15"
  },
  {
   "id": "21286692900",
@@ -430,7 +474,7 @@
   "elapsed": 2251,
   "likes": 10,
   "description": "",
-  "checked": "2026-12-14"
+  "checked": "2026-12-15"
  },
  {
   "id": "21286195997",
@@ -448,7 +492,7 @@
   "elapsed": 515,
   "likes": 0,
   "description": "",
-  "checked": "2026-12-14"
+  "checked": "2026-12-15"
  },
  {
   "id": "21282180227",
@@ -466,7 +510,7 @@
   "elapsed": 2930,
   "likes": 4,
   "description": "",
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/m_dlzKEfbrnRbS_0v2k8Vz7gsCzaxPvj6gGS7wlSuig-512x384.jpg",
@@ -503,7 +547,7 @@
   "elapsed": 594,
   "likes": 1,
   "description": "",
-  "checked": "2026-12-14"
+  "checked": "2026-12-15"
  },
  {
   "id": "21274245267",
@@ -522,7 +566,7 @@
   "likes": 7,
   "run_type": "workout",
   "description": "",
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/sEwVDFUIg32kxMcae0eZUeTQec1THtjKt2Updio0Zjc-512x384.jpg",
@@ -555,7 +599,7 @@
   "elapsed": 469,
   "likes": 1,
   "description": "",
-  "checked": "2026-12-14"
+  "checked": "2026-12-15"
  },
  {
   "id": "21269007741",
@@ -573,7 +617,7 @@
   "elapsed": 557,
   "likes": 1,
   "description": "",
-  "checked": "2026-12-14"
+  "checked": "2026-12-15"
  },
  {
   "id": "21262704774",
@@ -10344,70 +10388,5 @@
   "likes": 12,
   "description": "",
   "checked": "2026-12-13"
- },
- {
-  "id": "18929815824",
-  "source": "strava",
-  "url": "https://www.strava.com/activities/18929815824",
-  "public": true,
-  "non_training": false,
-  "name": "Afternoon Run",
-  "date": "2026-06-15",
-  "time": "15:44",
-  "sport": "run",
-  "distance": 7598,
-  "elevation": 19,
-  "moving": 2648,
-  "elapsed": 2648,
-  "likes": 8,
-  "description": "",
-  "checked": "2026-12-13"
- },
- {
-  "id": "18929119962",
-  "source": "strava",
-  "url": "https://www.strava.com/activities/18929119962",
-  "public": true,
-  "non_training": true,
-  "name": "Afternoon Ride",
-  "date": "2026-06-15",
-  "time": "15:15",
-  "sport": "ride",
-  "distance": 2700,
-  "elevation": 14,
-  "moving": 506,
-  "elapsed": 506,
-  "likes": 4,
-  "description": "",
-  "checked": "2026-12-13"
- },
- {
-  "id": "18924891599",
-  "source": "strava",
-  "url": "https://www.strava.com/activities/18924891599",
-  "public": true,
-  "non_training": true,
-  "name": "Morning Ride",
-  "date": "2026-06-15",
-  "time": "06:57",
-  "sport": "ride",
-  "distance": 2671,
-  "elevation": 19,
-  "moving": 445,
-  "elapsed": 445,
-  "likes": 3,
-  "description": "",
-  "checked": "2026-12-13",
-  "photos": [
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/LJwCrHlKWJxEE4LqPwZk-5nTIdurY_EVmOdbeKL2qJA-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/LJwCrHlKWJxEE4LqPwZk-5nTIdurY_EVmOdbeKL2qJA-2048x1536.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/JBJt--E8RP6GgUBvHiU08uihuMqfiiRUOZEKuvZWk-U-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/JBJt--E8RP6GgUBvHiU08uihuMqfiiRUOZEKuvZWk-U-2048x1536.jpg"
-   }
-  ],
-  "photo_count": 2
  }
 ]
