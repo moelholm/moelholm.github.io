@@ -54,49 +54,6 @@
 
 .pf-note { margin: 0.6rem 0 0; color: $text-muted; font-size: 0.8rem; }
 .pf-training-stats { margin-bottom: 0.8rem; }
-.pf-week { margin-bottom: 0.8rem; }
-.pf-week__grid {
-  display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr);
-  gap: 0.35rem;
-  font-size: 0.78rem;
-  color: $text-muted;
-  text-align: center;
-  [data-date] { display: contents; }
-  [data-date] > span { align-self: center; }
-  [data-date] > div {
-    display: grid;
-    align-content: start;
-    gap: 0.3rem;
-    min-height: 2rem;
-    background: $surface-1;
-    border-radius: 6px;
-  }
-  button {
-    min-width: 0;
-    padding: 0.4rem;
-    border: 0;
-    border-left: 3px solid $text-muted;
-    border-radius: 6px;
-    background: $surface-3;
-    color: $text-body;
-    text-align: left;
-    cursor: pointer;
-    &:hover, &:focus-visible { outline: 2px solid $text-body; }
-    .pf-morning { color: mix(#fff, $accent-amber, 30%); }
-    .pf-afternoon { color: #8fcaff; }
-    small { color: $text-muted; font-size: 0.72rem; }
-    span { display: block; overflow-wrap: anywhere; }
-    &[data-category="running"] { border-color: $trail-green; }
-    &[data-category="strength"] { border-color: $accent-cyan; }
-    &[data-category="conditioning"] { border-color: $accent-violet; }
-  }
-  @media (min-width: $bp-ipad-min) {
-    grid-auto-flow: column;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    grid-template-rows: auto minmax(4rem, auto);
-  }
-}
 .pf-exercises {
   margin-bottom: 0.65rem;
   .pf-pills { flex-wrap: wrap; overflow: visible; }
@@ -665,7 +622,6 @@ $run-type-colors: (easy: #10b981, long: #22b8cf, workout: #f59e0b, race: #f43f5e
 }
 .pf-item__side { display: grid; flex: none; justify-items: end; gap: 0.25rem; }
 .pf-tag--commute { background: rgba($accent-violet, 0.14); color: mix(#fff, $accent-violet, 55%); border-color: rgba($accent-violet, 0.35); }
-.pf-week button .pf-tag--commute { display: inline-block; margin-top: 0.25rem; padding: 0.05rem 0.25rem; font-size: 0.66rem; white-space: normal; }
 .pf-engage { display: flex; gap: 0.6rem; color: $text-muted; font-size: 0.72rem; white-space: nowrap; i { margin-right: 0.15rem; } }
 .pf-modal {
   width: min(680px, calc(100vw - 1.5rem));

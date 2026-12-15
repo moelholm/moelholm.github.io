@@ -364,30 +364,6 @@
     render();
   }
 
-  function renderWeek(list) {
-    var panel = $("[data-week-calendar]");
-    panel.hidden = state.view !== "week";
-    if (panel.hidden) return;
-    var monday = C.rangeOf("week", state.anchor).from;
-    var days = Array.from({ length: 7 }, function () { return []; });
-    list.forEach(function (a) {
-      if (a.commute === true && /(^|_)ride$/.test(a.sport)) return;
-      days[C.weekday(a.date)].push(a);
-    });
-    $("[data-week-grid]").innerHTML = days.map(function (sessions, i) {
-      var date = C.addDays(monday, i), label = day(date, { weekday: "short", day: "numeric" });
-      var blocks = sessions.sort(function (a, b) { return a.time.localeCompare(b.time); }).map(function (a) {
-        var category = C.hybridCategory(a), duration = C.hoursMinutes(a.moving);
-        var name = a.name || a.group;
-        return '<button type="button" data-activity="' + esc(a.id) + '" data-category="' + category +
-          '" aria-label="' + esc(label + ", " + a.time + ", " + name + ", " + duration + (a.commute ? ", Commute" : "")) + '">' +
-          '<strong class="' + (a.time < "12:00" ? "pf-morning" : "pf-afternoon") + '">' + esc(a.time) + '</strong> <small>' +
-          duration + '</small><span>' + esc(name) + '</span>' + commuteTag(a) + '</button>';
-      }).join("");
-      return '<div data-date="' + date + '"><span>' + label + "</span><div>" + blocks + "</div></div>";
-    }).join("");
-  }
-
   function renderHybrid(r, list) {
     var panel = $("[data-hybrid]"), daily = state.view === "week";
     panel.hidden = Boolean(state.sport);
@@ -501,12 +477,9 @@
     if (a.runType && a.distance) list.push(C.pace(a.moving, a.km));
     return list;
   }
-  function commuteTag(a) {
-    return a.commute === true ? '<span class="pf-tag pf-tag--commute">Commute</span>' : "";
-  }
   function typeTag(a) {
     var type = a.runType ? '<span class="pf-tag pf-tag--run-' + a.runType + '">' + C.RUN_TYPES[a.runType] + "</span>" : '<span class="pf-tag">' + esc(a.group) + "</span>";
-    return type + commuteTag(a);
+    return type + (a.commute === true ? '<span class="pf-tag pf-tag--commute">Commute</span>' : "");
   }
   function engagement(a) {
     var n = a.photos ? a.photos.length : a.photo_count || 0;
@@ -724,7 +697,6 @@
     $("[data-progress-status]").textContent = "Loading exercise progress…";
     renderFilters(c.r, c.groups);
     renderStats(c.r, list);
-    renderWeek(list);
     renderRunHighlights(c.r, list);
     renderHeatmap(c.r);
     renderLinkedViews(c, list);
