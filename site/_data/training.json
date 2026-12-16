@@ -1,5 +1,97 @@
 [
  {
+  "id": "21362939022",
+  "source": "strava",
+  "url": "https://www.strava.com/activities/21362939022",
+  "public": true,
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-12-16",
+  "time": "08:30",
+  "sport": "ride",
+  "distance": 1616,
+  "elevation": 5,
+  "moving": 250,
+  "elapsed": 250,
+  "likes": 1,
+  "commute": true,
+  "description": "",
+  "checked": "2026-12-16"
+ },
+ {
+  "id": "21362621956",
+  "source": "strava",
+  "url": "https://www.strava.com/activities/21362621956",
+  "public": true,
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-12-16",
+  "time": "07:34",
+  "sport": "ride",
+  "distance": 1123,
+  "elevation": 8,
+  "moving": 265,
+  "elapsed": 291,
+  "likes": 1,
+  "description": "",
+  "checked": "2026-12-16"
+ },
+ {
+  "id": "21355412004",
+  "source": "strava",
+  "url": "https://www.strava.com/activities/21355412004",
+  "public": true,
+  "non_training": false,
+  "name": "Afternoon Run",
+  "date": "2026-12-15",
+  "time": "15:47",
+  "sport": "run",
+  "distance": 11032,
+  "elevation": 13,
+  "moving": 3799,
+  "elapsed": 3805,
+  "likes": 13,
+  "description": "Hey Jesper Leander Lund look who I found 🤠👍🏼👍🏼🎉. Really great episode with your epic story … I still have some time left for my next run(s) 👌🏻🤠",
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/nLnMr3g-d2ggzDbiUJejKHelmCTjOkGvh_Ou_xqyoC4-264x512.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/nLnMr3g-d2ggzDbiUJejKHelmCTjOkGvh_Ou_xqyoC4-1059x2048.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/5jxBeXfp7MTm2oY0-yIn-pTZE5vzKJCavLMwsZM1flE-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/5jxBeXfp7MTm2oY0-yIn-pTZE5vzKJCavLMwsZM1flE-2048x1536.jpg"
+   }
+  ],
+  "photo_count": 2,
+  "checked": "2026-12-16"
+ },
+ {
+  "id": "21354691774",
+  "source": "strava",
+  "url": "https://www.strava.com/activities/21354691774",
+  "public": true,
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-12-15",
+  "time": "15:26",
+  "sport": "ride",
+  "distance": 2764,
+  "elevation": 6,
+  "moving": 585,
+  "elapsed": 601,
+  "likes": 1,
+  "commute": true,
+  "description": "",
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/yXh-GJdrFFAvN1EzS3elAB5_h7gViPbE0GqX1koXH9w-512x384.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/yXh-GJdrFFAvN1EzS3elAB5_h7gViPbE0GqX1koXH9w-2048x1536.jpg"
+   }
+  ],
+  "photo_count": 1,
+  "checked": "2026-12-16"
+ },
+ {
   "id": "21350122734",
   "source": "strava",
   "url": "https://www.strava.com/activities/21350122734",
@@ -13,9 +105,10 @@
   "elevation": 13,
   "moving": 594,
   "elapsed": 594,
-  "likes": 0,
+  "likes": 1,
+  "commute": true,
   "description": "",
-  "checked": "2026-12-15"
+  "checked": "2026-12-16"
  },
  {
   "id": "21343956083",
@@ -33,7 +126,7 @@
   "elapsed": 656,
   "likes": 2,
   "description": "",
-  "checked": "2026-12-15"
+  "checked": "2026-12-16"
  },
  {
   "id": "21342926605",
@@ -49,16 +142,16 @@
   "elevation": 0,
   "moving": 2030,
   "elapsed": 2030,
-  "likes": 6,
+  "likes": 7,
   "description": "",
+  "checked": "2026-12-16",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/3pt04K1VicNiLqixjzmpsjaWeroAnc5YaD9hCAqVtdg-512x384.jpg",
     "url": "https://dgtzuqphqg23d.cloudfront.net/3pt04K1VicNiLqixjzmpsjaWeroAnc5YaD9hCAqVtdg-2048x1536.jpg"
    }
   ],
-  "photo_count": 1,
-  "checked": "2026-12-15"
+  "photo_count": 1
  },
  {
   "id": "21342606214",
@@ -74,8 +167,9 @@
   "elevation": 0,
   "moving": 4391,
   "elapsed": 4391,
-  "likes": 3,
+  "likes": 4,
   "description": "Logged with hevyapp.com\n\nSquat (Barbell)\nSet 1: 20 kg x 8 [Warm-up]\nSet 2: 40 kg x 5 [Warm-up]\nSet 3: 50 kg x 3 [Warm-up]\nSet 4: 60 kg x 2 [Warm-up]\nSet 5: 63 kg x 4 @ 9.5 rpe \nSet 6: 55 kg x 3 @ 8.5 rpe \nSet 7: 55 kg x 3 @ 8.5 rpe \nSet 8: 55 kg x 3 @ 8.5 rpe \n\nBench Press (Barbell)\nSet 1: 20 kg x 12 [Warm-up]\nSet 2: 40 kg x 5 [Warm-up]\nSet 3: 63 kg x 2 [Warm-up]\nSet 4: 73 kg x 4 @ 9.5 rpe \nSet 5: 65 kg x 5 @ 8.5 rpe \nSet 6: 65 kg x 5 @ 8.5 rpe \nSet 7: 65 kg x 5 @ 8.5 rpe \n\nBent Over Row (Barbell)\nSet 1: 60 kg x 3 [Warm-up]\nSet 2: 67 kg x 6 \nSet 3: 67 kg x 6 \nSet 4: 67 kg x 6 \n\nBulgarian Split Squat (Dumbbell)\nSet 1: 8 kg x 3 [Warm-up]\nSet 2: 8 kg x 8 @ 9 rpe \nSet 3: 8 kg x 8 @ 9 rpe \n\nBicep Curl (Dumbbell)\nSet 1: 18 kg x 9 @ 9.5 rpe \nSet 2: 18 kg x 8 @ 9.5 rpe \nSet 3: 18 kg x 8 @ 9.5 rpe",
+  "checked": "2026-12-16",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/eDAo7bFdeUO18dUPmasB-jiZaZVKtTpeW64qhkF61I8-512x341.jpg",
@@ -90,8 +184,7 @@
     "url": "https://dgtzuqphqg23d.cloudfront.net/h0yjJ14uCbXI7j4GKF_F5k0uw31hbl-QY0FPQ_Dgbb8-2048x1365.jpg"
    }
   ],
-  "photo_count": 3,
-  "checked": "2026-12-15"
+  "photo_count": 3
  },
  {
   "id": "21338778942",
@@ -108,8 +201,9 @@
   "moving": 791,
   "elapsed": 791,
   "likes": 1,
+  "commute": true,
   "description": "",
-  "checked": "2026-12-15"
+  "checked": "2026-12-16"
  },
  {
   "id": "21330448245",
@@ -125,10 +219,10 @@
   "elevation": 38,
   "moving": 7760,
   "elapsed": 7765,
-  "likes": 11,
+  "likes": 12,
   "run_type": "long",
   "description": "",
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/NrMSz-7hULMrQ-igOV1L0iC_vBdLw853IAiRes9fTw8-512x384.jpg",
@@ -170,7 +264,7 @@
   "likes": 8,
   "run_type": "workout",
   "description": "",
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/0-a5O94QxQmbxP7qqaMimzgWUZZ7Q9Ku3Ua7IuT9sc4-512x384.jpg",
@@ -194,8 +288,9 @@
   "moving": 430,
   "elapsed": 430,
   "likes": 2,
+  "commute": true,
   "description": "",
-  "checked": "2026-12-15"
+  "checked": "2026-12-16"
  },
  {
   "id": "21317695122",
@@ -212,8 +307,9 @@
   "moving": 108,
   "elapsed": 108,
   "likes": 1,
+  "commute": true,
   "description": "",
-  "checked": "2026-12-15"
+  "checked": "2026-12-16"
  },
  {
   "id": "21317467787",
@@ -231,7 +327,9 @@
   "elapsed": 463,
   "likes": 2,
   "description": "Logged with hevyapp.com\n\nFarmers Walk\nSet 1: 24 kg - 78m\nSet 2: 24 kg - 78m\nSet 3: 24 kg - 78m",
-  "checked": "2026-12-15"
+  "checked": "2026-12-16",
+  "photos": [],
+  "photo_count": 0
  },
  {
   "id": "21317363339",
@@ -249,7 +347,7 @@
   "elapsed": 4264,
   "likes": 3,
   "description": "Logged with hevyapp.com\n\nDeadlift (Barbell)\n\"NEXT Week: 96 x 3\"\nSet 1: 20 kg x 10 [Warm-up]\nSet 2: 40 kg x 5 [Warm-up]\nSet 3: 60 kg x 4 [Warm-up]\nSet 4: 80 kg x 2 [Warm-up]\nSet 5: 90 kg x 1 [Warm-up]\nSet 6: 95 kg x 4 @ 9 rpe \nSet 7: 85 kg x 5 @ 7.5 rpe \nSet 8: 85 kg x 5 @ 7.5 rpe \n\nOverhead Press (Barbell)\nSet 1: 20 kg x 8 [Warm-up]\nSet 2: 30 kg x 5 [Warm-up]\nSet 3: 40 kg x 1 [Warm-up]\nSet 4: 45 kg x 4 \nSet 5: 40 kg x 4 \nSet 6: 40 kg x 4 \nSet 7: 40 kg x 4 \n\nPause Squat (Barbell)\n\"NEXT: 50kg x 3\"\nSet 1: 20 kg x 8 [Warm-up]\nSet 2: 40 kg x 5 [Warm-up]\nSet 3: 48 kg x 4 \nSet 4: 48 kg x 4 \nSet 5: 48 kg x 4 \n\nBench Press (Barbell)\n\"Next: 4 reps\"\nSet 1: 20 kg x 8 [Warm-up]\nSet 2: 30 kg x 5 [Warm-up]\nSet 3: 40 kg x 3 [Warm-up]\nSet 4: 58 kg x 5 @ 8 rpe \nSet 5: 58 kg x 5 @ 8 rpe \nSet 6: 58 kg x 5 @ 8.5 rpe \n\nPull Up\nSet 1: 7 reps @ 9.5 rpe \nSet 2: 6 reps @ 9.5 rpe \nSet 3: 5 reps @ 9.5 rpe",
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/NNR9IeIVsXnbeUVFfujdgPLg6eZA7q24fZku5RamQrQ-512x341.jpg",
@@ -281,8 +379,9 @@
   "moving": 602,
   "elapsed": 602,
   "likes": 1,
+  "commute": true,
   "description": "",
-  "checked": "2026-12-15"
+  "checked": "2026-12-16"
  },
  {
   "id": "21309061213",
@@ -300,7 +399,7 @@
   "elapsed": 3573,
   "likes": 7,
   "description": "",
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/gmDwXMuJtP-Ey8QvFs-5g0Jp19iuwr8-KJXmSy6y10g-512x384.jpg",
@@ -325,7 +424,7 @@
   "elapsed": 500,
   "likes": 0,
   "description": "",
-  "checked": "2026-12-15"
+  "checked": "2026-12-16"
  },
  {
   "id": "21309056501",
@@ -342,8 +441,9 @@
   "moving": 538,
   "elapsed": 538,
   "likes": 0,
+  "commute": true,
   "description": "",
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/pjNWiTXe3IYAfPEJMqapmKKXXBo0fJ91_dQv66V1j7U-512x384.jpg",
@@ -371,8 +471,9 @@
   "moving": 472,
   "elapsed": 472,
   "likes": 0,
+  "commute": true,
   "description": "",
-  "checked": "2026-12-15"
+  "checked": "2026-12-16"
  },
  {
   "id": "21298457329",
@@ -390,7 +491,7 @@
   "elapsed": 1679,
   "likes": 7,
   "description": "",
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/HpYeZcxUdNOk-7LMV7YHWKT9GwvaNQ8VymwIp8ENtOA-512x384.jpg",
@@ -415,7 +516,7 @@
   "elapsed": 2714,
   "likes": 4,
   "description": "",
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/UoHsS4tFE1-rN0scx6OEJ8dF1W_XdM7YaxbsbATW6QU-512x384.jpg",
@@ -455,8 +556,9 @@
   "moving": 578,
   "elapsed": 578,
   "likes": 0,
+  "commute": true,
   "description": "",
-  "checked": "2026-12-15"
+  "checked": "2026-12-16"
  },
  {
   "id": "21286692900",
@@ -474,7 +576,7 @@
   "elapsed": 2251,
   "likes": 10,
   "description": "",
-  "checked": "2026-12-15"
+  "checked": "2026-12-16"
  },
  {
   "id": "21286195997",
@@ -492,7 +594,7 @@
   "elapsed": 515,
   "likes": 0,
   "description": "",
-  "checked": "2026-12-15"
+  "checked": "2026-12-16"
  },
  {
   "id": "21282180227",
@@ -510,7 +612,7 @@
   "elapsed": 2930,
   "likes": 4,
   "description": "",
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/m_dlzKEfbrnRbS_0v2k8Vz7gsCzaxPvj6gGS7wlSuig-512x384.jpg",
@@ -546,8 +648,9 @@
   "moving": 594,
   "elapsed": 594,
   "likes": 1,
+  "commute": true,
   "description": "",
-  "checked": "2026-12-15"
+  "checked": "2026-12-16"
  },
  {
   "id": "21274245267",
@@ -598,6 +701,7 @@
   "moving": 469,
   "elapsed": 469,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-15"
  },
@@ -616,6 +720,7 @@
   "moving": 557,
   "elapsed": 557,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-15"
  },
@@ -634,6 +739,7 @@
   "moving": 620,
   "elapsed": 645,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-14"
  },
@@ -710,6 +816,7 @@
   "moving": 614,
   "elapsed": 614,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-14"
  },
@@ -856,6 +963,7 @@
   "moving": 556,
   "elapsed": 601,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -953,6 +1061,7 @@
   "moving": 718,
   "elapsed": 718,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13",
   "photos": [
@@ -1021,6 +1130,7 @@
   "moving": 528,
   "elapsed": 547,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -1064,6 +1174,7 @@
   "moving": 532,
   "elapsed": 551,
   "likes": 0,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -1119,6 +1230,7 @@
   "moving": 577,
   "elapsed": 744,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -1137,6 +1249,7 @@
   "moving": 488,
   "elapsed": 521,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -1155,6 +1268,7 @@
   "moving": 599,
   "elapsed": 599,
   "likes": 0,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -1239,6 +1353,7 @@
   "moving": 389,
   "elapsed": 389,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -1257,6 +1372,7 @@
   "moving": 637,
   "elapsed": 654,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -1323,6 +1439,7 @@
   "moving": 528,
   "elapsed": 528,
   "likes": 5,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -1378,6 +1495,7 @@
   "moving": 585,
   "elapsed": 585,
   "likes": 4,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -1439,6 +1557,7 @@
   "moving": 509,
   "elapsed": 509,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -1457,6 +1576,7 @@
   "moving": 623,
   "elapsed": 623,
   "likes": 0,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -1709,6 +1829,7 @@
   "moving": 438,
   "elapsed": 438,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -1818,6 +1939,7 @@
   "moving": 577,
   "elapsed": 577,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -1879,6 +2001,7 @@
   "moving": 427,
   "elapsed": 427,
   "likes": 5,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -1930,6 +2053,7 @@
   "moving": 636,
   "elapsed": 636,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -1966,6 +2090,7 @@
   "moving": 454,
   "elapsed": 454,
   "likes": 0,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -1984,6 +2109,7 @@
   "moving": 578,
   "elapsed": 578,
   "likes": 0,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -2119,6 +2245,7 @@
   "moving": 610,
   "elapsed": 610,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -2224,6 +2351,7 @@
   "moving": 600,
   "elapsed": 600,
   "likes": 0,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -2242,6 +2370,7 @@
   "moving": 635,
   "elapsed": 1030,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -2318,6 +2447,7 @@
   "moving": 544,
   "elapsed": 642,
   "likes": 0,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13",
   "photos": [
@@ -2387,6 +2517,7 @@
   "moving": 528,
   "elapsed": 528,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -2430,6 +2561,7 @@
   "moving": 530,
   "elapsed": 530,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13",
   "photos": [
@@ -2480,6 +2612,7 @@
   "moving": 339,
   "elapsed": 339,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -2553,6 +2686,7 @@
   "moving": 560,
   "elapsed": 560,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -2629,6 +2763,7 @@
   "moving": 528,
   "elapsed": 528,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -2754,6 +2889,7 @@
   "moving": 363,
   "elapsed": 410,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -2834,6 +2970,7 @@
   "moving": 500,
   "elapsed": 500,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -2852,6 +2989,7 @@
   "moving": 627,
   "elapsed": 1328,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -2928,6 +3066,7 @@
   "moving": 509,
   "elapsed": 509,
   "likes": 4,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13",
   "photos": [
@@ -2953,6 +3092,7 @@
   "moving": 561,
   "elapsed": 561,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -3127,6 +3267,7 @@
   "moving": 499,
   "elapsed": 499,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -3145,6 +3286,7 @@
   "moving": 548,
   "elapsed": 548,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -3221,6 +3363,7 @@
   "moving": 511,
   "elapsed": 511,
   "likes": 4,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -3541,6 +3684,7 @@
   "moving": 491,
   "elapsed": 491,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -3559,6 +3703,7 @@
   "moving": 319,
   "elapsed": 319,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -3606,6 +3751,7 @@
   "moving": 611,
   "elapsed": 611,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -3624,6 +3770,7 @@
   "moving": 485,
   "elapsed": 485,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -3671,6 +3818,7 @@
   "moving": 522,
   "elapsed": 522,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -3689,6 +3837,7 @@
   "moving": 777,
   "elapsed": 1294,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -3769,6 +3918,7 @@
   "moving": 499,
   "elapsed": 499,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -3873,6 +4023,7 @@
   "moving": 550,
   "elapsed": 1247,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -4009,6 +4160,7 @@
   "moving": 482,
   "elapsed": 482,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -4027,6 +4179,7 @@
   "moving": 546,
   "elapsed": 546,
   "likes": 4,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -4063,6 +4216,7 @@
   "moving": 427,
   "elapsed": 427,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -4110,6 +4264,7 @@
   "moving": 556,
   "elapsed": 581,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -4189,6 +4344,7 @@
   "moving": 554,
   "elapsed": 1011,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -4281,6 +4437,7 @@
   "moving": 554,
   "elapsed": 554,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -4504,6 +4661,7 @@
   "moving": 573,
   "elapsed": 573,
   "likes": 5,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -4576,6 +4734,7 @@
   "moving": 588,
   "elapsed": 588,
   "likes": 4,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -4594,6 +4753,7 @@
   "moving": 599,
   "elapsed": 599,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -4641,6 +4801,7 @@
   "moving": 535,
   "elapsed": 535,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13",
   "photos": [
@@ -4674,6 +4835,7 @@
   "moving": 520,
   "elapsed": 520,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -4758,6 +4920,7 @@
   "moving": 587,
   "elapsed": 587,
   "likes": 4,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -5029,6 +5192,7 @@
   "moving": 520,
   "elapsed": 520,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13",
   "photos": [
@@ -5080,14 +5244,7 @@
   "elapsed": 2105,
   "likes": 11,
   "description": "",
-  "checked": "2026-12-13",
-  "photos": [
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/5REgrFDd0iKSQfGxcAjRvj98IsSgjTSW-NKGsyFM0bg-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/5REgrFDd0iKSQfGxcAjRvj98IsSgjTSW-NKGsyFM0bg-2048x1536.jpg"
-   }
-  ],
-  "photo_count": 1
+  "checked": "2026-12-13"
  },
  {
   "id": "20489524964",
@@ -5104,15 +5261,9 @@
   "moving": 443,
   "elapsed": 443,
   "likes": 3,
+  "commute": true,
   "description": "",
-  "checked": "2026-12-13",
-  "photos": [
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/R4q3Zb8INec6oQ8lziCqbI5C_OvzUdWKLBCmrhir1qw-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/R4q3Zb8INec6oQ8lziCqbI5C_OvzUdWKLBCmrhir1qw-2048x1536.jpg"
-   }
-  ],
-  "photo_count": 1
+  "checked": "2026-12-13"
  },
  {
   "id": "20489194416",
@@ -5130,30 +5281,7 @@
   "elapsed": 2287,
   "likes": 5,
   "description": "",
-  "checked": "2026-12-13",
-  "photos": [
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/GcuehFDkC0M09s5Xd2DleD55lRbBQmflxCLNBoCIrmM-512x333.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/GcuehFDkC0M09s5Xd2DleD55lRbBQmflxCLNBoCIrmM-2048x1335.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/G6T3irhRd3UlxaPPgRkZLcxbktQ67Z2xUbK-r_6YuQY-512x333.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/G6T3irhRd3UlxaPPgRkZLcxbktQ67Z2xUbK-r_6YuQY-2048x1335.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/jIsUAC9VrrE_P8oOUMMdaiO9W70PnQ2OUDELpvJdIlg-398x512.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/jIsUAC9VrrE_P8oOUMMdaiO9W70PnQ2OUDELpvJdIlg-1593x2048.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/TIvFcC1wx_Aln4JSUDPnv6XwknW4rP_a6Ghq9K5Arnw-512x337.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/TIvFcC1wx_Aln4JSUDPnv6XwknW4rP_a6Ghq9K5Arnw-2048x1350.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/3xO9N-ClXvzT56bd6kHJibYB_5Kc-EkOhE8LliJEQzA-394x512.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/3xO9N-ClXvzT56bd6kHJibYB_5Kc-EkOhE8LliJEQzA-1578x2048.jpg"
-   }
-  ],
-  "photo_count": 5
+  "checked": "2026-12-13"
  },
  {
   "id": "20484389111",
@@ -5171,14 +5299,7 @@
   "elapsed": 2917,
   "likes": 6,
   "description": "",
-  "checked": "2026-12-13",
-  "photos": [
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/RpYbhIrjZ7_ScqUvm_2AmSq9G0TcROQfHbVT6BSBcPU-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/RpYbhIrjZ7_ScqUvm_2AmSq9G0TcROQfHbVT6BSBcPU-2048x1536.jpg"
-   }
-  ],
-  "photo_count": 1
+  "checked": "2026-12-13"
  },
  {
   "id": "20483881090",
@@ -5195,6 +5316,7 @@
   "moving": 565,
   "elapsed": 565,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -5231,6 +5353,7 @@
   "moving": 511,
   "elapsed": 511,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -5267,6 +5390,7 @@
   "moving": 546,
   "elapsed": 546,
   "likes": 5,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -5303,6 +5427,7 @@
   "moving": 897,
   "elapsed": 1293,
   "likes": 4,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -5321,6 +5446,7 @@
   "moving": 548,
   "elapsed": 548,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -5702,6 +5828,7 @@
   "moving": 392,
   "elapsed": 437,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -5738,6 +5865,7 @@
   "moving": 557,
   "elapsed": 590,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -5774,6 +5902,7 @@
   "moving": 535,
   "elapsed": 535,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -5810,6 +5939,7 @@
   "moving": 505,
   "elapsed": 536,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -5919,6 +6049,7 @@
   "moving": 544,
   "elapsed": 544,
   "likes": 0,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -5973,6 +6104,7 @@
   "moving": 1836,
   "elapsed": 1934,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -6027,6 +6159,7 @@
   "moving": 561,
   "elapsed": 561,
   "likes": 4,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -6045,6 +6178,7 @@
   "moving": 514,
   "elapsed": 514,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -6209,6 +6343,7 @@
   "moving": 466,
   "elapsed": 466,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -6227,6 +6362,7 @@
   "moving": 447,
   "elapsed": 447,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -6263,6 +6399,7 @@
   "moving": 528,
   "elapsed": 528,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -6281,6 +6418,7 @@
   "moving": 448,
   "elapsed": 448,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -6317,6 +6455,7 @@
   "moving": 457,
   "elapsed": 457,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -6335,6 +6474,7 @@
   "moving": 429,
   "elapsed": 429,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -6371,6 +6511,7 @@
   "moving": 527,
   "elapsed": 548,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -6407,6 +6548,7 @@
   "moving": 474,
   "elapsed": 474,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -6587,6 +6729,7 @@
   "moving": 740,
   "elapsed": 1538,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -6605,6 +6748,7 @@
   "moving": 543,
   "elapsed": 543,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -6804,6 +6948,7 @@
   "moving": 504,
   "elapsed": 504,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -6822,6 +6967,7 @@
   "moving": 474,
   "elapsed": 474,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -6948,6 +7094,7 @@
   "moving": 480,
   "elapsed": 480,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -7077,6 +7224,7 @@
   "moving": 472,
   "elapsed": 472,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -7095,6 +7243,7 @@
   "moving": 420,
   "elapsed": 420,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -7203,6 +7352,7 @@
   "moving": 432,
   "elapsed": 432,
   "likes": 4,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -7221,6 +7371,7 @@
   "moving": 487,
   "elapsed": 487,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -7329,6 +7480,7 @@
   "moving": 538,
   "elapsed": 538,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -7347,6 +7499,7 @@
   "moving": 554,
   "elapsed": 554,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -7565,6 +7718,7 @@
   "moving": 356,
   "elapsed": 356,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -7583,6 +7737,7 @@
   "moving": 404,
   "elapsed": 404,
   "likes": 4,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -7637,6 +7792,7 @@
   "moving": 538,
   "elapsed": 556,
   "likes": 4,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -7655,6 +7811,7 @@
   "moving": 506,
   "elapsed": 506,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -7962,6 +8119,7 @@
   "moving": 503,
   "elapsed": 503,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -7980,6 +8138,7 @@
   "moving": 559,
   "elapsed": 559,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -8034,6 +8193,7 @@
   "moving": 497,
   "elapsed": 513,
   "likes": 0,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -8052,6 +8212,7 @@
   "moving": 480,
   "elapsed": 480,
   "likes": 0,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -8106,6 +8267,7 @@
   "moving": 594,
   "elapsed": 741,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -8124,6 +8286,7 @@
   "moving": 554,
   "elapsed": 554,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -8160,6 +8323,7 @@
   "moving": 554,
   "elapsed": 554,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -8178,6 +8342,7 @@
   "moving": 484,
   "elapsed": 484,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -8740,6 +8905,7 @@
   "moving": 438,
   "elapsed": 438,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -8794,6 +8960,7 @@
   "moving": 434,
   "elapsed": 434,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -8812,6 +8979,7 @@
   "moving": 420,
   "elapsed": 420,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -8830,6 +8998,7 @@
   "moving": 431,
   "elapsed": 431,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -8848,6 +9017,7 @@
   "moving": 438,
   "elapsed": 438,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -9209,6 +9379,7 @@
   "moving": 472,
   "elapsed": 472,
   "likes": 4,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -9227,6 +9398,7 @@
   "moving": 500,
   "elapsed": 500,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13",
   "photos": [
@@ -9286,6 +9458,7 @@
   "moving": 476,
   "elapsed": 476,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -9304,6 +9477,7 @@
   "moving": 498,
   "elapsed": 498,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -9359,6 +9533,7 @@
   "moving": 503,
   "elapsed": 503,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -9377,6 +9552,7 @@
   "moving": 512,
   "elapsed": 512,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -9594,6 +9770,7 @@
   "moving": 473,
   "elapsed": 497,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -9612,6 +9789,7 @@
   "moving": 538,
   "elapsed": 538,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -9799,6 +9977,7 @@
   "moving": 427,
   "elapsed": 427,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13",
   "photos": [
@@ -9824,6 +10003,7 @@
   "moving": 465,
   "elapsed": 465,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -9879,6 +10059,7 @@
   "moving": 439,
   "elapsed": 455,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -9897,6 +10078,7 @@
   "moving": 491,
   "elapsed": 491,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13",
   "photos": [
@@ -10175,6 +10357,7 @@
   "moving": 482,
   "elapsed": 482,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -10193,6 +10376,7 @@
   "moving": 461,
   "elapsed": 461,
   "likes": 4,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13",
   "photos": [
@@ -10267,6 +10451,7 @@
   "moving": 474,
   "elapsed": 474,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -10285,6 +10470,7 @@
   "moving": 434,
   "elapsed": 434,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13",
   "photos": [
@@ -10343,6 +10529,7 @@
   "moving": 478,
   "elapsed": 478,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13"
  },
@@ -10361,6 +10548,7 @@
   "moving": 462,
   "elapsed": 462,
   "likes": 3,
+  "commute": true,
   "description": "",
   "checked": "2026-12-13",
   "photos": [
@@ -10370,23 +10558,5 @@
    }
   ],
   "photo_count": 1
- },
- {
-  "id": "18945916034",
-  "source": "strava",
-  "url": "https://www.strava.com/activities/18945916034",
-  "public": true,
-  "non_training": false,
-  "name": "Afternoon Run",
-  "date": "2026-06-16",
-  "time": "18:05",
-  "sport": "run",
-  "distance": 7577,
-  "elevation": 10,
-  "moving": 2656,
-  "elapsed": 2656,
-  "likes": 12,
-  "description": "",
-  "checked": "2026-12-13"
  }
 ]
