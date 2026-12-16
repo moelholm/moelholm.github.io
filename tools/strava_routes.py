@@ -142,13 +142,26 @@ def track_revision(activity):
 
 
 def sync_routes(repo_root: Path, activities, token, log=print, *, output_root=None, quota=None):
-    def can_read():
-        if quota and (quota.get("blocked") or ("deadline" in quota and time.monotonic() >= quota["deadline"])):
-            return False
-        if not quota or "left" not in quota:
-            return True
-        window, daily = quota["left"]
-        return window > READ_RESERVE[0] and daily > READ_RESERVE[1]
+    if quota is None:
+        quota = {}
+
+    def read(fetch, aid):
+        if quota.get("blocked") or ("deadline" in quota and time.monotonic() >= quota["deadline"]):
+            return None
+        try:
+            if fetch is public_track:
+                return fetch(aid)
+            if "left" in quota:
+                window, daily = quota["left"]
+                if window <= READ_RESERVE[0] or daily <= READ_RESERVE[1]:
+                    return None
+            return fetch(token, aid, quota)
+        except requests.HTTPError as error:
+            if error.response is None or error.response.status_code != 429:
+                raise
+            quota["blocked"] = True
+            log("Deferring remaining Strava reads: HTTP 429 during route refresh")
+            return None
 
     site = repo_root / "site"
     output = (output_root or repo_root) / "site"
@@ -163,9 +176,7 @@ def sync_routes(repo_root: Path, activities, token, log=print, *, output_root=No
         revision = track_revision(public[aid])
         track = json.loads(cached.read_text()) if cached.exists() else None
         if not track or track.get("revision") != revision:
-            track = public_track(aid)
-            if not track and can_read():
-                track = owner_track(token, aid, quota)
+            track = read(public_track, aid) or read(owner_track, aid)
         if track:
             track["revision"] = revision
             if not track["start"] and public[aid].get("start_date"):
@@ -190,12 +201,14 @@ def sync_routes(repo_root: Path, activities, token, log=print, *, output_root=No
             cached = site / "_data/routes" / f"{aid}.json"
             previous = json.loads(cached.read_text()) if cached.exists() else {}
             unchanged = previous.get("elevation") == record["elevation"] and "altitude" in previous
-            if unchanged and (previous.get("profile_checked") == today or not can_read()):
+            if unchanged:
                 record["altitude"] = previous["altitude"]
                 if "profile_checked" in previous:
                     record["profile_checked"] = previous["profile_checked"]
-            elif can_read():
-                record.update(altitude=altitude_profile(token, aid, quota), profile_checked=today)
+            if record.get("profile_checked") != today:
+                profile = read(altitude_profile, aid)
+                if profile is not None:
+                    record.update(altitude=profile, profile_checked=today)
         (routes / f"{aid}.json").write_text(json.dumps(record) + "\n")
     log(f"Published {len(fresh)} verified race tracks")
     return len(fresh)

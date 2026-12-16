@@ -71,7 +71,7 @@ class RoutesTest(unittest.TestCase):
             self.assertEqual(sorted(p.stem for p in tracks.glob("*.json")), ["1", "2", "4", "6"])
             self.assertEqual(sorted(p.stem for p in target.glob("*.json")), ids[:4] + ["6"])
             self.assertEqual(json.loads((target / "3.json").read_text())["altitude"], [4, 6, 8])
-            profile.assert_called_once_with("test", "3", None)
+            profile.assert_called_once_with("test", "3", {})
             track = json.loads((tracks / "2.json").read_text())
             self.assertEqual(track["points"], [[55, 11, None, 4, 0], [55.1, 11.1, None, 8, 180]])
             self.assertEqual(track["zone"], "Europe/Copenhagen")

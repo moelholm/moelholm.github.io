@@ -11,6 +11,30 @@ from tools.strava_publication import is_public
 
 
 class PublicationTest(unittest.TestCase):
+    def test_route_throttling_publishes_repaired_gallery_and_keeps_retryable_profile(self):
+        race = {"id": 1, "visibility": "everyone", "sport_type": "Run", "workout_type": 1,
+                "start_date_local": "2024-05-01T10:00:00Z", "total_elevation_gain": 120}
+        run = {**race, "id": 2, "workout_type": 0}
+        previous = {"track": False, "elevation": 120, "altitude": [4, 6], "profile_checked": "2024-01-01"}
+        gallery = [{"thumb": "thumb", "url": "full"}]
+        for throttled in ("track", "altitude"):
+            responses = [] if throttled == "track" else [Mock(status_code=404, headers={})]
+            responses.append(training.requests.HTTPError(response=Mock(status_code=429)))
+            with (self.subTest(throttled=throttled), TemporaryDirectory(dir=".") as work,
+                  patch.object(sync, "fetch_since", return_value=[race, run]),
+                  patch.object(training, "fetch_description", return_value="Notes") as detail,
+                  patch.object(training, "fetch_photos", return_value=gallery),
+                  patch("tools.strava_routes.public_track", return_value=None),
+                  patch.object(training.requests, "get", side_effect=responses)):
+                root = Path(work)
+                route = root / "site/_data/routes/1.json"
+                route.parent.mkdir(parents=True)
+                route.write_text(json.dumps(previous))
+                sync.sync("test", root)
+                detail.assert_called_once()
+                self.assertEqual(json.loads(route.read_text()), previous)
+                self.assertEqual(json.loads((root / "site/_data/races.json").read_text())[0]["photos"], gallery)
+
     def test_gallery_finishing_at_deadline_publishes_without_authenticated_route_requests(self):
         race = {"id": 1, "visibility": "everyone", "sport_type": "Run", "workout_type": 1,
                 "start_date_local": "2024-05-01T10:00:00Z"}

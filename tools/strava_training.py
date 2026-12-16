@@ -227,6 +227,8 @@ def add_details(token, activities, rows, previous_site, race_ids, today, log, to
         if rank != RACE_GALLERY and refresh_routes:
             refresh_routes()
             refresh_routes = None
+            if quota.get("blocked"):
+                break
         # Reserve both renditions before the detail request can reveal a Hevy workout.
         strength = row["sport"] in ("strength", "workout")
         cost = 3 if photos or strength else 1
