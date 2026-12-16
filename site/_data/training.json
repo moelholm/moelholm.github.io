@@ -1,5 +1,71 @@
 [
  {
+  "id": "21367644546",
+  "source": "strava",
+  "url": "https://www.strava.com/activities/21367644546",
+  "public": true,
+  "non_training": false,
+  "name": "Home 🏠 Upper",
+  "date": "2026-12-16",
+  "time": "16:14",
+  "sport": "strength",
+  "distance": 0,
+  "elevation": 0,
+  "moving": 3079,
+  "elapsed": 3079,
+  "likes": 2,
+  "description": "Logged with hevyapp.com\n\nChest Fly (Dumbbell)\nSet 1: 12 kg x 8 @ 7 rpe \nSet 2: 12 kg x 8 @ 7 rpe \nSet 3: 12 kg x 8 @ 7 rpe \n\nDecline Bench Press (Dumbbell)\nSet 1: 12 kg x 10 @ 7.5 rpe \nSet 2: 12 kg x 10 @ 8 rpe \nSet 3: 12 kg x 10 \n\nIncline Bench Press (Dumbbell)\nSet 1: 12 kg x 10 @ 7 rpe \nSet 2: 12 kg x 10 @ 7 rpe \nSet 3: 12 kg x 10 @ 7 rpe \n\nArnold Press (Dumbbell)\nSet 1: 6 kg x 10 @ 7 rpe \nSet 2: 6 kg x 10 \nSet 3: 6 kg x 10 \n\nSeated Lateral Raise (Dumbbell)\nSet 1: 6 kg x 8 @ 7.5 rpe \nSet 2: 6 kg x 10 @ 7.5 rpe \nSet 3: 6 kg x 10 @ 7.5 rpe",
+  "photos": [
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/07TRpcVCuKUTDEI9IDNK-geT3jqyAy3nODG3SbGQDMg-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/07TRpcVCuKUTDEI9IDNK-geT3jqyAy3nODG3SbGQDMg-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/zM4usKJ_iIurcXWT73eTaSdNI1SRwNfBusmy_Wbo6-A-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/zM4usKJ_iIurcXWT73eTaSdNI1SRwNfBusmy_Wbo6-A-2048x1365.jpg"
+   },
+   {
+    "thumb": "https://dgtzuqphqg23d.cloudfront.net/zYeWJSc67HgfiZMwEKrsP-KyI9mrDZQZ6y7KcDq7eZo-512x341.jpg",
+    "url": "https://dgtzuqphqg23d.cloudfront.net/zYeWJSc67HgfiZMwEKrsP-KyI9mrDZQZ6y7KcDq7eZo-2048x1365.jpg"
+   }
+  ],
+  "photo_count": 3,
+  "checked": "2026-12-16"
+ },
+ {
+  "id": "21367057030",
+  "source": "strava",
+  "url": "https://www.strava.com/activities/21367057030",
+  "public": true,
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-12-16",
+  "time": "15:58",
+  "sport": "ride",
+  "distance": 2677,
+  "elevation": 20,
+  "moving": 503,
+  "elapsed": 503,
+  "likes": 0,
+  "commute": true
+ },
+ {
+  "id": "21366904642",
+  "source": "strava",
+  "url": "https://www.strava.com/activities/21366904642",
+  "public": true,
+  "non_training": false,
+  "name": "Afternoon Run @ Treadmill",
+  "date": "2026-12-16",
+  "time": "15:15",
+  "sport": "run",
+  "distance": 5041,
+  "elevation": 0,
+  "moving": 2050,
+  "elapsed": 2050,
+  "likes": 4
+ },
+ {
   "id": "21362939022",
   "source": "strava",
   "url": "https://www.strava.com/activities/21362939022",
@@ -52,6 +118,7 @@
   "elapsed": 3805,
   "likes": 13,
   "description": "Hey Jesper Leander Lund look who I found 🤠👍🏼👍🏼🎉. Really great episode with your epic story … I still have some time left for my next run(s) 👌🏻🤠",
+  "checked": "2026-12-16",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/nLnMr3g-d2ggzDbiUJejKHelmCTjOkGvh_Ou_xqyoC4-264x512.jpg",
@@ -62,8 +129,7 @@
     "url": "https://dgtzuqphqg23d.cloudfront.net/5jxBeXfp7MTm2oY0-yIn-pTZE5vzKJCavLMwsZM1flE-2048x1536.jpg"
    }
   ],
-  "photo_count": 2,
-  "checked": "2026-12-16"
+  "photo_count": 2
  },
  {
   "id": "21354691774",
@@ -82,14 +148,14 @@
   "likes": 1,
   "commute": true,
   "description": "",
+  "checked": "2026-12-16",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/yXh-GJdrFFAvN1EzS3elAB5_h7gViPbE0GqX1koXH9w-512x384.jpg",
     "url": "https://dgtzuqphqg23d.cloudfront.net/yXh-GJdrFFAvN1EzS3elAB5_h7gViPbE0GqX1koXH9w-2048x1536.jpg"
    }
   ],
-  "photo_count": 1,
-  "checked": "2026-12-16"
+  "photo_count": 1
  },
  {
   "id": "21350122734",
@@ -5194,14 +5260,7 @@
   "likes": 2,
   "commute": true,
   "description": "",
-  "checked": "2026-12-13",
-  "photos": [
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/NmRvsjKD7_-brrZ4LlOZiYCFhZ9xwDdJjUKSogvqdsw-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/NmRvsjKD7_-brrZ4LlOZiYCFhZ9xwDdJjUKSogvqdsw-2048x1536.jpg"
-   }
-  ],
-  "photo_count": 1
+  "checked": "2026-12-13"
  },
  {
   "id": "20503392274",
@@ -5219,14 +5278,7 @@
   "elapsed": 5471,
   "likes": 10,
   "description": "",
-  "checked": "2026-12-13",
-  "photos": [
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/-qrbTitzLvENH6Itettd5wqbqlF86xs69duNTMc4o14-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/-qrbTitzLvENH6Itettd5wqbqlF86xs69duNTMc4o14-2048x1536.jpg"
-   }
-  ],
-  "photo_count": 1
+  "checked": "2026-12-13"
  },
  {
   "id": "20491219831",
