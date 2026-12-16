@@ -2,6 +2,65 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const RaceTypes = require("../../site/js/race-types.js");
 const Core = require("../../site/js/platform-core.js");
+const Story = require("../../site/js/race-story.js");
+
+test("race stories distinguish official and chip times, finishers, starters and shared placings", () => {
+  const result = Story.parse("Official time: 1:29:20\r\nResult: 605 of 11.643 finishers*\r\n\r\nA great day!");
+  assert.equal(result.time.label, "Official time");
+  assert.equal(result.time.value, "1:29:20");
+  assert.equal(result.position.total, 11643);
+  assert.equal(result.notes, "A great day!");
+  const chip = Story.parse("Result: 51 (610 signed up, 505 participants)\nChip time: 1:35:43");
+  assert.equal(chip.time.label, "Chip time");
+  assert.equal(chip.position.total, 505);
+  assert.equal(chip.position.label, "participants");
+  assert.equal(Story.parse("Position: 4 (shared with 2 others) of 30*").position.label, "shared");
+  assert.equal(Story.parse("🏃 Race result: 161/678 (15th in my age group)").position.place, 161);
+  assert.equal(Story.parse("Result: 13#163 starters*").position.label, "starters");
+});
+
+test("labelled finish times use the same H:MM:SS clock as written race reports", () => {
+  for (const [line, clock, label] of [
+    ["Official Time: 20:33", "0:20:33"], ["Official Time: 20:09*", "0:20:09"],
+    ["Official: 1:26:57", "1:26:57"], ["Official time: 3h23m02s", "3:23:02"],
+    ["Official Time: 18h 47m 44s", "18:47:44"], ["Official time: 18h11m", "18:11:00"],
+    ["Official time: 26h", "26:00:00"], ["Official time: 40m42s", "0:40:42"],
+    ["Chip time: 1:35:43", "1:35:43", "Chip time"],
+    ["Time: 5h 23m 43s", "5:23:43", "Race time"], ["Result: 17h47m18s", "17:47:18", "Race time"]
+  ]) {
+    const { time } = Story.parse(line);
+    assert.equal(time.value, clock, line);
+    assert.equal(time.label, label || "Official time", line);
+  }
+});
+
+test("a placing can be followed by a personal aside, explanation or another sentence", () => {
+  for (const [text, place, total] of [
+    ["Result*: 19/34 (Bo does not agree 😂)", 19, 34],
+    ["🤠👏🏻 Position: 12#122 (11 ran further/faster ish). Link to results at the bottom…", 12, 122],
+    ["Result: 31 of 146 finishers*. Wonderful trails. Icy ❄️", 31, 146],
+    ["Result: 13#58 - Very satisfied 💪🏻🤠👌🏼🏃🏽💨", 13, 58],
+    ["Vejrhøj Endure Trail. First 32K (one loop) 😎. Came in 4th of 16 runners 🥳", 4, 16],
+    ["I finished 2nd out of 52 finishers.", 2, 52]
+  ]) {
+    const result = Story.parse(text);
+    assert.equal(result.position.place, place, text);
+    assert.equal(result.position.total, total, text);
+    assert.equal(result.notes, text);
+    assert.equal(result.time, null);
+  }
+});
+
+test("ambiguous race notes stay verbatim rather than becoming official results", () => {
+  for (const text of ["Result: 3/4/5? of 49 ish", "Result*: 3/16 (teams)", "Result*: 19/34 (estimated)", "Time: 1:29:20",
+    "Result: 19/34 (estimated age group)", "Position: 3 of 16 - teams (male)", "Result: 19/34 - does not agree",
+    "Started at 09:00 and finished at 15:00", "First half (1h30m07s)", "Official time: 1h62m", "Official distance: 194K",
+    "I think I came in first?", "She came in 4th of 16 runners", "Came in 4th of 16 runners?", "We finished 3rd of 10 teams",
+    "Result: 21 Hours/Yards (DNF on 22nd)", "Position: 3 # 16 Finisher Teams (Male)", "Position: 8 of 7",
+    "Position: 1 of 15\nPosition: 3 of 25", "Official time: 1:60:99", "Chip time: 20:10\nOfficial time: 20:11"]) {
+    assert.deepEqual(Story.parse(text), { time: null, position: null, notes: text });
+  }
+});
 
 test("hybrid weeks count moving time once, clip partial weeks and keep rest weeks", () => {
   const sessions = [

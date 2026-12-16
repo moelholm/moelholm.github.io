@@ -117,7 +117,11 @@ Toots are stored under `blog_collections/_toots` and surfaced on the front page.
 
 === Race tracks
 
-Every public Strava activity marked *Race* is a race; a race report only adds links. For every public race, the importer stores a sampled track from the signed-out GPX export or, when that needs a login, from the activity's location, altitude and time streams. Indoor activities without a location get the altitude profile only. Ascent from the activity fills missing race-report totals. A race without a recording cannot have a recorded route.
+Every public Strava activity marked *Race* is a race. On `/races/`, selecting one shows the linked report's introduction and results or, without a report, the public activity notes and all available photos. The browser loads archived notes and galleries only for the selected race. These automatic details do not create posts or change the overview, dashboard or comparisons.
+
+Official and chip times use the same `H:MM:SS` clock as written reports. `Official Time: 20:33` is a relay leg (`0:20:33`), and `Official time: 18h11m` becomes `18:11:00`. Unit-based durations labelled `Time:` or `Result:` are race times, not necessarily official. Strava elapsed time stays separate. Placings come from labelled results or explicit finish statements such as `Came in 4th of 16 runners`. The original notes retain personal comments and uncertain results.
+
+For every public race, the importer stores a sampled track from the signed-out GPX export or, when that needs a login, from the activity's location, altitude and time streams. Indoor activities without a location get the altitude profile only. Ascent from the activity fills missing race-report totals. A race without a recording cannot have a recorded route.
 
 Selecting an eligible race loads only its `site/assets/race-tracks/<activity-id>.json`: at most 2,000 samples from the publicly available segment. The map marker, elevation chart and keyboard slider select the same sample. GPX exports only those points, with elevation and UTC timestamps where recorded; nothing is filled in from a private source.
 

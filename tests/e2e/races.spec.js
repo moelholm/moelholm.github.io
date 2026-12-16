@@ -138,21 +138,67 @@ test("the profile, draggable route marker and GPX use the same recorded points",
   expect(problems).toEqual([]);
 });
 
+test("race stories load only the selected archive and prefer a written report", async ({ page, problems }) => {
+  await useStravaFixture(page);
+  const requests = [];
+  page.on("request", req => { if (req.url().includes("/training/history/")) requests.push(req.url()); });
+  await page.goto("/races/?story#2026-strava-trail-marathon");
+  const detail = page.locator("[data-detail]");
+  await expect(detail).toContainText("A very muddy finish!");
+  await expect(detail).toContainText("Strava elapsed");
+  await expect(detail).toContainText("N/A");
+  await page.locator('[data-list] [data-key="2025-synthetic"]').click();
+  await expect(detail).toContainText("What a finish!");
+  await expect(detail.getByRole("link", { name: "Race report" })).toHaveCount(1);
+  expect(requests).toEqual([]);
+  await page.locator('[data-list] [data-key="2025-strava-only-trail-race"]').click();
+  await expect(detail).toContainText("My first trail! <b>Wow</b>");
+  await expect(detail.locator(".pf-stat").first()).toHaveText("Official time1:01:10Strava 1:02:03");
+  await expect(detail.locator(".pf-stat").nth(1)).toContainText("#160 / 475");
+  await expect(detail).toContainText("709 starters");
+  await expect(detail.locator('a[href="https://example.org/results?id=1&race=2"]')).toBeVisible();
+  await expect(detail).not.toContainText("Not for publication");
+  await expect(detail.locator(".pf-photos img")).toHaveCount(25);
+  await expect(detail.locator(".pf-photos img").last()).toHaveAttribute("data-src", /id=24$/);
+  await expect(detail.getByRole("heading", { name: /Impressions/ })).toBeVisible();
+  await expect(detail.locator(".pf-panel:has(.pf-photos) ~ .pf-detail-grid [data-route-panel]")).toBeVisible();
+  await detail.locator("[data-compare-toggle]").click();
+  await expect(detail).toContainText("My first trail!");
+  expect(requests).toHaveLength(1);
+  expect(problems).toEqual([]);
+});
+
+test("a footnoted Strava placing keeps its aside and spaced result links work", async ({ page, problems }) => {
+  await useStravaFixture(page);
+  await page.route("**/training/history/2025-10.json", route => route.fulfill({ json: [{
+    public: true, url: "https://www.strava.com/activities/980002",
+    description: "Result*: 19/34 (Bo does not agree 😂)\n\n*\nhttps : // www .sportstiming .dk/event/13784/results?round=75915"
+  }] }));
+  await page.goto("/races/?placing#2025-strava-only-trail-race");
+  const detail = page.locator("[data-detail]");
+  await expect(detail.locator(".pf-stat").nth(1)).toContainText("#19 / 34");
+  await expect(detail).toContainText("From Strava notes");
+  await expect(detail).toContainText("(Bo does not agree 😂)");
+  await expect(detail).toContainText("Strava elapsed");
+  await expect(detail.locator('a[href="https://www.sportstiming.dk/event/13784/results?round=75915"]')).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
 test("Strava races are listed with or without a race report", async ({ page, problems }) => {
   await useStravaFixture(page);
   await page.goto("/races/?strava#2025-strava-only-trail-race");
   const detail = page.locator("[data-detail]");
   await expect(detail.locator("h2")).toHaveText("Strava only trail race");
-  await expect(detail).toContainText("N/A");
   await expect(detail).toContainText("1:02:03");
   await expect(detail.getByRole("link", { name: "Race report" })).toHaveCount(0);
-  await expect(detail.locator(".pf-photos img")).toHaveCount(1);
+  await expect(detail.locator(".pf-photos img")).toHaveCount(25);
   await page.goto("/races/?report#2025-synthetic");
   await expect(detail.locator("h2")).toHaveText("Synthetic race");
   await expect(detail.getByRole("link", { name: "Race report" })).toHaveCount(1);
   // Photos and race types come from Strava only, never from the report.
   const races = (await platformData(page)).races;
   expect(races.find((r) => r.title === "Synthetic race").photos).toEqual([]);
+  expect(races.find((r) => r.title === "Strava only trail race").photos).toHaveLength(1);
   expect(races.find((r) => r.title === "Strava only trail race").tags).toContain("trailrunning");
   // GPS puts trail marathons a little over 43 km: neither a road marathon nor an ultra.
   expect(races.find((r) => r.title === "Strava trail marathon").tags).toEqual(["race", "running", "trailrunning"]);
@@ -193,7 +239,8 @@ test("nearby races cluster and zoom apart", async ({ page, problems }) => {
   await useStravaFixture(page);
   await page.goto("/races/");
   const map = page.locator("[data-overview-map]");
-  const cluster = map.locator(".pf-cluster");
+  // Leaflet temporarily keeps both the outgoing and incoming cluster during fitBounds.
+  const cluster = map.locator(".leaflet-map-pane:not(.leaflet-zoom-anim):not(.leaflet-cluster-anim) .pf-cluster");
   await expect(cluster).toHaveText("2");
   await cluster.click();
   await expect(map.locator('.pf-marker[title="Strava only trail race"]')).toBeVisible();
