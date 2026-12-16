@@ -67,8 +67,9 @@ function setup() {
     race("980002", { name: "Strava only trail race", date: "2025-10-04", time: "09:00", sport: "trail_run", distance: 12345,
       elevation: 210, moving: 3500, elapsed: 3723, likes: 5, start: [56.1, 10.2],
       photos: [{ thumb: photo + "?size=400", url: photo }] }),
+    // Close enough to cluster with 980002 at the initial zoom, but distinct when zoomed in.
     race("980004", { name: "Strava trail marathon", date: "2025-11-01", time: "09:00", sport: "trail_run", distance: 44200,
-      elevation: 900, moving: 18000, elapsed: 19000, likes: 2, start: [56.2, 10.1] })
+      elevation: 900, moving: 18000, elapsed: 19000, likes: 2, start: [56.12, 10.18] })
   ]);
   write("blog_collections/_running/2025-10-11-report-only.md",
     `---\ntitle: Report only race\nrace_date: 2025-10-11\ntags: [race]\ndistance_km: 10\nrace_results_strava: https://www.strava.com/activities/980003/overview\n---\n`);
