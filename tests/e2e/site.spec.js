@@ -4,6 +4,35 @@ const { test, expect } = require("./fixtures");
 
 const SITE = path.join(__dirname, "../../site/_site");
 
+test("post claps invite the first reader, thank only after saving and allow undo", async ({ page, problems }) => {
+  const slug = "/blog/running/2025/09/16/race_mors_100_miles";
+  const methods = [];
+  await page.route("**/likes?slug=**", route => {
+    const request = route.request();
+    expect(new URL(request.url()).searchParams.get("slug")).toBe(slug);
+    methods.push(request.method());
+    if (methods.length === 2) return route.fulfill({ status: 503 });
+    const liked = request.method() === "POST";
+    return route.fulfill({ json: { slug, liked, likes: liked ? 1 : 0 } });
+  });
+  await page.goto(slug + ".html");
+  const prompt = page.locator(".post-applause-box");
+  const buttons = page.locator(".js-like-button");
+  await expect(prompt).toContainText("Enjoyed the race report?");
+  await expect(buttons).toHaveText(["👏 Give a clap", "👏 Give a clap"]);
+  await buttons.last().click();
+  await expect(prompt).toContainText("Try again");
+  await expect(prompt).not.toContainText("Thanks");
+  await buttons.last().click();
+  await expect(prompt).toContainText("Thanks for the clap!");
+  await expect(buttons).toHaveText(["👏 Undo clap 1", "👏 Undo clap 1"]);
+  await buttons.first().click();
+  await expect(prompt).toContainText("Enjoyed the race report?");
+  await expect(buttons).toHaveText(["👏 Give a clap", "👏 Give a clap"]);
+  expect(methods).toEqual(["GET", "POST", "POST", "DELETE"]);
+  expect(problems).toEqual([]);
+});
+
 test("platform documents stay under the initial HTML transfer budget", async ({}, testInfo) => {
   test.skip(testInfo.project.name !== "desktop", "same static HTML on both devices");
   const { gzipSync } = require("node:zlib");

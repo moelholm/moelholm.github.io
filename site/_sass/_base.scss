@@ -282,6 +282,19 @@ input[type="range"] { background: transparent; accent-color: $trail-green; }
   &.is-liked { background: rgba(245, 158, 11, 0.3); border-color: rgba(245, 158, 11, 0.7); color: #fde68a; }
   &:disabled { cursor: default; opacity: 0.6; pointer-events: none; }
 }
-.post-applause-box { display: flex; justify-content: center; margin: 2rem 0 0.75rem; }
-.like-btn--hero { gap: 0.4rem; padding: 0.42rem 0.88rem; border-radius: 9px; font-size: 1rem; font-weight: 600; &:hover { transform: translateY(-1px); } }
+.post-applause-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin: 2rem 0 0.75rem;
+  text-align: center;
+  color: $text-body;
+  font-weight: 600;
+}
+.like-btn--top { padding: 0.4rem 0.65rem; font-size: 0.8rem; }
+.like-btn--hero { gap: 0.45rem; min-height: 44px; padding: 0.6rem 1rem; border-radius: 10px; font-size: 1rem; font-weight: 600; &:hover { transform: translateY(-1px); } }
+.like-btn .like-chip__icon { font-size: 1.15em; }
+.like-btn .js-like-count { padding-left: 0.5rem; border-left: 1px solid rgba(245, 158, 11, 0.4); }
 .like-badge-readonly { position: relative; z-index: 2; pointer-events: none; }
