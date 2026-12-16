@@ -34,19 +34,28 @@ test("labelled finish times use the same H:MM:SS clock as written race reports",
   }
 });
 
-test("a footnoted placing with a personal aside is attributed to the notes", () => {
-  const text = "Result*: 19/34 (Bo does not agree 😂)";
-  const result = Story.parse(text);
-  assert.equal(result.position.place, 19);
-  assert.equal(result.position.total, 34);
-  assert.equal(result.notes, text);
-  assert.equal(result.time, null);
+test("a placing can be followed by a personal aside, explanation or another sentence", () => {
+  for (const [text, place, total] of [
+    ["Result*: 19/34 (Bo does not agree 😂)", 19, 34],
+    ["🤠👏🏻 Position: 12#122 (11 ran further/faster ish). Link to results at the bottom…", 12, 122],
+    ["Result: 31 of 146 finishers*. Wonderful trails. Icy ❄️", 31, 146],
+    ["Result: 13#58 - Very satisfied 💪🏻🤠👌🏼🏃🏽💨", 13, 58],
+    ["Vejrhøj Endure Trail. First 32K (one loop) 😎. Came in 4th of 16 runners 🥳", 4, 16],
+    ["I finished 2nd out of 52 finishers.", 2, 52]
+  ]) {
+    const result = Story.parse(text);
+    assert.equal(result.position.place, place, text);
+    assert.equal(result.position.total, total, text);
+    assert.equal(result.notes, text);
+    assert.equal(result.time, null);
+  }
 });
 
 test("ambiguous race notes stay verbatim rather than becoming official results", () => {
   for (const text of ["Result: 3/4/5? of 49 ish", "Result*: 3/16 (teams)", "Result*: 19/34 (estimated)", "Time: 1:29:20",
     "Result: 19/34 (estimated age group)", "Position: 3 of 16 - teams (male)", "Result: 19/34 - does not agree",
     "Started at 09:00 and finished at 15:00", "First half (1h30m07s)", "Official time: 1h62m", "Official distance: 194K",
+    "I think I came in first?", "She came in 4th of 16 runners", "Came in 4th of 16 runners?", "We finished 3rd of 10 teams",
     "Result: 21 Hours/Yards (DNF on 22nd)", "Position: 3 # 16 Finisher Teams (Male)", "Position: 8 of 7",
     "Position: 1 of 15\nPosition: 3 of 25", "Official time: 1:60:99", "Chip time: 20:10\nOfficial time: 20:11"]) {
     assert.deepEqual(Story.parse(text), { time: null, position: null, notes: text });
