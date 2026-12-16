@@ -26,12 +26,13 @@ OUTPUTS = ("_data/training.json", "_data/training_history.json", "_data/races.js
 def sync(token, root, token_expires_at=None):
     # Exhaust pagination even across short pages. The same fresh audience snapshot
     # governs training, races and all GPS lookups.
-    activities = [a for a in fetch_since(token, 0, print) if is_public(a)]
+    quota = {}
+    activities = [a for a in fetch_since(token, 0, print, quota) if is_public(a)]
     with TemporaryDirectory(dir=root, prefix=".strava-sync-") as work:
         stage = Path(work)
-        sync_routes(root, activities, token, output_root=stage)
+        sync_routes(root, activities, token, output_root=stage, quota=quota)
         sync_training(token, stage, activities=activities, previous_site=root / "site",
-                      race_ids=race_activity_ids(activities), token_expires_at=token_expires_at)
+                      race_ids=race_activity_ids(activities), token_expires_at=token_expires_at, quota=quota)
         for directory in ("assets/race-tracks", "_data/routes"):
             (stage / "site" / directory / ".gitkeep").touch()
         replace_paths([(stage / "site" / p, root / "site" / p) for p in OUTPUTS], stage)

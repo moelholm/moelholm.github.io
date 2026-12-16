@@ -11,6 +11,23 @@ from tools.strava_publication import is_public
 
 
 class PublicationTest(unittest.TestCase):
+    def test_listing_and_route_reads_count_against_the_first_gallery_budget(self):
+        race = {"id": 1, "visibility": "everyone", "sport_type": "Run", "workout_type": 1,
+                "start_date_local": "2024-05-01T10:00:00Z"}
+        # The listing ends with 54 reads left. Two route requests without headers leave only 52.
+        responses = [Mock(status_code=200, headers={}, json=lambda: [race]),
+                     Mock(status_code=200, headers={"X-ReadRateLimit-Limit": "100,1000",
+                                                    "X-ReadRateLimit-Usage": "20,946"}, json=lambda: []),
+                     Mock(status_code=404, headers={}), Mock(status_code=404, headers={})]
+        with (TemporaryDirectory(dir=".") as work, patch("tools.strava_routes.public_track", return_value=None),
+              patch.object(training.requests, "get", side_effect=responses) as fetch):
+            root = Path(work)
+            sync.sync("test", root)
+            self.assertEqual(fetch.call_count, 4)
+            [row] = json.loads((root / "site/training/history/2024-05.json").read_text())
+            self.assertNotIn("checked", row)
+            self.assertNotIn("photos", row)
+
     def test_missing_race_gallery_precedes_unchecked_history_and_respects_removal(self):
         activity = {"sport_type": "Run", "visibility": "everyone", "athlete": {"id": 17}}
         race = {**activity, "id": 1, "workout_type": 1, "start_date": "2024-05-01T10:00:00Z"}

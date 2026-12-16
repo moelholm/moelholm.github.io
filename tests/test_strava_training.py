@@ -114,6 +114,24 @@ class TrainingSyncTest(unittest.TestCase):
         sleep.assert_called_once()
         self.assertEqual(sum("description" in r for r in history), 3)
 
+    def test_race_gaps_use_limited_quota_before_recent_refreshes_without_starving_the_next_listing(self):
+        activities = [{"id": i, "start_date_local": day + "T06:00:00Z", "sport_type": "Run",
+                       "visibility": "everyone"} for i, day in enumerate(
+                           ["2026-05-03", "2026-05-02", "2026-05-01", "2026-12-12"], start=1)]
+        gallery = [{"thumb": "small", "url": "large"}]
+        def fetch(headers, activity, quota):
+            quota["left"] = (70, 53 if activity["id"] == 1 else 50)
+            return gallery
+        with TemporaryDirectory(dir=".") as work, patch.object(training, "fetch_photos", side_effect=fetch):
+            root = Path(work)
+            log = []
+            training.sync_training("test", root, today=date(2026, 12, 12), activities=activities,
+                                   race_ids={"1", "2", "3"}, log=log.append)
+            races = json.loads((root / "site/_data/races.json").read_text())
+            self.assertEqual([r["photos"] for r in races], [gallery, gallery, []])
+            self.assertEqual([c.args[1]["id"] for c in self.describe.call_args_list], [1, 2])
+            self.assertTrue(any("daily" in entry and "50" in entry for entry in log))
+
     def test_backfill_stops_before_the_access_token_expires(self):
         clock = iter([1000.0, 1000.0, 1000.0, 1000.0 + 3600])
         with TemporaryDirectory(dir=".") as work, \
