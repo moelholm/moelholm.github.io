@@ -150,7 +150,9 @@ Training preloads exercise details for strength sessions on the displayed list p
 The Strava sync keeps the latest 183 calendar days in `site/_data/training.json`.
 Every sync exhausts the activity listing and rebuilds the archive from the first recorded activity (activity-local dates), including rides, walks and commutes. An explicit `visibility: everyone` is required; `private: false` is not sufficient. The archive's `through` date records the end of the historical period.
 
-Recent and archived activities use Strava CDN thumbnails and full-size viewer links. After recent activities, the sync prioritizes new or changed races ahead of the rest of the backlog, then rechecks the oldest activities with spare quota. It checks the photo endpoint for races and apparent gallery removals even when the listing reports zero photos. A verified empty race gallery does not hold up the backlog. Reuse requires a still-public parent and unchanged photo count. Hidden or restricted attachments are omitted. When Strava supplies no audience fields on a photo, only a native upload with the same activity and athlete IDs inherits the activity's audience.
+Recent and archived activities use Strava CDN thumbnails and full-size viewer links. The sync verifies missing or changed race galleries before refreshing routes, recent activities and the historical backlog. Only these priority gallery checks may use part of the 150-read daily reserve, leaving 50 reads for later syncs. Deferred route lookups are retried on the next sync. The log reports why a detail sync stopped.
+
+The sync checks the photo endpoint for races and apparent gallery removals even when the listing reports zero photos. A verified empty race gallery does not hold up the backlog. Reuse requires a still-public parent and unchanged photo count. Hidden or restricted attachments are omitted. When Strava supplies no audience fields on a photo, only a native upload with the same activity and athlete IDs inherits the activity's audience.
 
 If another import updates Strava data on `master` during a sync, the fetch action skips its stale export. The next scheduled run starts from the updated data.
 

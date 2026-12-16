@@ -30,10 +30,10 @@ from urllib.parse import urlsplit
 import requests
 if __package__:
     from .build_strength import MARKER as HEVY_MARKER
-    from .strava_publication import activity_id, is_public
+    from .strava_publication import READ_RESERVE, activity_id, is_public, record_quota
 else:
     from build_strength import MARKER as HEVY_MARKER
-    from strava_publication import activity_id, is_public
+    from strava_publication import READ_RESERVE, activity_id, is_public, record_quota
 
 API_BASE = "https://www.strava.com/api/v3"
 TRAINING_DAYS = 183
@@ -45,22 +45,13 @@ RECHECK_DAYS = 7
 DETAIL_BUDGET_SECONDS = 5 * 60 * 60
 # Stop this long before the access token expires; the token is not renewed during a sync.
 TOKEN_MARGIN_SECONDS = 5 * 60
-# Read requests kept free in the 15-minute window and for the rest of the day's syncs.
-READ_RESERVE = (15, 150)
+# Allow urgent gallery checks to use part of the daily reserve, leaving about two full listings.
+RACE_DAILY_RESERVE = 50
+RACE_GALLERY, RECENT, BACKFILL, RECHECK = range(4)
 SOURCE = "strava"
 # Strava sport types with a neutral name of their own; any other type becomes snake_case ("GravelRide" -> "gravel_ride").
 SPORTS = {"WeightTraining": "strength", "HighIntensityIntervalTraining": "hiit", "HybridRacing": "hyrox"}
 RUN_TYPES = {1: "race", 2: "long", 3: "workout"}  # Strava's workout_type for runs
-
-
-def read_quota(response):
-    """Remaining (15-minute, daily) Strava read requests, or None without rate-limit headers."""
-    try:
-        limit = [int(x) for x in response.headers["X-ReadRateLimit-Limit"].split(",")]
-        usage = [int(x) for x in response.headers["X-ReadRateLimit-Usage"].split(",")]
-        return limit[0] - usage[0], limit[1] - usage[1]
-    except (KeyError, ValueError, IndexError, AttributeError, TypeError):
-        return None
 
 
 def is_training(activity: Dict[str, Any]) -> bool:
@@ -150,8 +141,7 @@ def fetch_photos(headers: Dict[str, str], activity: dict, quota: dict | None = N
         r = requests.get(f"{API_BASE}/activities/{activity_id(activity)}/photos", headers=headers, timeout=30,
                          params={"size": size, "photo_sources": "true"})
         r.raise_for_status()
-        if quota is not None and (left := read_quota(r)):
-            quota["left"] = left
+        record_quota(r, quota)
         return {key: url for key, url in photo_renditions(r.json(), activity, size) if key}
     thumbs = renditions(400)
     large = renditions(5000) if thumbs else {}
@@ -166,8 +156,7 @@ def fetch_description(headers: Dict[str, str], activity: dict, quota: dict | Non
     """The activity's public description; the listing does not include it."""
     r = requests.get(f"{API_BASE}/activities/{activity_id(activity)}", headers=headers, timeout=30)
     r.raise_for_status()
-    if quota is not None and (left := read_quota(r)):
-        quota["left"] = left
+    record_quota(r, quota)
     detail = r.json()
     if not isinstance(detail, dict):
         raise ValueError("Unexpected Strava activity")
@@ -180,7 +169,8 @@ def is_hevy(row):
     return row["sport"] in ("strength", "workout") and bool(HEVY_MARKER.search(row.get("description", "")))
 
 
-def add_details(token, activities, rows, previous_site, race_ids, today, log, token_expires_at=None):
+def add_details(token, activities, rows, previous_site, race_ids, today, log, token_expires_at=None, quota=None,
+                refresh_routes=None):
     """Add descriptions and photo links, which the listing lacks, reusing earlier imports where possible.
 
     Descriptions and photos are refreshed every sync for the last RECHECK_DAYS and otherwise fetched once, or
@@ -211,33 +201,53 @@ def add_details(token, activities, rows, previous_site, race_ids, today, log, to
         if check_gallery and not changed:
             row.update(photos=old["photos"], photo_count=count)
         describe = "description" not in row
-        # 0: recent, 1: new or changed, 2: spare-quota recheck of the oldest ones.
-        rank = 0 if row["date"] >= recent_from else 1 if describe or changed else 2
+        # Repair race galleries before recurring refreshes, then backfill and finally rotate old checks.
+        if race and changed:
+            rank = RACE_GALLERY
+        elif row["date"] >= recent_from:
+            rank = RECENT
+        else:
+            rank = BACKFILL if describe or changed else RECHECK
         # Rechecks refetch the gallery too, since a replaced photo leaves the count unchanged.
-        photos = check_gallery and (changed or rank != 1)
+        photos = check_gallery and (changed or rank != BACKFILL)
         checked = row.get("checked", "")
-        priority = (not race, checked) if rank == 1 else (checked, not race)
+        priority = (not race, checked) if rank == BACKFILL else (checked, not race)
         queue.append((rank, priority, row, photos))
     queue.sort(key=lambda q: q[:2])
     done = skipped = 0
-    quota, started = {}, time.monotonic()
+    if quota is None:
+        quota = {}
+    started = time.monotonic()
     deadline = started + DETAIL_BUDGET_SECONDS
     if token_expires_at:
         deadline = min(deadline, started + token_expires_at - time.time() - TOKEN_MARGIN_SECONDS)
+    quota["deadline"] = deadline
     for rank, _, row, photos in queue:
+        # Refresh routes after urgent galleries, but before a long backfill can exhaust the budget.
+        if rank != RACE_GALLERY and refresh_routes:
+            refresh_routes()
+            refresh_routes = None
+            if quota.get("blocked"):
+                break
         # Reserve both renditions before the detail request can reveal a Hevy workout.
         strength = row["sport"] in ("strength", "workout")
         cost = 3 if photos or strength else 1
-        window, daily = (n - cost for n in quota.get("left", (READ_RESERVE[0] + cost, READ_RESERVE[1] + cost)))
-        if daily < READ_RESERVE[1] or time.monotonic() > deadline:
+        reserve = RACE_DAILY_RESERVE if rank == RACE_GALLERY else READ_RESERVE[1]
+        window, daily = quota.get("left", (READ_RESERVE[0] + cost, reserve + cost))
+        if daily - cost < reserve:
+            log(f"Stopping detail sync: {daily} daily reads left, {cost} needed, {reserve} reserved")
             break
-        if window < READ_RESERVE[0]:
+        if time.monotonic() >= deadline:
+            log("Stopping detail sync: time budget or token deadline reached")
+            break
+        if window - cost < READ_RESERVE[0]:
             # Strava resets the short window on quarter hours; wait for it only for new or changed activities.
             wait = 900 - time.time() % 900 + 5
-            if rank == 2 or time.monotonic() + wait > deadline:
+            if rank == RECHECK or time.monotonic() + wait > deadline:
+                log(f"Stopping detail sync: {window} reads left in the current 15-minute window")
                 break
             time.sleep(wait)
-            quota.clear()
+            quota["left"] = (quota.get("window_limit", READ_RESERVE[0] + cost), daily)
         activity = by_id[row["id"]]
         try:
             row["description"] = fetch_description(headers, activity, quota)
@@ -250,6 +260,8 @@ def add_details(token, activities, rows, previous_site, race_ids, today, log, to
         except requests.HTTPError as error:
             if error.response.status_code != 429:
                 raise
+            quota["blocked"] = True
+            log("Stopping detail sync: Strava returned HTTP 429")
             break
         except ValueError:
             # One unreadable response must not block the others; publish no photos for it.
@@ -259,7 +271,10 @@ def add_details(token, activities, rows, previous_site, race_ids, today, log, to
             continue
         row["checked"] = today.isoformat()
         done += 1
-    pending = sum(1 for q in queue if q[0] < 2) - done - skipped
+    if refresh_routes:
+        # Even an empty or interrupted queue must reconcile cached tracks and remove revoked ones.
+        refresh_routes()
+    pending = sum(1 for q in queue if q[0] != RECHECK) - done - skipped
     log(f"Checked {done} Strava activities for descriptions and photos; {max(pending, 0)} new or changed still queued")
     races = [row for row in rows if row["id"] in race_ids]
     galleries = sum(bool(row.get("photos")) for row in races)
@@ -268,7 +283,7 @@ def add_details(token, activities, rows, previous_site, race_ids, today, log, to
         f"{unverified} awaiting verification")
 
 
-def fetch_since(token: str, after: int, log=None) -> List[Dict[str, Any]]:
+def fetch_since(token: str, after: int, log=None, quota=None) -> List[Dict[str, Any]]:
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/json"}
     items: List[Dict[str, Any]] = []
     seen = set()
@@ -280,6 +295,7 @@ def fetch_since(token: str, after: int, log=None) -> List[Dict[str, Any]]:
                          params={"after": after, "before": before, "per_page": PER_PAGE, "page": page})
         if r.status_code != 200:
             raise RuntimeError(f"activities returned {r.status_code}")
+        record_quota(r, quota)
         batch = r.json()
         if not isinstance(batch, list) or not all(isinstance(a, dict) for a in batch):
             raise RuntimeError("Unexpected Strava activity page")
@@ -310,18 +326,21 @@ def race_record(activity, row):
 
 
 def sync_training(token: str, repo_root: Path, log=print, *, today: date | None = None,
-                  activities=None, previous_site=None, race_ids=frozenset(), token_expires_at=None) -> int:
+                  activities=None, previous_site=None, race_ids=frozenset(), token_expires_at=None, quota=None,
+                  refresh_routes=None) -> int:
     today = today or datetime.now(timezone.utc).date()
     recent_from = today - timedelta(days=TRAINING_DAYS - 1)
     target = repo_root / "site" / "_data" / "training.json"
     archive = target.with_name("training_history.json")
     if activities is None:
-        activities = fetch_since(token, 0, log)
+        quota = {}
+        activities = fetch_since(token, 0, log, quota)
     activities = [a for a in activities if is_public(a)]
     ordered = sorted((compact(a) for a in activities), key=lambda e: (e["date"], e["time"]), reverse=True)
     entries = [e for e in ordered if e["date"] >= recent_from.isoformat()]
     older = [e for e in ordered if e["date"] < recent_from.isoformat()]
-    add_details(token, activities, entries + older, previous_site, race_ids, today, log, token_expires_at)
+    add_details(token, activities, entries + older, previous_site, race_ids, today, log, token_expires_at,
+                quota, refresh_routes)
     months = {}
     for row in older:
         month = date.fromisoformat(row["date"]).strftime("%Y-%m")
