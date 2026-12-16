@@ -99,6 +99,7 @@
   "moving": 265,
   "elapsed": 291,
   "likes": 1,
+  "commute": true,
   "description": "",
   "checked": "2026-12-16"
  },
@@ -191,6 +192,7 @@
   "moving": 635,
   "elapsed": 656,
   "likes": 2,
+  "commute": true,
   "description": "",
   "checked": "2026-12-16"
  },
