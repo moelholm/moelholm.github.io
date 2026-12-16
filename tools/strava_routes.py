@@ -9,9 +9,9 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 import requests
 
 if __package__:
-    from .strava_publication import activity_id, is_public, record_quota
+    from .strava_publication import READ_RESERVE, activity_id, is_public, record_quota
 else:
-    from strava_publication import activity_id, is_public, record_quota
+    from strava_publication import READ_RESERVE, activity_id, is_public, record_quota
 
 TRACK_POINTS = 2000
 MAX_GPX_BYTES = 16 * 1024 * 1024
@@ -141,6 +141,14 @@ def track_revision(activity):
 
 
 def sync_routes(repo_root: Path, activities, token, log=print, *, output_root=None, quota=None):
+    def can_read():
+        if quota and quota.get("blocked"):
+            return False
+        if not quota or "left" not in quota:
+            return True
+        window, daily = quota["left"]
+        return window > READ_RESERVE[0] and daily > READ_RESERVE[1]
+
     site = repo_root / "site"
     output = (output_root or repo_root) / "site"
     routes = output / "_data/routes"
@@ -154,7 +162,9 @@ def sync_routes(repo_root: Path, activities, token, log=print, *, output_root=No
         revision = track_revision(public[aid])
         track = json.loads(cached.read_text()) if cached.exists() else None
         if not track or track.get("revision") != revision:
-            track = public_track(aid) or owner_track(token, aid, quota)
+            track = public_track(aid)
+            if not track and can_read():
+                track = owner_track(token, aid, quota)
         if track:
             track["revision"] = revision
             if not track["start"] and public[aid].get("start_date"):
@@ -178,9 +188,10 @@ def sync_routes(repo_root: Path, activities, token, log=print, *, output_root=No
         if aid not in fresh or any(p[3] is None for p in fresh[aid]["points"]):
             cached = site / "_data/routes" / f"{aid}.json"
             previous = json.loads(cached.read_text()) if cached.exists() else {}
-            record["altitude"] = (previous["altitude"] if previous.get("profile_checked") == today
-                                  and previous.get("elevation") == record["elevation"] else altitude_profile(token, aid, quota))
-            record["profile_checked"] = today
+            if previous.get("profile_checked") == today and previous.get("elevation") == record["elevation"]:
+                record.update(altitude=previous["altitude"], profile_checked=today)
+            elif can_read():
+                record.update(altitude=altitude_profile(token, aid, quota), profile_checked=today)
         (routes / f"{aid}.json").write_text(json.dumps(record) + "\n")
     log(f"Published {len(fresh)} verified race tracks")
     return len(fresh)

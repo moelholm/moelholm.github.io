@@ -30,10 +30,10 @@ from urllib.parse import urlsplit
 import requests
 if __package__:
     from .build_strength import MARKER as HEVY_MARKER
-    from .strava_publication import activity_id, is_public, record_quota
+    from .strava_publication import READ_RESERVE, activity_id, is_public, record_quota
 else:
     from build_strength import MARKER as HEVY_MARKER
-    from strava_publication import activity_id, is_public, record_quota
+    from strava_publication import READ_RESERVE, activity_id, is_public, record_quota
 
 API_BASE = "https://www.strava.com/api/v3"
 TRAINING_DAYS = 183
@@ -45,8 +45,6 @@ RECHECK_DAYS = 7
 DETAIL_BUDGET_SECONDS = 5 * 60 * 60
 # Stop this long before the access token expires; the token is not renewed during a sync.
 TOKEN_MARGIN_SECONDS = 5 * 60
-# Read requests kept free in the 15-minute window and for the rest of the day's syncs.
-READ_RESERVE = (15, 150)
 # Allow urgent gallery checks to use part of the daily reserve, leaving about two full listings.
 RACE_DAILY_RESERVE = 50
 RACE_GALLERY, RECENT, BACKFILL, RECHECK = range(4)
@@ -171,7 +169,8 @@ def is_hevy(row):
     return row["sport"] in ("strength", "workout") and bool(HEVY_MARKER.search(row.get("description", "")))
 
 
-def add_details(token, activities, rows, previous_site, race_ids, today, log, token_expires_at=None, quota=None):
+def add_details(token, activities, rows, previous_site, race_ids, today, log, token_expires_at=None, quota=None,
+                refresh_routes=None):
     """Add descriptions and photo links, which the listing lacks, reusing earlier imports where possible.
 
     Descriptions and photos are refreshed every sync for the last RECHECK_DAYS and otherwise fetched once, or
@@ -223,6 +222,10 @@ def add_details(token, activities, rows, previous_site, race_ids, today, log, to
     if token_expires_at:
         deadline = min(deadline, started + token_expires_at - time.time() - TOKEN_MARGIN_SECONDS)
     for rank, _, row, photos in queue:
+        # Refresh routes after urgent galleries, but before a long backfill can exhaust the budget.
+        if rank != RACE_GALLERY and refresh_routes:
+            refresh_routes()
+            refresh_routes = None
         # Reserve both renditions before the detail request can reveal a Hevy workout.
         strength = row["sport"] in ("strength", "workout")
         cost = 3 if photos or strength else 1
@@ -232,6 +235,7 @@ def add_details(token, activities, rows, previous_site, race_ids, today, log, to
             log(f"Stopping detail sync: {daily} daily reads left, {cost} needed, {reserve} reserved")
             break
         if time.monotonic() > deadline:
+            quota["blocked"] = True
             log("Stopping detail sync: time budget or token deadline reached")
             break
         if window - cost < READ_RESERVE[0]:
@@ -241,7 +245,7 @@ def add_details(token, activities, rows, previous_site, race_ids, today, log, to
                 log(f"Stopping detail sync: {window} reads left in the current 15-minute window")
                 break
             time.sleep(wait)
-            quota["left"] = (READ_RESERVE[0] + cost, daily)
+            quota["left"] = (quota.get("window_limit", READ_RESERVE[0] + cost), daily)
         activity = by_id[row["id"]]
         try:
             row["description"] = fetch_description(headers, activity, quota)
@@ -254,6 +258,7 @@ def add_details(token, activities, rows, previous_site, race_ids, today, log, to
         except requests.HTTPError as error:
             if error.response.status_code != 429:
                 raise
+            quota["blocked"] = True
             log("Stopping detail sync: Strava returned HTTP 429")
             break
         except ValueError:
@@ -264,6 +269,9 @@ def add_details(token, activities, rows, previous_site, race_ids, today, log, to
             continue
         row["checked"] = today.isoformat()
         done += 1
+    if refresh_routes:
+        # Even an empty or interrupted queue must reconcile cached tracks and remove revoked ones.
+        refresh_routes()
     pending = sum(1 for q in queue if q[0] != RECHECK) - done - skipped
     log(f"Checked {done} Strava activities for descriptions and photos; {max(pending, 0)} new or changed still queued")
     races = [row for row in rows if row["id"] in race_ids]
@@ -316,7 +324,8 @@ def race_record(activity, row):
 
 
 def sync_training(token: str, repo_root: Path, log=print, *, today: date | None = None,
-                  activities=None, previous_site=None, race_ids=frozenset(), token_expires_at=None, quota=None) -> int:
+                  activities=None, previous_site=None, race_ids=frozenset(), token_expires_at=None, quota=None,
+                  refresh_routes=None) -> int:
     today = today or datetime.now(timezone.utc).date()
     recent_from = today - timedelta(days=TRAINING_DAYS - 1)
     target = repo_root / "site" / "_data" / "training.json"
@@ -328,7 +337,8 @@ def sync_training(token: str, repo_root: Path, log=print, *, today: date | None 
     ordered = sorted((compact(a) for a in activities), key=lambda e: (e["date"], e["time"]), reverse=True)
     entries = [e for e in ordered if e["date"] >= recent_from.isoformat()]
     older = [e for e in ordered if e["date"] < recent_from.isoformat()]
-    add_details(token, activities, entries + older, previous_site, race_ids, today, log, token_expires_at, quota)
+    add_details(token, activities, entries + older, previous_site, race_ids, today, log, token_expires_at,
+                quota, refresh_routes)
     months = {}
     for row in older:
         month = date.fromisoformat(row["date"]).strftime("%Y-%m")

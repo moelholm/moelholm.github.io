@@ -13,6 +13,20 @@ GPX = b'''<gpx xmlns="http://www.topografix.com/GPX/1/1"><trk><trkseg>
 
 
 class RoutesTest(unittest.TestCase):
+    def test_route_reads_stop_at_either_reserve_and_retry_deferred_altitude(self):
+        race = {"id": 1, "visibility": "everyone", "workout_type": 1}
+        for left in [(16, 500), (80, 151)]:
+            with (self.subTest(left=left), TemporaryDirectory(dir=".") as work,
+                  patch.object(routes, "public_track", return_value=None),
+                  patch.object(routes.requests, "get", return_value=Mock(status_code=404, headers={})) as get):
+                root = Path(work)
+                routes.sync_routes(root, [race], "test", quota={"left": left})
+                get.assert_called_once()
+                path = root / "site/_data/routes/1.json"
+                self.assertNotIn("profile_checked", json.loads(path.read_text()))
+                routes.sync_routes(root, [race], "test", quota={"left": (80, 500)})
+                self.assertIn("profile_checked", json.loads(path.read_text()))
+
     def test_only_public_strava_races_are_fetched_and_every_file_reconciles(self):
         with (TemporaryDirectory(dir=".") as work, patch.object(routes, "public_track") as fetch,
               patch.object(routes, "owner_track", return_value=None),

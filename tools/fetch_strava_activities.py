@@ -30,9 +30,12 @@ def sync(token, root, token_expires_at=None):
     activities = [a for a in fetch_since(token, 0, print, quota) if is_public(a)]
     with TemporaryDirectory(dir=root, prefix=".strava-sync-") as work:
         stage = Path(work)
-        sync_routes(root, activities, token, output_root=stage, quota=quota)
+        def refresh_routes():
+            sync_routes(root, activities, token, output_root=stage, quota=quota)
+
         sync_training(token, stage, activities=activities, previous_site=root / "site",
-                      race_ids=race_activity_ids(activities), token_expires_at=token_expires_at, quota=quota)
+                      race_ids=race_activity_ids(activities), token_expires_at=token_expires_at,
+                      quota=quota, refresh_routes=refresh_routes)
         for directory in ("assets/race-tracks", "_data/routes"):
             (stage / "site" / directory / ".gitkeep").touch()
         replace_paths([(stage / "site" / p, root / "site" / p) for p in OUTPUTS], stage)
