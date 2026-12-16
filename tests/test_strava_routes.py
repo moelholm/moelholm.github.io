@@ -13,6 +13,22 @@ GPX = b'''<gpx xmlns="http://www.topografix.com/GPX/1/1"><trk><trkseg>
 
 
 class RoutesTest(unittest.TestCase):
+    def test_deferred_refresh_keeps_an_unchanged_profile_without_marking_it_fresh(self):
+        race = {"id": 1, "visibility": "everyone", "workout_type": 1, "total_elevation_gain": 120}
+        with (TemporaryDirectory(dir=".") as work, patch.object(routes, "public_track", return_value=None),
+              patch.object(routes.requests, "get") as get):
+            root = Path(work)
+            path = root / "site/_data/routes/1.json"
+            path.parent.mkdir(parents=True)
+            previous = {"track": False, "elevation": 120, "altitude": [4, 6, 8], "profile_checked": "2024-01-01"}
+            path.write_text(json.dumps(previous))
+            routes.sync_routes(root, [race], "test", quota={"left": (80, 150)})
+            self.assertEqual(json.loads(path.read_text()), previous)
+            race["total_elevation_gain"] = 130
+            routes.sync_routes(root, [race], "test", quota={"left": (80, 150)})
+            self.assertNotIn("altitude", json.loads(path.read_text()))
+            get.assert_not_called()
+
     def test_route_reads_stop_at_either_reserve_and_retry_deferred_altitude(self):
         race = {"id": 1, "visibility": "everyone", "workout_type": 1}
         for left in [(16, 500), (80, 151)]:

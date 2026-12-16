@@ -188,8 +188,11 @@ def sync_routes(repo_root: Path, activities, token, log=print, *, output_root=No
         if aid not in fresh or any(p[3] is None for p in fresh[aid]["points"]):
             cached = site / "_data/routes" / f"{aid}.json"
             previous = json.loads(cached.read_text()) if cached.exists() else {}
-            if previous.get("profile_checked") == today and previous.get("elevation") == record["elevation"]:
-                record.update(altitude=previous["altitude"], profile_checked=today)
+            unchanged = previous.get("elevation") == record["elevation"] and "altitude" in previous
+            if unchanged and (previous.get("profile_checked") == today or not can_read()):
+                record["altitude"] = previous["altitude"]
+                if "profile_checked" in previous:
+                    record["profile_checked"] = previous["profile_checked"]
             elif can_read():
                 record.update(altitude=altitude_profile(token, aid, quota), profile_checked=today)
         (routes / f"{aid}.json").write_text(json.dumps(record) + "\n")
