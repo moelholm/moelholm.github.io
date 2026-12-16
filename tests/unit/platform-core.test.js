@@ -34,8 +34,17 @@ test("labelled finish times use the same H:MM:SS clock as written race reports",
   }
 });
 
+test("a footnoted placing with a personal aside is attributed to the notes", () => {
+  const text = "Result*: 19/34 (Bo does not agree 😂)";
+  const result = Story.parse(text);
+  assert.equal(result.position.place, 19);
+  assert.equal(result.position.total, 34);
+  assert.equal(result.notes, text);
+  assert.equal(result.time, null);
+});
+
 test("ambiguous race notes stay verbatim rather than becoming official results", () => {
-  for (const text of ["Result: 3/4/5? of 49 ish", "Result*: 19/34 (Bo does not agree 😂)", "Time: 1:29:20",
+  for (const text of ["Result: 3/4/5? of 49 ish", "Result*: 3/16 (teams)", "Result*: 19/34 (estimated)", "Time: 1:29:20",
     "Result: 19/34 (estimated age group)", "Position: 3 of 16 - teams (male)", "Result: 19/34 - does not agree",
     "Started at 09:00 and finished at 15:00", "First half (1h30m07s)", "Official time: 1h62m", "Official distance: 194K",
     "Result: 21 Hours/Yards (DNF on 22nd)", "Position: 3 # 16 Finisher Teams (Male)", "Position: 8 of 7",

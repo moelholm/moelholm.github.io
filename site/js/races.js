@@ -114,6 +114,10 @@
   }
 
   function noteText(text) {
+    // Some older Strava notes deliberately space out result links.
+    text = text.replace(/https?\s*:\s*\/\/\s*www\s*\.\s*sportstiming\s*\.\s*dk(?=\/event\/)/gi, "https://www.sportstiming.dk")
+      .replace(/(^|\s)live\s*\.\s*utmb\s*\.\s*world(?=\/)/gi, "$1https://live.utmb.world")
+      .replace(/^\*\s*\n(?=https:\/\/www\.sportstiming\.dk\/event\/)/gm, "Results: ");
     return text.split(/(https?:\/\/[^\s<>"']+)/i).map(function (part, i) {
       if (i % 2 === 0) return esc(part);
       return '<a target="_blank" rel="noopener" href="' + esc(part) + '">' + esc(part.split("/")[2]) + "</a>";

@@ -23,9 +23,9 @@
   }
 
   function placing(line) {
-    var result = /^[^\p{L}\d]*(?:race )?(?:result|position)\*?:\s*(.+)$/iu.exec(line);
+    var result = /^[^\p{L}\d]*(?:race )?(?:result|position)(\*?):\s*(.+)$/iu.exec(line);
     if (!result) return null;
-    var value = result[1];
+    var value = result[2];
     var participants = /^(\d+) \(\d+ signed up, (\d+) participants\)$/i.exec(value);
     var shared = /^(\d+) \(shared with \d+ others\) of (\d+)\**$/i.exec(value);
     var pair = /^(\d+)(?:st|nd|rd|th)?\s*(?:out of |of |#|\/)\s*(\d+(?:[.,]\d{3})*)\**\s*(finishers|starters)?\**\s*(.*)$/i.exec(value);
@@ -35,10 +35,13 @@
     if (place < 1 || place > total || !Number.isSafeInteger(total)) return null;
     var label = participants ? "participants" : shared ? "shared" : (pair[3] || "").toLowerCase();
     var suffix = match[4] || "";
+    // A footnoted result can have a personal aside. Keep it visible with the reported placing.
+    var aside = result[1] && /^\([^()?\d]+\)$/u.test(suffix) &&
+      !/\b(?:teams?|relay|age|group|category|women|men|male|female|estimate\w*|provisional|unsure|maybe|ish|approx\w*)\b/i.test(suffix);
     var starters = /^\((\d+) starters\)$/i.exec(suffix);
     if (starters) label += (label ? " · " : "") + starters[1] + " starters";
     // Only known factual annotations can accompany a placing. Other prose stays in the notes.
-    else if (suffix && !/^\(\+?\d+ DNFs?\):?$/i.test(suffix) &&
+    else if (suffix && !aside && !/^\(\+?\d+ DNFs?\):?$/i.test(suffix) &&
       !/^\(\d+(?:st|nd|rd|th) in my age group\)$/i.test(suffix) &&
       !/^\(finishers - \d+ signed up\)$/i.test(suffix) &&
       !/^\(official: \d+(?:\.\d+)?K 🔁 \d+ loops\)$/i.test(suffix) &&

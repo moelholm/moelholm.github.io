@@ -168,6 +168,22 @@ test("race stories load only the selected archive and prefer a written report", 
   expect(problems).toEqual([]);
 });
 
+test("a footnoted Strava placing keeps its aside and spaced result links work", async ({ page, problems }) => {
+  await useStravaFixture(page);
+  await page.route("**/training/history/2025-10.json", route => route.fulfill({ json: [{
+    public: true, url: "https://www.strava.com/activities/980002",
+    description: "Result*: 19/34 (Bo does not agree 😂)\n\n*\nhttps : // www .sportstiming .dk/event/13784/results?round=75915"
+  }] }));
+  await page.goto("/races/?placing#2025-strava-only-trail-race");
+  const detail = page.locator("[data-detail]");
+  await expect(detail.locator(".pf-stat").nth(1)).toContainText("#19 / 34");
+  await expect(detail).toContainText("From Strava notes");
+  await expect(detail).toContainText("(Bo does not agree 😂)");
+  await expect(detail).toContainText("Strava elapsed");
+  await expect(detail.locator('a[href="https://www.sportstiming.dk/event/13784/results?round=75915"]')).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
 test("Strava races are listed with or without a race report", async ({ page, problems }) => {
   await useStravaFixture(page);
   await page.goto("/races/?strava#2025-strava-only-trail-race");
