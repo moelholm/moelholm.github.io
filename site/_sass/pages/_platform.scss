@@ -458,6 +458,15 @@ $race-type-colors: (trail: #22c55e, ultra: #f43f5e, halfmarathon: #22b8cf, marat
 }
 
 .pf-detail { display: grid; gap: 0.8rem; min-width: 0; }
+.pf-detail [data-story] { display: grid; gap: 0.8rem; min-width: 0; }
+.pf-story p {
+  margin: 0;
+  line-height: 1.65;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  a { color: #6ee7b7; text-decoration: underline; }
+}
+.pf-detail .pf-stat strong { overflow-wrap: anywhere; }
 .pf-hero-card {
   display: flex;
   flex-direction: column;

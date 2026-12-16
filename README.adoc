@@ -117,7 +117,9 @@ Toots are stored under `blog_collections/_toots` and surfaced on the front page.
 
 === Race tracks
 
-Every public Strava activity marked *Race* is a race; a race report only adds links. For every public race, the importer stores a sampled track from the signed-out GPX export or, when that needs a login, from the activity's location, altitude and time streams. Indoor activities without a location get the altitude profile only. Ascent from the activity fills missing race-report totals. A race without a recording cannot have a recorded route.
+Every public Strava activity marked *Race* is a race. On `/races/`, selecting one shows the linked report's introduction and results or, without a report, the public activity notes and all available photos. The browser loads archived notes only for the selected race. Explicit official and chip times are shown alongside Strava elapsed time. Placings are taken from labelled results, not estimated from GPS. These automatic details do not create posts or change the overview, dashboard or comparisons.
+
+For every public race, the importer stores a sampled track from the signed-out GPX export or, when that needs a login, from the activity's location, altitude and time streams. Indoor activities without a location get the altitude profile only. Ascent from the activity fills missing race-report totals. A race without a recording cannot have a recorded route.
 
 Selecting an eligible race loads only its `site/assets/race-tracks/<activity-id>.json`: at most 2,000 samples from the publicly available segment. The map marker, elevation chart and keyboard slider select the same sample. GPX exports only those points, with elevation and UTC timestamps where recorded; nothing is filled in from a private source.
 

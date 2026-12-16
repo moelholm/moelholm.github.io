@@ -26,6 +26,7 @@ recent.push(...[["ride", 900], ["hike", 600], ["walk", 500]].map(([sport, moving
   ({ ...row(930000, date(today, -35 - i * 5), 1), id: String(930000 + i), name: `Synthetic ${sport}`, url: `https://www.strava.com/activities/${930000 + i}`, sport, moving })));
 recent.find(a => a.sport === "ride").commute = true;
 recent[0].description = "Synthetic session notes";
+recent[8].description = "A very muddy finish!";
 recent[1].description = 'Morning notes\nLogged with hevyapp.com\n\nCustom carry\nSet 1: 20 kg - 40m\nSet 2: new format\n\nNext time: 60m';
 recent[5].description = "Bench Press\nSet 1: 20 kg x 10 [Warm-up]\nSet 2: 50 kg x 4\nPause Squat\nSet 1: 50 kg x 3";
 recent[17].description = "Bench Press\nSet 1: 40 kg x 3";
@@ -55,10 +56,17 @@ function setup() {
   const legacy = { ...recent[0], id: "999999", public: undefined, distance: 1000000, name: "unverified-legacy-sentinel" };
   write("_data/training.json", [legacy, ...recent]);
   const months = [...new Set(archive.map(a => a.date.slice(0, 7)))];
-  write("_data/training_history.json", { through, months, by_id: Object.fromEntries(archive.map(a => [a.id, a.date.slice(0, 7)])) });
+  write("_data/training_history.json", { through, months, by_id: { ...Object.fromEntries(archive.map(a => [a.id, a.date.slice(0, 7)])),
+    "980002": "2025-10", [gpsId]: "2025-09" } });
+  const gallery = Array.from({ length: 25 }, (_, i) => ({ thumb: photo + `?size=400&id=${i}`, url: photo + `?id=${i}` }));
+  write("training/history/2025-10.json", [
+    { ...row(980002, "2025-10-04", 0), public: false, description: "Not for publication" },
+    { ...row(980002, "2025-10-04", 0), run_type: "race", photos: gallery,
+      description: "Official time: 1:01:10\nResult*: 160 of 475 finishers (709 starters)\n\nMy first trail! <b>Wow</b>\nhttps://example.org/results?id=1&race=2" }
+  ]);
   for (const month of months) write(`training/history/${month}.json`, archive.filter(a => a.date.startsWith(month)));
   write("blog_collections/_running/2025-09-06-synthetic.md",
-    `---\ntitle: Synthetic race\nrace_date: 2025-09-06\ntags: [race]\nrace_latitude: 56.8\nrace_longitude: 8.8\ndistance_km: 2.4\nrace_results_strava: https://www.strava.com/activities/${gpsId}/overview\n---\n![Report photo](/img_running/2025-09-06/report.jpg)\n`);
+    `---\ntitle: Synthetic race\nrace_date: 2025-09-06\ntags: [race]\nrace_latitude: 56.8\nrace_longitude: 8.8\ndistance_km: 2.4\nrace_results_strava: https://www.strava.com/activities/${gpsId}/overview\n---\nWhat a **finish**!\n\n![Report photo](/img_running/2025-09-06/report.jpg)\n`);
   const race = (id, rest) => ({ id, source: "strava", url: `https://www.strava.com/activities/${id}`, non_training: false,
     run_type: "race", photos: [], ...rest });
   write("_data/races.json", [
@@ -66,9 +74,9 @@ function setup() {
       elevation: 4, moving: 1150, elapsed: 1200, likes: 3, start: [56.8, 8.8] }),
     race("980002", { name: "Strava only trail race", date: "2025-10-04", time: "09:00", sport: "trail_run", distance: 12345,
       elevation: 210, moving: 3500, elapsed: 3723, likes: 5, start: [56.1, 10.2],
-      photos: [{ thumb: photo + "?size=400", url: photo }] }),
+      photos: gallery }),
     // Close enough to cluster with 980002 at the initial zoom, but distinct when zoomed in.
-    race("980004", { name: "Strava trail marathon", date: "2025-11-01", time: "09:00", sport: "trail_run", distance: 44200,
+    race(recent[8].id, { name: "Strava trail marathon", date: recent[8].date, time: "09:00", sport: "trail_run", distance: 44200,
       elevation: 900, moving: 18000, elapsed: 19000, likes: 2, start: [56.12, 10.18] })
   ]);
   write("blog_collections/_running/2025-10-11-report-only.md",

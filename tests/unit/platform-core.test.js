@@ -2,6 +2,32 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const RaceTypes = require("../../site/js/race-types.js");
 const Core = require("../../site/js/platform-core.js");
+const Story = require("../../site/js/race-story.js");
+
+test("race stories distinguish official and chip times, finishers, starters and shared placings", () => {
+  const result = Story.parse("Official time: 1:29:20\r\nResult: 605 of 11.643 finishers*\r\n\r\nA great day!");
+  assert.equal(result.time.label, "Official time");
+  assert.equal(result.time.value, "1:29:20");
+  assert.equal(result.position.total, 11643);
+  assert.equal(result.notes, "A great day!");
+  const chip = Story.parse("Result: 51 (610 signed up, 505 participants)\nChip time: 1:35:43");
+  assert.equal(chip.time.label, "Chip time");
+  assert.equal(chip.position.total, 505);
+  assert.equal(chip.position.label, "participants");
+  assert.equal(Story.parse("Position: 4 (shared with 2 others) of 30*").position.label, "shared");
+  assert.equal(Story.parse("🏃 Race result: 161/678 (15th in my age group)").position.place, 161);
+  assert.equal(Story.parse("Result: 13#163 starters*").position.label, "starters");
+  assert.equal(Story.parse("Official Time: 20:33").time.value, "20:33");
+  assert.equal(Story.parse("Official: 3h 23m 02s").time.value, "3h 23m 02s");
+});
+
+test("ambiguous race notes stay verbatim rather than becoming official results", () => {
+  for (const text of ["Result: 3/4/5? of 49 ish", "Result*: 19/34 (Bo does not agree 😂)", "Time: 1:29:20",
+    "Result: 21 Hours/Yards (DNF on 22nd)", "Position: 3 # 16 Finisher Teams (Male)", "Position: 8 of 7",
+    "Position: 1 of 15\nPosition: 3 of 25", "Official time: 1:60:99", "Chip time: 20:10\nOfficial time: 20:11"]) {
+    assert.deepEqual(Story.parse(text), { time: null, position: null, notes: text });
+  }
+});
 
 test("hybrid weeks count moving time once, clip partial weeks and keep rest weeks", () => {
   const sessions = [

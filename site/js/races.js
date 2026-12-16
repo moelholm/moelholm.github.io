@@ -13,6 +13,7 @@
   var selected = null, compareWith = null, comparing = false;
   var hasMaps = Boolean(window.L && L.markerClusterGroup);
   var overview = null, routeMap = null;
+  var storyMonths = new Map();
   var thumbnails = window.IntersectionObserver && new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
@@ -105,11 +106,73 @@
   // Selected race -----------------------------------------------------------------------------------
 
   function links(r) {
-    var out = r.url ? '<a class="pf-btn" href="' + esc(r.url) + '"><i class="fa-regular fa-file-lines"></i> Race report</a>' : "";
+    var out = "";
     [[r.results, "fa-solid fa-list-ol", "Official results"], [r.strava, "fa-brands fa-strava", "Strava"], [r.website, "fa-solid fa-globe", "Website"]].forEach(function (l) {
       if (l[0]) out += '<a class="pf-btn" href="' + esc(l[0]) + '" target="_blank" rel="noopener"><i class="' + l[1] + '"></i> ' + l[2] + "</a>";
     });
     return out;
+  }
+
+  function noteText(text) {
+    return text.split(/(https?:\/\/[^\s<>"']+)/i).map(function (part, i) {
+      if (i % 2 === 0) return esc(part);
+      return '<a target="_blank" rel="noopener" href="' + esc(part) + '">' + esc(part.split("/")[2]) + "</a>";
+    }).join("");
+  }
+
+  function story(r, notes) {
+    var parsed = RaceStory.parse(r.url ? "" : notes);
+    var time = parsed.time, position = parsed.position;
+    var html = '<div class="pf-stats">' +
+      stat(time ? time.label : r.url ? "Time" : "Strava elapsed", time ? esc(time.value) : raceTime(r),
+        time && r.secs ? "Strava " + raceTime(r) : recordedTime(r)) +
+      stat("Position", position ? placeText({ rank: position }) : placeText(r),
+        position ? esc(position.label || "From Strava notes") : r.rank ? "top " + C.topPercent(r) + "%" : "") +
+      stat(time ? "Strava pace" : "Avg pace", esc(C.pace(r.secs, r.paceKm)), km(r.distance)) +
+      stat("Climbing", r.elevation ? fmt(r.elevation) + " m" : "-", r.elevation ? fmt(r.elevation / r.distance, 1) + " m/km" : "") + "</div>";
+    if (r.url) {
+      html += '<div class="pf-panel pf-story"><div class="pf-panel__head"><h3>Race notes</h3>' +
+        '<a class="pf-btn pf-btn--sm" href="' + esc(r.url) + '">Race report <i class="fa-solid fa-arrow-right"></i></a></div>' +
+        (r.intro ? "<p>" + esc(r.intro) + "</p>" : "") + "</div>";
+    } else if (parsed.notes) {
+      html += '<div class="pf-panel pf-story"><div class="pf-panel__head"><h3>Race notes ⚡</h3>' +
+        '<span class="pf-chip">From Strava</span></div><p>' + noteText(parsed.notes) + "</p></div>";
+    }
+    return html;
+  }
+
+  function gallery(r) {
+    return '<div class="pf-panel__head"><h3>Impressions 📸</h3><span class="pf-chip">' +
+      r.photos.length + (r.photos.length === 1 ? " photo" : " photos") + '</span></div><div class="pf-photos">' + r.photos.map(function (p, i) {
+        return '<img class="spotlight" src="' + esc(p.thumb) + '" data-src="' + esc(p.url) + '" alt="' + esc(r.title) + ' · Photo ' + (i + 1) + '" loading="lazy">';
+      }).join("") + "</div>";
+  }
+
+  function loadStory(r, target, photos) {
+    var month = r.archiveMonth;
+    if (!storyMonths.has(month)) {
+      storyMonths.set(month, fetch("/training/history/" + month + ".json").then(function (response) {
+        if (!response.ok) throw new Error("Race notes unavailable");
+        return response.json();
+      }).catch(function (error) {
+        storyMonths.delete(month);
+        throw error;
+      }));
+    }
+    storyMonths.get(month).then(function (rows) {
+      if (!target.isConnected) return;
+      var activity = rows.find(function (a) { return a.public === true && a.url === r.strava; });
+      if (!activity) throw new Error("Race missing from archive");
+      r.notes = activity.description;
+      if (photos && activity.photos && activity.photos.length) {
+        r.photos = activity.photos;
+        photos.innerHTML = gallery(r);
+      }
+      r.archiveMonth = null;
+      target.innerHTML = story(r, r.notes);
+    }).catch(function () {
+      if (target.isConnected) target.insertAdjacentHTML("beforeend", '<p class="pf-note">Race notes unavailable. View the activity on Strava.</p>');
+    });
   }
 
   function routePanel(r) {
@@ -163,19 +226,13 @@
     var html = '<article class="pf-hero-card"' + cover + "><h2>" + esc(r.title) + '</h2><p class="pf-meta"><i class="fa-regular fa-calendar"></i> ' + longDate(r.date) +
       (r.location ? ' · <i class="fa-solid fa-location-dot"></i> ' + esc(r.location) + (r.country ? ", " + esc(r.country) : "") : "") + '</p><div class="pf-tags">' +
       r.types.map(tag).join("") + "</div></article>" +
-      '<div class="pf-stats">' + stat("Time", raceTime(r), recordedTime(r)) + stat("Position", esc(placeText(r)), r.rank ? "top " + C.topPercent(r) + "%" : "") +
-      stat("Avg pace", esc(C.pace(r.secs, r.paceKm)), km(r.distance)) +
-      stat("Climbing", r.elevation ? fmt(r.elevation) + " m" : "-", r.elevation ? fmt(r.elevation / r.distance, 1) + " m/km" : "") + "</div>" +
-      '<div class="pf-detail-grid">' + routePanel(r) + editionsPanel(r) + "</div>";
+      '<div data-story>' + story(r, r.notes) + "</div>";
     html += '<div class="pf-actions">' + links(r) + '<button type="button" class="pf-btn pf-btn--primary" data-compare-toggle><i class="fa-solid fa-scale-balanced"></i> ' +
       (comparing ? "Close comparison" : "Compare") + "</button></div>";
     if (comparing) html += comparePanel(r);
-    if (r.photos.length) {
-      html += '<div class="pf-panel"><h3>Photos</h3><div class="pf-photos">' + r.photos.map(function (p) {
-        return '<img class="spotlight" src="' + esc(p.thumb) + '" data-src="' + esc(p.url) + '" alt="Photo from ' + esc(r.title) + '" loading="lazy">';
-      }).join("") + "</div></div>";
-    }
-    host.innerHTML = html;
+    if (r.photos.length) html += '<div class="pf-panel" data-gallery>' + gallery(r) + "</div>";
+    host.innerHTML = html + '<div class="pf-detail-grid">' + routePanel(r) + editionsPanel(r) + "</div>";
+    if (!r.url && r.archiveMonth) loadStory(r, $("[data-story]"), $("[data-gallery]"));
     var routeEl = $("[data-route-map]");
     if (routeEl) routeMap = RaceMaps.route(routeEl, r);
     if (r.trackUrl || r.route) RaceTrack.mount($("[data-route-panel]"), routeMap, r);
@@ -219,6 +276,7 @@
       comparing = true;
       renderList(filtered());
       renderDetail();
+      $("[data-compare]").scrollIntoView({ behavior: "smooth", block: "start" });
     }
   });
 
