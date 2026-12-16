@@ -190,10 +190,14 @@ test("clicking a map marker selects that race", async ({ page, problems }) => {
 });
 
 test("nearby races cluster and zoom apart", async ({ page, problems }) => {
-  const cluster = page.locator("[data-overview-map] .pf-cluster").first();
-  const before = await page.locator("[data-overview-map] .pf-marker").count();
+  await useStravaFixture(page);
+  await page.goto("/races/");
+  const map = page.locator("[data-overview-map]");
+  const cluster = map.locator(".pf-cluster");
+  await expect(cluster).toHaveText("2");
   await cluster.click();
-  await expect.poll(() => page.locator("[data-overview-map] .pf-marker").count()).toBeGreaterThan(before);
+  await expect(map.locator('.pf-marker[title="Strava only trail race"]')).toBeVisible();
+  await expect(map.locator('.pf-marker[title="Strava trail marathon"]')).toBeVisible();
   expect(problems).toEqual([]);
 });
 

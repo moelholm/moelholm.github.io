@@ -184,7 +184,8 @@ def add_details(token, activities, rows, previous_site, race_ids, today, log, to
     """Add descriptions and photo links, which the listing lacks, reusing earlier imports where possible.
 
     Descriptions and photos are refreshed every sync for the last RECHECK_DAYS and otherwise fetched once, or
-    again when the photo count changes; spare quota then rechecks the oldest ones so later edits arrive too.
+    again when the photo count changes. Race galleries precede the rest of the backlog; spare quota then
+    rechecks the oldest activities so later edits arrive too.
     """
     headers = {"Authorization": f"Bearer {token}", "Accept": "application/json"}
     by_id = {activity_id(a): a for a in activities}
@@ -202,23 +203,28 @@ def add_details(token, activities, rows, previous_site, race_ids, today, log, to
         old = prior.get(row["id"], {})
         row.update({k: old[k] for k in ("description", "checked") if k in old})
         count = by_id[row["id"]].get("total_photo_count") or 0
-        check_gallery = bool(count) or is_hevy(row)
-        changed = check_gallery and old.get("photo_count") != count
+        race = row["id"] in race_ids
+        # Strava can report zero even for a populated gallery. Verify races and apparent removals
+        # against the photos endpoint; a cached [] distinguishes a verified empty race from a gap.
+        check_gallery = bool(count) or race or is_hevy(row) or bool(old.get("photos"))
+        changed = check_gallery and (old.get("photo_count") != count or "photos" not in old)
         if check_gallery and not changed:
             row.update(photos=old["photos"], photo_count=count)
         describe = "description" not in row
         # 0: recent, 1: new or changed, 2: spare-quota recheck of the oldest ones.
         rank = 0 if row["date"] >= recent_from else 1 if describe or changed else 2
         # Rechecks refetch the gallery too, since a replaced photo leaves the count unchanged.
-        photos = bool(count) and (changed or rank != 1)
-        queue.append((rank, row.get("checked", ""), row["id"] not in race_ids, row["date"] < recent_from, row, photos))
-    queue.sort(key=lambda q: q[:4])
+        photos = check_gallery and (changed or rank != 1)
+        checked = row.get("checked", "")
+        priority = (not race, checked) if rank == 1 else (checked, not race)
+        queue.append((rank, priority, row, photos))
+    queue.sort(key=lambda q: q[:2])
     done = skipped = 0
     quota, started = {}, time.monotonic()
     deadline = started + DETAIL_BUDGET_SECONDS
     if token_expires_at:
         deadline = min(deadline, started + token_expires_at - time.time() - TOKEN_MARGIN_SECONDS)
-    for rank, _, _, _, row, photos in queue:
+    for rank, _, row, photos in queue:
         # Reserve both renditions before the detail request can reveal a Hevy workout.
         strength = row["sport"] in ("strength", "workout")
         cost = 3 if photos or strength else 1
@@ -238,7 +244,7 @@ def add_details(token, activities, rows, previous_site, race_ids, today, log, to
             count = activity.get("total_photo_count") or 0
             if photos or (not count and is_hevy(row)):
                 row.update(photos=fetch_photos(headers, activity, quota), photo_count=count)
-            elif not count:
+            if not count and not row.get("photos") and row["id"] not in race_ids and not is_hevy(row):
                 row.pop("photos", None)
                 row.pop("photo_count", None)
         except requests.HTTPError as error:
@@ -255,6 +261,11 @@ def add_details(token, activities, rows, previous_site, race_ids, today, log, to
         done += 1
     pending = sum(1 for q in queue if q[0] < 2) - done - skipped
     log(f"Checked {done} Strava activities for descriptions and photos; {max(pending, 0)} new or changed still queued")
+    races = [row for row in rows if row["id"] in race_ids]
+    galleries = sum(bool(row.get("photos")) for row in races)
+    unverified = sum("photos" not in row for row in races)
+    log(f"Race galleries: {galleries} with photos, {len(races) - galleries - unverified} verified empty, "
+        f"{unverified} awaiting verification")
 
 
 def fetch_since(token: str, after: int, log=None) -> List[Dict[str, Any]]:
