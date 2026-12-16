@@ -11,6 +11,23 @@ from tools.strava_publication import is_public
 
 
 class PublicationTest(unittest.TestCase):
+    def test_gallery_finishing_at_deadline_publishes_without_authenticated_route_requests(self):
+        race = {"id": 1, "visibility": "everyone", "sport_type": "Run", "workout_type": 1,
+                "start_date_local": "2024-05-01T10:00:00Z"}
+        with (TemporaryDirectory(dir=".") as work, patch.object(sync, "fetch_since", return_value=[race]),
+              patch.object(training.time, "monotonic", return_value=0) as clock,
+              patch.object(training, "fetch_description", return_value="Notes"),
+              patch("tools.strava_routes.public_track", return_value=None),
+              patch.object(training.requests, "get", return_value=Mock(status_code=404)) as get):
+            def finish_gallery(*args):
+                clock.return_value = training.DETAIL_BUDGET_SECONDS + 1
+                return []
+            with patch.object(training, "fetch_photos", side_effect=finish_gallery):
+                root = Path(work)
+                sync.sync("test", root)
+                get.assert_not_called()
+                self.assertTrue((root / "site/_data/routes/1.json").exists())
+
     def test_gallery_precedes_routes_and_respects_the_listing_budget(self):
         race = {"id": 1, "visibility": "everyone", "sport_type": "Run", "workout_type": 1,
                 "start_date_local": "2024-05-01T10:00:00Z"}

@@ -1,6 +1,7 @@
 """Publish tracks and ascent for Strava activities linked from race reports."""
 import json
 import math
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -142,7 +143,7 @@ def track_revision(activity):
 
 def sync_routes(repo_root: Path, activities, token, log=print, *, output_root=None, quota=None):
     def can_read():
-        if quota and quota.get("blocked"):
+        if quota and (quota.get("blocked") or ("deadline" in quota and time.monotonic() >= quota["deadline"])):
             return False
         if not quota or "left" not in quota:
             return True

@@ -221,6 +221,7 @@ def add_details(token, activities, rows, previous_site, race_ids, today, log, to
     deadline = started + DETAIL_BUDGET_SECONDS
     if token_expires_at:
         deadline = min(deadline, started + token_expires_at - time.time() - TOKEN_MARGIN_SECONDS)
+    quota["deadline"] = deadline
     for rank, _, row, photos in queue:
         # Refresh routes after urgent galleries, but before a long backfill can exhaust the budget.
         if rank != RACE_GALLERY and refresh_routes:
@@ -234,8 +235,7 @@ def add_details(token, activities, rows, previous_site, race_ids, today, log, to
         if daily - cost < reserve:
             log(f"Stopping detail sync: {daily} daily reads left, {cost} needed, {reserve} reserved")
             break
-        if time.monotonic() > deadline:
-            quota["blocked"] = True
+        if time.monotonic() >= deadline:
             log("Stopping detail sync: time budget or token deadline reached")
             break
         if window - cost < READ_RESERVE[0]:
