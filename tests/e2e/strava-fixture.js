@@ -62,7 +62,7 @@ function setup() {
   write("training/history/2025-10.json", [
     { ...row(980002, "2025-10-04", 0), public: false, description: "Not for publication" },
     { ...row(980002, "2025-10-04", 0), run_type: "race", photos: gallery,
-      description: "Official time: 1:01:10\nResult*: 160 of 475 finishers (709 starters)\n\nMy first trail! <b>Wow</b>\nhttps://example.org/results?id=1&race=2" }
+      description: "Official time: 1h 01m 10s\nResult*: 160 of 475 finishers (709 starters)\n\nMy first trail! <b>Wow</b>\nhttps://example.org/results?id=1&race=2" }
   ]);
   for (const month of months) write(`training/history/${month}.json`, archive.filter(a => a.date.startsWith(month)));
   write("blog_collections/_running/2025-09-06-synthetic.md",

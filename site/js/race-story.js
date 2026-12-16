@@ -1,9 +1,26 @@
 // Only promote unambiguous, labelled results from the athlete's own notes.
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory();
-  else root.RaceStory = factory();
-})(this, function () {
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./platform-core.js"));
+  else root.RaceStory = factory(root.PlatformCore);
+})(this, function (Core) {
   "use strict";
+
+  function finishTime(line) {
+    var field = /^(official(?: time)?|chip time|time|result):\s*(.+?)\*?$/i.exec(line);
+    if (!field) return null;
+    var label = /^official/i.test(field[1]) ? "Official time" : /^chip/i.test(field[1]) ? "Chip time" : "Race time";
+    var value = field[2].replace(/\s+/g, "").toLowerCase();
+    var clock = /^(?:(\d+):)?([0-5]?\d):([0-5]\d)$/.exec(value);
+    var seconds;
+    if (clock && label !== "Race time") {
+      // The two-field official times are relay legs in minutes and seconds.
+      seconds = Number(clock[1] || 0) * 3600 + Number(clock[2]) * 60 + Number(clock[3]);
+    } else if (/^(?:\d+h(?:[0-5]?\dm(?:[0-5]?\ds)?)?|[0-5]?\dm[0-5]?\ds)$/.test(value)) {
+      seconds = Core.seconds(value);
+    }
+    if (!Number.isSafeInteger(seconds) || seconds <= 0) return null;
+    return { label: label, value: Core.clock(seconds) };
+  }
 
   function placing(line) {
     var result = /^[^\p{L}\d]*(?:race )?(?:result|position)\*?:\s*(.+)$/iu.exec(line);
@@ -20,9 +37,12 @@
     var suffix = match[4] || "";
     var starters = /^\((\d+) starters\)$/i.exec(suffix);
     if (starters) label += (label ? " · " : "") + starters[1] + " starters";
-    // Preserve extra context, but don't promote estimates, team results or disputed placings.
-    else if (suffix && (/\?|\b(?:provisional|estimate|ish|unsure|disputed)\b/i.test(suffix) ||
-      !/^(?:\(.*(?:DNFs?|age group|loops|signed up)\b.*\):?|[.-] .+)$/i.test(suffix))) return null;
+    // Only known factual annotations can accompany a placing. Other prose stays in the notes.
+    else if (suffix && !/^\(\+?\d+ DNFs?\):?$/i.test(suffix) &&
+      !/^\(\d+(?:st|nd|rd|th) in my age group\)$/i.test(suffix) &&
+      !/^\(finishers - \d+ signed up\)$/i.test(suffix) &&
+      !/^\(official: \d+(?:\.\d+)?K 🔁 \d+ loops\)$/i.test(suffix) &&
+      !/^\. https?:\/\/\S+$/i.test(suffix)) return null;
     return { place: place, total: total, label: label, keep: !!(shared || participants || (suffix && !starters)) };
   }
 
@@ -30,10 +50,8 @@
     var lines = (text || "").split(/\r?\n/);
     var times = [], positions = [];
     lines.forEach(function (line, index) {
-      var time = /^\s*(official(?: time)?|chip time):\s*((?:\d+:)?[0-5]?\d:[0-5]\d|\d+h\s*[0-5]?\dm(?:\s*[0-5]?\ds)?)\*?\s*$/i.exec(line);
-      if (time) {
-        times.push({ index: index, label: /^chip/i.test(time[1]) ? "Chip time" : "Official time", value: time[2] });
-      }
+      var time = finishTime(line.trim());
+      if (time) times.push(Object.assign({ index: index }, time));
       var position = placing(line.trim());
       if (position) positions.push(Object.assign({ index: index }, position));
     });
