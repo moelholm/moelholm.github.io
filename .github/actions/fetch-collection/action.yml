@@ -59,6 +59,15 @@ runs:
           echo 'No content changes.' >> "$GITHUB_STEP_SUMMARY"
           exit 0
         fi
+        # The previous Strava PR can merge while this run waits for the API quota.
+        if [[ "$BRANCH" == bot/strava-activities ]]; then
+          git fetch --no-tags origin master
+          upstream_changes=$(git diff --name-only HEAD FETCH_HEAD -- "${assets[@]}")
+          if [[ -n "$upstream_changes" ]]; then
+            echo "::warning::Strava data changed on master during import. Skipping stale export; the next sync will use the newer data."
+            exit 0
+          fi
+        fi
         git config user.name 'github-actions[bot]'
         git config user.email 'github-actions[bot]@users.noreply.github.com'
         git commit -m "chore: refresh generated content ${COLLECTION:-$TITLE}" -m "Generated-by-run: $GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT"

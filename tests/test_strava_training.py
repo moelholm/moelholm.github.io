@@ -46,6 +46,8 @@ class TrainingSyncTest(unittest.TestCase):
             sync(date(2026, 12, 13))
             self.assertEqual([c.args[1]["id"] for c in photos.call_args_list], [2, 1])
             rows[0]["total_photo_count"] = 0
+            self.assertEqual(sync(date(2026, 12, 13))[0]["photos"], photos.return_value)
+            photos.return_value = []
             self.assertNotIn("photos", sync(date(2026, 12, 13))[0])
 
     def test_hevy_gallery_is_checked_even_without_a_listing_count(self):
@@ -60,6 +62,32 @@ class TrainingSyncTest(unittest.TestCase):
                                        previous_site=root / "site", log=lambda *_: None)
                 row = json.loads((root / "site/_data/training.json").read_text())[0]
                 self.assertEqual(row["photos"], expected)
+
+    def test_zero_count_race_verifies_its_gallery_once_even_when_empty(self):
+        race = {"id": 1, "sport_type": "Run", "visibility": "everyone",
+                "start_date_local": "2026-05-30T06:00:00Z", "total_photo_count": 2}
+        run = {**race, "id": 2, "total_photo_count": 0}
+        gallery = [{"thumb": "small", "url": "large"}]
+        with TemporaryDirectory(dir=".") as work, patch.object(training, "fetch_photos", return_value=gallery) as photos:
+            root = Path(work)
+            def sync():
+                training.sync_training("test", root, today=date(2026, 12, 12), activities=[run, race],
+                                       previous_site=root / "site", race_ids={"1"}, log=lambda *_: None)
+                return json.loads((root / "site/_data/races.json").read_text())[0]["photos"]
+            self.assertEqual(sync(), gallery)
+            race["total_photo_count"] = 0
+            self.assertEqual(sync(), gallery)
+            photos.return_value = []
+            self.assertEqual(sync(), [])
+            # Once verified empty, the race must not block the rest of the backfill.
+            run["id"] = 3
+            def exhaust_daily_budget(headers, activity, quota):
+                quota["left"] = (90, 150)
+                return "Notes"
+            self.describe.side_effect = exhaust_daily_budget
+            self.assertEqual(sync(), [])
+            self.assertEqual(self.describe.call_args.args[1]["id"], 3)
+            self.assertEqual([call.args[1]["id"] for call in photos.call_args_list], [1, 1, 1])
 
     def test_activity_made_private_during_the_sync_aborts_the_export(self):
         self.describe.side_effect = training.AudienceRevoked("no longer public")

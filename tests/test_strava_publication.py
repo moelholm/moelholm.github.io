@@ -11,6 +11,41 @@ from tools.strava_publication import is_public
 
 
 class PublicationTest(unittest.TestCase):
+    def test_missing_race_gallery_precedes_unchecked_history_and_respects_removal(self):
+        activity = {"sport_type": "Run", "visibility": "everyone", "athlete": {"id": 17}}
+        race = {**activity, "id": 1, "workout_type": 1, "start_date": "2024-05-01T10:00:00Z"}
+        run = {**activity, "id": 2, "start_date": "2025-05-01T10:00:00Z"}
+        url = "https://dgtzuqphqg23d.cloudfront.net/race.jpg"
+        photo = {"unique_id": "photo", "activity_id": 1, "athlete_id": 17, "source": 1}
+
+        def get(endpoint, **kwargs):
+            if endpoint.endswith("/photos"):
+                size = kwargs["params"]["size"]
+                return Mock(headers={}, json=lambda: [{**photo, "urls": {str(size): url}}])
+            return Mock(headers={"X-ReadRateLimit-Limit": "100,1000", "X-ReadRateLimit-Usage": "20,850"},
+                        json=lambda: {**activity, "description": "Notes"})
+
+        with (TemporaryDirectory(dir=".") as work, patch.object(sync, "fetch_since", return_value=[run, race]),
+              patch("tools.strava_routes.public_track", return_value={"start": None, "points": []}),
+              patch.object(training.requests, "get", side_effect=get) as fetch):
+            root = Path(work)
+            archive = root / "site/training/history/2024-05.json"
+            archive.parent.mkdir(parents=True)
+            archive.write_text(json.dumps([{"id": "1", "description": "Notes", "checked": "2024-05-02"}]))
+            sync.sync("test", root)
+            self.assertTrue(fetch.call_args_list[0].args[0].endswith("/activities/1"))
+            gallery = [{"thumb": url, "url": url}]
+            self.assertEqual(json.loads(archive.read_text())[0]["photos"], gallery)
+            races = root / "site/_data/races.json"
+            self.assertEqual(json.loads(races.read_text())[0]["photos"], gallery)
+
+            # A real change still needs verification; a now-hidden attachment must disappear.
+            race["total_photo_count"] = 1
+            photo["hidden"] = True
+            sync.sync("test", root)
+            self.assertEqual(json.loads(races.read_text())[0]["photos"], [])
+            self.assertEqual(json.loads(archive.read_text())[0]["photos"], [])
+
     def test_paired_output_rollback(self):
         with TemporaryDirectory(dir=".") as work:
             root = Path(work)
