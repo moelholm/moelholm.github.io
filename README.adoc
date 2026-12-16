@@ -113,7 +113,7 @@ This site uses Jekyll 3.10.0 with GitHub Pages. The build process is fully autom
 ** The legacy Mastodon cache had no visibility attestations and was withdrawn, not grandfathered. Discard old pending refreshes and repopulate only from the updated importer. Removing files from the current revision and rebuilding the site does not remove copies from Git history, existing preview deployments, forks, or third-party caches.
 Toots are stored under `blog_collections/_toots` and surfaced on the front page.
 * **Draft Management:** Uses Jekyll's built-in `published: false` support
-* **Likes / Applause:** Uses Cloudflare Worker + D1 (`tools/cloudflare-likes/`)
+* **Likes / Applause:** Uses Cloudflare Worker + D1 (`tools/cloudflare-likes/`). Both post buttons share one clap per reader. The count appears above zero; the invitation changes to a thank-you and an undo option after confirmation.
 
 === Race tracks
 

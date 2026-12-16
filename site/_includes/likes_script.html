@@ -28,8 +28,11 @@
     const safeCount = Number(count) || 0;
     const countSpan = element.querySelector('.js-like-count');
     if (countSpan) {
-      countSpan.textContent = safeCount;
+      countSpan.textContent = safeCount > 0 ? safeCount : '';
+      countSpan.hidden = safeCount <= 0;
     }
+    const label = element.querySelector('.js-like-label');
+    if (label) label.textContent = isLiked ? 'Undo clap' : 'Give a clap';
 
     element.classList.toggle('is-liked', Boolean(isLiked));
     element.setAttribute('aria-pressed', isLiked ? 'true' : 'false');
@@ -132,17 +135,30 @@
       button.dataset.likeSlug = slug;
     }
 
-    // Buttons stay disabled until we know whether this visitor has already liked the post
+    const prompt = document.querySelector('.js-clap-prompt');
+    const invitation = prompt.textContent;
     let isLiked;
-    try {
-      const response = await fetch(`${apiBaseUrl}/likes?slug=${encodeURIComponent(slug)}`);
-      if (!response.ok) return;
+
+    async function syncClap(method) {
+      const response = await fetch(`${apiBaseUrl}/likes?slug=${encodeURIComponent(slug)}`, { method });
+      if (!response.ok) throw new Error(`Claps: ${response.status}`);
       const data = await response.json();
+      if (typeof data.liked !== 'boolean' || !Number.isInteger(data.likes) || data.likes < 0) {
+        throw new Error('Invalid clap response');
+      }
       isLiked = data.liked;
       updateBadgesForSlug(slug, data.likes, data.liked);
+      prompt.textContent = isLiked ? 'Thanks for the clap!' : invitation;
+    }
+
+    try {
+      await syncClap('GET');
     } catch {
+      prompt.textContent = 'Claps are unavailable right now.';
+      prompt.hidden = false;
       return;
     }
+    prompt.hidden = false;
 
     let isRequestInFlight = false;
 
@@ -155,14 +171,9 @@
       const method = isLiked ? 'DELETE' : 'POST';
 
       try {
-        const response = await fetch(`${apiBaseUrl}/likes?slug=${encodeURIComponent(slug)}`, { method });
-        if (response.ok) {
-          const data = await response.json();
-          isLiked = data.liked;
-          updateBadgesForSlug(slug, data.likes, data.liked);
-        }
+        await syncClap(method);
       } catch {
-        // Ignore network errors
+        prompt.textContent = 'Couldn’t save that. Try again.';
       } finally {
         isRequestInFlight = false;
       }
