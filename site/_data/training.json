@@ -1,5 +1,38 @@
 [
  {
+  "id": "21378475418",
+  "source": "strava",
+  "url": "https://www.strava.com/activities/21378475418",
+  "public": true,
+  "non_training": false,
+  "name": "Afternoon Run",
+  "date": "2026-12-17",
+  "time": "15:49",
+  "sport": "run",
+  "distance": 6894,
+  "elevation": 10,
+  "moving": 2332,
+  "elapsed": 2336,
+  "likes": 0
+ },
+ {
+  "id": "21377907291",
+  "source": "strava",
+  "url": "https://www.strava.com/activities/21377907291",
+  "public": true,
+  "non_training": true,
+  "name": "Afternoon Ride",
+  "date": "2026-12-17",
+  "time": "15:14",
+  "sport": "ride",
+  "distance": 2696,
+  "elevation": 7,
+  "moving": 513,
+  "elapsed": 513,
+  "likes": 1,
+  "commute": true
+ },
+ {
   "id": "21374456371",
   "source": "strava",
   "url": "https://www.strava.com/activities/21374456371",
@@ -15,6 +48,7 @@
   "elapsed": 3005,
   "likes": 1,
   "description": "",
+  "checked": "2026-12-17",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/6hu_RvMwp1O8lHy-6g3Lek500mBrd6rX1p8kxcazeOs-512x384.jpg",
@@ -37,8 +71,7 @@
     "url": "https://dgtzuqphqg23d.cloudfront.net/Q-x6BN6EoGMunzJbZlZhaVkECEJ_LIo-Z-iYerin8Os-2048x1536.jpg"
    }
   ],
-  "photo_count": 5,
-  "checked": "2026-12-17"
+  "photo_count": 5
  },
  {
   "id": "21373850744",
@@ -126,14 +159,14 @@
   "elapsed": 2050,
   "likes": 5,
   "description": "",
+  "checked": "2026-12-17",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/HtFU-1dFefvsjJUoEtmtTNXsPuavcOzXXM9-Q0P4uY4-512x384.jpg",
     "url": "https://dgtzuqphqg23d.cloudfront.net/HtFU-1dFefvsjJUoEtmtTNXsPuavcOzXXM9-Q0P4uY4-2048x1536.jpg"
    }
   ],
-  "photo_count": 1,
-  "checked": "2026-12-17"
+  "photo_count": 1
  },
  {
   "id": "21362939022",
@@ -5200,18 +5233,7 @@
   "elapsed": 1835,
   "likes": 9,
   "description": "",
-  "checked": "2026-12-13",
-  "photos": [
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/NOSaq84h4yQLboVWK8M9rda9jAFqe_lHJyXZs77BiDE-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/NOSaq84h4yQLboVWK8M9rda9jAFqe_lHJyXZs77BiDE-2048x1537.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/pPR10fjjS3_0QGgrTdiLg1nr-LdCkzH9S-VEgQW4g4I-384x512.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/pPR10fjjS3_0QGgrTdiLg1nr-LdCkzH9S-VEgQW4g4I-1536x2048.jpg"
-   }
-  ],
-  "photo_count": 2
+  "checked": "2026-12-13"
  },
  {
   "id": "20516405054",
@@ -5229,14 +5251,7 @@
   "elapsed": 5444,
   "likes": 4,
   "description": "",
-  "checked": "2026-12-13",
-  "photos": [
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/e7lFU9jnvyieg42AiC_jCCKULNPDRTsuQhTbLw65xp0-512x403.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/e7lFU9jnvyieg42AiC_jCCKULNPDRTsuQhTbLw65xp0-2048x1612.jpg"
-   }
-  ],
-  "photo_count": 1
+  "checked": "2026-12-13"
  },
  {
   "id": "20513093534",
