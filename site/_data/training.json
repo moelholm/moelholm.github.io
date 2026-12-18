@@ -1,5 +1,21 @@
 [
  {
+  "id": "21384665405",
+  "source": "strava",
+  "url": "https://www.strava.com/activities/21384665405",
+  "public": true,
+  "non_training": true,
+  "name": "Morning Ride",
+  "date": "2026-12-18",
+  "time": "06:34",
+  "sport": "ride",
+  "distance": 2662,
+  "elevation": 9,
+  "moving": 564,
+  "elapsed": 564,
+  "likes": 0
+ },
+ {
   "id": "21378475418",
   "source": "strava",
   "url": "https://www.strava.com/activities/21378475418",
@@ -13,7 +29,7 @@
   "elevation": 10,
   "moving": 2332,
   "elapsed": 2336,
-  "likes": 3,
+  "likes": 4,
   "description": "",
   "checked": "2026-12-18"
  },
