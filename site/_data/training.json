@@ -13,7 +13,9 @@
   "elevation": 10,
   "moving": 2332,
   "elapsed": 2336,
-  "likes": 2
+  "likes": 3,
+  "description": "",
+  "checked": "2026-12-18"
  },
  {
   "id": "21377907291",
@@ -30,7 +32,9 @@
   "moving": 513,
   "elapsed": 513,
   "likes": 1,
-  "commute": true
+  "commute": true,
+  "description": "",
+  "checked": "2026-12-18"
  },
  {
   "id": "21374456371",
@@ -48,7 +52,7 @@
   "elapsed": 3005,
   "likes": 1,
   "description": "",
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/6hu_RvMwp1O8lHy-6g3Lek500mBrd6rX1p8kxcazeOs-512x384.jpg",
@@ -89,7 +93,7 @@
   "elapsed": 585,
   "likes": 0,
   "description": "",
-  "checked": "2026-12-17"
+  "checked": "2026-12-18"
  },
  {
   "id": "21367644546",
@@ -107,7 +111,7 @@
   "elapsed": 3079,
   "likes": 2,
   "description": "Logged with hevyapp.com\n\nChest Fly (Dumbbell)\nSet 1: 12 kg x 8 @ 7 rpe \nSet 2: 12 kg x 8 @ 7 rpe \nSet 3: 12 kg x 8 @ 7 rpe \n\nDecline Bench Press (Dumbbell)\nSet 1: 12 kg x 10 @ 7.5 rpe \nSet 2: 12 kg x 10 @ 8 rpe \nSet 3: 12 kg x 10 \n\nIncline Bench Press (Dumbbell)\nSet 1: 12 kg x 10 @ 7 rpe \nSet 2: 12 kg x 10 @ 7 rpe \nSet 3: 12 kg x 10 @ 7 rpe \n\nArnold Press (Dumbbell)\nSet 1: 6 kg x 10 @ 7 rpe \nSet 2: 6 kg x 10 \nSet 3: 6 kg x 10 \n\nSeated Lateral Raise (Dumbbell)\nSet 1: 6 kg x 8 @ 7.5 rpe \nSet 2: 6 kg x 10 @ 7.5 rpe \nSet 3: 6 kg x 10 @ 7.5 rpe",
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/07TRpcVCuKUTDEI9IDNK-geT3jqyAy3nODG3SbGQDMg-512x341.jpg",
@@ -141,7 +145,7 @@
   "likes": 0,
   "commute": true,
   "description": "",
-  "checked": "2026-12-17"
+  "checked": "2026-12-18"
  },
  {
   "id": "21366904642",
@@ -159,7 +163,7 @@
   "elapsed": 2050,
   "likes": 5,
   "description": "",
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/HtFU-1dFefvsjJUoEtmtTNXsPuavcOzXXM9-Q0P4uY4-512x384.jpg",
@@ -185,7 +189,7 @@
   "likes": 1,
   "commute": true,
   "description": "",
-  "checked": "2026-12-17"
+  "checked": "2026-12-18"
  },
  {
   "id": "21362621956",
@@ -204,7 +208,7 @@
   "likes": 1,
   "commute": true,
   "description": "",
-  "checked": "2026-12-17"
+  "checked": "2026-12-18"
  },
  {
   "id": "21355412004",
@@ -222,7 +226,7 @@
   "elapsed": 3805,
   "likes": 13,
   "description": "Hey Jesper Leander Lund look who I found 🤠👍🏼👍🏼🎉. Really great episode with your epic story … I still have some time left for my next run(s) 👌🏻🤠",
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/nLnMr3g-d2ggzDbiUJejKHelmCTjOkGvh_Ou_xqyoC4-264x512.jpg",
@@ -252,7 +256,7 @@
   "likes": 1,
   "commute": true,
   "description": "",
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/yXh-GJdrFFAvN1EzS3elAB5_h7gViPbE0GqX1koXH9w-512x384.jpg",
@@ -278,7 +282,7 @@
   "likes": 1,
   "commute": true,
   "description": "",
-  "checked": "2026-12-17"
+  "checked": "2026-12-18"
  },
  {
   "id": "21343956083",
@@ -297,7 +301,7 @@
   "likes": 2,
   "commute": true,
   "description": "",
-  "checked": "2026-12-17"
+  "checked": "2026-12-18"
  },
  {
   "id": "21342926605",
@@ -315,7 +319,7 @@
   "elapsed": 2030,
   "likes": 7,
   "description": "",
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/3pt04K1VicNiLqixjzmpsjaWeroAnc5YaD9hCAqVtdg-512x384.jpg",
@@ -340,7 +344,7 @@
   "elapsed": 4391,
   "likes": 4,
   "description": "Logged with hevyapp.com\n\nSquat (Barbell)\nSet 1: 20 kg x 8 [Warm-up]\nSet 2: 40 kg x 5 [Warm-up]\nSet 3: 50 kg x 3 [Warm-up]\nSet 4: 60 kg x 2 [Warm-up]\nSet 5: 63 kg x 4 @ 9.5 rpe \nSet 6: 55 kg x 3 @ 8.5 rpe \nSet 7: 55 kg x 3 @ 8.5 rpe \nSet 8: 55 kg x 3 @ 8.5 rpe \n\nBench Press (Barbell)\nSet 1: 20 kg x 12 [Warm-up]\nSet 2: 40 kg x 5 [Warm-up]\nSet 3: 63 kg x 2 [Warm-up]\nSet 4: 73 kg x 4 @ 9.5 rpe \nSet 5: 65 kg x 5 @ 8.5 rpe \nSet 6: 65 kg x 5 @ 8.5 rpe \nSet 7: 65 kg x 5 @ 8.5 rpe \n\nBent Over Row (Barbell)\nSet 1: 60 kg x 3 [Warm-up]\nSet 2: 67 kg x 6 \nSet 3: 67 kg x 6 \nSet 4: 67 kg x 6 \n\nBulgarian Split Squat (Dumbbell)\nSet 1: 8 kg x 3 [Warm-up]\nSet 2: 8 kg x 8 @ 9 rpe \nSet 3: 8 kg x 8 @ 9 rpe \n\nBicep Curl (Dumbbell)\nSet 1: 18 kg x 9 @ 9.5 rpe \nSet 2: 18 kg x 8 @ 9.5 rpe \nSet 3: 18 kg x 8 @ 9.5 rpe",
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/eDAo7bFdeUO18dUPmasB-jiZaZVKtTpeW64qhkF61I8-512x341.jpg",
@@ -374,7 +378,7 @@
   "likes": 1,
   "commute": true,
   "description": "",
-  "checked": "2026-12-17"
+  "checked": "2026-12-18"
  },
  {
   "id": "21330448245",
@@ -393,7 +397,7 @@
   "likes": 12,
   "run_type": "long",
   "description": "",
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/NrMSz-7hULMrQ-igOV1L0iC_vBdLw853IAiRes9fTw8-512x384.jpg",
@@ -435,7 +439,7 @@
   "likes": 8,
   "run_type": "workout",
   "description": "",
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/0-a5O94QxQmbxP7qqaMimzgWUZZ7Q9Ku3Ua7IuT9sc4-512x384.jpg",
@@ -461,7 +465,7 @@
   "likes": 2,
   "commute": true,
   "description": "",
-  "checked": "2026-12-17"
+  "checked": "2026-12-18"
  },
  {
   "id": "21317695122",
@@ -480,7 +484,7 @@
   "likes": 1,
   "commute": true,
   "description": "",
-  "checked": "2026-12-17"
+  "checked": "2026-12-18"
  },
  {
   "id": "21317467787",
@@ -498,7 +502,7 @@
   "elapsed": 463,
   "likes": 2,
   "description": "Logged with hevyapp.com\n\nFarmers Walk\nSet 1: 24 kg - 78m\nSet 2: 24 kg - 78m\nSet 3: 24 kg - 78m",
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "photos": [],
   "photo_count": 0
  },
@@ -518,7 +522,7 @@
   "elapsed": 4264,
   "likes": 3,
   "description": "Logged with hevyapp.com\n\nDeadlift (Barbell)\n\"NEXT Week: 96 x 3\"\nSet 1: 20 kg x 10 [Warm-up]\nSet 2: 40 kg x 5 [Warm-up]\nSet 3: 60 kg x 4 [Warm-up]\nSet 4: 80 kg x 2 [Warm-up]\nSet 5: 90 kg x 1 [Warm-up]\nSet 6: 95 kg x 4 @ 9 rpe \nSet 7: 85 kg x 5 @ 7.5 rpe \nSet 8: 85 kg x 5 @ 7.5 rpe \n\nOverhead Press (Barbell)\nSet 1: 20 kg x 8 [Warm-up]\nSet 2: 30 kg x 5 [Warm-up]\nSet 3: 40 kg x 1 [Warm-up]\nSet 4: 45 kg x 4 \nSet 5: 40 kg x 4 \nSet 6: 40 kg x 4 \nSet 7: 40 kg x 4 \n\nPause Squat (Barbell)\n\"NEXT: 50kg x 3\"\nSet 1: 20 kg x 8 [Warm-up]\nSet 2: 40 kg x 5 [Warm-up]\nSet 3: 48 kg x 4 \nSet 4: 48 kg x 4 \nSet 5: 48 kg x 4 \n\nBench Press (Barbell)\n\"Next: 4 reps\"\nSet 1: 20 kg x 8 [Warm-up]\nSet 2: 30 kg x 5 [Warm-up]\nSet 3: 40 kg x 3 [Warm-up]\nSet 4: 58 kg x 5 @ 8 rpe \nSet 5: 58 kg x 5 @ 8 rpe \nSet 6: 58 kg x 5 @ 8.5 rpe \n\nPull Up\nSet 1: 7 reps @ 9.5 rpe \nSet 2: 6 reps @ 9.5 rpe \nSet 3: 5 reps @ 9.5 rpe",
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/NNR9IeIVsXnbeUVFfujdgPLg6eZA7q24fZku5RamQrQ-512x341.jpg",
@@ -552,7 +556,7 @@
   "likes": 1,
   "commute": true,
   "description": "",
-  "checked": "2026-12-17"
+  "checked": "2026-12-18"
  },
  {
   "id": "21309061213",
@@ -570,7 +574,7 @@
   "elapsed": 3573,
   "likes": 7,
   "description": "",
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/gmDwXMuJtP-Ey8QvFs-5g0Jp19iuwr8-KJXmSy6y10g-512x384.jpg",
@@ -595,7 +599,7 @@
   "elapsed": 500,
   "likes": 0,
   "description": "",
-  "checked": "2026-12-17"
+  "checked": "2026-12-18"
  },
  {
   "id": "21309056501",
@@ -614,7 +618,7 @@
   "likes": 0,
   "commute": true,
   "description": "",
-  "checked": "2026-12-17",
+  "checked": "2026-12-18",
   "photos": [
    {
     "thumb": "https://dgtzuqphqg23d.cloudfront.net/pjNWiTXe3IYAfPEJMqapmKKXXBo0fJ91_dQv66V1j7U-512x384.jpg",
@@ -10829,95 +10833,5 @@
    }
   ],
   "photo_count": 2
- },
- {
-  "id": "18972829212",
-  "source": "strava",
-  "url": "https://www.strava.com/activities/18972829212",
-  "public": true,
-  "non_training": false,
-  "name": "Afternoon Run | 4 x Strides",
-  "date": "2026-06-18",
-  "time": "15:57",
-  "sport": "trail_run",
-  "distance": 15525,
-  "elevation": 58,
-  "moving": 5569,
-  "elapsed": 5631,
-  "likes": 8,
-  "description": "Didn’t plan for hitting the trails … but I really needed it today 🤗👌🏻✨🌳🦌",
-  "checked": "2026-12-13",
-  "photos": [
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/VUxbktMOqBccItBe6G5RJXZxmqNx_D89cD3FcvAc9SY-410x512.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/VUxbktMOqBccItBe6G5RJXZxmqNx_D89cD3FcvAc9SY-1642x2048.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/A9HBqLrtG9Utkbna11T2ahmRIErEHIh8ufzSODvYe0E-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/A9HBqLrtG9Utkbna11T2ahmRIErEHIh8ufzSODvYe0E-2048x1536.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/6Zf5Q6f5bzuMNYG9vb-h9OCagmRvlfomUfJRVBYIFCE-316x512.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/6Zf5Q6f5bzuMNYG9vb-h9OCagmRvlfomUfJRVBYIFCE-1267x2048.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/chO07aFXZMpNCUMqwuXrpahjPLwYD9i5MfN5rmMRbck-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/chO07aFXZMpNCUMqwuXrpahjPLwYD9i5MfN5rmMRbck-2048x1536.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/46SOK58gl4rwWazqcUWD7NokqSZBrJZyV5oCDFeAnGo-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/46SOK58gl4rwWazqcUWD7NokqSZBrJZyV5oCDFeAnGo-2048x1536.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/4K2tfvhFpZpbbaCNbwO_B9N48UgCSMm1tz0fw7G9eEg-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/4K2tfvhFpZpbbaCNbwO_B9N48UgCSMm1tz0fw7G9eEg-2048x1536.jpg"
-   }
-  ],
-  "photo_count": 6
- },
- {
-  "id": "18971620267",
-  "source": "strava",
-  "url": "https://www.strava.com/activities/18971620267",
-  "public": true,
-  "non_training": true,
-  "name": "Afternoon Ride",
-  "date": "2026-06-18",
-  "time": "15:31",
-  "sport": "ride",
-  "distance": 2697,
-  "elevation": 15,
-  "moving": 474,
-  "elapsed": 474,
-  "likes": 3,
-  "commute": true,
-  "description": "",
-  "checked": "2026-12-13"
- },
- {
-  "id": "18966880028",
-  "source": "strava",
-  "url": "https://www.strava.com/activities/18966880028",
-  "public": true,
-  "non_training": true,
-  "name": "Morning Ride",
-  "date": "2026-06-18",
-  "time": "06:53",
-  "sport": "ride",
-  "distance": 2658,
-  "elevation": 11,
-  "moving": 434,
-  "elapsed": 434,
-  "likes": 2,
-  "commute": true,
-  "description": "",
-  "checked": "2026-12-13",
-  "photos": [
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/HScFyZKBalD-GDV5RVChATeDr-ttjor7kfvCtgrUMcw-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/HScFyZKBalD-GDV5RVChATeDr-ttjor7kfvCtgrUMcw-2048x1536.jpg"
-   }
-  ],
-  "photo_count": 1
  }
 ]
