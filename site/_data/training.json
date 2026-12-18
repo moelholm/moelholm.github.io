@@ -1,5 +1,21 @@
 [
  {
+  "id": "21385341411",
+  "source": "strava",
+  "url": "https://www.strava.com/activities/21385341411",
+  "public": true,
+  "non_training": false,
+  "name": "Morning Run | Christmas Half with Mads 🎄😀",
+  "date": "2026-12-18",
+  "time": "07:05",
+  "sport": "run",
+  "distance": 21179,
+  "elevation": 47,
+  "moving": 7172,
+  "elapsed": 7207,
+  "likes": 3
+ },
+ {
   "id": "21384665405",
   "source": "strava",
   "url": "https://www.strava.com/activities/21384665405",
@@ -13,7 +29,8 @@
   "elevation": 9,
   "moving": 564,
   "elapsed": 564,
-  "likes": 0
+  "likes": 1,
+  "commute": true
  },
  {
   "id": "21378475418",
@@ -5202,22 +5219,7 @@
   "likes": 10,
   "run_type": "workout",
   "description": "",
-  "checked": "2026-12-13",
-  "photos": [
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/2pzcrYyI_sEaHYxCvINpZvNdn6jHsjPJeJ44TRlPg3Q-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/2pzcrYyI_sEaHYxCvINpZvNdn6jHsjPJeJ44TRlPg3Q-2048x1536.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/YztUREHd7AvViUIGf-ztbOpdYOtm0IPP7cwKi9iuQ50-512x384.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/YztUREHd7AvViUIGf-ztbOpdYOtm0IPP7cwKi9iuQ50-2048x1537.jpg"
-   },
-   {
-    "thumb": "https://dgtzuqphqg23d.cloudfront.net/VR1D4Xnw2JXSYyUx1CWaoFaA6s3zdEhtQjT1GHzy2Qs-512x443.jpg",
-    "url": "https://dgtzuqphqg23d.cloudfront.net/VR1D4Xnw2JXSYyUx1CWaoFaA6s3zdEhtQjT1GHzy2Qs-2048x1775.jpg"
-   }
-  ],
-  "photo_count": 3
+  "checked": "2026-12-13"
  },
  {
   "id": "20517536222",
