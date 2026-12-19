@@ -100,8 +100,14 @@ class Pages:
         if not 200 <= response.status_code < 300:
             raise MediaError(f"Cloudflare returned HTTP {response.status_code}")
         body = response.json()
-        if body["success"] is not True:
+        if not isinstance(body, dict) or body.get("success") is not True:
             raise MediaError("Cloudflare request rejected")
+        if path in ("/pages/assets/upload", "/pages/assets/upsert-hashes"):
+            if "result" not in body:
+                print(f"Cloudflare acknowledged {path} without a result field")
+            return
+        if body.get("result") is None:
+            raise MediaError("Missing Cloudflare response result")
         return body["result"]
 
     def publish(self, previous, target, assets):
@@ -113,7 +119,9 @@ class Pages:
         project = self.api(self.project)
         current = project["canonical_deployment"]
         marker = "Garmin media " + manifest_digest(files)
-        message = current["deployment_trigger"]["metadata"].get("commit_message")
+        # A direct upload can lack Git metadata. Only the pinned seed can omit the marker.
+        metadata = (current.get("deployment_trigger") or {}).get("metadata") or {}
+        message = metadata.get("commit_message")
         if message == marker:
             # A prior run may have published successfully before its site update landed.
             deployment = current["id"]
@@ -121,13 +129,14 @@ class Pages:
             original = current["id"] == INITIAL_DEPLOYMENT and not previous["managed"]
             if not original and message != "Garmin media " + manifest_digest(old):
                 raise MediaError("Local file inventory does not match production")
-            jwt = self.api(self.project + "/upload-token")["jwt"]
+            jwt = self.api(self.project + "/upload-token").get("jwt")
             if not jwt:
                 raise MediaError("Missing Pages upload permission")
             hashes = {"hashes": sorted(set(files.values()))}
             missing = self.api("/pages/assets/check-missing", jwt=jwt, json=hashes)
             if not isinstance(missing, list) or not set(missing).issubset(assets):
                 raise MediaError("Pages is missing previously published assets")
+            print(f"Cloudflare: {len(assets)} new image assets, {len(missing)} to upload")
             for key in missing:
                 encoded = base64.b64encode(assets[key].read_bytes()).decode("ascii")
                 self.api("/pages/assets/upload", jwt=jwt, json=[
@@ -157,3 +166,4 @@ class Pages:
             _, raw = download(self.session, ORIGIN + path, {"image/webp"})
             if asset_hash(path, raw) != files[path]:
                 raise MediaError("Published image differs from upload")
+        print(f"Cloudflare: verified {len(files) - len(old)} new public images")

@@ -192,6 +192,20 @@ class GarminMediaTests(unittest.TestCase):
         self.assertEqual(state, self.state)
         self.assertIn("Upload failed", warnings.getvalue())
 
+    def test_pages_accepts_empty_acknowledgements_only_for_asset_writes(self):
+        client = Mock()
+        response = client.request.return_value
+        response.status_code = 200
+        response.json.return_value = {"success": True, "errors": [], "messages": []}
+        publisher = pages.Pages(client)
+        for endpoint in ("upload", "upsert-hashes"):
+            publisher.api("/pages/assets/" + endpoint, jwt="upload", json=[])
+        with self.assertRaisesRegex(pages.MediaError, "result"):
+            publisher.api("/pages/assets/check-missing", jwt="upload", json={})
+        response.json.return_value = {"success": False}
+        with self.assertRaises(pages.MediaError):
+            publisher.api("/pages/assets/upload", jwt="upload", json=[])
+
     def test_pages_sends_complete_manifest_but_uploads_only_missing_bytes_and_retries_safely(self):
         raw = garmin_media.webp("image/jpeg", jpeg())
         path = "/activities/456/" + "b" * 32 + ".webp"
@@ -199,7 +213,7 @@ class GarminMediaTests(unittest.TestCase):
         file = self.root / key
         file.write_bytes(raw)
         target = dict(self.state, managed={path: dict(hash=key, source="a" * 64)})
-        current = dict(id=pages.INITIAL_DEPLOYMENT, deployment_trigger={"metadata": {}})
+        current = dict(id=pages.INITIAL_DEPLOYMENT)
         project = dict(canonical_deployment=current, production_branch="main")
         marker = "Garmin media " + pages.manifest_digest(pages.manifest(target))
         deployed = dict(canonical_deployment=dict(id="new", deployment_trigger={"metadata": {"commit_message": marker}}))
@@ -229,7 +243,7 @@ class GarminMediaTests(unittest.TestCase):
             with self.assertRaises(pages.MediaError):
                 publisher.publish(old, new, {})
         publisher.api.assert_not_called()
-        current = dict(id="unknown", deployment_trigger={"metadata": {}})
+        current = dict(id="unknown")
         publisher.api.return_value = dict(canonical_deployment=current)
         with self.assertRaisesRegex(pages.MediaError, "production"):
             publisher.publish(self.state, target, {})

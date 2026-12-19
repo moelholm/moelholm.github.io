@@ -80,6 +80,9 @@ strength details and run highlights. Check the rendered site before releasing th
 
 `fetch-activities.yml` runs hourly on `master` and can also be started manually on `master`.
 No activation variable is required. Include the reviewed Garmin-only cache in the same release.
+PRs changing only generated activity JSON skip the Netlify preview, which would otherwise
+wait for approval until the bot PR closes. The Pages build still runs after the generated
+update merges. Mixed changes, including importer or template edits, still run PR checks.
 The refresh identifies the owner from known activities still present in Garmin. At least one
 must match and all matches must have the same owner. No separate profile secret is needed.
 Empty or conflicting listings, failed listing requests and inconsistent galleries stop replacement.

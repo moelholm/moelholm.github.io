@@ -26,6 +26,10 @@ MEDIA_ERRORS = (pages.MediaError, garmin.ImportFailure, OSError, ValueError, Key
 
 def warn(error):
     reason = str(error) if isinstance(error, pages.MediaError) else type(error).__name__
+    if isinstance(error, KeyError) and error.args and error.args[0] in (
+            "canonical_deployment", "production_branch", "id", "latest_stage", "environment",
+            "status", "name", "metadataDTO", "url", "activityId", "summaryDTO"):
+        reason = f"missing provider field: {error.args[0]}"
     print(f"::warning::Keeping previous gallery; media sync incomplete ({reason})", file=sys.stderr)
 
 

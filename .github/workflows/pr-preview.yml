@@ -7,6 +7,16 @@ on:
   pull_request:
     branches: [ master ]
     types: [opened, synchronize, reopened]
+    # Generated data PRs merge before GitHub can approve their bot-triggered preview.
+    # Any change outside the generated activity files still builds the full preview.
+    paths-ignore:
+      - 'site/_data/training.json'
+      - 'site/_data/training_history.json'
+      - 'site/_data/garmin_media.json'
+      - 'site/_data/races.json'
+      - 'site/_data/routes/[0-9]+.json'
+      - 'site/assets/race-tracks/[0-9]+.json'
+      - 'site/training/history/[0-9][0-9][0-9][0-9]-[0-9][0-9].json'
 
 permissions:
   contents: read
