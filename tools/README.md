@@ -28,6 +28,10 @@ by `site_id`. Use the normalized gallery receipt with this field.
 Check the number of photos outside the snapshot before switching sources. A photo never makes an
 otherwise ineligible activity public. No activity, sport or run type is read from the previous cache.
 
+Garmin event types `transportation` and `commuting` add the Commute tag without replacing the sport.
+Cycling alone does not imply a commute. Street running is grouped with running. Only Race is imported
+as an explicit run type; the site infers other run types from recorded race dates, name and distance.
+
 Use `elapsedDuration` (including pauses) for activity times, pace, charts and totals.
 If the listing omits it, the importer checks the activity details and stops the refresh if
 neither provides it. Never substitute timer duration or moving time. `movingDuration` is

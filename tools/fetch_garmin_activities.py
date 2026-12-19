@@ -29,7 +29,7 @@ else:
 GARMIN = "https://personal.connectapi.garmin.com"
 IMAGES = "https://moelholm-images.pages.dev/"
 SPORTS = {
-    "running": "run", "treadmill_running": "run", "indoor_running": "run", "track_running": "run",
+    "running": "run", "street_running": "run", "treadmill_running": "run", "indoor_running": "run", "track_running": "run",
     "trail_running": "trail_run", "virtual_running": "virtual_run", "walking": "walk", "hiking": "hike",
     "cycling": "ride", "road_biking": "ride", "mountain_biking": "mountain_bike_ride",
     "gravel_cycling": "gravel_ride", "indoor_cycling": "virtual_ride", "virtual_cycling": "virtual_ride",
@@ -230,19 +230,20 @@ def compact(item, detail, link, photos):
     moving = summary.get("movingDuration")
     if moving is None:
         moving = item.get("movingDuration")
+    commute = event in ("transportation", "commuting")
     # "public" is the site's publication flag, independent of Garmin Connect sharing.
     row = {
         "id": site, "source": "garmin", "public": True,
         "url": f"https://connect.garmin.com/modern/activity/{item['activityId']}",
         "name": activity["activityName"], "date": start.date().isoformat(), "time": start.strftime("%H:%M"),
-        "sport": sport, "non_training": sport == "walk" or sport.endswith("ride") or event == "commuting",
+        "sport": sport, "non_training": sport == "walk" or sport.endswith("ride") or commute,
         "distance": round(measurement(summary.get("distance"), default=0)),
         "elevation": round(measurement(summary.get("elevationGain"), default=0)),
         "moving": round(measurement(moving)) if moving is not None else None,
         "elapsed": round(measurement(elapsed)),
         "likes": int(measurement(item.get("numberOfActivityLikes"), default=0)),
     }
-    if event == "commuting":
+    if commute:
         row["commute"] = True
     if event == "race" and sport.endswith("run"):
         row["run_type"] = "race"
@@ -322,6 +323,7 @@ def collect(session, headers, owner, today, items, links, photos, stage, refresh
     if links.keys() - items.keys():
         raise ImportFailure("Approved Garmin activities missing from listing; reconcile mappings")
     rows, races = [], []
+    transportation = 0
     for key, link in links.items():
         item = items[key]
         if item is None:
@@ -335,6 +337,8 @@ def collect(session, headers, owner, today, items, links, photos, stage, refresh
             if not isinstance(detail, dict):
                 raise ImportFailure("Missing Garmin activity detail")
         row = compact(item, detail, link, photos or {})
+        if event == "transportation":
+            transportation += 1
         if refresh is not None:
             refresh.media[row["id"]] = (item, detail, headers)
             if not event:
@@ -372,7 +376,8 @@ def collect(session, headers, owner, today, items, links, photos, stage, refresh
     rows.sort(key=lambda r: (r["date"], r["time"]), reverse=True)
     races.sort(key=lambda r: (r["date"], r["time"]), reverse=True)
     print(f"Garmin: {len(items) - len(links)} outside mapping, {len(links) - len(rows)} ineligible; "
-          f"{sum('strength_digest' in r for r in rows)} marked strength descriptions")
+          f"{sum('strength_digest' in r for r in rows)} marked strength descriptions; "
+          f"{transportation} transportation events")
     return rows, races
 
 

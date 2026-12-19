@@ -256,6 +256,22 @@ class GarminTests(unittest.TestCase):
                         self.assertEqual(races[0]["start"], [55, 11] if visible else None)
                         self.assertEqual(json.loads(route.read_text())["track"], visible)
 
+    def test_transportation_is_a_commute_without_replacing_the_sport(self):
+        for kind, event, sport, commute in [
+            ("cycling", "transportation", "ride", True),
+            ("cycling", "commuting", "ride", True),
+            ("cycling", "uncategorized", "ride", False),
+            ("running", "transportation", "run", True),
+            ("street_running", "uncategorized", "run", False),
+        ]:
+            with self.subTest(kind=kind, event=event):
+                item, detail = activity(123, kind, event)
+                pages = [response([item]), response([])]
+                rows, _ = self.fetch(*pages, response(detail), *pages)
+                self.assertEqual(rows[0]["sport"], sport)
+                self.assertEqual(rows[0].get("commute", False), commute)
+                self.assertEqual(rows[0]["non_training"], commute or sport == "ride")
+
     def test_only_garmin_classifies_the_activity_even_if_the_mapping_has_old_tags(self):
         item, detail = activity(123, "running", "uncategorized")
         pages = [response([item]), response([])]
