@@ -1,5 +1,22 @@
 [
  {
+  "id": "25448118887",
+  "source": "garmin",
+  "public": true,
+  "url": "https://connect.garmin.com/modern/activity/25448118887",
+  "name": "Website sync test c0c7c40f0c14",
+  "date": "2026-12-19",
+  "time": "23:08",
+  "sport": "walk",
+  "non_training": true,
+  "distance": 10,
+  "elevation": 0,
+  "moving": null,
+  "elapsed": 60,
+  "likes": 0,
+  "description": ""
+ },
+ {
   "id": "25442800245",
   "source": "garmin",
   "public": true,
@@ -7892,7 +7909,7 @@
   "source": "garmin",
   "public": true,
   "url": "https://connect.garmin.com/modern/activity/24105193625",
-  "name": "Cykling",
+  "name": "Morning Ride",
   "date": "2026-08-25",
   "time": "07:03",
   "sport": "ride",
