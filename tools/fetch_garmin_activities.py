@@ -42,6 +42,10 @@ class ImportFailure(RuntimeError):
     """Only use messages safe to show without provider data."""
 
 
+class ListingChanged(ImportFailure):
+    """A concurrent edit invalidated the snapshot before publication."""
+
+
 @dataclass
 class Refresh:
     """Scheduled observations only; never serialize headers or raw Garmin data."""
@@ -151,7 +155,7 @@ def listing(session, headers, owner, today):
         for item in page:
             key = identifier(item["activityId"])
             if key in items:
-                raise ImportFailure("Garmin listing changed during pagination")
+                raise ListingChanged("Garmin listing changed during pagination")
             eligible = item.get("parentId") is None and (owner is None or str(item.get("ownerId")) == owner)
             # Compare only stable fields. Signed avatar URLs can change between pages.
             fields = ("activityId", "ownerId", "startTimeLocal", "activityType", "eventType", "numberOfActivityLikes",
@@ -353,7 +357,7 @@ def collect(session, headers, owner, today, items, links, photos, stage, refresh
         rows.append(row)
     check = listing(session, headers, owner, today)
     if items.keys() != check.keys():
-        raise ImportFailure("Garmin listing or ownership changed; discard snapshot")
+        raise ListingChanged("Garmin activity IDs changed; discard snapshot")
     for key, link in links.items():
         if items[key] == check[key]:
             continue
@@ -362,7 +366,9 @@ def collect(session, headers, owner, today, items, links, photos, stage, refresh
             if refresh is not None:
                 refresh.media.pop(str(link["site_id"]), None)
             continue
-        raise ImportFailure("Garmin listing or ownership changed; discard snapshot")
+        if not items[key] or not check[key] or items[key]["ownerId"] != check[key]["ownerId"]:
+            raise ImportFailure("Garmin activity ownership changed; discard snapshot")
+        raise ListingChanged("Garmin activity fields changed; discard snapshot")
     rows.sort(key=lambda r: (r["date"], r["time"]), reverse=True)
     races.sort(key=lambda r: (r["date"], r["time"]), reverse=True)
     print(f"Garmin: {len(items) - len(links)} outside mapping, {len(links) - len(rows)} ineligible; "

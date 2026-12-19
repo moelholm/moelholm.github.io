@@ -128,8 +128,14 @@ def sync(root, today):
 
 
 def main():
+    root = Path(__file__).resolve().parents[1]
+    today = datetime.now(timezone.utc).date()
     try:
-        sync(Path(__file__).resolve().parents[1], datetime.now(timezone.utc).date())
+        try:
+            sync(root, today)
+        except garmin.ListingChanged as error:
+            print(f"{error}. Retrying once with a fresh snapshot.", flush=True)
+            sync(root, today)
     except garmin.ImportFailure as error:
         print(f"Garmin refresh stopped: {error}", file=sys.stderr)
         return 1

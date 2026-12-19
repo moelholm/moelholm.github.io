@@ -86,6 +86,9 @@ update merges. Mixed changes, including importer or template edits, still run PR
 The refresh identifies the owner from known activities still present in Garmin. At least one
 must match and all matches must have the same owner. No separate profile secret is needed.
 Empty or conflicting listings, failed listing requests and inconsistent galleries stop replacement.
+If an activity is added, removed or edited during the two reads, the job discards that
+snapshot and tries once more from scratch. Ownership failures are not retried. A discarded
+attempt never counts toward deletion or publishes any photos.
 
 Each successful refresh compares two complete listings. A missing activity stays visible
 with its race, route and gallery until a second successful refresh confirms its absence.

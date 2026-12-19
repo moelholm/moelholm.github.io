@@ -161,6 +161,14 @@ class GarminTests(unittest.TestCase):
                     history = json.loads((site / "_data/training_history.json").read_text())
                     self.assertEqual("456" in history["by_id"], expected)
 
+    def test_scheduled_refresh_retries_one_discarded_snapshot_but_not_other_errors(self):
+        changed = importer.ListingChanged("Listing changed")
+        for attempts, expected in [([changed, None], 0), ([changed, changed], 1),
+                                   ([importer.ImportFailure("Invalid owner")], 1)]:
+            with patch.object(sync_garmin, "sync", side_effect=attempts) as sync, redirect_stderr(io.StringIO()):
+                self.assertEqual(sync_garmin.main(), expected)
+                self.assertEqual(sync.call_count, len(attempts))
+
     def test_scheduled_refresh_rejects_an_unmigrated_site_before_reading_credentials(self):
         with TemporaryDirectory() as tmp, patch.object(importer, "authenticate") as auth:
             root = Path(tmp)
@@ -272,7 +280,7 @@ class GarminTests(unittest.TestCase):
         self.assertEqual((rows[0]["elapsed"], rows[0]["moving"]), (650, 540))
         self.assertEqual(rows[0]["description"], item["description"])
         self.assertNotIn("private owner", json.dumps(rows))
-        with self.assertRaises(importer.ImportFailure):
+        with self.assertRaises(importer.ListingChanged):
             self.fetch(*pages, response([dict(item, description="Revised")]), response([]), links=links)
 
     def test_missing_elapsed_requires_detail_and_never_uses_timer_or_moving_time(self):
