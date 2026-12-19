@@ -1,28 +1,5 @@
 [
  {
-  "id": "25448118887",
-  "source": "garmin",
-  "public": true,
-  "url": "https://connect.garmin.com/modern/activity/25448118887",
-  "name": "Website sync test c0c7c40f0c14",
-  "date": "2026-12-19",
-  "time": "23:08",
-  "sport": "walk",
-  "non_training": true,
-  "distance": 10,
-  "elevation": 0,
-  "moving": null,
-  "elapsed": 60,
-  "likes": 0,
-  "description": "",
-  "photos": [
-   {
-    "url": "https://moelholm-images.pages.dev/activities/25448118887/2d3143a196b111fbe96695d2daee8635.webp",
-    "thumb": "https://moelholm-images.pages.dev/activities/25448118887/2d3143a196b111fbe96695d2daee8635.webp"
-   }
-  ]
- },
- {
   "id": "25442800245",
   "source": "garmin",
   "public": true,
@@ -10084,7 +10061,8 @@
   "moving": 0,
   "elapsed": 600,
   "likes": 0,
-  "description": ""
+  "description": "Vacation edition (primarily some lower leg work).\n\nLogged with hevyapp.com\n\nStep Up\nSet 1: 15 reps\nSet 2: 15 reps\nSet 3: 15 reps\n\nStanding Calf Raise\nSet 1: 15 reps\nSet 2: 15 reps\nSet 3: 15 reps",
+  "strength_digest": "c8b18e4195475dc16dc080431dfac708c55a15c36a72cfa30865a569e19bc854"
  },
  {
   "id": "19387682150",
