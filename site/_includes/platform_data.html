@@ -1,0 +1,48 @@
+{%- comment -%}
+Emits all race data and the six-month training base (_data/training.json, written by tools/training_cache.py) as JSON for the dashboard (home), the races page and the training page.
+Route polylines and altitude profiles are only included with routes=true (races page); activity descriptions and photo counts with details=true (training page).
+The photos themselves are in /training/photos.json (training-photos.json), which the training page fetches when a session opens.
+Races are the activities the source flags as races (_data/races.json); a race report linked by site ID only adds
+links, position and place. See platform_race.html.
+{%- endcomment -%}
+{%- assign _reports = site.running | where_exp: "p", "p.tags contains 'race'" | sort: "race_date" | reverse -%}
+{%- assign _races = site.data.races -%}
+{%- assign _sep = "" -%}
+{%- capture platform_json -%}{
+  "races": [
+  {%- for _sr in _races -%}
+    {%- assign _report = nil -%}
+    {%- assign _sid = _sr.id | append: "" -%}
+    {%- for post in _reports -%}
+      {%- assign _pid = post.race_activity_id | append: "" -%}
+      {%- if _pid == _sid -%}{%- assign _report = post -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+    {{ _sep }}{%- if include.details -%}{"date":{{ _sr.date | jsonify }}}{%- else -%}{%- include platform_race.html activity=_sr post=_report routes=include.routes -%}{%- endif -%}
+    {%- assign _sep = "," -%}
+  {%- endfor -%}
+  ],
+  {%- if include.details -%}
+  "archiveMonths": {{ site.data.training_history.months | jsonify }},
+  "archiveThrough": {{ site.data.training_history.through | jsonify }},
+  "runHighlights": {{ site.data.run_highlights | jsonify }},
+  {%- endif -%}
+  "activities": [
+  {%- if include.details or include.training -%}
+  {%- assign _public_training = site.data.training | where: "public", true -%}
+  {%- unless include.details -%}{%- assign _public_training = _public_training | where_exp: "a", "a.non_training != true" -%}{%- endunless -%}
+  {%- for a in _public_training -%}
+    {%- if include.details -%}
+    {"id":{{ a.id | jsonify }},"source":{{ a.source | jsonify }},"name":{{ a.name | jsonify }},"date":{{ a.date | jsonify }},"time":{{ a.time | jsonify }},
+     {% if a.strength_digest %}"strength_digest":{{ a.strength_digest | jsonify }},{% endif %}
+     "url":{{ a.url | jsonify }},"sport":{{ a.sport | jsonify }},"run_type":{{ a.run_type | default: "" | jsonify }},"distance":{{ a.distance | jsonify }},
+     "elevation":{{ a.elevation | jsonify }},"moving":{{ a.moving | jsonify }},"elapsed":{{ a.elapsed | jsonify }},"likes":{{ a.likes | default: 0 | jsonify }},
+      {% if a.commute == true %}"commute":true,{% endif %}"text": {{ a.description | default: "" | jsonify }},"photo_count":{{ a.photos | size }}
+    }
+    {%- else -%}
+    {"date":{{ a.date | jsonify }},"sport":{{ a.sport | jsonify }},"elapsed":{{ a.elapsed | jsonify }}}
+    {%- endif -%}{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+  {%- endif -%}
+  ]
+}{%- endcapture -%}
+<script type="application/json" id="platform-data">{{ platform_json | replace: '<', '\u003c' }}</script>

@@ -1,0 +1,22 @@
+# Signal that a PR closed (including a merge), without credentials or PR code.
+# GitHub restricts pull_request_target on public repositories, so
+# pr-preview-cleanup.yml reacts to this run via workflow_run on master instead.
+name: "PR preview 3 · Signal that the PR closed"
+run-name: "PR #${{ github.event.pull_request.number }} closed"
+on:
+  pull_request:
+    branches: [master]
+    types: [closed]
+
+permissions: {}
+
+jobs:
+  signal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          echo "PR #$PR_NUMBER closed at $HEAD_SHA"

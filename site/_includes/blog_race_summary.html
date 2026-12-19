@@ -1,0 +1,25 @@
+
+<div style="margin-bottom: 1.5rem;">
+  <table style="max-width: 80%; margin: 0 auto; table-layout: fixed;">
+    <colgroup>
+      <col style="width: 30%;">
+      <col style="width: 70%;">
+    </colgroup>    
+    {% for row in include.rows %}
+    {% assign columns = row | split: "|" %}
+    <tr>
+      <td style="word-wrap: break-word; word-break: break-word; overflow-wrap: break-word;">{{ columns[0] | markdownify }}</td>
+      <td style="word-wrap: break-word; word-break: break-word; overflow-wrap: break-word;">{{ columns[1] | markdownify | replace: '<a href="http', '<a target="_new" rel="noopener" href="http' }}</td>
+    </tr>
+    {% endfor %}
+    {%- capture _links -%}{% include external_race_links.html inline=true %}{%- endcapture -%}
+    {%- assign _links = _links | strip -%}
+    {% if _links != empty %}
+    <tr>
+      <td colspan="2" style="word-wrap: break-word; word-break: break-word; overflow-wrap: break-word;">
+        {{ _links }}
+      </td>
+    </tr>
+    {% endif %}
+  </table>
+</div>

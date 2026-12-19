@@ -1,0 +1,59 @@
+---
+layout: default
+---
+<h1>
+  {% if page.published == false %}<span class="badge badge-warning">DRAFT</span> {% endif %}{{ page.title }}
+</h1>
+<div class="post-metadata d-flex align-items-center justify-content-between flex-wrap mb-2">
+  <span>{{ page.date | date_to_string }}</span>
+  {% capture clap_label %}<span class="like-chip__icon" aria-hidden="true">👏</span> <span class="js-like-label">Give a clap</span> <span class="js-like-count" hidden></span>{% endcapture %}
+  <button type="button" class="like-chip like-btn like-btn--top js-like-button" data-like-slug="{{ page.url }}" aria-pressed="false" disabled hidden>
+    {{ clap_label }}
+  </button>
+</div>
+
+
+
+{% if page.published == false %}
+<div class="alert alert-warning" role="alert">
+  <strong>🚧 Draft Mode:</strong> This post is currently in draft mode and will not be visible on the public website until published.
+</div>
+{% endif %}
+
+{% if page.tags != empty %}
+<div class="post-metadata mb-3">
+  {% for tag in page.tags %}
+    {% capture tag_name %}{{ tag }}{% endcapture %}
+    {% include tag_chip.html name=tag_name href="/tags#" size="md" %}
+  {% endfor %}
+  </div>
+{% endif %}
+{% if page.race_date and page.tags contains 'race' %}
+<p class="mb-3"><a class="btn btn-sm btn-outline-primary" href="/races/#{{ page.race_date | date: '%Y' }}-{{ page.slug }}" data-race-link><i class="fa-solid fa-map-location-dot"></i> Race data, route and other editions</a></p>
+{% endif %}
+
+<div class="post spotlight-group">
+  {{ content }}
+</div>
+<div class="post-applause-box">
+  <span role="status" class="js-clap-prompt" hidden>{% if page.tags contains 'race' %}Enjoyed the race report?{% else %}Enjoyed this post?{% endif %}</span>
+  <button type="button" class="like-chip like-btn like-btn--hero js-like-button" data-like-slug="{{ page.url }}" aria-pressed="false" disabled hidden>
+    {{ clap_label }}
+  </button>
+</div>
+{% if page.previous or page.next %}
+<nav class="post-nav" aria-label="More posts">
+  {% if page.previous %}
+  <a class="post-nav__link post-nav__link--prev" href="{{ page.previous.url }}" rel="prev">
+    <span class="post-nav__label">&larr; Previous</span>
+    <span class="post-nav__title">{{ page.previous.title }}</span>
+  </a>
+  {% endif %}
+  {% if page.next %}
+  <a class="post-nav__link post-nav__link--next" href="{{ page.next.url }}" rel="next">
+    <span class="post-nav__label">Next &rarr;</span>
+    <span class="post-nav__title">{{ page.next.title }}</span>
+  </a>
+  {% endif %}
+</nav>
+{% endif %}

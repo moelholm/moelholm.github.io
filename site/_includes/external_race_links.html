@@ -1,0 +1,64 @@
+{%- assign official = page.race_results_official -%}
+{%- assign utmb = page.race_results_utmb -%}
+{%- assign duv = page.race_results_duv -%}
+{%- assign itra = page.race_results_itra -%}
+{%- assign inline = include.inline | default: false -%}
+{%- assign _race_id = page.race_activity_id | append: "" -%}
+{%- assign _activity = site.data.races | where: "id", _race_id | first -%}
+{%- capture _activity_badge -%}
+  {%- if _activity.source == "garmin" -%}
+    <a class="badge result-badge {% if inline %}mr-1{% else %}ml-1{% endif %}" href="{{ _activity.url | escape }}" target="_new" rel="noopener">
+      <i class="fa-solid fa-up-right-from-square"></i> Garmin Connect
+    </a>
+  {%- endif -%}
+{%- endcapture -%}
+{% if official or utmb or duv or itra or _activity_badge != empty %}
+  {% if inline %}
+    {{ _activity_badge }}
+    {% if official %}
+      <a class="badge result-badge result-badge--official mr-1" href="{{ official }}" target="_new" rel="noopener">
+        <i class="fa-solid fa-globe"></i> Official
+      </a>
+    {% endif %}
+    {% if utmb %}
+      <a class="badge result-badge result-badge--utmb mr-1" href="{{ utmb }}" target="_new" rel="noopener">
+        <i class="fa-solid fa-mountain"></i> UTMB
+      </a>
+    {% endif %}
+    {% if itra %}
+      <a class="badge result-badge result-badge--itra mr-1" href="{{ itra }}" target="_new" rel="noopener">
+        <i class="fa-solid fa-shield"></i> ITRA
+      </a>
+    {% endif %}
+    {% if duv %}
+      <a class="badge result-badge result-badge--duv mr-1" href="{{ duv }}" target="_new" rel="noopener">
+        <i class="fa-solid fa-chart-line"></i> DUV
+      </a>
+    {% endif %}
+  {% else %}
+    <div class="external-race-links post-metadata mb-2">
+      <span class="text-muted">Results:</span>
+      {{ _activity_badge }}
+      {% if official %}
+        <a class="badge result-badge result-badge--official ml-1" href="{{ official }}" target="_new" rel="noopener">
+          <i class="fa-solid fa-globe"></i> Official
+        </a>
+      {% endif %}
+      {% if utmb %}
+        <a class="badge result-badge result-badge--utmb ml-1" href="{{ utmb }}" target="_new" rel="noopener">
+          <i class="fa-solid fa-mountain"></i> UTMB
+        </a>
+      {% endif %}
+      {% if itra %}
+        <a class="badge result-badge result-badge--itra ml-1" href="{{ itra }}" target="_new" rel="noopener">
+          <i class="fa-solid fa-shield"></i> ITRA
+        </a>
+      {% endif %}
+      {% if duv %}
+        <a class="badge result-badge result-badge--duv ml-1" href="{{ duv }}" target="_new" rel="noopener">
+          <i class="fa-solid fa-chart-line"></i> DUV
+        </a>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endif %}

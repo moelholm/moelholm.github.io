@@ -1,0 +1,240 @@
+import base64
+import io
+import json
+import os
+import unittest
+from contextlib import redirect_stderr
+from copy import deepcopy
+from datetime import date
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import MagicMock, Mock, patch
+
+from PIL import Image
+
+from tools import fetch_garmin_activities as garmin, garmin_media, image_pages as pages, sync_garmin
+
+
+OLD = "/activities/456/" + "a" * 32 + ".webp"
+ARCHIVE = {"/index.html": "1" * 32, OLD: "2" * 32}
+URL = "https://images.garmin.com/photos/one.jpg?X-Amz-Signature=temporary"
+TODAY = date(2026, 12, 19)
+
+
+def link(path):
+    return {"url": pages.ORIGIN + path, "thumb": pages.ORIGIN + path}
+
+
+def jpeg():
+    out = io.BytesIO()
+    exif = Image.Exif()
+    exif[270] = "private metadata"
+    exif[274] = 6
+    Image.new("RGB", (2400, 1200), "blue").save(out, "JPEG", exif=exif, icc_profile=b"private")
+    return out.getvalue()
+
+
+def image_response(raw, mime="image/jpeg", status=200):
+    response = MagicMock(status_code=status, headers={"Content-Type": mime})
+    response.__enter__.return_value = response
+    response.iter_content.return_value = [raw]
+    return response
+
+
+class GarminMediaTests(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.site = self.root / "site"
+        self.inventory = self.site / garmin_media.INVENTORY
+        self.state = dict(archive=ARCHIVE, managed={}, pending=[])
+        self.row = dict(id="456", source="garmin", public=True, date=TODAY.isoformat(),
+                        url="https://connect.garmin.com/modern/activity/123")
+        garmin.write_training(self.site, [self.row], [dict(self.row, start=None, photos=[])], TODAY)
+        self.inventory.write_text(json.dumps(self.state))
+        for context in (patch.object(pages, "ARCHIVE_DIGEST", pages.manifest_digest(ARCHIVE)),
+                        patch.dict(os.environ, CLOUDFLARE_ACCOUNT_ID="a" * 32,
+                                   CLOUDFLARE_API_TOKEN="cloudflare-key"),
+                        patch.object(garmin, "authenticate", return_value={"Authorization": "garmin-key"})):
+            context.start()
+            self.addCleanup(context.stop)
+
+    def sync(self, urls, *, name="Race", flag=None, client=None, race=True):
+        item = dict(activityId=123, ownerId=45, activityType={"typeKey": "running"},
+                    eventType={"typeKey": "race" if race else "uncategorized"},
+                    startTimeLocal="2026-12-19 10:00:00", hasImages=bool(urls) if flag is None else flag)
+        if not race:
+            garmin.write_training(self.site, [self.row], [], TODAY)
+            item.update(activityName=name, elapsedDuration=110)
+        detail = dict(activityId=123, userProfileId=45, activityName=name, activityTypeDTO=item["activityType"],
+                      eventTypeDTO=item["eventType"], summaryDTO=dict(startTimeLocal=item["startTimeLocal"],
+                      elapsedDuration=110), metadataDTO={"activityImages": [{"url": u} for u in urls]})
+        api = MagicMock()
+        results = ([item], [], detail, [item], []) if race else ([item], [], [item], [], detail)
+        api.request.side_effect = [Mock(status_code=200, **{"json.return_value": result}) for result in results]
+        api.__enter__.return_value = api
+        client = client or MagicMock()
+        client.__enter__.return_value = client
+        with patch.object(garmin.requests, "Session", side_effect=[api, client]):
+            sync_garmin.sync(self.root, TODAY)
+        [row] = json.loads((self.site / "_data/training.json").read_text())
+        if race:
+            [result] = json.loads((self.site / "_data/races.json").read_text())
+            self.assertEqual(result["photos"], row.get("photos", []))
+        return row, json.loads(self.inventory.read_text())
+
+    def test_historical_gallery_stays_unchanged_while_activity_updates(self):
+        self.row["photos"] = [link(OLD)]
+        garmin.write_training(self.site, [self.row], [dict(self.row, start=None)], TODAY)
+        with patch.object(garmin_media, "image_list") as images, patch.object(pages.Pages, "publish") as publish:
+            for race in (True, False):
+                row, state = self.sync([URL], name="Updated", race=race)
+                self.assertEqual(row["name"], "Updated")
+                self.assertEqual(row["photos"], [link(OLD)])
+                self.assertEqual(state, self.state)
+            images.assert_not_called()
+            publish.assert_not_called()
+
+    def test_real_garmin_image_format_even_when_listing_says_no_photos(self):
+        url = "https://garmin-connect-prod.s3.amazonaws.com/photo.jpg?X-Amz-Signature=temporary"
+        client = MagicMock()
+        client.get.return_value = image_response(jpeg(), mime="image/jpg")
+        with patch.object(pages.Pages, "publish") as publish:
+            row, state = self.sync([url], flag=False, client=client, race=False)
+            publish.assert_called_once()
+            [path] = state["managed"]
+            self.assertEqual(row["photos"], [link(path)])
+            self.assertNotIn("temporary", json.dumps([row, state]))
+            self.assertEqual(garmin_media.source_key(url), garmin_media.source_key(url.replace("temporary", "new")))
+            for host in ("other.s3.amazonaws.com", "garmin-connect-prod.s3.amazonaws.com.example.org"):
+                with self.assertRaises(pages.MediaError):
+                    garmin_media.source_key("https://" + host + "/photo.jpg")
+
+    def test_new_backdated_activities_are_checked_immediately_and_history_rotates(self):
+        rows = [{"id": str(i)} for i in range(1, 15)]
+        observations = {r["id"]: ({"activityId": r["id"], "hasImages": False}, None, {}) for r in rows}
+        previous = set(observations) - {"14"}
+        with patch.object(garmin_media, "datetime") as clock, \
+                patch.object(garmin_media, "image_list", return_value=[]) as images:
+            for hour in (11, 12):
+                images.reset_mock()
+                clock.now.return_value.timestamp.return_value = hour * 3600
+                garmin_media.refresh(self.site, self.root / "stage", self.root, None,
+                                     observations, rows, [], previous)
+                checked = [call.args[2]["activityId"] for call in images.call_args_list]
+                self.assertEqual(checked, [str(i) for i in range(1, 11)] + [str(hour), "14"])
+
+    def test_missing_photo_list_cannot_confirm_removal(self):
+        with self.assertRaises(pages.MediaError):
+            garmin_media.image_list(None, {}, {"hasImages": False}, {"metadataDTO": {}})
+
+    def test_incremental_upload_then_unlink_and_restore_without_changing_pages(self):
+        raw = jpeg()
+        client = MagicMock()
+        client.get.return_value = image_response(raw)
+        with patch.object(pages.Pages, "publish") as publish:
+            def inspect(previous, target, assets):
+                self.assertEqual(previous, self.state)
+                self.assertEqual(len(assets), 1)
+                key, file = next(iter(assets.items()))
+                self.assertEqual(pages.asset_hash("photo.webp", file.read_bytes()), key)
+                with Image.open(file) as image:
+                    self.assertEqual((image.format, image.size), ("WEBP", (1024, 2048)))
+                    self.assertFalse(image.getexif())
+                    self.assertFalse({"xmp", "icc_profile", "exif"}.intersection(image.info))
+            publish.side_effect = inspect
+            row, state = self.sync([URL], client=client)
+            client.get.assert_called_once_with(URL, stream=True, allow_redirects=False, timeout=30)
+            [path] = state["managed"]
+            self.assertEqual(row["photos"], [link(path)])
+            self.assertNotIn("temporary", json.dumps([row, state]))
+            self.assertNotIn("images.garmin.com", json.dumps([row, state]))
+            rotated = URL.replace("temporary", "renewed")
+            same, _ = self.sync([rotated], client=client)
+            self.assertEqual(same["photos"], row["photos"])
+            first, pending = self.sync([], client=client)
+            self.assertEqual(first["photos"], row["photos"])
+            self.assertEqual(pending["pending"], [path])
+            second, hidden = self.sync([], client=client)
+            self.assertNotIn("photos", second)
+            self.assertEqual(pages.manifest(hidden), pages.manifest(state))
+            restored, _ = self.sync([rotated], client=client)
+            self.assertEqual(restored["photos"], row["photos"])
+            self.assertEqual(client.get.call_count, 1)
+            publish.assert_called_once()
+
+    def test_incomplete_or_expired_images_cannot_remove_links_or_block_activity_updates(self):
+        client = MagicMock()
+        client.get.side_effect = [image_response(jpeg()), image_response(b"denied", status=403)]
+        with patch.object(pages.Pages, "publish") as publish, redirect_stderr(io.StringIO()) as warnings:
+            row, _ = self.sync([URL], client=client)
+            self.sync([])
+            for urls, flag in [([], True), ([URL.replace("one", "two")], True),
+                               (["https://images.garmin.com.example.org/private"], True)]:
+                updated, state = self.sync(urls, flag=flag, name="Updated", client=client)
+                self.assertEqual(updated["name"], "Updated")
+                self.assertEqual(updated["photos"], row["photos"])
+                self.assertEqual(state["pending"], [])
+            self.assertEqual(client.get.call_count, 2)
+            publish.assert_called_once()
+            self.assertIn("::warning::", warnings.getvalue())
+            self.assertNotIn("temporary", warnings.getvalue())
+
+    def test_failed_publication_never_exposes_unverified_links(self):
+        client = MagicMock()
+        client.get.return_value = image_response(jpeg())
+        with patch.object(pages.Pages, "publish", side_effect=pages.MediaError("Upload failed")), \
+                redirect_stderr(io.StringIO()) as warnings:
+            row, state = self.sync([URL], name="Corrected", client=client)
+        self.assertEqual(row["name"], "Corrected")
+        self.assertNotIn("photos", row)
+        self.assertEqual(state, self.state)
+        self.assertIn("Upload failed", warnings.getvalue())
+
+    def test_pages_sends_complete_manifest_but_uploads_only_missing_bytes_and_retries_safely(self):
+        raw = garmin_media.webp("image/jpeg", jpeg())
+        path = "/activities/456/" + "b" * 32 + ".webp"
+        key = pages.asset_hash(path, raw)
+        file = self.root / key
+        file.write_bytes(raw)
+        target = dict(self.state, managed={path: dict(hash=key, source="a" * 64)})
+        current = dict(id=pages.INITIAL_DEPLOYMENT, deployment_trigger={"metadata": {}})
+        project = dict(canonical_deployment=current, production_branch="main")
+        marker = "Garmin media " + pages.manifest_digest(pages.manifest(target))
+        deployed = dict(canonical_deployment=dict(id="new", deployment_trigger={"metadata": {"commit_message": marker}}))
+        client = MagicMock()
+        client.get.side_effect = [image_response(raw, "image/webp"), image_response(raw, "image/webp")]
+        publisher = pages.Pages(client)
+        publisher.api = Mock(side_effect=[project, {"jwt": "upload"}, [key], None, None, project, {"id": "new"},
+                                        dict(environment="production", latest_stage=dict(name="deploy", status="success")),
+                                        deployed, deployed, deployed])
+        publisher.publish(self.state, target, {key: file})
+        publisher.publish(self.state, target, {key: file})
+        calls = publisher.api.call_args_list
+        [upload] = [c for c in calls if c.args[0].endswith("/upload")]
+        self.assertEqual(base64.b64decode(upload.kwargs["json"][0]["value"]), raw)
+        [deploy] = [c for c in calls if c.args[0].endswith("/deployments")]
+        self.assertEqual(json.loads(deploy.kwargs["files"]["manifest"][1]), {**ARCHIVE, path: key})
+        self.assertEqual(client.get.call_count, 2)
+
+    def test_no_deployment_on_missing_archive_file_stale_inventory_or_removal(self):
+        publisher = pages.Pages(MagicMock())
+        path = "/activities/456/" + "b" * 32 + ".webp"
+        target = dict(self.state, managed={path: dict(hash="3" * 32, source="a" * 64)})
+        publisher.api = Mock()
+        broken = deepcopy(target)
+        del broken["archive"][OLD]
+        for old, new in ((self.state, broken), (target, self.state)):
+            with self.assertRaises(pages.MediaError):
+                publisher.publish(old, new, {})
+        publisher.api.assert_not_called()
+        current = dict(id="unknown", deployment_trigger={"metadata": {}})
+        publisher.api.return_value = dict(canonical_deployment=current)
+        with self.assertRaisesRegex(pages.MediaError, "production"):
+            publisher.publish(self.state, target, {})
+        current["id"] = pages.INITIAL_DEPLOYMENT
+        publisher.api.side_effect = [dict(canonical_deployment=current), {"jwt": "upload"}, [ARCHIVE[OLD]]]
+        with self.assertRaisesRegex(pages.MediaError, "missing"):
+            publisher.publish(self.state, target, {})
+        self.assertFalse(any(c.args[0].endswith("/deployments") for c in publisher.api.call_args_list))
