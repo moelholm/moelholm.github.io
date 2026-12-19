@@ -13,7 +13,7 @@
   "elevation": 9,
   "moving": 539,
   "elapsed": 539,
-  "likes": 1,
+  "likes": 2,
   "commute": true
  },
  {
@@ -30,7 +30,7 @@
   "elevation": 0,
   "moving": 2025,
   "elapsed": 2025,
-  "likes": 7
+  "likes": 9
  },
  {
   "id": "21396866677",
@@ -46,7 +46,7 @@
   "elevation": 0,
   "moving": 665,
   "elapsed": 665,
-  "likes": 4
+  "likes": 5
  },
  {
   "id": "21396667838",
@@ -62,7 +62,7 @@
   "elevation": 0,
   "moving": 4369,
   "elapsed": 4369,
-  "likes": 3
+  "likes": 4
  },
  {
   "id": "21395704698",
@@ -78,7 +78,7 @@
   "elevation": 17,
   "moving": 488,
   "elapsed": 488,
-  "likes": 1,
+  "likes": 2,
   "commute": true
  },
  {
@@ -114,7 +114,7 @@
   "elevation": 47,
   "moving": 7172,
   "elapsed": 7207,
-  "likes": 11,
+  "likes": 12,
   "description": "",
   "checked": "2026-12-19",
   "photos": [
