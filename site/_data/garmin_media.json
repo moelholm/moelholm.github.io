@@ -5663,6 +5663,27 @@
   "/activities/9937458430/bb7a7ba51a3e073440ce85c41185d237.webp": "ce56aece0f258f9d05a90620f46ee8d2",
   "/index.html": "6ba758df90578a62468ac5eff4418a30"
  },
- "managed": {},
+ "managed": {
+  "/activities/25441969415/33c0610620d770be0a30dba0e8e9e12a.webp": {
+   "hash": "ec2aa33878c59bd06b2d84988bbab032",
+   "source": "7b3038f4160342150d6b319463ab9fefbcc7f54a64e5d63513e8ae893a86d87d"
+  },
+  "/activities/25441976527/5ce7eceadf2eb0e656b010afcdd74e20.webp": {
+   "hash": "57bb392dd2d53f55d0e026583c5e69c0",
+   "source": "9784457bd35386f002c50b171ec0f1e52d0c87aa9e2acaf54171a7d2b9d4e906"
+  },
+  "/activities/25441976527/cdfdf78463326061a918dbee9fe52634.webp": {
+   "hash": "9acb491cd9f1535daa72c1fb25e94f43",
+   "source": "d76e1258a77e8972fafd6d08cfd594be7a76140064fde5e49357c140e40656db"
+  },
+  "/activities/25442407444/53afcc0a55c7fc0a5bd1b818841c3a0c.webp": {
+   "hash": "8f0032622f02360d558fddffd5e9f316",
+   "source": "174166801c475e2eece7a249e6e19c5b581dcbf4c40782cab141d5e8762a63a2"
+  },
+  "/activities/25448118887/2d3143a196b111fbe96695d2daee8635.webp": {
+   "hash": "ba3a63bff71d1dea6efb21713ce84ed0",
+   "source": "b349ff4bee3b7e3552dc1493fe9b04b416b0d9722d19a2b7caf18d945eef2bf9"
+  }
+ },
  "pending": []
 }

@@ -14,7 +14,13 @@
   "moving": null,
   "elapsed": 60,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "photos": [
+   {
+    "url": "https://moelholm-images.pages.dev/activities/25448118887/2d3143a196b111fbe96695d2daee8635.webp",
+    "thumb": "https://moelholm-images.pages.dev/activities/25448118887/2d3143a196b111fbe96695d2daee8635.webp"
+   }
+  ]
  },
  {
   "id": "25442800245",
@@ -48,7 +54,13 @@
   "moving": 2014,
   "elapsed": 2025,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "photos": [
+   {
+    "url": "https://moelholm-images.pages.dev/activities/25442407444/53afcc0a55c7fc0a5bd1b818841c3a0c.webp",
+    "thumb": "https://moelholm-images.pages.dev/activities/25442407444/53afcc0a55c7fc0a5bd1b818841c3a0c.webp"
+   }
+  ]
  },
  {
   "id": "25441976527",
@@ -66,7 +78,17 @@
   "elapsed": 660,
   "likes": 0,
   "description": "Logged with hevyapp.com\n\nFarmers Walk\nSet 1: 28 kg - 52 m\nSet 2: 28 kg - 52 m\nSet 3: 28 kg - 52 m\nSet 4: 28 kg - 52 m",
-  "strength_digest": "468132f2cef6ba01db1520dd44f6aca2e352833c0d728f2afcd4369f785ea87e"
+  "strength_digest": "468132f2cef6ba01db1520dd44f6aca2e352833c0d728f2afcd4369f785ea87e",
+  "photos": [
+   {
+    "url": "https://moelholm-images.pages.dev/activities/25441976527/5ce7eceadf2eb0e656b010afcdd74e20.webp",
+    "thumb": "https://moelholm-images.pages.dev/activities/25441976527/5ce7eceadf2eb0e656b010afcdd74e20.webp"
+   },
+   {
+    "url": "https://moelholm-images.pages.dev/activities/25441976527/cdfdf78463326061a918dbee9fe52634.webp",
+    "thumb": "https://moelholm-images.pages.dev/activities/25441976527/cdfdf78463326061a918dbee9fe52634.webp"
+   }
+  ]
  },
  {
   "id": "25441969415",
@@ -84,7 +106,13 @@
   "elapsed": 4320,
   "likes": 0,
   "description": "Logged with hevyapp.com\n\nDeadlift (Barbell)\nSet 1: 20 kg x 10 [Warm-up]\nSet 2: 40 kg x 5 [Warm-up]\nSet 3: 60 kg x 4 [Warm-up]\nSet 4: 80 kg x 2 [Warm-up]\nSet 5: 95 kg x 1 [Warm-up]\nSet 6: 98 kg x 3 @ 8.5 rpe\nSet 7: 88 kg x 3 @ 8 rpe\nSet 8: 88 kg x 3 @ 8 rpe\n\nOverhead Press (Barbell)\nSet 1: 20 kg x 8 [Warm-up]\nSet 2: 30 kg x 5 [Warm-up]\nSet 3: 40 kg x 1 [Warm-up]\nSet 4: 46 kg x 4 @ 8.5 rpe\nSet 5: 41 kg x 4 @ 8.5 rpe\nSet 6: 41 kg x 4\nSet 7: 41 kg x 4 @ 9 rpe\n\nPause Squat (Barbell)\n\"Reps 🔁 3/4\"\nSet 1: 20 kg x 8 [Warm-up]\nSet 2: 40 kg x 5 [Warm-up]\nSet 3: 50 kg x 3\nSet 4: 50 kg x 3\nSet 5: 50 kg x 3\n\nBench Press (Barbell)\n\"Next: 5 Reps 25/26 December\"\nSet 1: 20 kg x 8 [Warm-up]\nSet 2: 40 kg x 5 [Warm-up]\nSet 3: 50 kg x 3 [Warm-up]\nSet 4: 60 kg x 4 @ 7.5 rpe\nSet 5: 60 kg x 4 @ 7.5 rpe\nSet 6: 60 kg x 4 @ 7.5 rpe\n\nPull Up\nSet 1: 7 reps @ 9 rpe\nSet 2: 6 reps @ 9 rpe\nSet 3: 6 reps @ 9.5 rpe",
-  "strength_digest": "389a54154ad2a8ecb0bd1331203691989cdc8703faff1cc19810cc0cc6ef90b4"
+  "strength_digest": "389a54154ad2a8ecb0bd1331203691989cdc8703faff1cc19810cc0cc6ef90b4",
+  "photos": [
+   {
+    "url": "https://moelholm-images.pages.dev/activities/25441969415/33c0610620d770be0a30dba0e8e9e12a.webp",
+    "thumb": "https://moelholm-images.pages.dev/activities/25441969415/33c0610620d770be0a30dba0e8e9e12a.webp"
+   }
+  ]
  },
  {
   "id": "25440882530",
