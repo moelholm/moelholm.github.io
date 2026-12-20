@@ -53,6 +53,7 @@ class Refresh:
     media: dict = field(default_factory=dict)
     unclassified: set = field(default_factory=set)
     uncertain_routes: set = field(default_factory=set)
+    activity_aliases: dict = field(default_factory=dict)
 
 
 def ssm_key(client):
@@ -143,10 +144,12 @@ def owner_links(items, existing, reserved=()):
     return links
 
 
-def listing(session, headers, owner, today):
+def listing(session, headers, owner, today, *, day_with_children=False):
     items = {}
     while True:
         params = {"start": len(items), "limit": 99, "endDate": today.isoformat(), "excludeChildren": "true"}
+        if day_with_children:
+            params.update(startDate=today.isoformat(), excludeChildren="false")
         page = request(session, "GET", GARMIN + "/activitylist-service/activities/search/activities",
                        headers, params).json()
         if not isinstance(page, list):
@@ -159,7 +162,7 @@ def listing(session, headers, owner, today):
                 raise ListingChanged("Garmin listing changed during pagination")
             eligible = item.get("parentId") is None and (owner is None or str(item.get("ownerId")) == owner)
             # Compare only stable fields. Signed avatar URLs can change between pages.
-            fields = ("activityId", "ownerId", "startTimeLocal", "activityType", "eventType", "numberOfActivityLikes",
+            fields = ("activityId", "ownerId", "startTimeLocal", "startTimeGMT", "activityType", "eventType", "numberOfActivityLikes",
                       "activityName", "description", "duration", "distance", "elevationGain", "movingDuration",
                       "elapsedDuration", "hasImages", "hasPolyline")
             items[key] = {k: item[k] for k in fields if k in item} if eligible else None
@@ -322,6 +325,72 @@ def race_route(session, headers, key, race, detail, link, stage, *, has_polyline
     return confirmed
 
 
+HILL_PARENT = "10707230361"
+HILL_ORIGINALS = (HILL_PARENT, "10707230287", "10707230289")
+HILL_LINKS = (*HILL_ORIGINALS, "8724612498", "8724612603")
+HILL_COOLDOWN = "10707231383"
+HILL_START = datetime(2023, 3, 16, 14, 34, 16, tzinfo=timezone.utc)
+HILL_DAY = HILL_START.date()
+
+
+def starts_at_hill_session(item):
+    if not item.get("startTimeGMT"):
+        return False
+    start = datetime.fromisoformat(item["startTimeGMT"])
+    if start.tzinfo is None:
+        start = start.replace(tzinfo=timezone.utc)
+    return start == HILL_START
+
+
+def hill_candidates(items):
+    result = set()
+    for key, item in items.items():
+        if not item or key in HILL_ORIGINALS or key == HILL_COOLDOWN:
+            continue
+        if not item["startTimeLocal"].startswith(HILL_DAY.isoformat()):
+            continue
+        if starts_at_hill_session(item) or item.get("activityName") == "Hill repeats":
+            result.add(key)
+    return result
+
+
+def hill_replacement(session, headers, owner, items, existing, aliases):
+    """Resolve the one historical multisport recording, never other activities by similarity."""
+    if HILL_PARENT not in existing and not aliases:
+        return {}
+    candidates = hill_candidates(items)
+    if items.get(HILL_PARENT) and not aliases and not candidates and not any(items.get(k) for k in HILL_ORIGINALS[1:]):
+        return {}
+    if any(key in items for key in HILL_ORIGINALS):
+        raise ImportFailure("Original multisport activity overlaps its replacement")
+
+    # The normal listing excludes children, so it cannot prove that both legs disappeared.
+    day = listing(session, headers, owner, HILL_DAY, day_with_children=True)
+    if (any(key in day for key in HILL_ORIGINALS) or not day.get(HILL_COOLDOWN)
+            or day[HILL_COOLDOWN] != items.get(HILL_COOLDOWN) or hill_candidates(day) != candidates):
+        raise ImportFailure("Cannot confirm the complete multisport replacement day")
+    if aliases:
+        key = aliases.get(HILL_PARENT)
+        if (not key or aliases != dict.fromkeys(HILL_LINKS, key) or key not in existing
+                or existing[key]["site_id"] != key or not items.get(key) or day.get(key) != items[key]
+                or candidates - {key}):
+            raise ImportFailure("Previously linked trail run missing or ambiguous")
+        return aliases
+    if len(candidates) != 1:
+        raise ImportFailure("Expected exactly one new trail run for the multisport replacement")
+    key, = candidates
+    item = items[key]
+    if (key in existing or key in HILL_LINKS or day.get(key) != item or not starts_at_hill_session(item)
+            or item["activityType"]["typeKey"] != "trail_running" or item.get("activityName") != "Hill repeats"
+            or round(measurement(item.get("distance")) * 100) != 985802
+            or round(measurement(item.get("duration")) * 1000) != 3723821
+            or round(measurement(item.get("elapsedDuration")) * 1000) != 3723821
+            or run_type((item.get("eventType") or {}).get("typeKey"),
+                        description_tags(item.get("description") or "")) != "workout"):
+        raise ImportFailure("Trail run does not match the verified multisport recording")
+    return dict.fromkeys(HILL_LINKS, key)
+
+
 def fetch(session, config, today, *, use_ssm=False, photos=None, stage=None, refresh=None):
     include_all = config.get("all_owner_activities") is True
     owner = identifier(config["owner_id"]) if "owner_id" in config or not include_all else None
@@ -338,6 +407,8 @@ def fetch(session, config, today, *, use_ssm=False, photos=None, stage=None, ref
             raise ImportFailure("Mapped Garmin activity missing; reconcile mappings")
         if any(items[key] is None for key in links.keys() & items.keys()):
             raise ImportFailure("Mapped Garmin activity missing or no longer owned; reconcile mappings")
+        if refresh is not None:
+            refresh.activity_aliases = hill_replacement(session, headers, owner, items, links, refresh.activity_aliases)
         links = owner_links(items, links, config.get("reserved_site_ids", []))
     return collect(session, headers, owner, today, items, links, photos, stage, refresh)
 

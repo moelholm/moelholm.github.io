@@ -49,7 +49,7 @@ def read_seed(site):
                 photos.setdefault(sid, []).append(photo)
     if not links or by_id != history["by_id"]:
         raise garmin.ImportFailure("Empty or inconsistent activity archive")
-    return dict(activities=links, all_owner_activities=True), photos, previous, history.get("pending_removals", {})
+    return dict(activities=links, all_owner_activities=True), photos, previous, history
 
 
 def retain_unconfirmed(site, stage, previous, old_races, rows, races, pending, refresh):
@@ -98,7 +98,8 @@ def retain_unconfirmed(site, stage, previous, old_races, rows, races, pending, r
 
 def sync(root, today):
     site = root / "site"
-    config, photos, previous, pending = read_seed(site)
+    config, photos, previous, history = read_seed(site)
+    pending = history.get("pending_removals", {})
     previous_races = {race["id"]: race for race in json.loads((site / "_data/races.json").read_text())}
     for race in previous_races.values():
         if race["id"] not in previous:
@@ -107,11 +108,20 @@ def sync(root, today):
             raise garmin.ImportFailure("Race gallery does not match the activity archive")
     with TemporaryDirectory(dir=root, prefix=".garmin-sync-") as work, requests.Session() as session:
         stage = Path(work) / "site"
-        refresh = garmin.Refresh()
+        refresh = garmin.Refresh(activity_aliases=history.get("activity_aliases", {}))
         rows, races = garmin.fetch(session, config, today, use_ssm=True, photos=photos, stage=stage, refresh=refresh)
         for records in (rows, races):
             if any(row.get("photos", []) != photos.get(row["id"], []) for row in records):
                 raise garmin.ImportFailure("Activity gallery changed during refresh")
+        # An explicitly verified replacement must not coexist with the old row for one refresh.
+        if refresh.activity_aliases:
+            if any(row["id"] in refresh.activity_aliases for row in rows):
+                raise garmin.ImportFailure("Replacement link conflicts with an existing session")
+            for sid in refresh.activity_aliases.keys() & previous.keys():
+                if (previous[sid]["url"].rsplit("/", 1)[1] not in garmin.HILL_ORIGINALS
+                        or sid in photos or sid in previous_races):
+                    raise garmin.ImportFailure("Unexpected session, gallery or race at a replacement link")
+                del previous[sid]
         pending = retain_unconfirmed(site, stage, previous, previous_races, rows, races, pending, refresh)
         outputs = OUTPUTS
         try:
@@ -120,7 +130,8 @@ def sync(root, today):
             garmin_media.warn(error)
         else:
             outputs += (garmin_media.INVENTORY,)
-        garmin.write_training(stage, rows, races, today, pending_removals=pending)
+        garmin.write_training(stage, rows, races, today, pending_removals=pending,
+                              activity_aliases=refresh.activity_aliases)
         for directory in ("assets/race-tracks", "_data/routes"):
             (stage / directory).mkdir(parents=True, exist_ok=True)
             (stage / directory / ".gitkeep").touch()

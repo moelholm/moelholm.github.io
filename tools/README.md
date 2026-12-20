@@ -48,6 +48,8 @@ In Training, **# Tags** lists counts within the current results. Combine tags to
 or choose **All years** to include the archive. Links repeat `tag` for each selection, e.g.
 `/training/?view=years&sport=Running&type=long&tag=mors2027&tag=night`. Period personal bests
 follow the filters; unfiltered all-time comparisons are hidden when filtering by tag.
+The tag picker is hidden if there are no more free tags to select. Selected tags remain removable,
+including when another filter reduces the result to zero sessions.
 
 Use `elapsedDuration` (including pauses) for activity times, pace, charts and totals.
 If the listing omits it, the importer checks the activity details and stops the refresh if
@@ -117,6 +119,18 @@ The first observation is stored as a site ID in `training_history.json` under `p
 two reads in the same run count only once. Reappearance clears the pending removal.
 An explicit change from Race to another event immediately removes the race and its map,
 not the training session. An omitted event type does not count as a change.
+
+The scheduled refresh has one explicit replacement rule for the March 16, 2023 multisport
+recording. While the original is present alone, it imports normally. Before accepting its
+replacement, the importer also pages through that day **including children**. The parent and
+both legs must be absent, the separate cooldown must still be present, and exactly one new
+standalone trail run must match the original UTC start, distance to the centimetre, timer and
+elapsed times to the millisecond, the name `Hill repeats` and `#workout`. An incomplete or
+ambiguous replacement stops publication before the archive or galleries change.
+The same refresh retires the old row without the normal deletion delay and writes the five
+old link IDs to `training_history.json` under `activity_aliases`. Later refreshes keep the
+bound ID even after title edits, never rediscover another target. The aliases only resolve
+Training links; they do not add activities to the archive, charts or totals.
 
 A missing GPS track follows the same two-refresh rule without removing the race. A failed
 download or unreadable recording keeps the last good route and does not confirm removal.

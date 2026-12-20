@@ -8,6 +8,7 @@ links, position and place. See platform_race.html.
 {%- capture platform_json -%}{
   {%- if include.details -%}
   "archiveMonths": {{ site.data.training_history.months | jsonify }},
+  "activityAliases": {{ site.data.training_history.activity_aliases | jsonify }},
   "archiveThrough": {{ site.data.training_history.through | jsonify }},
   "runHighlights": {{ site.data.run_highlights | jsonify }},
   {%- else -%}

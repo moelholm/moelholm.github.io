@@ -161,6 +161,86 @@ class GarminTests(unittest.TestCase):
                     history = json.loads((site / "_data/training_history.json").read_text())
                     self.assertEqual("456" in history["by_id"], expected)
 
+    def test_trail_replacement_discovers_one_new_id_and_preserves_old_links_across_refreshes(self):
+        day = "2023-03-16"
+        old_ids = {"8724612498", "8724612603", "10707230361", "10707230287", "10707230289"}
+
+        def run(key, sport, name, distance, start):
+            item, _ = activity(key, sport, day=day)
+            return dict(item, activityName=name, distance=distance, startTimeGMT=f"{day} {start}",
+                        startTimeLocal=f"{day} {int(start[:2]) + 1}{start[2:]}",
+                        duration=3723.8209075927734, elapsedDuration=3723.8209075927734)
+
+        old = run(10707230361, "multi_sport", "Billund Multisport", 9858.020202636719, "14:34:16")
+        cooldown = run(10707231383, "trail_running", "Cool down", 4061, "15:36:00")
+        new = dict(run(99123456789, "trail_running", "Hill repeats", 9858.020202636719, "14:34:16"),
+                   description="Session notes\n#workout")
+        duplicate = dict(new, activityId=99123456790)
+        with TemporaryDirectory() as tmp, patch.object(importer, "authenticate", return_value={}), \
+                patch.object(importer.requests, "Session") as client, \
+                patch.object(sync_garmin.garmin_media, "refresh", side_effect=FileNotFoundError):
+            client.return_value.__enter__.return_value = self.session
+            root, site = Path(tmp), Path(tmp) / "site"
+            original = importer.compact(old, None, link(10707230361, "10707230361", description=True), {})
+            separate = importer.compact(cooldown, None, link(10707231383, "8724612601", description=True), {})
+            importer.write_training(site, [separate, original], [], TODAY)
+            archive = site / "training/history/2023-03.json"
+            history = site / "_data/training_history.json"
+
+            def refresh(*items, day_rows=None, failure=None):
+                def read(method, url, **kwargs):
+                    params = kwargs["params"]
+                    if params["excludeChildren"] == "true":
+                        return response([] if params["start"] else [*items, cooldown])
+                    self.assertEqual((params["startDate"], params["endDate"]), (day, day))
+                    if failure:
+                        return response([], failure)
+                    rows = day_rows if day_rows is not None else [*items, cooldown]
+                    return response(rows[params["start"]:params["start"] + 1])
+                self.session.request.side_effect = read
+                sync_garmin.sync(root, TODAY)
+
+            def reject(*items, **kwargs):
+                before = (archive.read_bytes(), history.read_bytes())
+                with self.assertRaises(importer.ImportFailure):
+                    refresh(*items, **kwargs)
+                self.assertEqual((archive.read_bytes(), history.read_bytes()), before)
+
+            refresh(old)
+            self.assertEqual(json.loads(archive.read_text()), [separate, original])
+            self.assertNotIn("activity_aliases", json.loads(history.read_text()))
+            reject(old, new)
+            reject()
+            reject(new, duplicate)
+            for change in [dict(description=""), dict(description="#workout #longrun"), dict(distance=9858.01),
+                           dict(elapsedDuration=3723.822), dict(duration=3723.820), dict(activityName="Another run"),
+                           dict(startTimeGMT=day + " 14:34:17"), dict(parentId=42), dict(ownerId=99),
+                           dict(activityType={"typeKey": "running"})]:
+                with self.subTest(change=change):
+                    reject(dict(new, **change))
+            for key in [10707230361, 10707230287, 10707230289]:
+                reject(new, day_rows=[new, cooldown, dict(old, activityId=key, parentId=10707230361)])
+            reject(new, day_rows=[new])
+            reject(new, day_rows=[cooldown])
+            reject(new, day_rows=[new, cooldown, duplicate])
+            reject(new, failure=503)
+            for _ in range(2):
+                refresh(new)
+                rows = json.loads(archive.read_text())
+                self.assertEqual(rows[0], separate)
+                self.assertEqual([(r["id"], r["run_type"]) for r in rows],
+                                 [("8724612601", "easy"), ("99123456789", "workout")])
+                self.assertEqual(sum(r["distance"] for r in rows), 13919)
+                index = json.loads(history.read_text())
+                self.assertEqual(index["activity_aliases"], dict.fromkeys(old_ids, "99123456789"))
+                self.assertEqual(set(index["by_id"]), {"8724612601", "99123456789"})
+                self.assertNotIn("pending_removals", index)
+            reject(duplicate)
+            reject(new, duplicate)
+            reject(old, new)
+            refresh(dict(new, activityName="Updated title"))
+            self.assertEqual(json.loads(history.read_text())["activity_aliases"], dict.fromkeys(old_ids, "99123456789"))
+
     def test_scheduled_refresh_retries_one_discarded_snapshot_but_not_other_errors(self):
         changed = importer.ListingChanged("Listing changed")
         for attempts, expected in [([changed, None], 0), ([changed, changed], 1),

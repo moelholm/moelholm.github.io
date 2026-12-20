@@ -290,6 +290,31 @@ test("free tags combine across sports, narrow run types and survive a shared URL
   expect(problems).toEqual([]);
 });
 
+test("the tag picker disappears when there are no free tags left to choose", async ({ page }) => {
+  await page.goto("/training/?sport=Strength");
+  const toggle = page.locator("[data-toggle-tags]");
+  const search = page.locator("[data-tag-search]");
+  await expect(page.locator("[data-summary]")).toHaveText("3 sessions");
+  await expect(toggle).toBeHidden();
+  await page.locator('[data-sports] [data-value="Running"]').click();
+  await toggle.click();
+  await search.fill("unmatched");
+  await expect(search).toBeVisible();
+  await search.fill("");
+  await page.locator('[data-run-types] [data-value="workout"]').click();
+  await page.locator('[data-tag-options] [data-tag="night"]').click();
+  await page.locator('[data-tag-options] [data-tag="mors2027"]').click();
+  await expect(toggle).toBeHidden();
+  await expect(search).toBeHidden();
+  await page.locator('[data-sports] [data-value="Strength"]').click();
+  await expect(page.locator("[data-summary]")).toHaveText("0 sessions");
+  await page.getByRole("button", { name: "Clear tags" }).click();
+  await expect(toggle).toBeHidden();
+  await page.locator('[data-sports] [data-value="Running"]').click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle).toBeVisible();
+});
+
 test("all years combines tagged archive and recent sessions and keeps tags on drill-down", async ({ page, problems }) => {
   await page.goto("/training/?tag=Mors2027&tag=night&tag=night&tag=workout");
   await expect(sessions(page)).toHaveCount(1);
@@ -490,6 +515,18 @@ test("stale strength data never replaces the original notes", async ({ page }) =
   await expect(dialog.getByRole("link", { name: "Open on Garmin Connect" })).toBeVisible();
   await expect(dialog).toContainText("Morning notes");
   await expect(dialog).toContainText("Next time: 60m");
+});
+
+test("old activity links resolve to one archived session without adding sessions to the totals", async ({ page, problems }) => {
+  for (const id of ["810001", "810002", "810003", "810004", "810005"]) {
+    await page.goto(`/training/?activity=${id}`);
+    await expect(page.locator("[data-activity-dialog] h2")).toHaveText("Synthetic test session 920016");
+    await expect(page).toHaveURL(/activity=920016$/);
+  }
+  await page.goto("/training/?view=year&date=2025-01-01&activity=920012");
+  await expect(page.locator("[data-activity-dialog] h2")).toHaveText("Synthetic test session 920012");
+  await expect(page.locator("[data-summary]")).toHaveText(`${archive.length} sessions`);
+  expect(problems).toEqual([]);
 });
 
 test("loads history only on demand and drills into the first month and week", async ({ page, problems }) => {

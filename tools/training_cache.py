@@ -5,7 +5,7 @@ from datetime import date, timedelta
 TRAINING_DAYS = 183
 
 
-def write_training(site, rows, races, today, log=print, *, pending_removals=None):
+def write_training(site, rows, races, today, log=print, *, pending_removals=None, activity_aliases=None):
     recent_from = today - timedelta(days=TRAINING_DAYS - 1)
     target = site / "_data" / "training.json"
     history = site / "training" / "history"
@@ -31,6 +31,8 @@ def write_training(site, rows, races, today, log=print, *, pending_removals=None
                "by_id": {r["id"]: month for month, activities in months.items() for r in activities}}
     if pending_removals:
         archive["pending_removals"] = pending_removals
+    if activity_aliases:
+        archive["activity_aliases"] = activity_aliases
     target.parent.mkdir(parents=True, exist_ok=True)
     write(target.with_name("training_history.json"), archive)
     write(target.with_name("races.json"), races)

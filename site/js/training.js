@@ -44,6 +44,7 @@
     var date = C.trainingAnchor(q.get("date"), today, start);
     if (q.get("view") === "history") { view = "year"; date = start; }
     var activity = /^\d+$/.test(q.get("activity") || "") ? q.get("activity") : "";
+    if (DATA.activityAliases && Object.hasOwn(DATA.activityAliases, activity)) activity = DATA.activityAliases[activity];
     var page = Number(q.get("page"));
     state = { view: view, anchor: date, sport: q.get("sport") || "", runType: q.get("type") || "", exercise: q.get("exercise") || "", activity: activity,
       metric: q.get("metric") === "distance" ? "distance" : "time", page: Number.isSafeInteger(page) && page > 0 ? page : 1 };
@@ -102,6 +103,7 @@
   }
 
   var tagSearch = $("[data-tag-search]"), tagPanel = $("#training-tags"), tagToggle = $("[data-toggle-tags]");
+  var tagCounts = new Map();
   function showTags(open) {
     tagPanel.hidden = !open;
     tagToggle.setAttribute("aria-expanded", String(open));
@@ -109,25 +111,27 @@
     if (open) {
       renderTagOptions();
       tagSearch.focus();
-    } else tagToggle.focus();
+    } else if (!tagToggle.hidden) tagToggle.focus();
   }
   function renderTagOptions() {
-    var counts = new Map(), term = tagSearch.value.trim().replace(/^#/, "").normalize().toLowerCase();
-    sessionsIn(range()).filter(matches).forEach(function (a) {
-      (a.tags || []).forEach(function (tag) {
-        if (!state.tags.includes(tag)) counts.set(tag, (counts.get(tag) || 0) + 1);
-      });
-    });
-    var tags = Array.from(counts.keys()).filter(function (tag) { return tag.includes(term); })
-      .sort(function (a, b) { return counts.get(b) - counts.get(a) || a.localeCompare(b); });
+    var term = tagSearch.value.trim().replace(/^#/, "").normalize().toLowerCase();
+    var tags = Array.from(tagCounts.keys()).filter(function (tag) { return tag.includes(term); })
+      .sort(function (a, b) { return tagCounts.get(b) - tagCounts.get(a) || a.localeCompare(b); });
     $("[data-tag-options]").innerHTML = tags.map(function (tag) {
-      return '<button type="button" class="pf-pill" data-tag="' + esc(tag) + '">#' + esc(tag) + " (" + counts.get(tag) + ")</button>";
+      return '<button type="button" class="pf-pill" data-tag="' + esc(tag) + '">#' + esc(tag) + " (" + tagCounts.get(tag) + ")</button>";
     }).join("");
     $("[data-tag-hint]").textContent = tags.length ? "Sessions must match all selected tags." :
-      term ? "No matching tags. Try another search." : state.tags.length ? "No more tags for these filters." :
-      "No tags in this selection. Try All years or another sport.";
+      "No matching tags. Try another search.";
   }
-  function renderTags() {
+  function renderTags(period) {
+    tagCounts.clear();
+    period.filter(matches).forEach(function (a) {
+      (a.tags || []).forEach(function (tag) {
+        if (!state.tags.includes(tag)) tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
+      });
+    });
+    tagToggle.hidden = !tagCounts.size;
+    if (tagToggle.hidden) showTags(false);
     var selected = $("[data-selected-tags]");
     selected.hidden = !state.tags.length;
     selected.innerHTML = state.tags.map(function (tag) {
@@ -197,6 +201,7 @@
     var sports = [["", "All"]].concat(groups.parts.map(function (g) { return [g.label, g.label]; }));
     if (state.sport && !sports.some(function (o) { return o[0] === state.sport; })) sports.push([state.sport, state.sport]);
     pills("[data-sports]", "sport", sports);
+    renderTags(groups.period);
     var strip = $("[data-sports]"), selected = strip.querySelector(".is-active");
     strip.scrollLeft = selected.offsetLeft - strip.offsetLeft - (strip.clientWidth - selected.offsetWidth) / 2;
     // Run types only make sense once running is picked.
@@ -206,7 +211,6 @@
     }
     $("[data-run-types]").hidden = state.sport !== "Running";
     pills("[data-run-types]", "runType", [["", "All runs"]].concat(runTypes.map(function (g) { return [g.type, g.label]; })), true);
-    renderTags();
   }
 
   // The previous week or month; cut to the same number of days while the current one is still running.
@@ -839,8 +843,9 @@
       var tags = !tag ? [] : state.tags.includes(tag) ? state.tags.filter(function (t) { return t !== tag; }) : state.tags.concat(tag);
       tagSearch.value = "";
       update({ tags: tags });
-      if (tagPanel.hidden) tagToggle.focus();
-      else tagSearch.focus();
+      if (!tagPanel.hidden) tagSearch.focus();
+      else if (!tagToggle.hidden) tagToggle.focus();
+      else ($("[data-selected-tags] button") || $("[data-sports] .is-active")).focus();
       return;
     }
     var yearPill = e.target.closest("[data-year]");

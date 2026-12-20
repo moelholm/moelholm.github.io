@@ -77,7 +77,9 @@ function setup() {
   const legacy = { ...recent[0], id: "999999", public: undefined, distance: 1000000, name: "unverified-legacy-sentinel" };
   write("_data/training.json", [legacy, ...recent]);
   const months = [...new Set(archive.map(a => a.date.slice(0, 7)))];
-  write("_data/training_history.json", { through, months, by_id: { ...Object.fromEntries(archive.map(a => [a.id, a.date.slice(0, 7)])),
+  write("_data/training_history.json", { through, months,
+    activity_aliases: { "810001": "920016", "810002": "920016", "810003": "920016", "810004": "920016", "810005": "920016" },
+    by_id: { ...Object.fromEntries(archive.map(a => [a.id, a.date.slice(0, 7)])),
     "980002": "2025-10", [gpsId]: "2025-09" } });
   const gallery = Array.from({ length: 25 }, (_, i) => photo(980002, i));
   write("training/history/2025-10.json", [
