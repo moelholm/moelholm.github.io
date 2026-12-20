@@ -1,0 +1,114 @@
+---
+layout: default
+title: Training - moelholm.com
+description: Explore training by date, sport, run type and hashtag, with photos and session details.
+permalink: /training/
+eyebrow: Training log
+heading: Training
+lead: Follow a training block across sports with tags, or pick a year and zoom in by month or week. Tap a session for details and photos.
+stylesheets: ["/css/platform.css"]
+structured_strength: true
+scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js", "/js/training.js"]
+---
+{% include platform_data.html details=true %}
+
+<div class="pf" data-training{% if page.structured_strength %} data-structured-strength{% endif %}>
+  <div class="pf-filterbar">
+    <div class="pf-pills" data-years role="group" aria-label="Year"></div>
+    <div class="pf-timebar">
+      <div class="pf-pills" data-views role="group" aria-label="Time span"></div>
+      <div class="pf-stepper" data-stepper>
+        <button type="button" class="pf-pill" data-step="-1" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+        <span class="pf-stepper__label" data-range-label aria-live="polite"></span>
+        <button type="button" class="pf-pill" data-step="1" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+    <div class="pf-sport-filters">
+      <div class="pf-pills" data-sports role="group" aria-label="Sport"></div>
+      <button class="pf-pill" type="button" data-toggle-tags aria-expanded="false" aria-controls="training-tags"># Tags</button>
+    </div>
+    <div class="pf-pills" data-run-types role="group" aria-label="Run type"></div>
+    <div class="pf-tags pf-tag-filters" data-selected-tags role="group" aria-label="Selected tags" hidden></div>
+    <div id="training-tags" hidden>
+      <input type="search" data-tag-search aria-label="Search tags" placeholder="Search tags" autocomplete="off">
+      <div class="pf-tags pf-tag-filters" data-tag-options role="group" aria-label="Available tags"></div>
+      <p class="pf-note" data-tag-hint role="status"></p>
+    </div>
+  </div>
+
+  <p data-history-status role="status" hidden></p>
+  <div data-training-results>
+  <div class="pf-stats pf-training-stats" data-stats aria-live="polite"></div>
+
+  <article class="pf-panel pf-volume" data-hybrid hidden>
+    <header class="pf-panel__head"><h3>Hybrid training</h3><span class="pf-meta" data-hybrid-unit></span></header>
+    <ul class="pf-legend" data-hybrid-legend></ul>
+    <div class="pf-chart" id="hybrid-chart"></div>
+    <p class="pf-note">Elapsed time includes pauses. Conditioning (HYROX) includes only HIIT and Hybrid Racing. <span data-hybrid-hint></span></p>
+  </article>
+
+  <article class="pf-panel pf-record-panel" data-run-highlights hidden>
+    <header class="pf-panel__head"><h3>Personal bests</h3></header>
+    <table class="pf-records"><thead><tr><th>Highlight</th><th data-best-period></th><th>All time</th></tr></thead><tbody data-run-records></tbody></table>
+    <p class="pf-note">Select a result to open the run or week. Weeks start on Monday; the current week counts so far.</p>
+    <span class="pf-note" data-record-status role="status"></span>
+  </article>
+
+  <article class="pf-panel pf-progress" data-progress hidden>
+    <header class="pf-panel__head"><h3>Exercise progress</h3></header>
+    <p class="pf-note" data-progress-status role="status"></p>
+    <div data-progress-body hidden>
+      <div class="pf-exercises" data-exercises="exercise" role="group" aria-label="Progress exercise"></div>
+      <p class="pf-meta"><strong data-current-lift></strong></p>
+      <div class="pf-pills" data-lift-metrics role="group" aria-label="Exercise measure"></div>
+      <p class="pf-note" data-progress-caption></p>
+      <div class="pf-chart" id="exercise-progress-chart" data-progress-chart></div>
+      <p class="pf-note" data-progress-set aria-live="polite"></p>
+      <p class="pf-note" data-epley><a href="https://en.wikipedia.org/wiki/One-repetition_maximum#Epley">Epley formula</a>: weight × (1 + reps / 30) for 2–10 reps. Singles use the weight lifted.</p>
+    </div>
+  </article>
+
+  <article class="pf-panel pf-record-panel" data-record-panel hidden>
+    <header class="pf-panel__head"><h3>Personal bests</h3></header>
+    <div class="pf-exercises" data-exercises="recordExercise" role="group" aria-label="Personal bests exercise"></div>
+    <p class="pf-meta"><strong data-record-lift></strong> · Weighted working sets</p>
+    <table class="pf-records"><thead><tr><th>Measure</th><th data-best-period></th><th>All time</th></tr></thead><tbody data-records></tbody></table>
+    <p class="pf-note">Select a result to open its session.</p>
+    <span class="pf-note" data-record-status role="status"></span>
+  </article>
+
+  <article class="pf-panel pf-volume">
+    <header class="pf-panel__head"><h3 data-volume-title>Time per day</h3><div class="pf-pills pf-pills--compact" data-metric role="group" aria-label="Measure"></div></header>
+    <div class="pf-chart" data-volume></div>
+  </article>
+
+  <article class="pf-panel pf-heatpanel">
+    <header class="pf-panel__head"><h3 data-heat-title>Daily training</h3><span class="pf-heat-legend" aria-hidden="true">Less <i class="pf-heat--0"></i><i class="pf-heat--1"></i><i class="pf-heat--2"></i><i class="pf-heat--3"></i><i class="pf-heat--4"></i> More</span></header>
+    <div class="pf-heatmap" data-heatmap></div>
+    <p class="pf-note">Tap a day to see its week.</p>
+  </article>
+
+  <div class="pf-grid pf-grid--even pf-splits">
+    <article class="pf-panel">
+      <header class="pf-panel__head"><h3>Sports</h3></header>
+      <div class="pf-donut" data-sport-split></div>
+    </article>
+    <article class="pf-panel" data-run-panel>
+      <header class="pf-panel__head"><h3>Run types</h3></header>
+      <div class="pf-donut" data-run-split></div>
+      <p class="pf-note">Garmin race events take priority. For other runs, #longrun and #workout set the run type. Both or neither means Easy run.</p>
+    </article>
+  </div>
+
+  <article class="pf-panel pf-sessions">
+    <header class="pf-panel__head"><h3 data-summary tabindex="-1" aria-live="polite">Sessions</h3><a class="pf-more" href="/races/">Races <i class="fa-solid fa-arrow-right"></i></a></header>
+    <ul class="pf-list pf-list--flat" data-sessions></ul>
+    <nav class="pf-pills pf-session-pages" data-pages aria-label="Session pages" hidden></nav>
+  </article>
+
+  </div>
+  <dialog class="pf-modal" data-activity-dialog aria-label="Training session">
+    <button type="button" class="pf-modal__close" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <div data-activity-body></div>
+  </dialog>
+</div>

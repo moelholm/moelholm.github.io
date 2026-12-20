@@ -1,0 +1,81 @@
+name: Fetch Collection
+description: Regenerate a public collection from the checked-out master revision and propose changed files
+inputs:
+  script:
+    description: Python fetcher
+    required: true
+  collection_dir:
+    description: Generated collection directory
+    required: false
+  assets_dir:
+    description: Space-separated generated asset paths
+    required: false
+  pr_branch:
+    description: Dedicated generated-content branch
+    required: true
+  pr_title:
+    description: Generated PR title
+    required: true
+  pr_body:
+    description: Generated PR body
+    required: true
+  pr_label:
+    description: Generated content label
+    required: true
+  python_deps:
+    description: Additional Python dependencies
+    required: false
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.x'
+    - name: Fetch and propose generated data
+      shell: bash
+      env:
+        SCRIPT: ${{ inputs.script }}
+        COLLECTION: ${{ inputs.collection_dir }}
+        ASSETS: ${{ inputs.assets_dir }}
+        EXTRA_DEPS: ${{ inputs.python_deps }}
+        BRANCH: ${{ inputs.pr_branch }}
+        TITLE: ${{ inputs.pr_title }}
+        BODY: ${{ inputs.pr_body }}
+        LABEL: ${{ inputs.pr_label }}
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -euo pipefail
+        [[ "$GITHUB_REF" == refs/heads/master ]]
+        [[ "$BRANCH" == bot/garmin-activities || "$BRANCH" == bot/mastodon-toots ]]
+        old=$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)
+        read -ra deps <<< "$EXTRA_DEPS"
+        python -m pip install requests "${deps[@]}"
+        python "$SCRIPT"
+        read -ra assets <<< "$ASSETS"
+        for path in ${COLLECTION:+"$COLLECTION"} "${assets[@]}"; do
+          if [[ -e "$path" ]] || [[ -n "$(git ls-files -- "$path")" ]]; then git add -A -- "$path"; fi
+        done
+        if git diff --cached --quiet -- . ':(exclude)**/meta.md'; then
+          echo 'No content changes.' >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+        fi
+        # The previous activity PR can merge while this run downloads race recordings.
+        if [[ "$BRANCH" == bot/garmin-activities ]]; then
+          git fetch --no-tags origin master
+          upstream_changes=$(git diff --name-only HEAD FETCH_HEAD -- "${assets[@]}")
+          if [[ -n "$upstream_changes" ]]; then
+            echo "::warning::Activity data changed on master during import. Skipping stale export; the next sync will use the newer data."
+            exit 0
+          fi
+        fi
+        git config user.name 'github-actions[bot]'
+        git config user.email 'github-actions[bot]@users.noreply.github.com'
+        git commit -m "chore: refresh generated content ${COLLECTION:-$TITLE}" -m "Generated-by-run: $GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT"
+        git push "--force-with-lease=refs/heads/$BRANCH:$old" origin "HEAD:refs/heads/$BRANCH"
+        gh label create "$LABEL" --force --color EDEDED --description 'Automated content updates'
+        existing=$(gh pr list --base master --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+        if [[ -z "$existing" ]]; then
+          gh pr create --title "$TITLE" --body "$BODY" --label "$LABEL" --base master --head "$BRANCH"
+        else
+          gh pr edit "$existing" --add-label "$LABEL"
+        fi

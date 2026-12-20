@@ -1,0 +1,13 @@
+= Future feature ideas
+
+== Week at a glance
+
+Status: Deferred. The current Week view shows daily hybrid training totals, not a session calendar.
+
+The calendar would answer a different question: when did each session fit into the day?
+For example, a morning strength session and an afternoon run would appear as two separate blocks on Saturday.
+
+* Place the calendar below the daily Hybrid training chart. Show Monday through Sunday as columns on desktop and rows on phones.
+* Stack sessions in local start-time order. Show the time, activity name and moving duration. Use gold for starts before noon and blue from noon onward, without separate AM/PM sections. Keep the time readable without color.
+* Follow the selected week, sport and run-type filters, including archived weeks. Hide only rides explicitly marked as commutes in this calendar; keep them in the session log.
+* Let each block open the existing session dialog with details and photos by click, tap or keyboard.

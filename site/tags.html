@@ -1,0 +1,112 @@
+---
+layout: default
+title: moelholm.com
+stylesheets: ["/css/tags.css"]
+eyebrow: Running
+heading: Tags
+lead: Tags used throughout the running posts.
+---
+
+
+<div class="row tags-page">
+  <!-- Tag badges index -->
+  <div class="col-12 tags-index mb-3">
+    {% assign tags = "" %}
+    {% for post in site.running %}
+      {% for tag in post.tags %}
+        {% assign tags = tags | append: tag | append: " " %}
+      {% endfor %}
+    {% endfor %}
+    {% assign sortedtags = tags | split:' ' | uniq | sort %}
+
+  <div class="mb-2">
+      {% for tag in sortedtags %}
+        {% include tag_chip.html name=tag href="/tags#" size="lg" %}
+      {% endfor %}
+    </div>
+  </div>
+
+  {% assign tags = "" %}
+  {% for post in site.running %}
+    {% for tag in post.tags %}
+      {% assign tags = tags | append: tag | append: " " %}
+    {% endfor %}
+  {% endfor %}
+  {% assign sortedtags = tags | split:' ' | uniq | sort %}
+
+  {% for tag in sortedtags %}
+  <div class="col-12">
+    {% assign tag_count = 0 %}
+    {% for post in site.running %}
+      {% if post.tags contains tag %}
+        {% assign tag_count = tag_count | plus: 1 %}
+      {% endif %}
+    {% endfor %}
+
+  <h3 id="{{ tag }}">{% include tag_chip.html name=tag href="/tags#" size="lg" %} <small class="tag-count">{{ tag_count }}</small></h3>
+    <div class="tag-matches">
+      {% for post in site.running %}
+        {% if post.tags contains tag %}
+          {% assign dt_text = post.date | date: "%Y-%m-%d" %}
+          {% assign dt_iso = post.date | date_to_xmlschema %}
+          {% capture title_html %}{{ post.title }}{% endcapture %}
+          {% capture body_html %}{% endcapture %}
+          {% include table_card.html datetime_text=dt_text datetime_iso=dt_iso title_html=title_html href=post.url body_html=body_html %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% if site.features.show_software_engineering %}
+<h1>Software Engineering Tags</h1>
+<div class="row tags-page">
+  <!-- Tag badges index -->
+  <div class="col-12 tags-index mb-3">
+    {% assign tags = "" %}
+    {% for post in site.software_engineering %}
+      {% for tag in post.tags %}
+        {% assign tags = tags | append: tag | append: " " %}
+      {% endfor %}
+    {% endfor %}
+    {% assign sortedtags = tags | split:' ' | uniq | sort %}
+
+    <div class="mb-2">
+      {% for tag in sortedtags %}
+        {% include tag_chip.html name=tag href="/tags#" size="lg" %}
+      {% endfor %}
+    </div>
+  </div>
+
+  {% assign tags = "" %}
+  {% for post in site.software_engineering %}
+    {% for tag in post.tags %}
+      {% assign tags = tags | append: tag | append: " " %}
+    {% endfor %}
+  {% endfor %}
+  {% assign sortedtags = tags | split:' ' | uniq | sort %}
+
+  {% for tag in sortedtags %}
+  <div class="col-12">
+    {% assign tag_count = 0 %}
+    {% for post in site.software_engineering %}
+      {% if post.tags contains tag %}
+        {% assign tag_count = tag_count | plus: 1 %}
+      {% endif %}
+    {% endfor %}
+
+  <h3 id="{{ tag }}">{% include tag_chip.html name=tag href="/tags#" size="lg" %} <small class="tag-count">{{ tag_count }}</small></h3>
+    <div class="tag-matches">
+      {% for post in site.software_engineering %}
+        {% if post.tags contains tag %}
+          {% assign dt_text = post.date | date: "%Y-%m-%d" %}
+          {% capture title_html %}{{ post.title }}{% endcapture %}
+          {% capture body_html %}{% endcapture %}
+          {% include table_card.html datetime_text=dt_text title_html=title_html href=post.url body_html=body_html %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}

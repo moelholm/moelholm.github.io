@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /training/history/index.json
+---
+{% if site.data.training_history.by_id %}{{ site.data.training_history.by_id | jsonify }}{% else %}{}{% endif %}
