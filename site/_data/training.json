@@ -32,6 +32,7 @@
   "elapsed": 2025,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/25442407444/53afcc0a55c7fc0a5bd1b818841c3a0c.webp",
@@ -142,6 +143,7 @@
   "elapsed": 7207,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21385341411/c20ae56264d752c23f8e79cdfd8a6228.webp",
@@ -186,7 +188,8 @@
   "moving": 2334,
   "elapsed": 2336,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "21377907291",
@@ -328,6 +331,7 @@
   "elapsed": 2050,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21366904642/27e169f2f2f7365e1ac742861e05e3e7.webp",
@@ -387,6 +391,7 @@
   "elapsed": 3805,
   "likes": 0,
   "description": "Hey [strava://athletes/19113167/19]Jesper Leander Lund look who I found 🤠👍🏼👍🏼🎉. Really great episode with your epic story … I still have some time left for my next run(s) 👌🏻🤠",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21355412004/83fe9221a86f3804b79c7920dec17abe.webp",
@@ -474,6 +479,7 @@
   "elapsed": 2030,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21342926605/f94955f6998a1b06bb09abc58b4aa890.webp",
@@ -546,7 +552,8 @@
   "moving": 7761,
   "elapsed": 7765,
   "likes": 0,
-  "description": "",
+  "description": "#longrun",
+  "run_type": "long",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21330448245/5d7089ffac8b0acdca8e80e4ea962158.webp",
@@ -585,7 +592,8 @@
   "moving": 2924,
   "elapsed": 2926,
   "likes": 0,
-  "description": "",
+  "description": "#workout",
+  "run_type": "workout",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21321025985/e2fbcb82a2648beee8ec85c7fce631f0.webp",
@@ -713,6 +721,7 @@
   "elapsed": 3574,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21309061213/77668d14b4572fa0e737ce31f823f042.webp",
@@ -799,6 +808,7 @@
   "elapsed": 1680,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21298457329/b4645917bcef36db86271ecacbd7cbd9.webp",
@@ -878,7 +888,8 @@
   "moving": 2247,
   "elapsed": 2251,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "21286195997",
@@ -965,7 +976,8 @@
   "moving": 2292,
   "elapsed": 2295,
   "likes": 0,
-  "description": "",
+  "description": "#workout",
+  "run_type": "workout",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21274245267/584f3d3a3e1faff6fd28e00b62bc2e62.webp",
@@ -1051,6 +1063,7 @@
   "elapsed": 2035,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21262363192/c32861bbef9c61a7d2ab9f701d752ff6.webp",
@@ -1124,6 +1137,7 @@
   "elapsed": 10067,
   "likes": 0,
   "description": "Thanks [strava://athletes/123357450/14]Kasper Halkjær that was an epic route 🤩🎄",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21247711934/dc0b00e5b0af17f350a8fe06e8695d9d.webp",
@@ -1195,6 +1209,7 @@
   "elapsed": 2330,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21236687369/816463570c126eac777dd5af0e94b184.webp",
@@ -1265,6 +1280,7 @@
   "elapsed": 2036,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21227550151/e4979c346517290f435cb1b27c8b15d7.webp",
@@ -1364,6 +1380,7 @@
   "elapsed": 1860,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21216419624/c83175524b315cec117aef87a1e1ddce.webp",
@@ -1386,7 +1403,8 @@
   "moving": 2152,
   "elapsed": 2154,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "21202462572",
@@ -1463,6 +1481,7 @@
   "elapsed": 4397,
   "likes": 0,
   "description": "Trashed the watch data since the heart rate was totally off : forgot my heart rate monitor 🤦. Don’t want my training status to be ruined by some seriously poopy watch sensor data 😅",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21190621698/c5187561f6b7c2acd684f936cba52fbc.webp",
@@ -1552,6 +1571,7 @@
   "elapsed": 2015,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21178742143/22fdc05511e3a22ebc682b7a238c3aa3.webp",
@@ -1650,7 +1670,8 @@
   "moving": 7004,
   "elapsed": 7087,
   "likes": 0,
-  "description": "This dog ran up to me … and with me for 1K … then ran away again 🤷🏻‍♂️😆",
+  "description": "This dog ran up to me … and with me for 1K … then ran away again 🤷🏻‍♂️😆\n#longrun",
+  "run_type": "long",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21165011648/6aad6b643db168b87ccdfc0ddbdb86a6.webp",
@@ -1677,7 +1698,8 @@
   "moving": 5270,
   "elapsed": 5273,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "21143384280",
@@ -1766,7 +1788,8 @@
   "moving": 2325,
   "elapsed": 2326,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "21132894954",
@@ -1784,6 +1807,7 @@
   "elapsed": 3087,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21132894954/93336af4fbd37fc01d8b3098bebd0345.webp",
@@ -1842,7 +1866,8 @@
   "moving": 2173,
   "elapsed": 2176,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "21116225586",
@@ -1891,6 +1916,7 @@
   "elapsed": 3563,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21108672555/e3a7f92ab80a360ce40fa264cd029629.webp",
@@ -1914,6 +1940,7 @@
   "elapsed": 1916,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21098006960/01e94463509f9c4ffb65dca6441c63f7.webp",
@@ -1988,7 +2015,8 @@
   "moving": 6544,
   "elapsed": 6596,
   "likes": 0,
-  "description": "",
+  "description": "#longrun",
+  "run_type": "long",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21079934376/9c835dac25131b286866d58327fc1b33.webp",
@@ -2020,6 +2048,7 @@
   "elapsed": 6680,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21066846235/264b6c6052ecb4fd3ceb46f283c191ec.webp",
@@ -2081,6 +2110,7 @@
   "elapsed": 2116,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21060268981/1d676396a4ed1320a99c1f99085d0e84.webp",
@@ -2185,6 +2215,7 @@
   "elapsed": 3735,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21048212521/846f0ab7e668ecb99732ba9ddf4987b6.webp",
@@ -2207,7 +2238,8 @@
   "moving": 2007,
   "elapsed": 2008,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "21035640487",
@@ -2291,7 +2323,8 @@
   "moving": 3761,
   "elapsed": 3773,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "21022208529",
@@ -2377,6 +2410,7 @@
   "elapsed": 1640,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/21011287013/b3ee48b4aed5d0cdcb82709a09499272.webp",
@@ -2427,7 +2461,8 @@
   "moving": 6340,
   "elapsed": 6380,
   "likes": 0,
-  "description": "",
+  "description": "#longrun",
+  "run_type": "long",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20994228349/f044274f27f7551901dfb847345be06d.webp",
@@ -2473,6 +2508,7 @@
   "elapsed": 1860,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20982089357/51dcd79a749bc641ba4186aeb3606ebc.webp",
@@ -2592,6 +2628,7 @@
   "elapsed": 2123,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20973413529/718ef317a0da1e590a88ec499d426ecb.webp",
@@ -2670,7 +2707,8 @@
   "moving": 2941,
   "elapsed": 2947,
   "likes": 0,
-  "description": "Nothing structured … just by feel … because I needed some action 🙂. Also I have big time DOMS due to the last few days of workouts 😅"
+  "description": "Nothing structured … just by feel … because I needed some action 🙂. Also I have big time DOMS due to the last few days of workouts 😅\n#workout",
+  "run_type": "workout"
  },
  {
   "id": "20949360546",
@@ -2688,6 +2726,7 @@
   "elapsed": 1938,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20949360546/4f5a0f9627a546641bd22e4fd26ce94a.webp",
@@ -2776,6 +2815,7 @@
   "elapsed": 2073,
   "likes": 0,
   "description": "In which Garmin officially screwed up my pulse and locked into cadence or whatever. I forgot to use my arm band 😭",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20934409924/0f77250d83917ecd5d0854efa0fae190.webp",
@@ -2888,6 +2928,7 @@
   "elapsed": 1778,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20921488483/17152c83d890f63cd66cf3fd992aca20.webp",
@@ -2961,6 +3002,7 @@
   "elapsed": 2736,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20908236772/5ea6c5e999715e9ce1c9b1e6c8fa08d3.webp",
@@ -2987,8 +3029,8 @@
   "moving": 21172,
   "elapsed": 21597,
   "likes": 0,
-  "run_type": "race",
   "description": "Result: 3/4/5? of 49 ish (result list not up yet, so not 100%) \nDistance: 68K\n\nLovely 6 hour race with [strava://athletes/123357450/14]Kasper Halkjær 🥳🥳💪🏼 in Vejen. It started at 09:00 and finished at 15:00. Lovely 5.3K loop 🔁 (road, gravel, very little single track over grass) and amazing sunny weather. We ran together for the entire race talking a lot 😅. For the first 42K (plus a little) we ran pace 05:00-05:10/min - then we dropped it to an easier effort. But we kept running during all 6 hours 😎👌🏻🥳. At times it was tough … but all in all we finished super proud and very very happy with the 68K.",
+  "run_type": "race",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20895548044/fd32d76cfe52c910a542ede24587f13a.webp",
@@ -3082,6 +3124,7 @@
   "elapsed": 2143,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20884050445/2eddd83c304526b6fe3e88c19804181d.webp",
@@ -3209,6 +3252,7 @@
   "elapsed": 1514,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20871571568/3d1eb1bf4ef2a85b95f4e2152d1acd25.webp",
@@ -3274,6 +3318,7 @@
   "elapsed": 1934,
   "likes": 0,
   "description": "Look 👀 half of my family caught me today 🥰😆",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20857485277/392a53263f990573a292c991d1672488.webp",
@@ -3398,6 +3443,7 @@
   "elapsed": 2033,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20843626085/5ba6ea3852bbbcbb52da0469e56364e0.webp",
@@ -3485,6 +3531,7 @@
   "elapsed": 2252,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20830791438/96cc72e11881c3ee09076b75f75664f7.webp",
@@ -3530,6 +3577,7 @@
   "elapsed": 2190,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20812651871/3085be74e8c30831801a0f6c3aadf22f.webp",
@@ -3572,8 +3620,8 @@
   "moving": 18856,
   "elapsed": 19430,
   "likes": 0,
-  "run_type": "race",
   "description": "Result: 73 of 486 🤠(AG: 8 of 51)\nTime: 5h 23m 43s\n\nWoohoo back for the 3rd year in a row. But unlike the other two, this was the 50K. I ran it as fast as I could 😂. That got punished a few times; I got severe cramps in my hamstrings several times. Causing me to a full stop and wait until they disappeared. Also fell big time; mud slippe de slip and also down some stairs (3-4 steps) emptying all air in my lungs 😂.  Yeah old boy went all in 😂. Great fun. And also VERY tough …AGAIN the evil beach segments with stone hell really took out all my speed. But this year I kept running 😎 (well jogging through that). It was nice not being super smashed as the previous years 🤩\n\n⛰️ Knösen (155 m) | 🌐 summitbag.com",
+  "run_type": "race",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20805831217/de3f134de1f9d89d22a1d0e8d6ba2235.webp",
@@ -3725,6 +3773,7 @@
   "elapsed": 2165,
   "likes": 0,
   "description": "Race day tomorrow 🥳🏃🏻‍♂️🏃🏻‍♂️",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20787293122/08daf7bb2edfddd96e10f000903fff0a.webp",
@@ -3772,6 +3821,7 @@
   "elapsed": 2140,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20774191489/f0e81a5da915cd7d46d7beb2287854cb.webp",
@@ -3795,6 +3845,7 @@
   "elapsed": 1977,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20766193293/7f2cc873f93e1c79f462548181123775.webp",
@@ -3921,6 +3972,7 @@
   "elapsed": 1830,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20751777706/069ce04ac784373e563be9a8eb612807.webp",
@@ -3984,6 +4036,7 @@
   "elapsed": 1902,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20739000475/4fb5b8049776406032b96b8dd7b9a34a.webp",
@@ -4061,6 +4114,7 @@
   "elapsed": 10132,
   "likes": 0,
   "description": "With [strava://athletes/123357450/14]Kasper Halkjær - thanks 🤣 this was a fun one 🤣",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20722752581/096dd2f93d0b00ba93b812546374fb77.webp",
@@ -4120,6 +4174,7 @@
   "elapsed": 5024,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20708233513/ced999176f01f7ddfb7f90775c8111e2.webp",
@@ -4161,6 +4216,7 @@
   "elapsed": 2263,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20701789412/2f13b138fbb117fb459fa2ecddd0ec4c.webp",
@@ -4236,7 +4292,8 @@
   "moving": 4529,
   "elapsed": 4532,
   "likes": 0,
-  "description": "",
+  "description": "#workout",
+  "run_type": "workout",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20688823610/0db5ac364429f627a14ed23810b928ab.webp",
@@ -4307,7 +4364,8 @@
   "moving": 2570,
   "elapsed": 2572,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "20674662490",
@@ -4388,6 +4446,7 @@
   "elapsed": 4419,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20661802501/ed24fea1b79bcbdd480f531c528382c2.webp",
@@ -4463,6 +4522,7 @@
   "elapsed": 1641,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20648130780/8154d29c903035d8ccadf1a1e72acf59.webp",
@@ -4551,7 +4611,8 @@
   "moving": 7819,
   "elapsed": 7909,
   "likes": 0,
-  "description": "",
+  "description": "#longrun",
+  "run_type": "long",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20633787251/b7eeddd083d5bcf6234b4dab6016e196.webp",
@@ -4582,7 +4643,8 @@
   "moving": 1072,
   "elapsed": 1112,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "20618098308",
@@ -4617,6 +4679,7 @@
   "elapsed": 4515,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20616494181/9ff2427572ccbad7c430d05d574085cf.webp",
@@ -4644,6 +4707,7 @@
   "elapsed": 1619,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20609750781/b40001d95574017b192a7c0333c48f57.webp",
@@ -4698,7 +4762,8 @@
   "moving": 4676,
   "elapsed": 4733,
   "likes": 0,
-  "description": "",
+  "description": "#workout",
+  "run_type": "workout",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20596621454/a255d71245ee46d003c012d62bf2c8f3.webp",
@@ -4761,6 +4826,7 @@
   "elapsed": 1768,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20582293199/a9fc41f1ed35099f732d8f840657c2f7.webp",
@@ -4847,6 +4913,7 @@
   "elapsed": 1793,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20567327561/a5204f32b9bb6e44c5dd62446c2017b6.webp",
@@ -4924,6 +4991,7 @@
   "elapsed": 1776,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20555988460/bc845acc6a36ac40b6bfcb8ad88f9e66.webp",
@@ -5004,7 +5072,8 @@
   "moving": 98,
   "elapsed": 105,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "20539141555",
@@ -5021,7 +5090,8 @@
   "moving": 5518,
   "elapsed": 5527,
   "likes": 0,
-  "description": "",
+  "description": "#workout",
+  "run_type": "workout",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20539141555/36f77247122f59b3d79cee6fcf440e90.webp",
@@ -5052,7 +5122,8 @@
   "moving": 104,
   "elapsed": 107,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "20529836647",
@@ -5069,7 +5140,8 @@
   "moving": 3429,
   "elapsed": 3456,
   "likes": 0,
-  "description": "",
+  "description": "#workout",
+  "run_type": "workout",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20529836647/3f1db3a7d0c682fb8e94b81ed898267c.webp",
@@ -5118,6 +5190,7 @@
   "elapsed": 1836,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20516812888/f6ec9e65df07e8be461e8adee285b7b7.webp",
@@ -5186,6 +5259,7 @@
   "elapsed": 3383,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20513011327/bac5a842bf4ed4b6cc7ab33a3f43a3aa.webp",
@@ -5266,6 +5340,7 @@
   "elapsed": 5472,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20503392274/ab6edfcfb6061eae9b570fea84478d02.webp",
@@ -5289,6 +5364,7 @@
   "elapsed": 2106,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20491219831/30db9fc9b6ed98f65e71b6fe8c9b776a.webp",
@@ -5417,6 +5493,7 @@
   "elapsed": 2417,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20476156522/243a67a21cf5e84140a3c10cca69b54c.webp",
@@ -5499,7 +5576,8 @@
   "moving": 3766,
   "elapsed": 3772,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "20460379870",
@@ -5553,6 +5631,7 @@
   "elapsed": 1422,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20450088394/85a445d1698bfefd7890fb62bbd33ee2.webp",
@@ -5575,7 +5654,8 @@
   "moving": 3756,
   "elapsed": 4731,
   "likes": 0,
-  "description": "70m sandbag lunches with 20kg (8 lengths)\n70 x wall balls with 6kg\n50m sled push (simulation)\n140m (100, 40) farmers carry with 2 x 24kg kettlebells\n1000m SkiErg \n1000m RowErg",
+  "description": "70m sandbag lunches with 20kg (8 lengths)\n70 x wall balls with 6kg\n50m sled push (simulation)\n140m (100, 40) farmers carry with 2 x 24kg kettlebells\n1000m SkiErg \n1000m RowErg\n#workout",
+  "run_type": "workout",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20449586141/408daf8d8f3b3e96df0b0008a0ea310d.webp",
@@ -5619,6 +5699,7 @@
   "elapsed": 5315,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20432613541/74a1a648fa2a881fb75cabb2edd12025.webp",
@@ -5715,6 +5796,7 @@
   "elapsed": 2126,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20415365115/ba698fc01a24fed6243c1739b2d224cd.webp",
@@ -5738,6 +5820,7 @@
   "elapsed": 2240,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20401883769/cf4b314e94881a155732a9b28ab6198d.webp",
@@ -5765,6 +5848,7 @@
   "elapsed": 2704,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20387914917/de84b19c61dd7fd18b52f7048ad3fdad.webp",
@@ -5792,6 +5876,7 @@
   "elapsed": 2068,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20382020705/352adcc6bea105575e666a1af6cea2c2.webp",
@@ -5846,6 +5931,7 @@
   "elapsed": 2226,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20365638088/bf9bb273410a0632c5d18a1c2dd7a2ba.webp",
@@ -5896,8 +5982,8 @@
   "moving": 12142,
   "elapsed": 12194,
   "likes": 0,
-  "run_type": "race",
   "description": "Official time: 3h23m02s\nPosition: 274 of 2579 finishers \n\nOk I gambled today …. 😂🫣 but this time I don’t think I was recovered enough (160km race 2 weeks ago + novel training load increase since) for the required effort😅 . I felt ok up until the first half (1h30m07s) with the 3h pacers … well tbh up until 18/19km. Then it was like my power recruitment ability decayed exponentially. Signs of cramps already before 30km this time. I just tried to minimize the damage since after the first half 😇.\n\nThe experience itself was really great. Spectators all around cheering. Musicians, DJs, Choirs. Ran through tunnels and the city center. Never boring. But I did suffer a lot today … I struggled to really appreciate the moment 🙃🙃.",
+  "run_type": "race",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20350059056/7cb35d73227b975ed39034e78b14872e.webp",
@@ -5999,7 +6085,8 @@
   "moving": 2937,
   "elapsed": 2962,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "20324488844",
@@ -6017,6 +6104,7 @@
   "elapsed": 2781,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20324488844/f71fbffab140d1484422d0c6c9442d13.webp",
@@ -6086,7 +6174,8 @@
   "moving": 2913,
   "elapsed": 2938,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "20306365876",
@@ -6127,7 +6216,8 @@
   "moving": 2439,
   "elapsed": 2446,
   "likes": 0,
-  "description": "",
+  "description": "#workout",
+  "run_type": "workout",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20298876841/45b822bc01b570e9509fecf70afa70bc.webp",
@@ -6226,6 +6316,7 @@
   "elapsed": 2691,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20284605443/35dab5ac4b5e0dc7e99be3bbe922327c.webp",
@@ -6315,6 +6406,7 @@
   "elapsed": 2613,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20263379913/3a3326f5e5213f56eff0317ee5d06385.webp",
@@ -6361,7 +6453,8 @@
   "moving": 3141,
   "elapsed": 3814,
   "likes": 0,
-  "description": "Runs ~05:10 min/km. 500m RowErg, 500m SkiErg, 50m Sled push @ Skill Mill, 25 x 6kg wallballs, 4 lengths Burpee Broad Jump, 6 lengths Farmer Carry with 2 x 24kg Kettlebells, 4 lengths Lunges body weight (my left quad is not recovered yet)",
+  "description": "Runs ~05:10 min/km. 500m RowErg, 500m SkiErg, 50m Sled push @ Skill Mill, 25 x 6kg wallballs, 4 lengths Burpee Broad Jump, 6 lengths Farmer Carry with 2 x 24kg Kettlebells, 4 lengths Lunges body weight (my left quad is not recovered yet)\n#workout",
+  "run_type": "workout",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20253114150/829fd0228c17554bb5e83f84c169431d.webp",
@@ -6409,6 +6502,7 @@
   "elapsed": 2389,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20243790409/1d6b91acd798ea19d79dd00e3e288586.webp",
@@ -6432,6 +6526,7 @@
   "elapsed": 2814,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20227619919/376741362bec16deb35b31437101d8ea.webp",
@@ -6473,6 +6568,7 @@
   "elapsed": 3026,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20215062154/90593b41c4827ea95d45f76374c1c312.webp",
@@ -6556,6 +6652,7 @@
   "elapsed": 2634,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20200369603/f0bfab285245058d589b4d0532772023.webp",
@@ -6583,6 +6680,7 @@
   "elapsed": 3219,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20189546942/5875ff30d2114d230d3f17a9e7f6a03c.webp",
@@ -6648,6 +6746,7 @@
   "elapsed": 3468,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20171783256/9afe136f4b7cc3e8970ace269b693df5.webp",
@@ -6728,8 +6827,8 @@
   "moving": 62331,
   "elapsed": 64084,
   "likes": 0,
-  "run_type": "race",
   "description": "Result: 17h47m18s\nPosition: 21 of 162 (123 Finishers, 32 DNF, 7 DNS). Related: 17 of 93 Males.\n\n23 min faster than last year 🥳🚀 . But not super pretty - bonked *hard*. This year’s theme: a lot of nasty rain 🌧️ 😒. However, the race itself was as last year SUPERB. For a million reasons. I would like to direct a huge thanks to the aid station volunteers and in particularly the amazing ones at 24 (which is km122) 👏🏻☕️🙏🏻. They took really good care of me when I needed it the most (helped with clothing, food, blankets and far beyond what I could expect) - a heart felt big thanks 🙏🏻☺️. \n\nThe weather was ok until late afternoon/ early evening. Then it started to rain. In periods quite a lot. And that can cool you down if your effort level cannot keep you warm. Hence my visit to aid station 24 🤣. \n\nPleasant surprise: my good colleague Andreas surprised me by standing outside Jesperhus in the middle of the night to take a few photos. That was great fun - thank you so much Andreas 🙏🏻☺️☺️\n\nPerformance: I did better than last year despite a few long stops. But probably due to the break at 24. The few minutes of sitting in a chair and also drinking a cup of coffee made wonders. A complete reset (almost) 👍🏼😎☕️\r\n\r\n⛰️ Salgerhøj (89 m) | 🌐 summitbag.com",
+  "run_type": "race",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20151971419/49e003681f759c98ba97a89be7f70643.webp",
@@ -6865,6 +6964,7 @@
   "elapsed": 2955,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20125484930/d0ea7fd8b152f83908c107416c564750.webp",
@@ -6888,6 +6988,7 @@
   "elapsed": 2824,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20119684780/395d7dce25de31b671e5d6f7e9d9ea4d.webp",
@@ -6910,8 +7011,8 @@
   "moving": 829,
   "elapsed": 851,
   "likes": 0,
-  "run_type": "race",
   "description": "",
+  "run_type": "race",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20118230306/5568aeda277d6e4921b893fdb4a0615b.webp",
@@ -6982,7 +7083,8 @@
   "moving": 3529,
   "elapsed": 3538,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "20102799835",
@@ -7042,6 +7144,7 @@
   "elapsed": 3487,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20088766881/f34405611c8d5f361e2792f413804bca.webp",
@@ -7105,6 +7208,7 @@
   "elapsed": 3109,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20075713867/c4af4b9426d414ccde36e7e1ee14160f.webp",
@@ -7192,6 +7296,7 @@
   "elapsed": 3508,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20064500417/4c56a4f72f793b7bba50e12fcaeec069.webp",
@@ -7215,6 +7320,7 @@
   "elapsed": 3402,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20048352572/78593dafa7df97646f5ab90049c0cb6b.webp",
@@ -7274,6 +7380,7 @@
   "elapsed": 2665,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20034112517/372e7f225c854f4d0d1ba6826044eaaa.webp",
@@ -7332,6 +7439,7 @@
   "elapsed": 5214,
   "likes": 0,
   "description": "Just barely 😅! I’m quite sure I saw I ran a bit more than what it says now. In any case 4K it is 😆🏃🏽🏃🏽",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20020776077/112eb069405e07d2708bf27dda7d22fa.webp",
@@ -7363,6 +7471,7 @@
   "elapsed": 3511,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/20008925021/a7723fa9d17c062cda1b1793cc9e202a.webp",
@@ -7429,6 +7538,7 @@
   "elapsed": 2904,
   "likes": 0,
   "description": "Effort: Threshold++ / VO2Max",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19991378480/3084b0da984cbba5212a5bc576c7ad1b.webp",
@@ -7505,7 +7615,8 @@
   "moving": 2836,
   "elapsed": 2915,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "19967131133",
@@ -7522,7 +7633,8 @@
   "moving": 2384,
   "elapsed": 2408,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "19964041433",
@@ -7603,6 +7715,7 @@
   "elapsed": 4358,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19958859207/42abc21778e5629c605c0429aaa0fe71.webp",
@@ -7626,6 +7739,7 @@
   "elapsed": 2849,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19953351187/0085ab106666ebea158adfe1d6fcc62a.webp",
@@ -7661,6 +7775,7 @@
   "elapsed": 4470,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19943946166/7156a1b1435624fcb014979158a4e8bb.webp",
@@ -7687,7 +7802,8 @@
   "moving": 2333,
   "elapsed": 2336,
   "likes": 0,
-  "description": "",
+  "description": "#workout",
+  "run_type": "workout",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19936460509/6a30242c668c0d5db8d477cf6261022b.webp",
@@ -7758,6 +7874,7 @@
   "elapsed": 4303,
   "likes": 0,
   "description": "Screenshotted the current status from Aabybro 🤯. They keep on running up there 😎😎👏🏻. What an inspiration they are 👌🏻 Not necessarily that we should aspire for the same exact goals as them … but more that they show us what can be done when you put everything you have into it (heart, will, training, ambition, dedication…). Just as a refresher if you forgot or haven’t heard before: they (Stine, David, Katja, …) have been running for a week now (7 days, night and day) around a tiny lake. Around and around and around … 😆🏃🏽🏃🏽🏃🏽🏃🏽",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19923786354/a2fc1f198bf0c6c88e9278947d477cbe.webp",
@@ -7829,6 +7946,7 @@
   "elapsed": 2712,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19909949094/85d476534c10952d29a4dacc0d5188b5.webp",
@@ -7950,7 +8068,8 @@
   "moving": 148,
   "elapsed": 148,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "19903364462",
@@ -7994,7 +8113,8 @@
   "moving": 3582,
   "elapsed": 3611,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "19893206273",
@@ -8047,6 +8167,7 @@
   "elapsed": 2805,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19881535908/1007dce208efd9ba4eb157f639166026.webp",
@@ -8069,8 +8190,8 @@
   "moving": 17062,
   "elapsed": 17573,
   "likes": 0,
-  "run_type": "race",
   "description": "Training weekend done ✅😅",
+  "run_type": "race",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19864053088/474609e6c614e2e0ca44cc6ed9e8c239.webp",
@@ -8133,8 +8254,8 @@
   "moving": 19101,
   "elapsed": 19454,
   "likes": 0,
-  "run_type": "race",
   "description": "Take a look at all the ultra Royalty 🥳. They looked incredible still - despite having been out there for days already 🤯🤠💪🏼. ❓🙋Who are they? ❗️ Stine our ultra queen: 10 day WR attempt now. David: trail and backyard ultra king. Magnus: best ultra podcaster. Mr & Mrs GOMU 💪🏼🙏🏻",
+  "run_type": "race",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19849270367/dc6f495a3e307150ac98e83c30c5e76f.webp",
@@ -8221,7 +8342,8 @@
   "moving": 2870,
   "elapsed": 2903,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "19832642995",
@@ -8281,7 +8403,8 @@
   "moving": 2281,
   "elapsed": 2338,
   "likes": 0,
-  "description": "Didn’t have much time for running today so … this was just a little dose of speed to get in *some* pace variance.",
+  "description": "Didn’t have much time for running today so … this was just a little dose of speed to get in *some* pace variance.\n#workout",
+  "run_type": "workout",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19824253205/770dac07e1ec59a874fd1c09d93b681d.webp",
@@ -8341,6 +8464,7 @@
   "elapsed": 5305,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19811038322/d5a2d3902a4c500b56b30c066188fb7c.webp",
@@ -8415,6 +8539,7 @@
   "elapsed": 3373,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19795450655/334987cece8672a413eeffdd4e025e58.webp",
@@ -8474,6 +8599,7 @@
   "elapsed": 4527,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19780028465/cf909773756ba400d0747063c707ec74.webp",
@@ -8533,6 +8659,7 @@
   "elapsed": 4482,
   "likes": 0,
   "description": "Run in Billund with [strava://athletes/74499454/18]Bo Nyholm Sørensen 🥳🤠",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19761792872/11ab981d5e1c403d5a40317b848aae6b.webp",
@@ -8568,6 +8695,7 @@
   "elapsed": 4985,
   "likes": 0,
   "description": "Happy birthday 🎂🎈 [strava://athletes/122535870/17]Noah Bass Mølholm  🤩",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19746907743/0eccb56bfdc52a2e621560eaf2875aff.webp",
@@ -8599,6 +8727,7 @@
   "elapsed": 4811,
   "likes": 0,
   "description": "Attempted a Tempo session (3-2-1) from Runna today but had to cancel it early on: Didn’t have enough power and will to get it done. I suspect multiple factors: heat, fatigue from recent hard run, early WOD today and more excuses 😅. But it’s all ok …\n\nInstead: I added a few faster interval(ish) / surges along the way … just to get some neuromuscular stimulation 😇🙂",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19740408832/6c8a47abedff23cd5e7b0c736c647ff1.webp",
@@ -8669,6 +8798,7 @@
   "elapsed": 2826,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19726158826/0b993d49d622ea84dea8687646bd3a48.webp",
@@ -8756,6 +8886,7 @@
   "elapsed": 3956,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19712993045/68aa7c836787baba925b37cdc695e1f5.webp",
@@ -8779,6 +8910,7 @@
   "elapsed": 4602,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19697045139/526d035f933bfe3e90feb6f5a0aacb96.webp",
@@ -8834,6 +8966,7 @@
   "elapsed": 2700,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19681953569/5a7a0e6864df2ef30a600ef68dc8bcc3.webp",
@@ -8857,6 +8990,7 @@
   "elapsed": 4193,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19672632863/9e388e095e2135a8ef157eebb3d501fc.webp",
@@ -8883,7 +9017,8 @@
   "moving": 8589,
   "elapsed": 8639,
   "likes": 0,
-  "description": "",
+  "description": "#longrun",
+  "run_type": "long",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19664560346/5f986f862b4308ca86dd426e4d07efc7.webp",
@@ -8919,6 +9054,7 @@
   "elapsed": 2602,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19657996635/d9dc89d352c391566ca61c1da2eb90d1.webp",
@@ -8972,7 +9108,8 @@
   "moving": 4452,
   "elapsed": 4460,
   "likes": 0,
-  "description": "",
+  "description": "#workout",
+  "run_type": "workout",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19649415812/3948818fe8edddfbc42eefb411384d89.webp",
@@ -9016,6 +9153,7 @@
   "elapsed": 4376,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19642257370/38ee7d83cccfc2b6a31fb9133ae336b3.webp",
@@ -9105,7 +9243,8 @@
   "moving": 5365,
   "elapsed": 5399,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "19627278722",
@@ -9188,6 +9327,7 @@
   "elapsed": 2918,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19614111333/bc2d0f1c6cf7353418b88ebab88e34a1.webp",
@@ -9285,6 +9425,7 @@
   "elapsed": 2142,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19601698841/2fc7aa0b709bc4c00dc14738e22a45a9.webp",
@@ -9316,6 +9457,7 @@
   "elapsed": 2974,
   "likes": 0,
   "description": "Happy Birthday to my wife [strava://athletes/90235112/19]Teresa Bass Mølholm 🎉🎊🥳",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19591747729/e2cef666cdf13d4084c82e8c1af2c003.webp",
@@ -9374,6 +9516,7 @@
   "elapsed": 3031,
   "likes": 0,
   "description": "If you didn’t know: I always listen to the new “Løb For Livet” podcast episodes. They are *all* great 😀🏃🏻‍♂️: ⭐️⭐️⭐️⭐️⭐️",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19584217751/887e84d4b9613b235f3e1043fd6af52d.webp",
@@ -9397,6 +9540,7 @@
   "elapsed": 3620,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19572462236/96c026d464bf76f342485a2deb740e51.webp",
@@ -9483,6 +9627,7 @@
   "elapsed": 8485,
   "likes": 0,
   "description": "With [strava://athletes/123357450/14]Kasper Halkjær 🤗🤩👌🏻",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19565146865/71911bb0d8f078518ac55a51ab619f7c.webp",
@@ -9530,6 +9675,7 @@
   "elapsed": 4437,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19558501215/e430a842e2be8b199a694065755a4f6d.webp",
@@ -9579,7 +9725,8 @@
   "moving": 3219,
   "elapsed": 3223,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "19543912246",
@@ -9596,7 +9743,8 @@
   "moving": 4605,
   "elapsed": 4651,
   "likes": 0,
-  "description": "",
+  "description": "#workout",
+  "run_type": "workout",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19543912246/937cbb63053bbc4339fa1bbe07c9828c.webp",
@@ -9692,6 +9840,7 @@
   "elapsed": 4051,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19530210252/e8c1c985a1ab18268e0899c0327fe4dd.webp",
@@ -9783,6 +9932,7 @@
   "elapsed": 4996,
   "likes": 0,
   "description": "⛰️ Stoltenbjerg (85 m) | 🌐 summitbag.com",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19516122930/0cc34da99b5e56e9a3bb08352bdbd8ed.webp",
@@ -9856,6 +10006,7 @@
   "elapsed": 5088,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19501378954/1d2014a4ba0b3dd694792d89e8967b43.webp",
@@ -9949,6 +10100,7 @@
   "elapsed": 3261,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19487325345/f75f584ee73db0500369e00d0491b269.webp",
@@ -9975,7 +10127,8 @@
   "moving": 8564,
   "elapsed": 8572,
   "likes": 0,
-  "description": "",
+  "description": "#longrun",
+  "run_type": "long",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19471097284/4a706a3a166b4747e02338c3fcd07e02.webp",
@@ -10003,6 +10156,7 @@
   "elapsed": 2568,
   "likes": 0,
   "description": "Forgot my phone 📱 for the run 🤦🏻‍♂️ so these are post run photos from the place we’ve been staying: it’s A7 you see on the huge bridge there, taking us home to Denmark 🇩🇰 . I did run past the parking lot and front of hotel 🏨 so just imagine they (the photos) were from the run 😇👋🏻👍🏻",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19453601774/dc2bfe5cfc9c1de732b2afa83cba3ba2.webp",
@@ -10034,6 +10188,7 @@
   "elapsed": 3059,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19440900659/c716a4ccc5e326e3a747e8b9fc416c7e.webp",
@@ -10056,7 +10211,8 @@
   "moving": 4641,
   "elapsed": 4652,
   "likes": 0,
-  "description": "",
+  "description": "#workout",
+  "run_type": "workout",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19427231327/699bfc7bb0f72dadeb2800775d5f23b1.webp",
@@ -10091,7 +10247,8 @@
   "moving": 5002,
   "elapsed": 5030,
   "likes": 0,
-  "description": "Just ran faster at some point when I felt like it. Then invented a name for the session here on Strava afterwards 😂. Totally unstructured and unplanned for.",
+  "description": "Just ran faster at some point when I felt like it. Then invented a name for the session here on Strava afterwards 😂. Totally unstructured and unplanned for.\n#workout",
+  "run_type": "workout",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19412945334/cdbe69c5c36d36a9e0f78c099368b121.webp",
@@ -10158,6 +10315,7 @@
   "elapsed": 4110,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19397950897/8ce02eda7394fb520fee2d741f573df5.webp",
@@ -10266,6 +10424,7 @@
   "elapsed": 5471,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19384400381/162e00d35a69c3373f5fede1cb6d464d.webp",
@@ -10379,7 +10538,8 @@
   "moving": 4492,
   "elapsed": 4501,
   "likes": 0,
-  "description": "Not a structured workout. Just happened as I hit faster paces.",
+  "description": "Not a structured workout. Just happened as I hit faster paces.\n#workout",
+  "run_type": "workout",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19371165979/eb8b48c1f26603d7abdbb0ab7a89e70f.webp",
@@ -10419,6 +10579,7 @@
   "elapsed": 5602,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19357997126/778bba763dc8b9b9d57b0f067245b27e.webp",
@@ -10486,6 +10647,7 @@
   "elapsed": 3946,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19345465139/6ce79eb3b0cae7707e597a417463e8ee.webp",
@@ -10664,6 +10826,7 @@
   "elapsed": 8609,
   "likes": 0,
   "description": "Ran (/speed hiked 🙃) up to Dreizinnenhütte (Rifugio Antonio) to see the famous Drei Zinnen (3 peaks) here in the Dolomites. They were indeed breathtaking (as was the speed hiking 🥾uphill and technical downhill running). Highly highly recommended ⭐️⭐️⭐️⭐️⭐️",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19332388074/0e13aae536bbe7ebe3bd329421e276cd.webp",
@@ -10771,6 +10934,7 @@
   "elapsed": 5032,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19322628857/aa22014ae7600ab9a7f8e24f40061b82.webp",
@@ -10965,6 +11129,7 @@
   "elapsed": 10832,
   "likes": 0,
   "description": "⛰️ Kühberg (712 m) • ⛰️ Gaisberg (1,287 m) | 🌐 summitbag.com",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19304409003/3f91729e961bb4f82137070bc37cc013.webp",
@@ -11139,6 +11304,7 @@
   "elapsed": 4782,
   "likes": 0,
   "description": "⛰️ Kapuzinerberg (640 m) • ⛰️ Karolinenhöhe (508 m) • ⛰️ Mönchsberg Nord (483 m) | 🌐 summitbag.com",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19290514263/d879970ab183b5e7accc3c4e993dfbaf.webp",
@@ -11277,6 +11443,7 @@
   "elapsed": 6747,
   "likes": 0,
   "description": "⛰️ Kapuzinerberg (640 m) | 🌐 summitbag.com",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19277939618/d7414f3f2e482839d6696dd1bb28f61f.webp",
@@ -11411,6 +11578,7 @@
   "elapsed": 3156,
   "likes": 0,
   "description": "Amazing - in the middle of this big city is a huge lovely forest 🌳 🤯. Nice for escaping the big city vibes for a  while 🏃🏻‍♂️",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19263563606/5fd07af49cfbbe00ad132b86c2153994.webp",
@@ -11507,6 +11675,7 @@
   "elapsed": 3218,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19251304570/ce78c96a6c5801c2e6dd63155f037769.webp",
@@ -11538,6 +11707,7 @@
   "elapsed": 3754,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19247382831/042338ce12f7273283a0bf913e79f0f2.webp",
@@ -11655,6 +11825,7 @@
   "elapsed": 2971,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19223684792/6fe48453f3311e2a6c38f7091fbc3cbd.webp",
@@ -11681,7 +11852,8 @@
   "moving": 5072,
   "elapsed": 5076,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "19202206499",
@@ -11699,6 +11871,7 @@
   "elapsed": 2832,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19202206499/6f04a2187fd2960deb386d78e8a28be9.webp",
@@ -11730,6 +11903,7 @@
   "elapsed": 4116,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19190878154/2c0011dc890032ca157c7c99b9dde6d8.webp",
@@ -11776,7 +11950,8 @@
   "moving": 3981,
   "elapsed": 4221,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "19178593075",
@@ -11793,7 +11968,8 @@
   "moving": 2869,
   "elapsed": 2873,
   "likes": 0,
-  "description": "Fantastic shoes 🥳. Feels like the metaspeeds … however these magic speeds are more stable (less wobbly).",
+  "description": "Fantastic shoes 🥳. Feels like the metaspeeds … however these magic speeds are more stable (less wobbly).\n#workout",
+  "run_type": "workout",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19178593075/b6f02cd0f95a138bb5cd80c42c4bf461.webp",
@@ -11864,6 +12040,7 @@
   "elapsed": 4231,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19171643355/06fe34665159273d156f076c8daf66ba.webp",
@@ -11887,6 +12064,7 @@
   "elapsed": 4468,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19164693712/63460a138d831ffd56592b3644177654.webp",
@@ -11914,6 +12092,7 @@
   "elapsed": 5154,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19153229615/9577a32e81b408db292f9834c54db6eb.webp",
@@ -11949,6 +12128,7 @@
   "elapsed": 2404,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19142808591/2e72be07e0901a7218625e8ff6725bfd.webp",
@@ -12029,7 +12209,8 @@
   "moving": 4829,
   "elapsed": 4865,
   "likes": 0,
-  "description": "Workout said 8 intervals. I didn’t have the power to summon all … so I just hit 5 on pace and dropped the remaining 3. Not even the shoes could make me do the last ones 😂🫥",
+  "description": "Workout said 8 intervals. I didn’t have the power to summon all … so I just hit 5 on pace and dropped the remaining 3. Not even the shoes could make me do the last ones 😂🫥\n#workout",
+  "run_type": "workout",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19124718012/5b300d8ae8a87313f4dd2c695bb31951.webp",
@@ -12097,6 +12278,7 @@
   "elapsed": 2791,
   "likes": 0,
   "description": "Only found out afterwards 😂",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19111503746/9c1acb05b8474153026fce870823ec4b.webp",
@@ -12213,7 +12395,8 @@
   "moving": 1184,
   "elapsed": 1187,
   "likes": 0,
-  "description": ""
+  "description": "",
+  "run_type": "easy"
  },
  {
   "id": "19095743961",
@@ -12231,6 +12414,7 @@
   "elapsed": 6221,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19095743961/bf46ee4a4098729fee1e81d0249e6a25.webp",
@@ -12274,6 +12458,7 @@
   "elapsed": 8477,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19081535775/584d4a8743ef1e2e32459bb40b29ac76.webp",
@@ -12325,6 +12510,7 @@
   "elapsed": 4113,
   "likes": 0,
   "description": "Watch says 27 degrees celsius right now 🥵🤯. Definitely harder than normally 😂",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19075943155/aafc6845901fc7f2c0774058e6175a50.webp",
@@ -12392,6 +12578,7 @@
   "elapsed": 2862,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19057420477/1538888d8968faf35975a9dfdc71021c.webp",
@@ -12439,6 +12626,7 @@
   "elapsed": 3235,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19050308735/1565fd9bc224f017193fc329c9f34c5e.webp",
@@ -12478,6 +12666,7 @@
   "elapsed": 2849,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19044254603/6d0b498841ff1d8aa627b0ffce309707.webp",
@@ -12520,7 +12709,8 @@
   "moving": 3524,
   "elapsed": 3533,
   "likes": 0,
-  "description": "",
+  "description": "#workout",
+  "run_type": "workout",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19039169737/b60db971cbea045902e89f694515a1c4.webp",
@@ -12594,6 +12784,7 @@
   "elapsed": 5187,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19023521632/b433a8fd84df27d9cd742b34882a58c5.webp",
@@ -12702,6 +12893,7 @@
   "elapsed": 8179,
   "likes": 0,
   "description": "",
+  "run_type": "easy",
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/19006219919/41824628226ffd13a757745ba0280966.webp",
