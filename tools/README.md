@@ -29,8 +29,13 @@ Check the number of photos outside the snapshot before switching sources. A phot
 otherwise ineligible activity public. No activity, sport or run type is read from the previous cache.
 
 Garmin event types `transportation` and `commuting` add the Commute tag without replacing the sport.
-Cycling alone does not imply a commute. Street running is grouped with running. Only Race is imported
-as an explicit run type; the site infers other run types from recorded race dates, name and distance.
+Cycling alone does not imply a commute. Street running is grouped with running.
+
+For runs, set the Garmin event type to Race or add `#longrun` or `#workout` as a separate word in
+the Garmin description. The importer writes `run_type` to both recent and archived JSON. Race wins
+over tags. Tags are case-insensitive and only read from approved descriptions. Untagged runs default
+to `easy`; conflicting tags give a warning and also default to `easy`. Removing a tag takes effect on
+the next refresh. The training page and records never infer the type from the name, distance or date.
 
 Use `elapsedDuration` (including pauses) for activity times, pace, charts and totals.
 If the listing omits it, the importer checks the activity details and stops the refresh if

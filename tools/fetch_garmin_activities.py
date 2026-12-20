@@ -202,6 +202,18 @@ def galleries(lines):
     return {site: [items[key] for key in sorted(items)] for site, items in photos.items()}
 
 
+def run_type(event, description):
+    if event == "race":
+        return "race"
+    tags = set(re.findall(r"(?<!\S)#(longrun|workout)\b", description.lower()))
+    if len(tags) > 1:
+        print("::warning::Conflicting Garmin run tags; using Easy run", file=sys.stderr)
+        return "easy"
+    if "longrun" in tags:
+        return "long"
+    return "workout" if "workout" in tags else "easy"
+
+
 def compact(item, detail, link, photos):
     kind = item["activityType"]["typeKey"]
     event = (item.get("eventType") or {}).get("typeKey")
@@ -245,12 +257,12 @@ def compact(item, detail, link, photos):
     }
     if commute:
         row["commute"] = True
-    if event == "race" and sport.endswith("run"):
-        row["run_type"] = "race"
     if link.get("description") is True:
         row["description"] = (activity.get("description") or "").strip()
         if digest := strength_digest(row):
             row["strength_digest"] = digest
+    if sport.endswith("run"):
+        row["run_type"] = run_type(event, row.get("description", ""))
     if site in photos:
         row["photos"] = photos[site]
     return row

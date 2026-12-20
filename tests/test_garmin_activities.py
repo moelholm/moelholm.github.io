@@ -248,7 +248,7 @@ class GarminTests(unittest.TestCase):
                     self.assertEqual("456" in rows, change != "deleted" or run == 1)
                     self.assertEqual(bool(races), change != "training" and "456" in rows)
                     if change == "training":
-                        self.assertNotIn("run_type", rows["456"])
+                        self.assertEqual(rows["456"]["run_type"], "easy")
                     visible = bool(races) and not (change == "no_gps" and run == 2)
                     self.assertEqual(track.exists(), visible)
                     self.assertEqual(route.exists(), bool(races))
@@ -272,6 +272,51 @@ class GarminTests(unittest.TestCase):
                 self.assertEqual(rows[0].get("commute", False), commute)
                 self.assertEqual(rows[0]["non_training"], commute or sport == "ride")
 
+    def test_run_tags_only_classify_approved_run_descriptions(self):
+        for sport, event, text, expected in [
+            ("running", "training", "Tempo session\n\n#LongRun", "long"),
+            ("trail_running", "uncategorized", "#workout today #WORKOUT", "workout"),
+            ("running", "race", "#workout", "race"),
+            ("cycling", "training", "#longrun", None),
+            ("running", "uncategorized", "#longrunner #workouts notes#workout", "easy"),
+            ("running", "training", "#longrun #workout", "easy"),
+        ]:
+            with self.subTest(sport=sport, event=event, text=text):
+                item, detail = activity(123, sport, event)
+                detail["description"] = text
+                pages = [response([item]), response([])]
+                rows, _ = self.fetch(*pages, response(detail), *pages, links=config(link(description=True)))
+                self.assertEqual(rows[0].get("run_type"), expected)
+                self.assertEqual(rows[0]["description"], text)
+
+    def test_unapproved_description_does_not_reveal_a_run_tag(self):
+        item, detail = activity(123, "running")
+        detail["description"] = "#workout"
+        pages = [response([item]), response([])]
+        rows, _ = self.fetch(*pages, response(detail), *pages)
+        self.assertEqual(rows[0]["run_type"], "easy")
+        self.assertNotIn("description", rows[0])
+
+    def test_description_tags_override_title_and_distance_in_recent_and_archived_highlights(self):
+        with TemporaryDirectory() as work:
+            root = Path(work)
+            mapping, out = root / "mapping", root / "snapshot"
+            mapping.write_text(json.dumps(config(link(description=True), link(124, "457", description=True))))
+            recent, _ = activity(123, "running", day=date.today().isoformat())
+            recent.update(activityName="6K Tempo", elapsedDuration=600, distance=6000, description="#longrun")
+            archived, _ = activity(124, "trail_running", day="2020-04-04")
+            archived.update(activityName="Morning Run", elapsedDuration=7200, distance=22000, description="#workout")
+            pages = [response([recent, archived]), response([])]
+            self.session.request.side_effect = [response(None), *pages, *pages]
+            with patch.object(sys, "argv", ["fetch", str(mapping), str(out)]), \
+                    patch.object(importer.requests, "Session") as client, \
+                    patch.dict(os.environ, GARMIN_PERSONAL_API_KEY="key"):
+                client.return_value.__enter__.return_value = self.session
+                self.assertEqual(importer.main(), 0)
+            highlights = json.loads((out / "_data/run_highlights.json").read_text())
+            self.assertEqual(highlights["long"]["distance"]["id"], "456")
+            self.assertEqual(highlights["workout"]["distance"]["id"], "457")
+
     def test_only_garmin_classifies_the_activity_even_if_the_mapping_has_old_tags(self):
         item, detail = activity(123, "running", "uncategorized")
         pages = [response([item]), response([])]
@@ -279,7 +324,7 @@ class GarminTests(unittest.TestCase):
                                  links=config(link(sport="hyrox", run_type="race", commute=True)))
         self.assertEqual(races, [])
         self.assertEqual(rows[0]["sport"], "run")
-        self.assertNotIn("run_type", rows[0])
+        self.assertEqual(rows[0]["run_type"], "easy")
         self.assertNotIn("commute", rows[0])
         self.assertEqual(rows[0]["source"], "garmin")
         self.assertTrue(all(call.args[1].startswith(importer.GARMIN + "/")

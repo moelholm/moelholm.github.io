@@ -10,8 +10,6 @@
   var CONDITIONING = "Conditioning (HYROX)";
   var SPORT_LABELS = { run: "Running", trail_run: "Running", virtual_run: "Running", hyrox: CONDITIONING, hiit: CONDITIONING, swim: "Swimming", hike: "Hiking", strength: "Strength", workout: "Strength" };
   var RUN_TYPES = { easy: "Easy run", long: "Long run", workout: "Workout", race: "Race" };
-  var LONG_RUN_M = 18000;
-  var WORKOUT_NAME = /tempo|interval|repeat|progressi|fartlek|threshold|compromised|\d+\s*x\s*(?!strides)\d/i;
 
   function num(value) {
     var n = Number(value);
@@ -200,23 +198,16 @@
     return SPORT_LABELS[s] || (s.charAt(0).toUpperCase() + s.slice(1)).replace(/_/g, " ");
   }
 
-  // The source's run type when set, else a race on a race day, else the name ("Tempo", "Long Run"), else the distance.
-  function runType(a, raceDates) {
+  function runType(a) {
     if (sportLabel(a.sport) !== "Running") return "";
-    if (a.run_type) return a.run_type;
-    if (raceDates && raceDates[a.date]) return "race";
-    if (/long run/i.test(a.name)) return "long";
-    if (WORKOUT_NAME.test(a.name)) return "workout";
-    return a.distance >= LONG_RUN_M ? "long" : "easy";
+    return a.run_type || "easy";
   }
 
-  function prepareTraining(activities, races) {
-    var raceDates = {};
-    (races || []).forEach(function (r) { raceDates[r.date] = true; });
+  function prepareTraining(activities) {
     return activities.map(function (raw) {
       var a = Object.assign({}, raw);
       a.group = sportLabel(a.sport);
-      a.runType = runType(a, raceDates);
+      a.runType = runType(a);
       a.km = a.distance / 1000;
       return a;
     });

@@ -8,7 +8,7 @@
 
   var C = PlatformCore, esc = PlatformCharts.esc, stat = PlatformCharts.stat, fmt = C.fmt;
   var DATA = JSON.parse(dataEl.textContent);
-  var recent = C.prepareTraining(DATA.activities, DATA.races);
+  var recent = C.prepareTraining(DATA.activities);
   var byId = new Map(recent.map(function (a) { return [a.id, a]; }));
   var historyMonths = new Map();
   var VIEWS = [["year", "Year"], ["month", "Month"], ["week", "Week"]], METRICS = [["time", "Time"], ["distance", "Distance"]];
@@ -673,7 +673,7 @@
     }).then(function (rows) {
       if (key === "index") idIndex = rows;
       else {
-        var month = C.prepareTraining(rows, DATA.races);
+        var month = C.prepareTraining(rows);
         month.forEach(function (a) { byId.set(a.id, a); });
         historyMonths.set(key, month);
       }

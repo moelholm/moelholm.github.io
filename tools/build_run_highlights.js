@@ -9,7 +9,7 @@ const rows = new Map();
 for (const file of ["_data/training.json", ...read("_data/training_history.json").months.map(m => `training/history/${m}.json`)]) {
   for (const a of read(file)) if (a.public === true) rows.set(a.id, a);
 }
-const runs = core.prepareTraining([...rows.values()], read("_data/races.json")).filter(a => a.runType);
+const runs = core.prepareTraining([...rows.values()]).filter(a => a.runType);
 const records = Object.fromEntries(["", ...Object.keys(core.RUN_TYPES)].map(type =>
   [type, core.runHighlights(type ? runs.filter(a => a.runType === type) : runs)]));
 fs.writeFileSync(path.join(source, "_data/run_highlights.json"), JSON.stringify(records));

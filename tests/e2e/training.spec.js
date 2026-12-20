@@ -46,6 +46,14 @@ test("a week without hybrid time can still be opened from the chart", async ({ p
   await expect(page.locator("#hybrid-chart .pf-bar")).toHaveCount(7);
 });
 
+test("an unmarked run stays easy even if its title suggests a long run or workout", async ({ page }) => {
+  await page.goto("/training/?view=year&date=2026-12-12&sport=Running&type=easy");
+  const run = page.locator('[data-sessions] [data-activity="910012"]');
+  await expect(run.locator(".pf-tag")).toHaveText("Easy run");
+  await run.click();
+  await expect(page.locator("[data-activity-dialog] .pf-tags .pf-tag")).toHaveText("Easy run");
+});
+
 test("commute is an extra tag, not a replacement for the sport or long run", async ({ page, problems }) => {
   await page.goto("/training/?view=week&date=2026-11-07");
   const ride = page.locator('[data-sessions] [data-activity="930000"]');

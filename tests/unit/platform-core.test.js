@@ -255,27 +255,26 @@ function run(overrides) {
   return Object.assign({ name: "Morning Run", sport: "run", date: "2026-12-07", distance: 8000, elevation: 10, moving: 1200, elapsed: 2400 }, overrides);
 }
 
-test("run types: the source's own type first, then race days, the name and the distance", () => {
-  const races = { "2026-10-24": true };
-  assert.equal(Core.runType(run({ run_type: "workout", name: "Easy" }), races), "workout");
-  assert.equal(Core.runType(run({ run_type: "long" }), races), "long");
-  assert.equal(Core.runType(run({ date: "2026-10-24" }), races), "race");
-  assert.equal(Core.runType(run({ name: "Morning Run | Long Run | 26K Progressive Long Run" }), races), "long");
-  assert.equal(Core.runType(run({ name: "Afternoon Run | Intervals | 4 x 800m" }), races), "workout");
-  assert.equal(Core.runType(run({ name: "Lunch Run | 6K Tempo" }), races), "workout");
-  assert.equal(Core.runType(run({ name: "Afternoon Run | 5 x Strides" }), races), "easy");
-  assert.equal(Core.runType(run({ distance: 21000 }), races), "long");
-  assert.equal(Core.runType(run({ sport: "trail_run" }), races), "easy");
-  assert.equal(Core.runType(run({ sport: "strength" }), races), "");
+test("only imported attributes classify runs, even on the same day as a race", () => {
+  const list = Core.prepareTraining([
+    run({ run_type: "race" }),
+    run({ run_type: "workout", name: "Long Run" }),
+    run({ run_type: "long", name: "6K Tempo" }),
+    run({ name: "Intervals", description: "#workout" }),
+    run({ sport: "trail_run", name: "Long Run", distance: 25000 }),
+    run({ distance: 21000 }),
+    run({ sport: "strength" })
+  ]);
+  assert.deepEqual(list.map(a => a.runType), ["race", "workout", "long", "easy", "easy", "easy", ""]);
 });
 
 test("training is prepared with sport group and run type, and summed per Monday-based week", () => {
   const list = Core.prepareTraining([
     run({ date: "2026-12-07", distance: 10000, elapsed: 3600 }),
-    run({ date: "2026-12-06", distance: 30000, elapsed: 10800 }),
+    run({ date: "2026-12-06", run_type: "race", distance: 30000, elapsed: 10800 }),
     run({ date: "2026-11-30", sport: "hiit", distance: 0, elapsed: 1800 }),
     run({ date: "2026-11-01", distance: 5000 })
-  ], [{ date: "2026-12-06" }]);
+  ]);
   assert.deepEqual(list.map((a) => a.group + "/" + a.runType), ["Running/easy", "Running/race", "Conditioning (HYROX)/", "Running/easy"]);
   assert.deepEqual(Core.weeklyVolume(list, 2, "2026-12-09"), [
     { start: "2026-11-30", secs: 12600, km: 30, count: 2 },

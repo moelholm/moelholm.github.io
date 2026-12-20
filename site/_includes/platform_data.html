@@ -5,26 +5,26 @@ The photos themselves are in /training/photos.json (training-photos.json), which
 Races are the activities the source flags as races (_data/races.json); a race report linked by site ID only adds
 links, position and place. See platform_race.html.
 {%- endcomment -%}
-{%- assign _reports = site.running | where_exp: "p", "p.tags contains 'race'" | sort: "race_date" | reverse -%}
-{%- assign _races = site.data.races -%}
-{%- assign _sep = "" -%}
 {%- capture platform_json -%}{
+  {%- if include.details -%}
+  "archiveMonths": {{ site.data.training_history.months | jsonify }},
+  "archiveThrough": {{ site.data.training_history.through | jsonify }},
+  "runHighlights": {{ site.data.run_highlights | jsonify }},
+  {%- else -%}
+  {%- assign _reports = site.running | where_exp: "p", "p.tags contains 'race'" | sort: "race_date" | reverse -%}
+  {%- assign _sep = "" -%}
   "races": [
-  {%- for _sr in _races -%}
+  {%- for _sr in site.data.races -%}
     {%- assign _report = nil -%}
     {%- assign _sid = _sr.id | append: "" -%}
     {%- for post in _reports -%}
       {%- assign _pid = post.race_activity_id | append: "" -%}
       {%- if _pid == _sid -%}{%- assign _report = post -%}{%- break -%}{%- endif -%}
     {%- endfor -%}
-    {{ _sep }}{%- if include.details -%}{"date":{{ _sr.date | jsonify }}}{%- else -%}{%- include platform_race.html activity=_sr post=_report routes=include.routes -%}{%- endif -%}
+    {{ _sep }}{%- include platform_race.html activity=_sr post=_report routes=include.routes -%}
     {%- assign _sep = "," -%}
   {%- endfor -%}
   ],
-  {%- if include.details -%}
-  "archiveMonths": {{ site.data.training_history.months | jsonify }},
-  "archiveThrough": {{ site.data.training_history.through | jsonify }},
-  "runHighlights": {{ site.data.run_highlights | jsonify }},
   {%- endif -%}
   "activities": [
   {%- if include.details or include.training -%}
