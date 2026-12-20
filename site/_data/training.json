@@ -14,6 +14,7 @@
   "moving": 534,
   "elapsed": 540,
   "likes": 0,
+  "commute": true,
   "description": ""
  },
  {
@@ -21,7 +22,7 @@
   "source": "garmin",
   "public": true,
   "url": "https://connect.garmin.com/modern/activity/25442407444",
-  "name": "Løbebånd",
+  "name": "Run @ Treadmill",
   "date": "2026-12-19",
   "time": "11:57",
   "sport": "run",
@@ -107,6 +108,7 @@
   "moving": 488,
   "elapsed": 488,
   "likes": 0,
+  "commute": true,
   "description": ""
  },
  {
@@ -263,6 +265,7 @@
   "moving": 585,
   "elapsed": 585,
   "likes": 0,
+  "commute": true,
   "description": ""
  },
  {
