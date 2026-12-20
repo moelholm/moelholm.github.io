@@ -1,0 +1,49 @@
+name: Update SSM Parameter
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # Required for OIDC
+  contents: read
+
+jobs:
+  update-ssm:
+    if: github.ref == 'refs/heads/master'
+    environment: ssm-maintenance
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN_MOELHOLM_WWW }}
+          aws-region: ${{ secrets.AWS_REGION_MOELHOLM_WWW }}
+          role-session-name: GitHubActions-UpdateSSM
+
+      - name: Update SSM Parameter
+        env:
+          SSM_PARAMETER_NAME: ${{ secrets.AWS_SSM_PARAMETER_NAME_MOELHOLM_WWW }}
+          PARAMETER_VALUE: ${{ secrets.SSM_PARAMETER_VALUE }}
+        run: |
+          : "${PARAMETER_VALUE:?Set SSM_PARAMETER_VALUE before dispatch}"
+          aws ssm put-parameter \
+            --name "$SSM_PARAMETER_NAME" \
+            --value "$PARAMETER_VALUE" \
+            --type "SecureString" \
+            --overwrite
+
+          echo "✅ Successfully updated SSM parameter"
+
+      - name: Verify parameter was updated
+        env:
+          SSM_PARAMETER_NAME: ${{ secrets.AWS_SSM_PARAMETER_NAME_MOELHOLM_WWW }}
+        run: |
+          echo "Verifying parameter update..."
+          UPDATED_AT=$(aws ssm get-parameter \
+            --name "$SSM_PARAMETER_NAME" \
+            --query 'Parameter.LastModifiedDate' \
+            --output text)
+          
+          echo "Parameter last modified: $UPDATED_AT"
+          echo "✅ Parameter verification complete"

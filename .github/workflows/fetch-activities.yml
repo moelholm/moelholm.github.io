@@ -1,0 +1,49 @@
+name: fetch-activities
+
+on:
+  schedule:
+  - cron: '0 * * * *'  # hourly
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+concurrency:
+  group: fetch-activities-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN_MOELHOLM_WWW }}
+          aws-region: ${{ secrets.AWS_REGION_MOELHOLM_WWW }}
+          role-session-name: GitHubActions-GarminFetch
+
+      - name: Refresh activities from Garmin Connect
+        uses: ./.github/actions/fetch-collection
+        with:
+          script: tools/sync_garmin.py
+          assets_dir: site/assets/race-tracks site/_data/routes site/_data/training.json site/_data/training_history.json site/_data/races.json site/_data/garmin_media.json site/training/history
+          pr_branch: bot/garmin-activities
+          pr_title: Refresh Garmin activities
+          pr_body: Automated update of Garmin activity files.
+          pr_label: activities
+          python_deps: boto3 garmin-fit-sdk==21.223.0 Pillow blake3>=1,<2
+        env:
+          AWS_SSM_APP_PATH: ${{ secrets.AWS_SSM_APP_PATH }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

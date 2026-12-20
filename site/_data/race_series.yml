@@ -1,0 +1,8 @@
+# Editions of the same race at the same distance, as stable site activity IDs. The Races page offers them for comparison.
+# Leave out one-off races and editions over a different distance (for example a 100-mile and a 50 km edition).
+aarhus-city-half: ["11663751439", "14804593798", "18913869354"]
+kullamannen-100-miles: ["12806970305", "16325029567"]
+mors-100-miles: ["15724818429", "20151971419"]
+ringkobing-fjord-winter: ["13327773100", "17004608478"]
+vintertrail-mols-bjerge: ["10694760468", "13518120336"]
+wayout-backyard-ultra: ["11073652105", "14021305451", "17892257575"]

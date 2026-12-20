@@ -1,0 +1,105 @@
+# When a PR opens or changes, build and test its site without Netlify credentials.
+# On success, publish-preview.yml picks up this run's static-preview artifact.
+# pr-preview-cleanup.yml removes the Netlify preview when the PR closes or merges.
+name: "PR preview 1 · Build and test the site"
+
+on:
+  pull_request:
+    branches: [ master ]
+    types: [opened, synchronize, reopened]
+    # Generated data PRs merge before GitHub can approve their bot-triggered preview.
+    # Any change outside the generated activity files still builds the full preview.
+    paths-ignore:
+      - 'site/_data/training.json'
+      - 'site/_data/training_history.json'
+      - 'site/_data/garmin_media.json'
+      - 'site/_data/races.json'
+      - 'site/_data/routes/[0-9]+.json'
+      - 'site/assets/race-tracks/[0-9]+.json'
+      - 'site/training/history/[0-9][0-9][0-9][0-9]-[0-9][0-9].json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout PR branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.1'
+          bundler-cache: false
+
+      - name: Install Jekyll dependencies
+        run: |
+          cd site
+          bundle install
+
+      - name: Setup Node.js
+        if: hashFiles('package-lock.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Test external data sync and Mastodon rendering
+        env:
+          TEST_JEKYLL: bundle exec jekyll
+        run: |
+          python -m venv "$RUNNER_TEMP/activity-tests"
+          "$RUNNER_TEMP/activity-tests/bin/pip" install 'requests>=2.31,<3' Pillow 'blake3>=1,<2' garmin-fit-sdk==21.223.0
+          "$RUNNER_TEMP/activity-tests/bin/python" -m unittest discover -s tests -p 'test_*.py'
+      
+      - name: Install test dependencies
+        if: hashFiles('package-lock.json') != ''
+        run: npm ci --no-audit --no-fund
+
+      - name: Run JavaScript unit tests
+        if: hashFiles('package-lock.json') != ''
+        run: npm test
+
+      - uses: ./.github/actions/build-strength
+      - run: node tools/build_run_highlights.js site
+      - name: Build Jekyll site with drafts and future posts
+        run: |
+          cd site
+          bundle exec jekyll build --drafts --future
+        env:
+          JEKYLL_ENV: preview
+
+      - name: Run end-to-end tests (mobile and desktop)
+        if: hashFiles('package-lock.json') != ''
+        run: npm run test:e2e
+        env:
+          CI: true
+
+      - name: Upload e2e report
+        if: failure() && hashFiles('playwright-report/index.html') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+      
+      - name: Package static preview
+        run: cd site/_site && zip -q -r "$RUNNER_TEMP/preview.zip" .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: static-preview
+          path: ${{ runner.temp }}/preview.zip
+          if-no-files-found: error
+          retention-days: 1
+

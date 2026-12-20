@@ -1,0 +1,13 @@
+name: Prepare public strength session details
+description: Reuse parsed descriptions and publish only current public sessions
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@v4
+      with:
+        path: .cache/strength.json
+        key: strength-${{ hashFiles('tools/build_strength.py') }}-${{ hashFiles('site/_data/training.json', 'site/training/history/*.json') }}
+        restore-keys: |
+          strength-${{ hashFiles('tools/build_strength.py') }}-
+    - shell: bash
+      run: python3 tools/build_strength.py site site/training/strength .cache/strength.json

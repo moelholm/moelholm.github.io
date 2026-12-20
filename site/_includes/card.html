@@ -1,0 +1,60 @@
+
+
+{%- assign wrap_in_col = true -%}
+{%- if include.wrap_in_col == false -%}{%- assign wrap_in_col = false -%}{%- endif -%}
+{%- if wrap_in_col -%}<div class="col-md-12"{% if include.id %} id="{{ include.id }}"{% endif %}>{%- endif -%}
+  <div class="blog-item blog-item--compact{% if include.class_modifiers %} {{ include.class_modifiers }}{% endif %}{% if include.href %} has-stretched-link{% endif %}"{% if include.id and wrap_in_col == false %} id="{{ include.id }}"{% endif %}>
+  <div class="card{% if include.card_classes %} {{ include.card_classes }}{% endif %}{% if include.href %} position-relative{% endif %}">
+  <div class="card-body{% if include.card_body_classes %} {{ include.card_body_classes }}{% else %} py-1{% endif %}">
+        {% if include.date_text or include.cta_href %}
+        <div class="d-flex justify-content-between align-items-center mb-0">
+          <small class="text-muted">
+            {% if include.date_iso %}
+              <time class="timeago" datetime="{{ include.date_iso }}">{{ include.date_text }}</time>
+            {% else %}
+              {{ include.date_text }}
+            {% endif %}
+          </small>
+          {% if include.cta_href %}
+            {% assign is_external = false %}
+            {% if include.cta_href contains 'http' %}{% assign is_external = true %}{% endif %}
+            <a class="btn btn-sm position-relative" href="{{ include.cta_href }}"{% if is_external %} target="_blank" rel="noopener"{% endif %}>{{ include.cta_label | default: 'open' }}</a>
+          {% endif %}
+        </div>
+        {% endif %}
+
+    {% if include.title and include.title != '' %}
+  <div class="d-flex align-items-baseline justify-content-between">
+          {% if include.href %}
+            {% assign is_external = false %}
+            {% if include.href contains 'http' %}{% assign is_external = true %}{% endif %}
+            <a href="{{ include.href }}" class="post-title-link home-post__title"{% if is_external %} target="_blank" rel="noopener"{% endif %}>{{ include.title }}</a>
+          {% else %}
+            <span class="home-post__title">{{ include.title }}</span>
+          {% endif %}
+          {% if include.badge_html and include.badge_html != '' %}<span class="emoji-badge">{{ include.badge_html }}</span>{% endif %}
+        </div>
+    {% unless include.card_classes and include.card_classes contains 'home-post' %}
+  <hr class="home-card-sep" />
+    {% endunless %}
+        {% endif %}
+
+  {% if include.body_html %}
+  <div class="toot-content mb-0{% if include.body_classes %} {{ include.body_classes }}{% endif %}">{{ include.body_html }}</div>
+        {% endif %}
+
+  {% if include.extra_html %}
+          <div class="card-extra">
+            {{ include.extra_html }}
+          </div>
+        {% endif %}
+
+        {% if include.href %}
+          {% assign is_external_target = false %}
+          {% if include.href contains 'http' %}{% assign is_external_target = true %}{% endif %}
+          <a class="stretched-link" href="{{ include.href }}" tabindex="-1" aria-hidden="true"{% if is_external_target %} target="_blank" rel="noopener"{% endif %}></a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{%- if wrap_in_col -%}</div>{%- endif -%}

@@ -1,0 +1,159 @@
+"""Reconcile website galleries independently of the append-only Pages file inventory."""
+import hashlib
+import io
+import json
+import sys
+from datetime import datetime, timezone
+from urllib.parse import parse_qsl, urlsplit
+
+import requests
+from PIL import Image, ImageOps
+
+if __package__:
+    from . import fetch_garmin_activities as garmin
+    from . import image_pages as pages
+else:
+    import fetch_garmin_activities as garmin
+    import image_pages as pages
+
+
+INVENTORY = "_data/garmin_media.json"
+FORMATS = {"image/jpeg": "JPEG", "image/jpg": "JPEG", "image/png": "PNG", "image/webp": "WEBP"}
+HISTORY_SLOTS = 72
+MEDIA_ERRORS = (pages.MediaError, garmin.ImportFailure, OSError, ValueError, KeyError, TypeError,
+                AttributeError, OverflowError, Image.DecompressionBombError, SyntaxError)
+
+
+def warn(error):
+    reason = str(error) if isinstance(error, pages.MediaError) else type(error).__name__
+    if isinstance(error, KeyError) and error.args and error.args[0] in (
+            "canonical_deployment", "production_branch", "id", "latest_stage", "environment",
+            "status", "name", "metadataDTO", "url", "activityId", "summaryDTO"):
+        reason = f"missing provider field: {error.args[0]}"
+    print(f"::warning::Keeping previous gallery; media sync incomplete ({reason})", file=sys.stderr)
+
+
+def source_key(url):
+    parsed = urlsplit(url)
+    if (parsed.scheme != "https" or not parsed.hostname or parsed.netloc != parsed.hostname
+            or not (parsed.hostname.endswith((".garmin.com", ".garmincdn.com"))
+                    or parsed.hostname == "garmin-connect-prod.s3.amazonaws.com")
+            or not parsed.path.strip("/") or parsed.fragment or "\\" in url):
+        raise pages.MediaError("Unexpected Garmin image origin")
+    # Retain object selectors, not rotating signatures. Never persist even the unsigned URL.
+    params = sorted((k, v) for k, v in parse_qsl(parsed.query, keep_blank_values=True)
+                    if not k.lower().startswith("x-amz-")
+                    and k.lower() not in ("expires", "signature", "policy", "key-pair-id"))
+    return hashlib.sha256(json.dumps([parsed.hostname, parsed.path, params]).encode()).hexdigest()
+
+
+def webp(mime, raw):
+    with Image.open(io.BytesIO(raw), formats=[FORMATS[mime]]) as image:
+        if image.width * image.height > 60_000_000 or getattr(image, "is_animated", False):
+            raise pages.MediaError("Unsupported image size or animation")
+        photo = ImageOps.exif_transpose(image).convert("RGB")
+        photo.thumbnail((2048, 2048), Image.Resampling.LANCZOS)
+        photo.info.clear()
+        out = io.BytesIO()
+        photo.save(out, "WEBP", quality=85, method=4)
+    data = out.getvalue()
+    with Image.open(io.BytesIO(data)) as check:
+        check.load()
+        if (len(data) > pages.LIMIT or check.format != "WEBP" or check.getexif()
+                or {"exif", "xmp", "icc_profile"}.intersection(check.info)):
+            raise pages.MediaError("Invalid converted image")
+    return data
+
+
+def image_list(session, headers, item, detail):
+    if detail is None:
+        key = garmin.identifier(item["activityId"])
+        detail = garmin.request(session, "GET", garmin.GARMIN + "/activity-service/activity/" + key, headers).json()
+        garmin.compact(item, detail, {"site_id": key}, {})
+    images = detail["metadataDTO"].get("activityImages")
+    # Garmin can return real photos even when the listing says hasImages=false.
+    if not isinstance(images, list) or (not images and item.get("hasImages") is True):
+        raise pages.MediaError("Incomplete Garmin image list")
+    return [image["url"] for image in images]
+
+
+def reconcile(sid, urls, visible, state, client, work):
+    prefix = f"/activities/{sid}/"
+    known = {image["source"]: path for path, image in state["managed"].items() if path.startswith(prefix)}
+    additions, found = {}, []
+    for url in urls:
+        source = source_key(url)
+        path = known.get(source)
+        if path is None:
+            mime, raw = pages.download(client, url, FORMATS)
+            path = prefix + hashlib.sha256(raw).hexdigest()[:32] + ".webp"
+            if path in state["archive"]:
+                continue
+            if path not in state["managed"] and path not in additions:
+                data = webp(mime, raw)
+                key = pages.asset_hash(path, data)
+                (work / key).write_bytes(data)
+                additions[path] = {"hash": key, "source": source}
+            elif path in state["managed"]:
+                additions[path] = dict(state["managed"][path], source=source)
+        if path not in found:
+            found.append(path)
+    # Only a second complete observation can hide a previously visible Garmin photo.
+    # Keep its inventory entry forever, even when it no longer appears in the gallery.
+    pending = set(state["pending"])
+    missing = [p for p in visible if p in state["managed"] and p not in found and p not in pending]
+    return found + missing, missing, additions
+
+
+def refresh(site, stage, work, session, observations, rows, races, previous):
+    state = json.loads((site / INVENTORY).read_text())
+    files = pages.manifest(state)
+    target = dict(archive=state["archive"], managed=state["managed"].copy(), pending=[])
+    changes, assets = {}, {}
+    # Check new and recent activities every run. Rotate through older ones without
+    # fetching thousands of details per hour or writing a cursor to the public site.
+    slot = int(datetime.now(timezone.utc).timestamp() // 3600) % HISTORY_SLOTS
+    pending = set(state["pending"])
+    with requests.Session() as client:
+        client.trust_env = False
+        for index, row in enumerate(rows):
+            sid = row["id"]
+            if sid not in observations:
+                continue
+            item, detail, headers = observations[sid]
+            visible = [photo["url"].removeprefix(pages.ORIGIN) for photo in row.get("photos", [])]
+            if not files.keys() >= set(visible):
+                raise pages.MediaError("Published gallery not covered by inventory")
+            # Historical galleries are complete as published; Garmin may have recompressed copies.
+            if any(path in state["archive"] for path in visible):
+                continue
+            if (detail is None and not item.get("hasImages") and sid in previous and index >= 10
+                    and int(sid) % HISTORY_SLOTS != slot and pending.isdisjoint(visible)):
+                continue
+            try:
+                urls = image_list(session, headers, item, detail)
+                paths, missing, additions = reconcile(sid, urls, visible, state, client, work)
+            except MEDIA_ERRORS as error:
+                warn(error)
+                continue
+            changes[sid] = [{"url": pages.ORIGIN + p, "thumb": pages.ORIGIN + p} for p in paths]
+            target["pending"].extend(missing)
+            target["managed"].update(additions)
+            for path, image in additions.items():
+                if path not in files:
+                    assets[image["hash"]] = work / image["hash"]
+        if assets:
+            pages.Pages(client).publish(state, target, assets)
+    target["pending"].sort()
+    output = stage / INVENTORY
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(target, sort_keys=True, indent=1) + "\n")
+    for row in rows:
+        if row["id"] in changes:
+            if changes[row["id"]]:
+                row["photos"] = changes[row["id"]]
+            else:
+                row.pop("photos", None)
+    for race in races:
+        if race["id"] in changes:
+            race["photos"] = changes[race["id"]]

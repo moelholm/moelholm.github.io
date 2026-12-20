@@ -1,0 +1,56 @@
+// Theme variables and breakpoints
+
+$page-background-color: #0a1017; // deep midnight background
+$link-color: #34d399; // primary accent (emerald)
+$link-hover-color: #6ee7b7; // lighter emerald on hover
+$nav-bg-color: #0d151d; // navigation surface
+
+// Neutral palette for dark surfaces
+$surface-1: #0f1820; // cards / panels
+$surface-2: #141f29; // raised / inputs
+$surface-3: #1a2833; // hover
+$border-color: #1f2d38;
+$border-strong: #2b3c4a;
+
+// Content link colors
+$content-link-color: #cbd5df;
+$content-link-hover-color: #ffffff;
+
+// Heading colors
+$heading-primary: #f1f5f9;
+$heading-secondary: #dbe4ec;
+$text-muted: #8a9aa8;
+$text-body: #c3cfda;
+
+// Theme palette (keep variable names for compatibility)
+$trail-green: #10b981;      // primary accent
+$trail-forest: #059669;     // deeper accent
+$trail-accent: #0f2a24;     // dark accent tint
+$accent-cyan: #22b8cf;
+$accent-amber: #f59e0b;
+$accent-violet: #8b5cf6;
+$accent-rose: #f43f5e;
+
+// Shared panel treatment (cards/boxed sections)
+$panel-border-color: $border-color;
+$panel-border-radius: 14px;
+$panel-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+$panel-padding: 1rem;
+$panel-gap: 1.25rem;
+
+$font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+$font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+// Breakpoints
+// Very small phones (iPhone SE and similar)
+$bp-compact: 480px;         // min-width for compact phones
+$bp-compact-max: 479px;     // max-width strictly below compact
+// Phones (portrait + landscape)
+$bp-phone-max: 767px;       // max-width for phones
+// iPad / Tablets (portrait + landscape)
+$bp-ipad-min: 768px;        // min-width for iPad/tablets
+$bp-ipad-max: 1023px;       // max-width for iPad/tablets
+// Desktops
+$bp-desktop-min: 1024px;    // min-width for desktops and up
+// Wide desktops
+$bp-wide-min: 1200px;       // min-width for large displays

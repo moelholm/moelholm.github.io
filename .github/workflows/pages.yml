@@ -1,0 +1,56 @@
+name: Build & Deploy (Jekyll / GitHub Pages)
+
+on:
+  push:
+    branches: [ master ]
+  # Triggered explicitly when a generated content PR (toots or activities) was merged
+  repository_dispatch:
+    types: [toots-merged, activities-merged]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+  # For repository_dispatch we assume master was updated by a merge that required a new build
+    if: github.ref == 'refs/heads/master'
+    permissions:
+      contents: read
+      pages: read
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v4
+        with:
+          ref: master
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - uses: ./.github/actions/build-strength
+      - run: node tools/build_run_highlights.js site
+      - name: Build Jekyll (from subfolder)
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./site
+          destination: ./_site
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./_site
+  deploy:
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
