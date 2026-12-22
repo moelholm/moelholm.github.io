@@ -1,5 +1,69 @@
 [
  {
+  "id": "25470558645",
+  "source": "garmin",
+  "public": true,
+  "url": "https://connect.garmin.com/modern/activity/25470558645",
+  "name": "Billund Cykling",
+  "date": "2026-12-22",
+  "time": "10:12",
+  "sport": "ride",
+  "non_training": true,
+  "distance": 2682,
+  "elevation": 12,
+  "moving": 480,
+  "elapsed": 488,
+  "likes": 0,
+  "commute": true,
+  "description": ""
+ },
+ {
+  "id": "25470410516",
+  "source": "garmin",
+  "public": true,
+  "url": "https://connect.garmin.com/modern/activity/25470410516",
+  "name": "Squat & Bench",
+  "date": "2026-12-22",
+  "time": "10:00",
+  "sport": "strength",
+  "non_training": false,
+  "distance": 0,
+  "elevation": 0,
+  "moving": null,
+  "elapsed": 4500,
+  "likes": 0,
+  "description": "Logged with hevyapp.com\n\nSquat (Barbell)\n\"Next: warmup 20-40-40-60 (fuld pause 3:30)\"\nSet 1: 20 kg x 8 [Warm-up]\nSet 2: 40 kg x 5 [Warm-up]\nSet 3: 60 kg x 2 [Warm-up]\nSet 4: 63 kg x 1 [Warm-up]\nSet 5: 66 kg x 3 @ 9.5 rpe \nSet 6: 56 kg x 5 @ 7.5 rpe \nSet 7: 56 kg x 5 @ 7.5 rpe \nSet 8: 56 kg x 5 @ 8 rpe \n\nBench Press (Barbell)\nSet 1: 20 kg x 12 [Warm-up]\nSet 2: 40 kg x 5 [Warm-up]\nSet 3: 65 kg x 2 [Warm-up]\nSet 4: 74 kg x 5 @ 9.5 rpe \nSet 5: 67 kg x 4 @ 7.5 rpe \nSet 6: 67 kg x 4 @ 7.5 rpe \nSet 7: 67 kg x 4 \n\nBent Over Row (Barbell)\nSet 1: 60 kg x 3 [Warm-up]\nSet 2: 67 kg x 7 @ 7 rpe \nSet 3: 67 kg x 7 @ 7 rpe \nSet 4: 67 kg x 7 @ 8 rpe \n\nBulgarian Split Squat (Dumbbell)\nSet 1: 9 kg x 3 [Warm-up]\nSet 2: 9 kg x 6 \nSet 3: 9 kg x 6 \n\nBicep Curl (Dumbbell)\nSet 1: 18 kg x 9 @ 9 rpe \nSet 2: 18 kg x 9 @ 9.5 rpe \nSet 3: 18 kg x 8 @ 9.5 rpe",
+  "strength_digest": "74eaa40c3d458bb19ad661fb8b6bb72b9ad7ac311c2f57585a557db8288ccc9d",
+  "photos": [
+   {
+    "url": "https://moelholm-images.pages.dev/activities/25470410516/39228a2cfa3d009832fbcf639ea790ef.webp",
+    "thumb": "https://moelholm-images.pages.dev/activities/25470410516/39228a2cfa3d009832fbcf639ea790ef.webp"
+   },
+   {
+    "url": "https://moelholm-images.pages.dev/activities/25470410516/3088debed0bc60b9ad84a86f34b1eca5.webp",
+    "thumb": "https://moelholm-images.pages.dev/activities/25470410516/3088debed0bc60b9ad84a86f34b1eca5.webp"
+   }
+  ]
+ },
+ {
+  "id": "25469850444",
+  "source": "garmin",
+  "public": true,
+  "url": "https://connect.garmin.com/modern/activity/25469850444",
+  "name": "Billund Cykling",
+  "date": "2026-12-22",
+  "time": "08:24",
+  "sport": "ride",
+  "non_training": true,
+  "distance": 2631,
+  "elevation": 15,
+  "moving": 508,
+  "elapsed": 508,
+  "likes": 0,
+  "commute": true,
+  "description": ""
+ },
+ {
   "id": "25463601589",
   "source": "garmin",
   "public": true,
