@@ -106,6 +106,13 @@ races:
     url: "https://www.sportstiming.dk/event/17984"
     blog_url: "/blog/running/2026/11/10/race_trollrun_6h"
     status: "completed"
+
+  - date: "2026-12-31"
+    title: "FiT Nytårs Løbet/Walk 2026"
+    distance: "21K"
+    tags: ["half"]
+    url: "https://my.raceresult.com/341683/home"
+    status: "planned"
 ---
 
 <div class="race-compact-list">
