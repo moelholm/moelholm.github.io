@@ -15,7 +15,13 @@
   "elapsed": 2313,
   "likes": 0,
   "description": "#workout",
-  "run_type": "workout"
+  "run_type": "workout",
+  "photos": [
+   {
+    "url": "https://moelholm-images.pages.dev/activities/25484091710/e5a55de4eb9544dd611c487cca90ef39.webp",
+    "thumb": "https://moelholm-images.pages.dev/activities/25484091710/e5a55de4eb9544dd611c487cca90ef39.webp"
+   }
+  ]
  },
  {
   "id": "25474328811",
