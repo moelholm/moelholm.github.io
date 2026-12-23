@@ -1,5 +1,23 @@
 [
  {
+  "id": "25484091710",
+  "source": "garmin",
+  "public": true,
+  "url": "https://connect.garmin.com/modern/activity/25484091710",
+  "name": "Afternoon Run | Tempo | 5K Progression Run plus some bonus tempo finish 🎄",
+  "date": "2026-12-23",
+  "time": "14:45",
+  "sport": "run",
+  "non_training": false,
+  "distance": 8730,
+  "elevation": 24,
+  "moving": 2289,
+  "elapsed": 2313,
+  "likes": 0,
+  "description": "#workout",
+  "run_type": "workout"
+ },
+ {
   "id": "25474328811",
   "source": "garmin",
   "public": true,
