@@ -12754,53 +12754,5 @@
   "likes": 0,
   "commute": true,
   "description": ""
- },
- {
-  "id": "19057420477",
-  "source": "garmin",
-  "public": true,
-  "url": "https://connect.garmin.com/modern/activity/23371012034",
-  "name": "Morning Run | With Brian & Mads",
-  "date": "2026-06-25",
-  "time": "06:04",
-  "sport": "run",
-  "non_training": false,
-  "distance": 7769,
-  "elevation": 37,
-  "moving": 2812,
-  "elapsed": 2862,
-  "likes": 0,
-  "description": "",
-  "run_type": "easy",
-  "photos": [
-   {
-    "url": "https://moelholm-images.pages.dev/activities/19057420477/1538888d8968faf35975a9dfdc71021c.webp",
-    "thumb": "https://moelholm-images.pages.dev/activities/19057420477/1538888d8968faf35975a9dfdc71021c.webp"
-   },
-   {
-    "url": "https://moelholm-images.pages.dev/activities/19057420477/bf2e22baa5b527d135b65bfee4d9d110.webp",
-    "thumb": "https://moelholm-images.pages.dev/activities/19057420477/bf2e22baa5b527d135b65bfee4d9d110.webp"
-   },
-   {
-    "url": "https://moelholm-images.pages.dev/activities/19057420477/df4ec323e7388a111427958f75770d00.webp",
-    "thumb": "https://moelholm-images.pages.dev/activities/19057420477/df4ec323e7388a111427958f75770d00.webp"
-   },
-   {
-    "url": "https://moelholm-images.pages.dev/activities/19057420477/aed865af0367e033dcd29e25b5072ec1.webp",
-    "thumb": "https://moelholm-images.pages.dev/activities/19057420477/aed865af0367e033dcd29e25b5072ec1.webp"
-   },
-   {
-    "url": "https://moelholm-images.pages.dev/activities/19057420477/1a8097d1067e2de3a3b58014f75f6755.webp",
-    "thumb": "https://moelholm-images.pages.dev/activities/19057420477/1a8097d1067e2de3a3b58014f75f6755.webp"
-   },
-   {
-    "url": "https://moelholm-images.pages.dev/activities/19057420477/3726afae516c0e423f100cf76ef58162.webp",
-    "thumb": "https://moelholm-images.pages.dev/activities/19057420477/3726afae516c0e423f100cf76ef58162.webp"
-   },
-   {
-    "url": "https://moelholm-images.pages.dev/activities/19057420477/c62a252103533fec8a8b99f994a737bf.webp",
-    "thumb": "https://moelholm-images.pages.dev/activities/19057420477/c62a252103533fec8a8b99f994a737bf.webp"
-   }
-  ]
  }
 ]
