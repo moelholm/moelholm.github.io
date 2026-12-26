@@ -1,10 +1,98 @@
 [
  {
+  "id": "25509668183",
+  "source": "garmin",
+  "public": true,
+  "url": "https://connect.garmin.com/modern/activity/25509668183",
+  "name": "Lunch Ride",
+  "date": "2026-12-26",
+  "time": "12:27",
+  "sport": "ride",
+  "non_training": true,
+  "distance": 2592,
+  "elevation": 4,
+  "moving": 576,
+  "elapsed": 583,
+  "likes": 0,
+  "commute": true,
+  "description": ""
+ },
+ {
+  "id": "25509176791",
+  "source": "garmin",
+  "public": true,
+  "url": "https://connect.garmin.com/modern/activity/25509176791",
+  "name": "Lunch Run @ Treadmill",
+  "date": "2026-12-26",
+  "time": "11:28",
+  "sport": "run",
+  "non_training": false,
+  "distance": 5084,
+  "elevation": 0,
+  "moving": 2021,
+  "elapsed": 2029,
+  "likes": 0,
+  "description": "",
+  "run_type": "easy",
+  "photos": [
+   {
+    "url": "https://moelholm-images.pages.dev/activities/25509176791/aea2f7d96c4c398bca0f0224c3060fa7.webp",
+    "thumb": "https://moelholm-images.pages.dev/activities/25509176791/aea2f7d96c4c398bca0f0224c3060fa7.webp"
+   }
+  ]
+ },
+ {
+  "id": "25508657082",
+  "source": "garmin",
+  "public": true,
+  "url": "https://connect.garmin.com/modern/activity/25508657082",
+  "name": "Farmers Walk - 28KG ",
+  "date": "2026-12-26",
+  "time": "11:26",
+  "sport": "strength",
+  "non_training": false,
+  "distance": 0,
+  "elevation": 0,
+  "moving": null,
+  "elapsed": 540,
+  "likes": 0,
+  "description": "",
+  "photos": [
+   {
+    "url": "https://moelholm-images.pages.dev/activities/25508657082/71c7cddfb9ad018ef881a9db2bfaa0be.webp",
+    "thumb": "https://moelholm-images.pages.dev/activities/25508657082/71c7cddfb9ad018ef881a9db2bfaa0be.webp"
+   }
+  ]
+ },
+ {
+  "id": "25508483237",
+  "source": "garmin",
+  "public": true,
+  "url": "https://connect.garmin.com/modern/activity/25508483237",
+  "name": "Deadlift & OHP",
+  "date": "2026-12-26",
+  "time": "11:13",
+  "sport": "strength",
+  "non_training": false,
+  "distance": 0,
+  "elevation": 0,
+  "moving": null,
+  "elapsed": 4980,
+  "likes": 0,
+  "description": "",
+  "photos": [
+   {
+    "url": "https://moelholm-images.pages.dev/activities/25508483237/719d9f3b9fee397f7e21ecb3f2ec0fc9.webp",
+    "thumb": "https://moelholm-images.pages.dev/activities/25508483237/719d9f3b9fee397f7e21ecb3f2ec0fc9.webp"
+   }
+  ]
+ },
+ {
   "id": "25507468815",
   "source": "garmin",
   "public": true,
   "url": "https://connect.garmin.com/modern/activity/25507468815",
-  "name": "Billund Cykling",
+  "name": "Morning Ride",
   "date": "2026-12-26",
   "time": "09:34",
   "sport": "ride",
@@ -14,6 +102,7 @@
   "moving": 470,
   "elapsed": 478,
   "likes": 0,
+  "commute": true,
   "description": ""
  },
  {
