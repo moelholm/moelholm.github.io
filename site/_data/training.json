@@ -12776,57 +12776,5 @@
     "thumb": "https://moelholm-images.pages.dev/activities/19095743961/ad8f43e04001b51df3c2660d3ff9a3c5.webp"
    }
   ]
- },
- {
-  "id": "19081535775",
-  "source": "garmin",
-  "public": true,
-  "url": "https://connect.garmin.com/modern/activity/23392600679",
-  "name": "Morning Run",
-  "date": "2026-06-27",
-  "time": "06:33",
-  "sport": "run",
-  "non_training": false,
-  "distance": 22044,
-  "elevation": 27,
-  "moving": 8265,
-  "elapsed": 8477,
-  "likes": 0,
-  "description": "",
-  "run_type": "easy",
-  "photos": [
-   {
-    "url": "https://moelholm-images.pages.dev/activities/19081535775/584d4a8743ef1e2e32459bb40b29ac76.webp",
-    "thumb": "https://moelholm-images.pages.dev/activities/19081535775/584d4a8743ef1e2e32459bb40b29ac76.webp"
-   },
-   {
-    "url": "https://moelholm-images.pages.dev/activities/19081535775/eda107f7a7979b4ea81321aeb65c53cc.webp",
-    "thumb": "https://moelholm-images.pages.dev/activities/19081535775/eda107f7a7979b4ea81321aeb65c53cc.webp"
-   },
-   {
-    "url": "https://moelholm-images.pages.dev/activities/19081535775/ad6f2773fb385e929fdad57527dd6e97.webp",
-    "thumb": "https://moelholm-images.pages.dev/activities/19081535775/ad6f2773fb385e929fdad57527dd6e97.webp"
-   },
-   {
-    "url": "https://moelholm-images.pages.dev/activities/19081535775/28e4ce3a750a1978ab3442c8a80ff6ad.webp",
-    "thumb": "https://moelholm-images.pages.dev/activities/19081535775/28e4ce3a750a1978ab3442c8a80ff6ad.webp"
-   },
-   {
-    "url": "https://moelholm-images.pages.dev/activities/19081535775/34b2425c9ab851c6f72cef1bb47063dd.webp",
-    "thumb": "https://moelholm-images.pages.dev/activities/19081535775/34b2425c9ab851c6f72cef1bb47063dd.webp"
-   },
-   {
-    "url": "https://moelholm-images.pages.dev/activities/19081535775/8470df41e28b991c03258c701f6e616a.webp",
-    "thumb": "https://moelholm-images.pages.dev/activities/19081535775/8470df41e28b991c03258c701f6e616a.webp"
-   },
-   {
-    "url": "https://moelholm-images.pages.dev/activities/19081535775/75727784c107df1e3c6c0e54f3472fdd.webp",
-    "thumb": "https://moelholm-images.pages.dev/activities/19081535775/75727784c107df1e3c6c0e54f3472fdd.webp"
-   },
-   {
-    "url": "https://moelholm-images.pages.dev/activities/19081535775/5b157dc9a5a37c2b58743d0c9fe2e806.webp",
-    "thumb": "https://moelholm-images.pages.dev/activities/19081535775/5b157dc9a5a37c2b58743d0c9fe2e806.webp"
-   }
-  ]
  }
 ]
