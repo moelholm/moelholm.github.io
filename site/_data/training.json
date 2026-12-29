@@ -1,5 +1,23 @@
 [
  {
+  "id": "25546501307",
+  "source": "garmin",
+  "public": true,
+  "url": "https://connect.garmin.com/modern/activity/25546501307",
+  "name": "Afternoon Run",
+  "date": "2026-12-29",
+  "time": "16:53",
+  "sport": "run",
+  "non_training": false,
+  "distance": 10108,
+  "elevation": 19,
+  "moving": 3589,
+  "elapsed": 3592,
+  "likes": 0,
+  "description": "",
+  "run_type": "easy"
+ },
+ {
   "id": "25533305103",
   "source": "garmin",
   "public": true,
