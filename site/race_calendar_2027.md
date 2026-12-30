@@ -8,6 +8,13 @@ eyebrow: Race calendar
 heading: Race Calendar 2027
 lead: The races I plan to participate in during 2027.
 races:
+  - date: "2027-01-09"
+    title: "LNBK Ringkøbing Fjord - Winter Edition"
+    distance: "100K"
+    tags: ["ultra"]
+    url: "https://my.raceresult.com/423515/home"
+    status: "pending"
+
   - date: "2027-03-13"
     title: "Grenaa Halvmarathon - 6 timers ULTRALØB"
     distance: "6H"
