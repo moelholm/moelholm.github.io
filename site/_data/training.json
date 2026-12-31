@@ -1,5 +1,22 @@
 [
  {
+  "id": "25567214217",
+  "source": "garmin",
+  "public": true,
+  "url": "https://connect.garmin.com/modern/activity/25567214217",
+  "name": "Afternoon Hike",
+  "date": "2026-12-31",
+  "time": "13:39",
+  "sport": "hike",
+  "non_training": false,
+  "distance": 3804,
+  "elevation": 43,
+  "moving": 3426,
+  "elapsed": 3741,
+  "likes": 0,
+  "description": ""
+ },
+ {
   "id": "25564783112",
   "source": "garmin",
   "public": true,
