@@ -1,5 +1,23 @@
 [
  {
+  "id": "25564783112",
+  "source": "garmin",
+  "public": true,
+  "url": "https://connect.garmin.com/modern/activity/25564783112",
+  "name": "FiT Nytårs Løbet/Walk 2026",
+  "date": "2026-12-31",
+  "time": "09:30",
+  "sport": "trail_run",
+  "non_training": false,
+  "distance": 22950,
+  "elevation": 264,
+  "moving": 6801,
+  "elapsed": 6867,
+  "likes": 0,
+  "description": "Result: 2 of 20 (shared 1st with Kasper)\n\nI ran this race from start to finish with Kasper Halkjær 🥳🏃🏼‍♂️👌🏻. We gave it pretty much everything and came in together as the first finishers 😎💪🏼. Thanks for the epic challenge Kasper 🤠🤠🤩. It was nice finishing the race with a glass of (in my case) children’s champagne 🥂 😆 and a few pieces of new year cake 🤤🤤.",
+  "run_type": "race"
+ },
+ {
   "id": "25556509295",
   "source": "garmin",
   "public": true,
