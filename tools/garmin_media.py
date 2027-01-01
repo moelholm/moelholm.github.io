@@ -50,9 +50,20 @@ def source_key(url):
     except ValueError:
         raise InvalidReference("Malformed Garmin image URL") from None
     host, path = parsed.hostname, parsed.path
-    if (parsed.scheme != "https" or not host or parsed.netloc.lower() not in (host, host + ":443")
-            or not path.strip("/") or parsed.fragment or "\\" in url):
-        raise InvalidReference("Malformed or non-HTTPS Garmin image URL")
+    if parsed.scheme != "https":
+        raise InvalidReference("Garmin image URL is not HTTPS" if parsed.scheme else "Missing Garmin image scheme")
+    if not host:
+        raise InvalidReference("Missing Garmin image host")
+    if parsed.username is not None:
+        raise InvalidReference("Garmin image URL contains user information")
+    if parsed.netloc.lower() not in (host, host + ":443"):
+        raise InvalidReference("Unexpected Garmin image port")
+    if not path.strip("/"):
+        raise InvalidReference("Missing Garmin image path")
+    if parsed.fragment:
+        raise InvalidReference("Garmin image URL contains a fragment")
+    if "\\" in url:
+        raise InvalidReference("Garmin image URL contains a backslash")
     # S3 can put the same bucket in the path or the host. Normalize only the
     # fingerprint: the request must keep the original signed URL.
     if S3_ENDPOINT.fullmatch(host) and path.startswith(f"/{BUCKET}/"):
@@ -161,18 +172,24 @@ def refresh(site, stage, work, session, observations, rows, races, previous):
                     print(f"Garmin photos for activity {sid}: {len(urls)} listed, {len(visible)} previously linked")
                 try:
                     paths, missing, additions = reconcile(sid, urls, visible, state, client, work)
-                except (InvalidReference, pages.ImageUnavailable, pages.ImageDenied):
+                except (InvalidReference, pages.ImageUnavailable, pages.ImageDenied) as error:
+                    print(f"Garmin photos for activity {sid}: refreshing references ({error})")
                     # Never count a shorter retry as evidence that a photo was removed.
                     fresh = image_list(session, headers, item, None, allow_medium=not visible)
-                    if len(fresh) != len(urls) or fresh == urls:
+                    if len(fresh) != len(urls):
+                        raise pages.MediaError(f"Image count changed on retry: {len(urls)} to {len(fresh)}")
+                    if fresh == urls:
                         raise
                     paths, missing, additions = reconcile(sid, fresh, visible, state, client, work)
+                    print(f"Garmin photos for activity {sid}: refreshed references succeeded")
             except MEDIA_ERRORS as error:
                 warn(error, sid)
                 continue
             changes[sid] = [{"url": pages.ORIGIN + p, "thumb": pages.ORIGIN + p} for p in paths]
             target["pending"].extend(missing)
             target["managed"].update(additions)
+            if additions:
+                print(f"Garmin photos for activity {sid}: {len(additions.keys() - files.keys())} new files staged")
             for path, image in additions.items():
                 if path not in files:
                     assets[image["hash"]] = work / image["hash"]

@@ -4,7 +4,7 @@ import io
 import json
 import os
 import unittest
-from contextlib import redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 from copy import deepcopy
 from datetime import date
 from pathlib import Path
@@ -128,12 +128,30 @@ class GarminMediaTests(unittest.TestCase):
             with self.assertRaises(pages.MediaError):
                 garmin_media.source_key(f"https://s3.amazonaws.com/{invalid}{path}")
 
+    def test_rejections_identify_the_rule_without_exposing_url_contents(self):
+        for url, reason in [
+            ("http://images.garmin.com/private", "not HTTPS"),
+            ("https://private@images.garmin.com/photo", "user information"),
+            ("https://images.garmin.com:8080/private", "port"),
+            ("https://images.garmin.com/?signature=private", "path"),
+            ("https://images.garmin.com/photo#private", "fragment"),
+            ("https://images.garmin.com/photo\\private", "backslash"),
+            ("https://other.example.org/private?signature=private", "other.example.org"),
+        ]:
+            with self.subTest(reason=reason), self.assertRaisesRegex(garmin_media.InvalidReference, reason) as caught:
+                garmin_media.source_key(url)
+            self.assertNotIn("private", str(caught.exception))
+
     def test_stale_reference_is_relisted_before_recovering_the_batch(self):
         client = MagicMock()
         client.get.return_value = image_response(jpeg())
         url = "https://s3.amazonaws.com/garmin-connect-prod/activity_images/photo.jpg?X-Amz-Signature=fresh"
-        with patch.object(pages.Pages, "publish") as publish:
+        with patch.object(pages.Pages, "publish") as publish, redirect_stdout(io.StringIO()) as log:
             row, state = self.sync(["https://[images.garmin.com/photo.jpg"], refreshed=[url], client=client)
+        self.assertIn("activity 456: refreshing references (Malformed Garmin image URL)", log.getvalue())
+        self.assertIn("activity 456: refreshed references succeeded", log.getvalue())
+        self.assertIn("activity 456: 1 new files staged", log.getvalue())
+        self.assertNotIn("X-Amz-Signature", log.getvalue())
         client.get.assert_called_once_with(url, stream=True, allow_redirects=False, timeout=30)
         publish.assert_called_once()
         self.assertEqual(row["photos"], [link(next(iter(state["managed"])))])
