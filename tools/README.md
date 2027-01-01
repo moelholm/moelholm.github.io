@@ -156,9 +156,12 @@ and positive flags on every run. Recheck other activities in 72 rotating hourly 
 site ID. Skipped hours are revisited on the next cycle. Only an explicit list can confirm
 removal; a missing field is not an empty gallery.
 
-The image reader accepts HTTPS Garmin image hosts and the exact Garmin bucket
-`garmin-connect-prod.s3.amazonaws.com` (including regional S3 endpoints for that same
-bucket) without redirects. It converts JPEG, PNG
+The image reader accepts HTTPS Garmin image hosts and the exact `garmin-connect-prod`
+bucket in both S3 URL forms (bucket in the host or first path segment), including regional
+endpoints, without redirects. An invalid reference, 403 or unavailable image triggers one
+fresh activity detail read. Only retry a changed list with the same photo count. An empty
+gallery may use Garmin's medium image if the refreshed original URL is absent. Rejected
+hosts and recovery counts are logged without signed URLs. The reader converts JPEG, PNG
 and WebP to metadata-free WebP, at most 2048 pixels on the longest edge. New links enter
 `photos` only after verification on the public host. A media failure warns and retains the
 previous gallery without stopping activity updates. Retry after correcting the cause.
