@@ -242,21 +242,17 @@ def race_info(description):
         if tag not in RACE_TAGS:
             continue
         value = match[2].strip()
-        used = len(value)
         if tag in RACE_LINKS:
             key = RACE_LINKS[tag]
             url = race_link(value.split()[0]) if value else None
             result = url and {key: url}
-            used = len(value.split()[0]) if value else 0
         elif tag in ("position", "place"):
             m = re.match(r"(\d+)(?:st|nd|rd|th)?\s*(?:of|/)\s*(\d+)(?!\S)", value, re.I)
             result = m and 0 < int(m[1]) <= int(m[2]) and {"position": f"{int(m[1])} of {int(m[2])}"}
-            used = m and m.end()
         elif tag == "official":
             m = (re.match(r"(\d+):([0-5]\d):([0-5]\d)(?!\S)", value)
                  or re.match(r"(\d+)h\s*([0-5]?\d)m\s*([0-5]?\d)s(?!\S)", value, re.I))
             result = m and any(int(x) for x in m.groups()) and {"duration": f"{int(m[1])}h{int(m[2]):02d}m{int(m[3]):02d}s"}
-            used = m and m.end()
         else:
             m = re.fullmatch(r"(\d+(?:[.,]\d+)?)(?:\s*km)?", value, re.I)
             km = m and float(m[1].replace(",", "."))
@@ -264,7 +260,7 @@ def race_info(description):
         if result:
             for key, val in result.items():
                 info.setdefault(key, val)
-            spans.append((match.start(), match.start(2) + used))
+            spans.append(match.span())
         else:
             invalid.append(tag)
     for tag in dict.fromkeys(invalid):

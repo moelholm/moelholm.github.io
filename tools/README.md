@@ -49,8 +49,9 @@ value they set. Without them, the report's values are used as before:
 `#result`/`#results <https link>` (official results), `#race`/`#url`/`#info`/`#website <https link>`
 (website), `#position`/`#place 12 of 340` (or `12/340`), `#official 10:03:05` (or `10h03m05s`) and
 `#distance 100.5` (km). The first valid value of each kind counts; an invalid value is ignored with a
-warning. These tags are never free training tags. Valid race tags and their values are removed from the
-notes shown on the site, together with the blank lines and spaces they leave; invalid ones stay visible.
+warning. These tags are never free training tags. Valid race tags are removed from the
+notes shown on the site up to the next tag or line end, including free text after the value, together
+with the blank lines and spaces they leave; invalid ones stay visible.
 
 A race-calendar entry (`site/race_calendar_YYYY.md`) and a Garmin race pair up when they are the only
 ones on that date and the entry is not cancelled. The calendar then shows a `pending` entry as
