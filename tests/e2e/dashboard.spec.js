@@ -1,6 +1,14 @@
 const { test, expect, platformData } = require("./fixtures");
 const { useGarminFixture } = require("./garmin-fixture");
 
+test("upcoming races work before next year's calendar exists", async ({ page }) => {
+  await useGarminFixture(page);
+  await page.goto("/");
+  const calendar = page.locator(".pf-tile", { hasText: "Race calendar" });
+  await expect(calendar).toHaveAttribute("href", "/race-calendar-2027/");
+  await expect(calendar).toContainText("Next: Winter trail");
+});
+
 test("year pills switch the season and race rows open the race on the races page", async ({ page, problems }) => {
   await page.goto("/");
   await expect(page.locator('a[href^="/training/?activity="]').first()).toHaveAttribute("href", /^\/training\/\?activity=\d+$/);

@@ -16,7 +16,8 @@ scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js",
 {%- assign next_calendar_name = 'race_calendar_' | append: next_year | append: '.md' -%}
 {%- assign current_calendar = site.pages | where: "name", current_calendar_name | first -%}
 {%- assign next_calendar = site.pages | where: "name", next_calendar_name | first -%}
-{%- assign merged_races = current_calendar.races | default: empty_races | concat: next_calendar.races | default: empty_races -%}
+{%- assign next_races = next_calendar.races | default: empty_races -%}
+{%- assign merged_races = current_calendar.races | default: empty_races | concat: next_races -%}
 {%- assign upcoming_races = merged_races | where: "status", "pending" | where_exp: "race", "race.date >= today" | sort: "date" -%}
 {%- assign next_race = upcoming_races | first -%}
 {%- assign upcoming_year = next_race.date | date: "%Y" | default: current_year -%}
