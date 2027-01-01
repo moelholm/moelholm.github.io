@@ -3,19 +3,24 @@ One race for platform_data.html. The race activity (include.activity, from _data
 the race report (include.post) adds what the source does not have: position, place, results and website links and the
 link to the report itself. Editions come from _data/race_series.yml, so races without a report have them too. A report's official time (duration_formatted) and distance
 (distance_km) override the recorded GPS values; "recorded" keeps the activity's own values. Photos always come from the activity.
+Race tags in the Garmin notes (race_info) win over the report for each value they set; the race calendar supplies a
+fallback website when it has exactly one entry on the race date.
 {%- endcomment -%}
 {%- assign _s = include.activity -%}
 {%- assign _post = include.post -%}
 {%- assign _pos = "" -%}
 {%- if _post -%}{%- include platform_row.html content=_post.content label="Position" -%}{%- assign _pos = row_value -%}{%- endif -%}
+{%- assign _info = include.activity.race_info -%}
+{%- if _info.position -%}{%- assign _pos = _info.position -%}{%- endif -%}
+{%- include calendar_race.html date=include.activity.date -%}
 {%- assign _sid = _s.id | append: "" -%}
 {%- assign _gps_km = _s.distance | divided_by: 1000.0 -%}
-{%- assign _km = _post.distance_km | default: _gps_km -%}
+{%- assign _km = _info.distance | default: _post.distance_km | default: _gps_km -%}
 {%- assign _h = _s.elapsed | divided_by: 3600 -%}
 {%- assign _m = _s.elapsed | modulo: 3600 | divided_by: 60 -%}
 {%- assign _sec = _s.elapsed | modulo: 60 -%}
 {%- capture _gps_duration -%}{% if _s.elapsed > 0 %}{{ _h }}h{{ _m }}m{{ _sec }}s{% endif %}{%- endcapture -%}
-{%- assign _duration = _post.duration_formatted | default: _gps_duration -%}
+{%- assign _duration = _info.duration | default: _post.duration_formatted | default: _gps_duration -%}
 {%- assign _lname = _s.name | downcase -%}
 {%- comment -%} Half and full marathon are road distances; GPS puts trail marathons a little over 43 km, so ultra starts at 45 km.
 A relay is the one race type the activity cannot tell; the report may add it. {%- endcomment -%}
@@ -38,12 +43,13 @@ A relay is the one race type the activity cannot tell; the report may add it. {%
   "distance": {{ _km | round: 2 | jsonify }},
   "elevation": {{ _s.elevation | jsonify }},
   "duration": {{ _duration | jsonify }},
-  "official": {% if _post.duration_formatted or _post.distance_km %}true{% else %}false{% endif %},
+  "official": {% if _info.duration or _info.distance or _post.duration_formatted or _post.distance_km %}true{% else %}false{% endif %},
   "recorded": {"distance": {{ _gps_km | round: 2 | jsonify }}, "duration": {{ _gps_duration | jsonify }}},
   "position": {{ _pos | jsonify }},
   "tags": {{ _tags | jsonify }},
-  "results": {{ _post.race_results_official | default: "" | replace: "&amp;", "&" | jsonify }},
-  "website": {{ _post.race_website | default: "" | replace: "&amp;", "&" | jsonify }},
+  "results": {{ _info.results | default: _post.race_results_official | default: "" | replace: "&amp;", "&" | jsonify }},
+  "tagged": [{% if _info.position %}"position"{% endif %}{% if _info.position and _info.duration %},{% endif %}{% if _info.duration %}"duration"{% endif %}],
+  "website": {{ _info.website | default: _post.race_website | default: calendar_race.url | default: "" | replace: "&amp;", "&" | jsonify }},
   "id": {{ _sid | jsonify }},
   "source": {{ _s.source | jsonify }},
   "activityUrl": {{ _s.url | jsonify }},

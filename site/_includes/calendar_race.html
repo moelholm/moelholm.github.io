@@ -1,0 +1,20 @@
+{%- comment -%}
+Pairs a race-calendar entry with a Garmin race (_data/races.json) on the same date.
+Pairs only when exactly one calendar entry and exactly one Garmin race share the date and the entry is not cancelled.
+Usage: {% include calendar_race.html date="2027-01-09" %} -> calendar_race (calendar entry), calendar_activity (race)
+{%- endcomment -%}
+{%- assign calendar_race = nil -%}
+{%- assign calendar_activity = nil -%}
+{%- assign _cal_date = include.date | append: "" -%}
+{%- assign _cal_count = 0 -%}
+{%- for _cal_page in site.pages -%}
+  {%- for _cal_entry in _cal_page.races -%}
+    {%- assign _cal_entry_date = _cal_entry.date | append: "" -%}
+    {%- if _cal_entry_date == _cal_date -%}{%- assign _cal_count = _cal_count | plus: 1 -%}{%- assign _cal_match = _cal_entry -%}{%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign _cal_activities = site.data.races | where: "date", _cal_date -%}
+{%- if _cal_count == 1 and _cal_activities.size == 1 and _cal_match.status != "cancelled" -%}
+  {%- assign calendar_race = _cal_match -%}
+  {%- assign calendar_activity = _cal_activities[0] -%}
+{%- endif -%}

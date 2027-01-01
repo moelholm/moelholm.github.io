@@ -303,6 +303,33 @@ class GarminTests(unittest.TestCase):
                 if races:
                     self.assertNotIn("tags", races[0])
 
+    def test_race_tags_supply_links_position_official_time_and_distance(self):
+        text = ("Great day #Results: https://results.example.org/e/1?bib=7. #info https://race.example.org\n"
+                "#place 12th of 340 #OFFICIAL 10:03:05 #distance 100,5 km #website https://second.example.org "
+                "#position 0/3 #official soon #url http://insecure.example.org #night")
+        for sport, event in [("running", "race"), ("running", "training")]:
+            with self.subTest(event=event):
+                item, detail = activity(123, sport, event)
+                detail["description"] = text
+                pages = [response([item]), response([])]
+                with redirect_stderr(io.StringIO()) as warnings:
+                    rows, races = self.fetch(*pages, response(detail), *pages, links=config(link(description=True)))
+                self.assertEqual(rows[0]["tags"], ["night"])
+                if event != "race":
+                    self.assertNotIn("race_info", rows[0])
+                    continue
+                self.assertEqual(races[0]["race_info"], {
+                    "results": "https://results.example.org/e/1?bib=7", "website": "https://race.example.org",
+                    "position": "12 of 340", "duration": "10h03m05s", "distance": 100.5})
+                for tag in ("#position", "#official", "#url"):
+                    self.assertIn(f"Ignoring race tag {tag} without a valid value", warnings.getvalue())
+
+    def test_race_without_tags_keeps_existing_report_values(self):
+        item, detail = activity(123, "running", "race")
+        pages = [response([item]), response([])]
+        rows, races = self.fetch(*pages, response(detail), *pages, links=config(link(description=True)))
+        self.assertNotIn("race_info", races[0])
+
     def test_unapproved_description_does_not_reveal_a_run_tag(self):
         item, detail = activity(123, "running")
         detail["description"] = "#workout #private"

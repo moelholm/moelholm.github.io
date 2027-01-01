@@ -44,6 +44,18 @@ Letters, numbers, underscores and internal hyphens are supported. Repeated tags 
 session. URL fragments and numbered positions are ignored. `#longrun` and `#workout` are reserved
 for run types even on non-running activities. Race and Commute still come from Garmin event types.
 
+For races, these tags in the notes fill in the races page and override the race report for each
+value they set. Without them, the report's values are used as before:
+`#result`/`#results <https link>` (official results), `#race`/`#url`/`#info`/`#website <https link>`
+(website), `#position`/`#place 12 of 340` (or `12/340`), `#official 10:03:05` (or `10h03m05s`) and
+`#distance 100.5` (km). The first valid value of each kind counts; an invalid value is ignored with a
+warning. These tags are never free training tags.
+
+A race-calendar entry (`site/race_calendar_YYYY.md`) and a Garmin race pair up when they are the only
+ones on that date and the entry is not cancelled. The calendar then shows a `pending` entry as
+completed and links it to the report or the race on `/races/`; the entry's `url` becomes the race's
+website fallback. Statuses set by hand still win.
+
 In Training, **# Tags** lists counts within the current results. Combine tags to require every tag,
 or choose **All years** to include the archive. Links repeat `tag` for each selection, e.g.
 `/training/?view=years&sport=Running&type=long&tag=mors2027&tag=night`. Period personal bests

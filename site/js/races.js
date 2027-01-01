@@ -126,9 +126,12 @@
 
   function story(r, notes) {
     var parsed = RaceStory.parse(r.url ? "" : notes);
-    var time = parsed.time, position = parsed.position;
+    var time = parsed.time, position = parsed.position, tagged = r.tagged || [];
+    // Race tags in the Garmin notes win over values written in the notes text.
+    if (tagged.indexOf("duration") >= 0) time = null;
+    if (tagged.indexOf("position") >= 0) position = null;
     var html = '<div class="pf-stats">' +
-      stat(time ? time.label : r.url ? "Time" : "Elapsed time", time ? esc(time.value) : raceTime(r),
+      stat(time ? time.label : tagged.indexOf("duration") >= 0 ? "Official time" : r.url ? "Time" : "Elapsed time", time ? esc(time.value) : raceTime(r),
         time && r.secs ? "Recorded " + raceTime(r) : recordedTime(r)) +
       stat("Position", position ? placeText({ rank: position }) : placeText(r),
         position ? esc(position.label || "From activity notes") : r.rank ? "top " + C.topPercent(r) + "%" : "") +

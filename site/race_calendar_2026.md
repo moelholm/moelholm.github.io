@@ -112,7 +112,7 @@ races:
     distance: "21K"
     tags: ["half"]
     url: "https://my.raceresult.com/341683/home"
-    status: "planned"
+    status: "pending"
 ---
 
 <div class="race-compact-list">

@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.parse import urlsplit
 
 import requests
 from requests.adapters import HTTPAdapter
@@ -204,12 +205,62 @@ def galleries(lines):
 
 
 RUN_TAGS = {"longrun": "long", "workout": "workout"}
+RACE_LINKS = {"result": "results", "results": "results",
+              "race": "website", "url": "website", "info": "website", "website": "website"}
+RACE_TAGS = set(RACE_LINKS) | {"position", "place", "official", "distance"}
 
 
 def description_tags(description):
     text = unicodedata.normalize("NFC", description).lower()
     # Require a separate word starting with a letter, not a URL fragment or finish position.
     return list(dict.fromkeys(re.findall(r"(?<!\S)#([^\W\d_]\w*(?:-\w+)*)", text)))
+
+
+def race_link(url):
+    url = url.rstrip(".,;:!?)]}>\"'")
+    try:
+        parsed = urlsplit(url)
+        host = parsed.hostname
+    except ValueError:
+        return None
+    if (parsed.scheme != "https" or not host or "." not in host or parsed.username is not None
+            or parsed.password is not None or len(url) > 500):
+        return None
+    return url
+
+
+def race_info(description):
+    """Race facts from tags in the notes: links, position, official time and distance."""
+    text = unicodedata.normalize("NFC", description)
+    info, invalid = {}, []
+    for tag, value in re.findall(r"(?<!\S)#([A-Za-z]+)(?![\w-])[ \t]*:?[ \t]*((?:(?!\s#)[^\n])*)", text):
+        tag = tag.lower()
+        if tag not in RACE_TAGS:
+            continue
+        value = value.strip()
+        if tag in RACE_LINKS:
+            key = RACE_LINKS[tag]
+            url = race_link(value.split()[0]) if value else None
+            result = url and {key: url}
+        elif tag in ("position", "place"):
+            m = re.match(r"(\d+)(?:st|nd|rd|th)?\s*(?:of|/)\s*(\d+)\b", value, re.I)
+            result = m and 0 < int(m[1]) <= int(m[2]) and {"position": f"{int(m[1])} of {int(m[2])}"}
+        elif tag == "official":
+            m = (re.match(r"(\d+):([0-5]\d):([0-5]\d)\b", value)
+                 or re.match(r"(\d+)h\s*([0-5]?\d)m\s*([0-5]?\d)s\b", value, re.I))
+            result = m and {"duration": f"{int(m[1])}h{int(m[2]):02d}m{int(m[3]):02d}s"}
+        else:
+            m = re.match(r"(\d+(?:[.,]\d+)?)\s*(?:km)?(?!\S)", value, re.I)
+            km = m and float(m[1].replace(",", "."))
+            result = km and 0 < km < 10000 and {"distance": km}
+        if result:
+            for key, val in result.items():
+                info.setdefault(key, val)
+        else:
+            invalid.append(tag)
+    for tag in dict.fromkeys(invalid):
+        print(f"::warning::Ignoring race tag #{tag} without a valid value", file=sys.stderr)
+    return info
 
 
 def run_type(event, tags):
@@ -270,10 +321,12 @@ def compact(item, detail, link, photos):
         if digest := strength_digest(row):
             row["strength_digest"] = digest
     tags = description_tags(row.get("description", ""))
-    if free_tags := [tag for tag in tags if tag not in RUN_TAGS]:
+    if free_tags := [tag for tag in tags if tag not in RUN_TAGS and tag not in RACE_TAGS]:
         row["tags"] = free_tags
     if sport.endswith("run"):
         row["run_type"] = run_type(event, tags)
+    if event == "race" and (info := race_info(row.get("description", ""))):
+        row["race_info"] = info
     if site in photos:
         row["photos"] = photos[site]
     return row
