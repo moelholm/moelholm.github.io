@@ -156,7 +156,9 @@ An unavailable or inconsistent checkpoint blocks replacement rather than droppin
 For deployments predating the checkpoint, if Garmin no longer supplies the original
 files, the importer tries the active deployment's file listing. If that listing is
 unavailable, supply the missing public `/activities/...webp` paths separated by whitespace
-in the `GARMIN_RECOVERY_PATHS` Actions variable for one run. Remove it after recovery.
+in the `GARMIN_RECOVERY_PATHS` Actions variable for one run. This also works when no new
+photos are staged: the sync records the verified inventory without redeploying. Remove
+the variable after recovery.
 The importer downloads those files from the production host and requires the complete
 manifest digest to match the active deployment before writing anything. Recovered files
 stay in the inventory with a null source until their Garmin original is seen again.

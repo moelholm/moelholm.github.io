@@ -203,7 +203,7 @@ def refresh(site, stage, work, session, observations, rows, races, previous):
             for path, image in additions.items():
                 if path not in files:
                     assets[image["hash"]] = work / image["hash"]
-        if assets:
+        if assets or pages.recovery_paths():
             pages.Pages(client).publish(state, target, assets)
     target["pending"].sort()
     output = stage / INVENTORY

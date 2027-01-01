@@ -167,6 +167,19 @@ class GarminMediaTests(unittest.TestCase):
         self.assertEqual([call.args[0] for call in client.get.call_args_list], [URL, fresh])
         self.assertEqual(len(row["photos"]), 1)
 
+    def test_forbidden_download_reports_only_known_reasons(self):
+        client = MagicMock()
+        for code, message, expected in [
+            ("AccessDenied", "Request has expired", "expired"),
+            ("SignatureDoesNotMatch", "temporary", "SignatureDoesNotMatch"),
+            ("temporary", "temporary", "HTTP 403"),
+        ]:
+            body = f"<Error><Code>{code}</Code><Message>{message}</Message><Key>temporary</Key></Error>"
+            client.get.return_value = image_response(body.encode(), "application/xml", status=403)
+            with self.assertRaisesRegex(pages.ImageDenied, expected) as caught:
+                pages.download(client, URL, garmin_media.FORMATS)
+            self.assertNotIn("temporary", str(caught.exception))
+
     def test_denied_original_uses_verified_medium_then_reuses_it(self):
         client = MagicMock()
         medium = URL.replace("one", "medium")
@@ -434,7 +447,7 @@ class GarminMediaTests(unittest.TestCase):
         marker = "Garmin media " + pages.manifest_digest({**ARCHIVE, path: key})
         client = MagicMock()
         publisher = pages.Pages(client)
-        publisher.api = Mock(return_value=[{"path": path[1:]}])
+        publisher.api = Mock(return_value={"files": [{"path": path[1:]}], "total": 1})
         target = deepcopy(self.state)
         client.get.side_effect = [image_response(b"wrong", "image/webp"), image_response(data, "image/webp")]
         with patch.dict(os.environ, GARMIN_RECOVERY_PATHS=""):
@@ -445,6 +458,34 @@ class GarminMediaTests(unittest.TestCase):
         self.assertEqual(target["managed"][path], {"source": None, "hash": key})
         self.assertEqual(client.get.call_args.args[0], pages.ORIGIN + path)
         self.assertEqual(pages.manifest(target), {**ARCHIVE, path: key})
+
+    def test_deployment_file_shapes_only_yield_valid_activity_paths(self):
+        name = OLD.rsplit("/", 1)[-1]
+        for listing in (
+            [{"path": OLD}, {"path": "/index.html"}],
+            {"files": {OLD: ARCHIVE[OLD]}, "metadata": {"total": 1}},
+            {"activities": {"456": {name: ARCHIVE[OLD]}}},
+            {"name": "activities", "children": [{"name": "456", "files": [{"name": name}]}]},
+        ):
+            with self.subTest(listing=listing):
+                self.assertEqual(pages.deployment_paths(listing), {OLD})
+        self.assertEqual(pages.deployment_paths(["https://example.org" + OLD, OLD + "?key=private",
+                                                 "/activities/456/../" + name, "/index.html"]), set())
+
+    def test_manual_recovery_without_new_photos_does_not_redeploy(self):
+        path = "/activities/456/" + "c" * 32 + ".webp"
+        data = garmin_media.webp("image/jpeg", jpeg())
+        key = pages.asset_hash(path, data)
+        marker = "Garmin media " + pages.manifest_digest({**ARCHIVE, path: key})
+        current = dict(id="active", deployment_trigger={"metadata": {"commit_message": marker}})
+        client = MagicMock()
+        client.get.return_value = image_response(data, "image/webp")
+        with patch.dict(os.environ, GARMIN_RECOVERY_PATHS=path), patch.object(
+                pages.Pages, "api", return_value=dict(canonical_deployment=current)) as api:
+            row, state = self.sync([], client=client)
+        api.assert_called_once()
+        self.assertNotIn("photos", row)
+        self.assertEqual(state["managed"][path], dict(hash=key, source=None))
 
     def test_manual_recovery_paths_cannot_redirect_downloads_or_override_digest(self):
         client = MagicMock()
