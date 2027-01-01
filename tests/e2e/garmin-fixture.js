@@ -36,6 +36,7 @@ recent[2].tags = ["mors2027"];
 Object.assign(recent[4], { description: "#longrun #Mors2027 #løb", tags: ["mors2027", "løb"] });
 archive.find(a => a.id === "920012").tags = ["mors2027", "night"];
 recent[8].description = "A very muddy finish!";
+recent[15].description = "Result: 9 of 10\nOfficial time: 6:00:00\nTagged notes #position 3 of 40 #official 5:01:02";
 recent[1].description = 'Morning notes\nLogged with hevyapp.com\n\nCustom carry\nSet 1: 20 kg - 40m\nSet 2: new format\n\nNext time: 60m';
 recent[5].description = "Logged with hevyapp.com\nBench Press\nSet 1: 20 kg x 10 [Warm-up]\nSet 2: 50 kg x 4\nPause Squat\nSet 1: 50 kg x 3";
 Object.assign(recent[9], {
@@ -82,6 +83,16 @@ races:
     status: pending
 ---
 `);
+  write("race_calendar_2025.md", `---
+layout: default
+permalink: /race-calendar-2025/
+races:
+  - { date: "2025-09-06", title: Synthetic race, url: "https://synthetic.example.org", status: pending }
+  - { date: "2025-10-04", title: Garmin only trail race, url: "https://maybe.example.org", status: maybe }
+  - { date: "${recent[15].date}", title: Tagged race, url: "https://calendar.example.org", status: pending }
+---
+{% for race in page.races %}{% include race_row.html date=race.date title=race.title url=race.url blog_url=race.blog_url status=race.status %}{% endfor %}
+`);
   const legacy = { ...recent[0], id: "999999", public: undefined, distance: 1000000, name: "unverified-legacy-sentinel" };
   write("_data/training.json", [legacy, ...recent]);
   const months = [...new Set(archive.map(a => a.date.slice(0, 7)))];
@@ -107,8 +118,16 @@ races:
       photos: gallery }),
     // Close enough to cluster with 980002 at the initial zoom, but distinct when zoomed in.
     race(recent[8].id, { name: "Garmin trail marathon", date: recent[8].date, time: "09:00", sport: "trail_run", distance: 44200,
-      elevation: 900, moving: 18000, elapsed: 19000, likes: 2, start: [56.12, 10.18] })
+      elevation: 900, moving: 18000, elapsed: 19000, likes: 2, start: [56.12, 10.18] }),
+    race(recent[15].id, { name: "Tagged race", date: recent[15].date, time: "09:00", sport: "run", distance: 50000,
+      elevation: 100, moving: 20000, elapsed: 21000, likes: 1, start: [55.5, 9.5], race_info: {
+        results: "https://results.example.org/tagged", website: "https://tagged.example.org", position: "3 of 40", duration: "5h01m02s" } }),
+    race("980004", { name: "Tagged report race", date: "2025-11-08", time: "09:00", sport: "run", distance: 21300,
+      elevation: 50, moving: 6000, elapsed: 6100, likes: 1, race_info: {
+        results: "https://results.example.org/tag", website: "https://tag.example.org", position: "2 of 30", duration: "1h40m00s", distance: 21.1 } })
   ]);
+  write("blog_collections/_running/2025-11-08-tagged-report.md",
+    `---\ntitle: Tagged report race\nrace_date: 2025-11-08\ntags: [race]\ndistance_km: 25\nduration_formatted: '1h50m00s'\nrace_results_official: https://results.example.org/post\nrace_website: https://post.example.org\nrace_activity_id: "980004"\n---\n{% capture rows %}\nPosition|9 of 30;\n{% endcapture %}\n{% assign rows_array = rows | split: \";\" %}\n{% include blog_race_summary.html rows=rows_array %}\n`);
   write("blog_collections/_running/2025-10-11-report-only.md",
     `---\ntitle: Report only race\nrace_date: 2025-10-11\ntags: [race]\ndistance_km: 10\nrace_activity_id: "980003"\n---\n{% include blog_race_summary.html %}\n`);
   write(`_data/routes/${gpsId}.json`, { track: true, public_gpx: true });
@@ -129,7 +148,7 @@ races:
 async function useGarminFixture(page) {
   // Only test browser responses are replaced. Static assets come from the normal preview build.
   await page.route(url => url.hostname === "localhost" && (url.pathname.startsWith("/training/history/") || url.pathname.startsWith("/training/strength/") ||
-    ["/", "/training/", "/training/photos.json", "/races/", "/blog/running/2025/09/06/synthetic.html",
+    ["/", "/training/", "/race-calendar-2025/", "/training/photos.json", "/races/", "/blog/running/2025/09/06/synthetic.html",
       "/blog/running/2025/10/11/report-only.html", `/assets/race-tracks/${gpsId}.json`].includes(url.pathname)),
     route => {
       const { pathname } = new URL(route.request().url());

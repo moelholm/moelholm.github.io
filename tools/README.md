@@ -44,6 +44,20 @@ Letters, numbers, underscores and internal hyphens are supported. Repeated tags 
 session. URL fragments and numbered positions are ignored. `#longrun` and `#workout` are reserved
 for run types even on non-running activities. Race and Commute still come from Garmin event types.
 
+For races, these tags in the notes fill in the races page and override the race report for each
+value they set. Without them, the report's values are used as before:
+`#result`/`#results <https link>` (official results), `#race`/`#url`/`#info`/`#website <https link>`
+(website), `#position`/`#place 12 of 340` (or `12/340`), `#official 10:03:05` (or `10h03m05s`) and
+`#distance 100.5` (km). The first valid value of each kind counts; an invalid value is ignored with a
+warning. These tags are never free training tags. Valid race tags are removed from the
+notes shown on the site up to the next tag or line end, including free text after the value, together
+with the blank lines and spaces they leave; invalid ones stay visible.
+
+A race-calendar entry (`site/race_calendar_YYYY.md`) and a Garmin race pair up when they are the only
+ones on that date and the entry is not cancelled. The calendar then shows a `pending` entry as
+completed and links it to the report or the race on `/races/`; the entry's `url` becomes the race's
+website fallback. Statuses set by hand still win.
+
 In Training, **# Tags** lists counts within the current results. Combine tags to require every tag,
 or choose **All years** to include the archive. Links repeat `tag` for each selection, e.g.
 `/training/?view=years&sport=Running&type=long&tag=mors2027&tag=night`. Period personal bests
@@ -56,8 +70,9 @@ If the listing omits it, the importer checks the activity details and stops the 
 neither provides it. Never substitute timer duration or moving time. `movingDuration` is
 optional and shown only as a secondary value on the individual activity.
 
-Only set `track: true` for an explicitly approved running race. The official download is an original
-recording, not a privacy-filtered public map. Never assume that Garmin privacy zones apply to it.
+Every running race (run, trail run or virtual run) gets its route automatically. The official
+download is an original recording, not a privacy-filtered public map: Garmin privacy zones do not
+apply to it, so mark an activity as a race only when its whole route may be public.
 Routes require `trimmed: false` and are excluded if Garmin explicitly reports no polyline.
 Garmin sometimes marks a FIT upload as manual. Such a race must also be public, have both GPS
 endpoints in its summary and provide a valid original FIT file. Manual entries without a recording stay off the map.

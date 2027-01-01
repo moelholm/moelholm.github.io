@@ -40,8 +40,7 @@ def read_seed(site):
             previous[sid] = row
             if path.stem != "training":
                 by_id[sid] = path.stem
-            track = (site / f"assets/race-tracks/{sid}.json").is_file()
-            links.append(dict(garmin_id=match[1], site_id=sid, approved=True, track=track))
+            links.append(dict(garmin_id=match[1], site_id=sid, approved=True))
             for photo in row.get("photos", []):
                 expected = re.escape(garmin.IMAGES + f"activities/{sid}/") + r"[0-9a-f]{32}\.webp"
                 if not re.fullmatch(expected, photo["url"]) or photo["thumb"] != photo["url"]:

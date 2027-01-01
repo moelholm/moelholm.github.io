@@ -2,23 +2,39 @@
 Compact race row for the race calendar pages.
 Usage: {% include race_row.html date=race.date title=race.title distance=race.distance tags=race.tags url=race.url blog_url=race.blog_url status=race.status %}
 {%- endcomment -%}
+{% assign status = include.status %}
+{% assign row_href = include.url %}
+{% comment %}A pending race with a matching Garmin race is completed; statuses set by hand always win.{% endcomment %}
+{% include calendar_race.html date=include.date %}
+{% if calendar_activity and status != 'cancelled' %}
+  {% if status == 'pending' %}{% assign status = 'completed' %}{% endif %}
+  {% if status == 'completed' %}
+    {% assign _cal_id = calendar_activity.id | append: "" %}
+    {% assign _cal_post = nil %}
+    {% for _cal_p in site.running %}
+      {% assign _cal_pid = _cal_p.race_activity_id | append: "" %}
+      {% if _cal_pid == _cal_id %}{% assign _cal_post = _cal_p %}{% break %}{% endif %}
+    {% endfor %}
+    {% if _cal_post %}
+      {% assign row_href = _cal_post.url %}
+    {% else %}
+      {% assign row_href = calendar_activity.date | slice: 0, 4 | append: "-" | append: calendar_activity.name | slugify | prepend: "/races/#" %}
+    {% endif %}
+  {% endif %}
+{% endif %}
 {% assign status_icon = 'fa-regular fa-square-check' %}
 {% assign status_class = 'race-status-pending' %}
-{% if include.status == 'completed' %}
+{% if status == 'completed' %}
   {% assign status_class = 'race-status-completed' %}
-{% elsif include.status == 'cancelled' %}
+{% elsif status == 'cancelled' %}
   {% assign status_class = 'race-status-cancelled' %}
   {% assign status_icon = 'fa-regular fa-square-xmark' %}
-{% elsif include.status == 'maybe' %}
+{% elsif status == 'maybe' %}
   {% assign status_class = 'race-status-maybe' %}
   {% assign status_icon = 'fa-regular fa-circle-question' %}
 {% endif %}
 {% assign date_label = include.date | date: "%b-%d" | upcase %}
-{% if include.blog_url %}
-  {% assign row_href = include.blog_url %}
-{% else %}
-  {% assign row_href = include.url %}
-{% endif %}
+{% if include.blog_url %}{% assign row_href = include.blog_url %}{% endif %}
 <a href="{{ row_href }}" class="race-row{% if include.status == 'cancelled' %} race-row--cancelled{% endif %}">
   <span class="race-status {{ status_class }}"><i class="{{ status_icon }}"></i></span>
   <span class="race-row__date">{{ date_label }}</span>

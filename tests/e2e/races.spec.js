@@ -221,7 +221,7 @@ test("Garmin races are listed with or without a race report", async ({ page, pro
   expect(races.find((r) => r.title === "Garmin trail marathon").tags).toEqual(["race", "running", "trailrunning"]);
   // A report without a Garmin race flag adds no race.
   const titles = (await platformData(page)).races.map((r) => r.title);
-  expect(titles.sort()).toEqual(["Garmin only trail race", "Garmin trail marathon", "Synthetic race"]);
+  expect(titles.sort()).toEqual(["Garmin only trail race", "Garmin trail marathon", "Synthetic race", "Tagged race", "Tagged report race"]);
   expect(problems).toEqual([]);
 });
 
@@ -318,5 +318,31 @@ test("a race report links to its race on the races page", async ({ page, problem
   await page.goto("/blog/running/2025/09/16/race_mors_100_miles.html");
   await page.locator("[data-race-link]").click();
   await expect(page.locator("[data-detail] h2")).toHaveText("Mors 100 Miles - 2025");
+  expect(problems).toEqual([]);
+});
+
+test("Garmin race tags win over notes and the calendar completes matching races", async ({ page, problems }) => {
+  await useGarminFixture(page);
+  await page.goto("/races/?tags#2026-tagged-race");
+  const detail = page.locator("[data-detail]");
+  await expect(detail.locator(".pf-stat").first()).toHaveText("Official time5:01:02Recorded 5:50:00");
+  await expect(detail.locator(".pf-stat").nth(1)).toContainText("#3 / 40");
+  await expect(detail.locator('a[href="https://results.example.org/tagged"]')).toBeVisible();
+  await expect(detail.locator('a[href="https://tagged.example.org"]')).toBeVisible();
+  const races = (await platformData(page)).races;
+  expect(races.find((r) => r.title === "Synthetic race").website).toBe("https://synthetic.example.org");
+  expect(races.find((r) => r.title === "Garmin trail marathon").website).toBe("");
+  const report = races.find((r) => r.title === "Tagged report race");
+  expect([report.results, report.website, report.position, report.duration, report.distance])
+    .toEqual(["https://results.example.org/tag", "https://tag.example.org", "2 of 30", "1h40m00s", 21.1]);
+
+  await page.goto("/race-calendar-2025/");
+  const row = (title) => page.locator(".race-row", { hasText: title });
+  await expect(row("Synthetic race")).toHaveAttribute("href", "/blog/running/2025/09/06/synthetic");
+  await expect(row("Synthetic race").locator(".race-status-completed")).toHaveCount(1);
+  await expect(row("Tagged race")).toHaveAttribute("href", "/races/#2026-tagged-race");
+  await expect(row("Tagged race").locator(".race-status-completed")).toHaveCount(1);
+  await expect(row("Garmin only trail race")).toHaveAttribute("href", "https://maybe.example.org");
+  await expect(row("Garmin only trail race").locator(".race-status-maybe")).toHaveCount(1);
   expect(problems).toEqual([]);
 });

@@ -1,3 +1,4 @@
+import hashlib
 import io
 import json
 import os
@@ -302,6 +303,67 @@ class GarminTests(unittest.TestCase):
                 self.assertEqual(rows[0]["tags"], ["mors2027", "løb", "night-run", "zone_2", "workout-plan"])
                 if races:
                     self.assertNotIn("tags", races[0])
+
+    def test_race_tags_supply_links_position_official_time_and_distance(self):
+        text = ("Great day #Results: https://results.example.org/e/1?bib=7. #info https://race.example.org\n"
+                "#place 12th of 340 #OFFICIAL 10:03:05 #distance 100,5 km #website https://second.example.org "
+                "#position 0/3 #official soon #url http://insecure.example.org #night")
+        for sport, event in [("running", "race"), ("running", "training")]:
+            with self.subTest(event=event):
+                item, detail = activity(123, sport, event)
+                detail["description"] = text
+                pages = [response([item]), response([])]
+                with redirect_stderr(io.StringIO()) as warnings:
+                    rows, races = self.fetch(*pages, response(detail), *pages, links=config(link(description=True)))
+                self.assertEqual(rows[0]["tags"], ["night"])
+                if event != "race":
+                    self.assertNotIn("race_info", rows[0])
+                    self.assertEqual(rows[0]["description"], text)
+                    continue
+                self.assertEqual(rows[0]["description"], "Great day\n#position 0/3 #official soon #url http://insecure.example.org #night")
+                self.assertEqual(races[0]["race_info"], {
+                    "results": "https://results.example.org/e/1?bib=7", "website": "https://race.example.org",
+                    "position": "12 of 340", "duration": "10h03m05s", "distance": 100.5})
+                for tag in ("#position", "#official", "#url"):
+                    self.assertIn(f"Ignoring race tag {tag} without a valid value", warnings.getvalue())
+
+    def test_empty_or_partly_valid_race_tags_do_not_hide_later_values(self):
+        item, detail = activity(123, "running", "race")
+        detail["description"] = ("#official #official 0:00:00 #official 1:02:03:04 #official 10:03:05 #position 3/4/5 #position #place 2/9\n"
+                                 "#distance 100 miles #distance 160.9 km #results #results https://r.example.org:x/1 "
+                                 "#results (https://en.example.org/Race_(2026)). #info https://race.example.org")
+        pages = [response([item]), response([])]
+        with redirect_stderr(io.StringIO()) as warnings:
+            _, races = self.fetch(*pages, response(detail), *pages, links=config(link(description=True)))
+        self.assertEqual(races[0]["race_info"], {"duration": "10h03m05s", "position": "2 of 9",
+                                                  "distance": 160.9, "website": "https://race.example.org",
+                                                  "results": "https://en.example.org/Race_(2026)"})
+        for tag in ("#official", "#position", "#distance", "#results"):
+            self.assertIn(f"Ignoring race tag {tag} without a valid value", warnings.getvalue())
+
+    def test_strength_digest_uses_the_notes_without_race_tags(self):
+        item, detail = activity(123, "strength_training", "race")
+        detail["description"] = "Logged with hevyapp.com\nRow\nSet 1: 30 s\n#place 1 of 3"
+        pages = [response([item]), response([])]
+        rows, _ = self.fetch(*pages, response(detail), *pages, links=config(link(description=True)))
+        self.assertEqual(rows[0]["description"], "Logged with hevyapp.com\nRow\nSet 1: 30 s")
+        self.assertEqual(rows[0]["strength_digest"], hashlib.sha256(rows[0]["description"].encode()).hexdigest())
+
+    def test_valid_race_tags_are_removed_from_the_published_notes(self):
+        item, detail = activity(123, "running", "race")
+        detail["description"] = ("Result: 1 of 14\n\n#results https://r.example.org/x#0_2A (official)\n"
+                                 "#place 1 of 14 (shared with Kasper)\n#official 1h53m51s   #info https://i.example.org\n\n\n"
+                                 "What a day!  #night")
+        pages = [response([item]), response([])]
+        rows, _ = self.fetch(*pages, response(detail), *pages, links=config(link(description=True)))
+        self.assertEqual(rows[0]["description"], "Result: 1 of 14\n\nWhat a day!  #night")
+        self.assertEqual(rows[0]["tags"], ["night"])
+
+    def test_race_without_tags_keeps_existing_report_values(self):
+        item, detail = activity(123, "running", "race")
+        pages = [response([item]), response([])]
+        rows, races = self.fetch(*pages, response(detail), *pages, links=config(link(description=True)))
+        self.assertNotIn("race_info", races[0])
 
     def test_unapproved_description_does_not_reveal_a_run_tag(self):
         item, detail = activity(123, "running")
