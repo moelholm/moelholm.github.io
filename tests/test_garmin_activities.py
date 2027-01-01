@@ -1,3 +1,4 @@
+import hashlib
 import io
 import json
 import os
@@ -339,6 +340,14 @@ class GarminTests(unittest.TestCase):
                                                   "results": "https://en.example.org/Race_(2026)"})
         for tag in ("#official", "#position", "#distance", "#results"):
             self.assertIn(f"Ignoring race tag {tag} without a valid value", warnings.getvalue())
+
+    def test_strength_digest_uses_the_notes_without_race_tags(self):
+        item, detail = activity(123, "strength_training", "race")
+        detail["description"] = "Logged with hevyapp.com\nRow\nSet 1: 30 s\n#place 1 of 3"
+        pages = [response([item]), response([])]
+        rows, _ = self.fetch(*pages, response(detail), *pages, links=config(link(description=True)))
+        self.assertEqual(rows[0]["description"], "Logged with hevyapp.com\nRow\nSet 1: 30 s")
+        self.assertEqual(rows[0]["strength_digest"], hashlib.sha256(rows[0]["description"].encode()).hexdigest())
 
     def test_valid_race_tags_are_removed_from_the_published_notes(self):
         item, detail = activity(123, "running", "race")

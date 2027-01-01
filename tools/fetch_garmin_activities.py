@@ -337,8 +337,6 @@ def compact(item, detail, link, photos):
         row["commute"] = True
     if link.get("description") is True:
         row["description"] = (activity.get("description") or "").strip()
-        if digest := strength_digest(row):
-            row["strength_digest"] = digest
     tags = description_tags(row.get("description", ""))
     if free_tags := [tag for tag in tags if tag not in RUN_TAGS and tag not in RACE_TAGS]:
         row["tags"] = free_tags
@@ -348,6 +346,8 @@ def compact(item, detail, link, photos):
         info, row["description"] = race_info(row["description"])
         if info:
             row["race_info"] = info
+    if digest := strength_digest(row):
+        row["strength_digest"] = digest
     if site in photos:
         row["photos"] = photos[site]
     return row
