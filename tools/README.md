@@ -140,10 +140,18 @@ new files using the [Wrangler upload protocol](https://github.com/cloudflare/wor
 and publishes a [complete manifest](https://developers.cloudflare.com/api/pages/deployments/methods/create/).
 If verification fails after deployment and more photos arrive, the next sync checks which
 candidate WebPs are already public. Their hashes plus the saved inventory must reproduce
-the active deployment's exact manifest digest before another upload. Public verification
+the active deployment's exact manifest digest before another production upload. Public verification
 retries briefly while Pages propagates new URLs. An unknown revision, missing old asset
 or incomplete inventory still blocks publication.
 Do not upload a partial directory manually. Use a single publisher.
+
+The interrupted December 28 deployment is pinned by its exact manifest digest. While
+it is active, never replace it: publish new files to the dedicated `garmin-photos`
+[branch alias](https://developers.cloudflare.com/pages/configuration/preview-deployments/)
+in the same project. Keep this branch public and reserved for the importer. Its manifest
+includes every previously recorded branch file, even unlinked photos. Verify new WebPs
+at `https://garmin-photos.moelholm-images.pages.dev` before saving their links. A change
+to the original deployment stops publication until the inventories are reconciled.
 
 Activities already linked to photos in the original Cloudflare archive keep their entire
 gallery unchanged. Garmin copies and later additions are ignored for those galleries only;
@@ -159,8 +167,9 @@ removal; a missing field is not an empty gallery.
 The image reader accepts HTTPS Garmin image hosts and the exact `garmin-connect-prod`
 bucket in both S3 URL forms (bucket in the host or first path segment), including regional
 endpoints, without redirects. An invalid reference, 403 or unavailable image triggers one
-fresh activity detail read. Only retry a changed list with the same photo count. An empty
-gallery may use Garmin's medium image if the refreshed original URL is absent. Rejected
+fresh activity detail read. Only retry with the same photo count. If a refreshed original
+is missing or denied, try its Garmin medium image in an empty gallery. Existing galleries
+can reuse a known medium image but never substitute a new one for an original. Rejected
 hosts and recovery counts are logged without signed URLs. The reader converts JPEG, PNG
 and WebP to metadata-free WebP, at most 2048 pixels on the longest edge. New links enter
 `photos` only after verification on the public host. A media failure warns and retains the

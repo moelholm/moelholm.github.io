@@ -11,6 +11,10 @@ from blake3 import blake3
 
 PROJECT = "moelholm-images"
 ORIGIN = f"https://{PROJECT}.pages.dev"
+PHOTO_BRANCH = "garmin-photos"
+PHOTO_ORIGIN = f"https://{PHOTO_BRANCH}.{PROJECT}.pages.dev"
+# The interrupted deployment contains files absent from Git. Never replace it.
+INTERRUPTED = "facceccd5d5e24d5499fe3e2b314eb137cd20b949a7004576df57d3db90e92f5"
 API = "https://api.cloudflare.com/client/v4"
 PHOTO = re.compile(r"/activities/([1-9][0-9]*)/[0-9a-f]{32}\.webp")
 LIMIT = 25 * 1024 * 1024
@@ -79,6 +83,13 @@ def manifest(state):
     return files
 
 
+def photo_url(state, path):
+    branch = state["managed"].get(path, {}).get("branch")
+    if branch not in (None, PHOTO_BRANCH):
+        raise MediaError("Invalid image branch")
+    return (PHOTO_ORIGIN if branch else ORIGIN) + path
+
+
 def download(session, url, types):
     with session.get(url, stream=True, allow_redirects=False, timeout=30) as response:
         mime = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
@@ -122,9 +133,9 @@ class Pages:
             raise MediaError("Missing Cloudflare response result")
         return body["result"]
 
-    def verify(self, path, key, *, probe=False):
+    def verify(self, path, key, *, probe=False, origin=ORIGIN):
         # Keep negative cache entries from recovery probes off the gallery URL.
-        url = ORIGIN + path + ("?inventory" if probe else "")
+        url = origin + path + ("?inventory" if probe else "")
         _, raw = download(self.session, url, {"image/webp"})
         if asset_hash(path, raw) != key:
             raise MediaError("Published image differs from upload")
@@ -158,16 +169,32 @@ class Pages:
             return
         project = self.api(self.project)
         current = project["canonical_deployment"]
-        marker = "Garmin media " + manifest_digest(files)
         # A direct upload can lack Git metadata. Only the pinned seed can omit the marker.
         metadata = (current.get("deployment_trigger") or {}).get("metadata") or {}
         message = metadata.get("commit_message")
-        if message == marker:
+        isolated = message == "Garmin media " + INTERRUPTED
+        if not isolated and any(image.get("branch") for image in previous["managed"].values()):
+            raise MediaError("Original image deployment changed during isolated publication")
+        if isolated:
+            if project["production_branch"] == PHOTO_BRANCH:
+                raise MediaError("Photo branch must not be production")
+            # Keep all previously linked branch files, even after Garmin unlinks them.
+            for path in files.keys() - old.keys():
+                target["managed"][path]["branch"] = PHOTO_BRANCH
+            files = {path: image["hash"] for path, image in target["managed"].items()
+                     if image.get("branch") == PHOTO_BRANCH}
+            old = {path: image["hash"] for path, image in previous["managed"].items()
+                   if image.get("branch") == PHOTO_BRANCH}
+            if not old.items() <= files.items():
+                raise MediaError("Cannot remove previously published branch files")
+            print(f"Cloudflare: publishing {len(files)} files on {PHOTO_BRANCH}; production left untouched")
+        marker = "Garmin media " + manifest_digest(files)
+        if not isolated and message == marker:
             # A prior run may have published successfully before its site update landed.
             deployment = current["id"]
         else:
             original = current["id"] == INITIAL_DEPLOYMENT and not previous["managed"]
-            if not original and message != "Garmin media " + manifest_digest(old):
+            if not isolated and not original and message != "Garmin media " + manifest_digest(old):
                 self.recover(message, old, files)
             jwt = self.api(self.project + "/upload-token").get("jwt")
             if not jwt:
@@ -185,30 +212,33 @@ class Pages:
             self.api("/pages/assets/upsert-hashes", jwt=jwt, json=hashes)
             if self.api(self.project)["canonical_deployment"]["id"] != current["id"]:
                 raise MediaError("Image project changed during upload")
+            branch = PHOTO_BRANCH if isolated else project["production_branch"]
+            environment = "preview" if isolated else "production"
             result = self.api(self.project + "/deployments", files={
-                "manifest": (None, json.dumps(files)), "branch": (None, project["production_branch"]),
+                "manifest": (None, json.dumps(files)), "branch": (None, branch),
                 "commit_message": (None, marker),
             })
             deployment = result["id"]
             for _ in range(30):
                 result = self.api(self.project + "/deployments/" + deployment)
                 stage = result["latest_stage"]
-                if stage["status"] in ("failure", "canceled") or result["environment"] != "production":
+                if stage["status"] in ("failure", "canceled") or result["environment"] != environment:
                     raise MediaError("Image deployment failed")
                 if stage["name"] == "deploy" and stage["status"] == "success":
                     break
                 time.sleep(2)
             else:
                 raise MediaError("Image deployment did not finish")
-        if self.api(self.project)["canonical_deployment"]["id"] != deployment:
+        if self.api(self.project)["canonical_deployment"]["id"] != (current["id"] if isolated else deployment):
             raise MediaError("Image deployment is not active")
+        origin = PHOTO_ORIGIN if isolated else ORIGIN
         for path in files.keys() - old.keys():
             for delay in (2, 5, 10):
                 try:
-                    self.verify(path, files[path])
+                    self.verify(path, files[path], origin=origin)
                     break
                 except ImageUnavailable:
                     time.sleep(delay)
             else:
-                self.verify(path, files[path])
+                self.verify(path, files[path], origin=origin)
         print(f"Cloudflare: verified {len(files) - len(old)} new public images")
