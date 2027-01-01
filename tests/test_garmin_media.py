@@ -209,7 +209,7 @@ class GarminMediaTests(unittest.TestCase):
         self.assertEqual(again["photos"], row["photos"])
         publish.assert_called_once()
 
-    def test_denied_photo_is_skipped_while_rest_publish_until_acknowledged(self):
+    def test_denied_photo_is_skipped_while_rest_publish_and_retried(self):
         kept = "/activities/456/" + "d" * 32 + ".webp"
         self.state["managed"][kept] = dict(hash="e" * 32, source="f" * 64)
         self.inventory.write_text(json.dumps(self.state))
@@ -218,34 +218,18 @@ class GarminMediaTests(unittest.TestCase):
         urls = [URL, URL.replace("one", "two")]
         denied = image_response(b"", status=403)
         client = MagicMock()
-        client.get.side_effect = [denied, denied, image_response(jpeg()), denied, denied, image_response(jpeg("red"))]
-        ref = garmin_media.source_key(URL)[:12]
-        unavailable = self.root / "unavailable.txt"
-        with patch.object(garmin_media, "UNAVAILABLE", unavailable), patch.object(pages.Pages, "publish") as publish:
+        client.get.side_effect = [denied, denied, image_response(jpeg()), image_response(jpeg("red"))]
+        with patch.object(pages.Pages, "publish") as publish:
             with redirect_stderr(io.StringIO()) as warnings:
                 row, state = self.sync(urls, refreshed=urls, client=client)
-            self.assertIn(f"Photo 1 (ref {ref}) unavailable for activity 456; media sync incomplete", warnings.getvalue())
+            self.assertIn("Photo 1 unavailable for activity 456; retrying next run", warnings.getvalue())
+            self.assertNotIn("media sync incomplete", warnings.getvalue())
+            self.assertEqual(row["photos"][1:], [link(kept)])
             self.assertEqual(len(row["photos"]), 2)
-            self.assertEqual(row["photos"][1], link(kept))
             self.assertEqual(state["pending"], [])
-            publish.assert_called_once()
-            unavailable.write_text(f"# Denied by Garmin\n456 {ref}  # note\n")
-            with redirect_stderr(io.StringIO()) as warnings, redirect_stdout(io.StringIO()) as log:
-                again, _ = self.sync(urls, refreshed=urls, client=client)
-            self.assertEqual(warnings.getvalue(), "")
-            self.assertIn(f"photo 1 (ref {ref}) acknowledged as unavailable", log.getvalue())
-            self.assertEqual(again["photos"], row["photos"])
             available, _ = self.sync(urls, client=client)
         self.assertEqual(len(available["photos"]), 3)
-        self.assertEqual(client.get.call_count, 6)
-
-    def test_unavailable_photo_list_accepts_only_activity_and_reference(self):
-        unavailable = self.root / "unavailable.txt"
-        with patch.object(garmin_media, "UNAVAILABLE", unavailable):
-            for line in ("456", "456 " + "a" * 64, "456 https://images.garmin.com/x", "abc " + "a" * 12):
-                unavailable.write_text(line + "\n")
-                with self.subTest(line=line), self.assertRaises(pages.MediaError):
-                    garmin_media.acknowledged()
+        self.assertEqual(publish.call_count, 2)
 
     def test_missing_original_cannot_replace_a_gallery_with_medium_images(self):
         client = MagicMock()

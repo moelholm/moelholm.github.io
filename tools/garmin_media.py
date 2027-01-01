@@ -5,7 +5,6 @@ import json
 import re
 import sys
 from datetime import datetime, timezone
-from pathlib import Path
 from urllib.parse import parse_qsl, unquote, urlsplit
 
 import requests
@@ -25,8 +24,6 @@ HISTORY_SLOTS = 72
 RECENT_ACTIVITIES = 30
 S3_ENDPOINT = re.compile(r"s3(?:[.-][a-z]{2}-[a-z]+-\d+)?\.amazonaws\.com")
 BUCKET = "garmin-connect-prod"
-# Reviewed "<activity-id> <photo-ref>" lines for photos Garmin permanently refuses to serve.
-UNAVAILABLE = Path(__file__).with_name("garmin_unavailable_photos.txt")
 MEDIA_ERRORS = (pages.MediaError, garmin.ImportFailure, OSError, ValueError, KeyError, TypeError,
                 AttributeError, OverflowError, Image.DecompressionBombError, SyntaxError)
 
@@ -116,25 +113,6 @@ def image_list(session, headers, item, detail):
     return [(image.get("url"), image.get("mediumUrl"), image.get("smallUrl")) for image in images]
 
 
-def acknowledged():
-    entries = set()
-    for line in UNAVAILABLE.read_text().splitlines() if UNAVAILABLE.exists() else []:
-        line = line.split("#", 1)[0].strip()
-        if line:
-            if not re.fullmatch(r"[1-9][0-9]* [0-9a-f]{12}", line):
-                raise pages.MediaError("Invalid entry in garmin_unavailable_photos.txt")
-            entries.add(tuple(line.split()))
-    return entries
-
-
-def photo_ref(url):
-    # Stable across signature rotation and already public in the inventory.
-    try:
-        return source_key(url)[:12]
-    except InvalidReference:
-        return None
-
-
 def reconcile(sid, urls, visible, state, client, work, *, retry=False):
     prefix = f"/activities/{sid}/"
     known = {image["source"]: path for path, image in state["managed"].items() if path.startswith(prefix)}
@@ -163,13 +141,13 @@ def reconcile(sid, urls, visible, state, client, work, *, retry=False):
                     continue
                 if not retry:
                     raise
-                failures.append((index + 1, photo_ref(original), str(error)))
+                failures.append((index + 1, str(error)))
                 path = False
             except pages.MediaError as error:
                 # Keep the existing gallery rather than adding a smaller copy.
                 if not retry or "smaller images" not in str(error):
                     raise
-                failures.append((index + 1, photo_ref(original), str(error)))
+                failures.append((index + 1, str(error)))
                 path = False
         if path is False:
             continue
@@ -205,7 +183,6 @@ def refresh(site, stage, work, session, observations, rows, races, previous):
     # fetching thousands of details per hour or writing a cursor to the public site.
     slot = int(datetime.now(timezone.utc).timestamp() // 3600) % HISTORY_SLOTS
     pending = set(state["pending"])
-    accepted = acknowledged()
     with requests.Session() as client:
         client.trust_env = False
         for index, row in enumerate(rows):
@@ -241,12 +218,9 @@ def refresh(site, stage, work, session, observations, rows, races, previous):
             except MEDIA_ERRORS as error:
                 warn(error, sid)
                 continue
-            for number, ref, reason in failures:
-                if (sid, ref) in accepted:
-                    print(f"Garmin photos for activity {sid}: photo {number} (ref {ref}) acknowledged as unavailable")
-                else:
-                    print(f"::warning::Photo {number} (ref {ref or 'unknown'}) unavailable for activity {sid}; "
-                          f"media sync incomplete ({reason})", file=sys.stderr)
+            for number, reason in failures:
+                print(f"::warning::Photo {number} unavailable for activity {sid}; retrying next run ({reason})",
+                      file=sys.stderr)
             changes[sid] = [{"url": pages.ORIGIN + p, "thumb": pages.ORIGIN + p} for p in paths]
             target["pending"].extend(missing)
             target["managed"].update(additions)
