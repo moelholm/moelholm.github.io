@@ -243,12 +243,12 @@ def race_info(description):
             url = race_link(value.split()[0]) if value else None
             result = url and {key: url}
         elif tag in ("position", "place"):
-            m = re.match(r"(\d+)(?:st|nd|rd|th)?\s*(?:of|/)\s*(\d+)\b", value, re.I)
+            m = re.match(r"(\d+)(?:st|nd|rd|th)?\s*(?:of|/)\s*(\d+)(?!\S)", value, re.I)
             result = m and 0 < int(m[1]) <= int(m[2]) and {"position": f"{int(m[1])} of {int(m[2])}"}
         elif tag == "official":
-            m = (re.match(r"(\d+):([0-5]\d):([0-5]\d)\b", value)
-                 or re.match(r"(\d+)h\s*([0-5]?\d)m\s*([0-5]?\d)s\b", value, re.I))
-            result = m and {"duration": f"{int(m[1])}h{int(m[2]):02d}m{int(m[3]):02d}s"}
+            m = (re.match(r"(\d+):([0-5]\d):([0-5]\d)(?!\S)", value)
+                 or re.match(r"(\d+)h\s*([0-5]?\d)m\s*([0-5]?\d)s(?!\S)", value, re.I))
+            result = m and any(int(x) for x in m.groups()) and {"duration": f"{int(m[1])}h{int(m[2]):02d}m{int(m[3]):02d}s"}
         else:
             m = re.fullmatch(r"(\d+(?:[.,]\d+)?)(?:\s*km)?", value, re.I)
             km = m and float(m[1].replace(",", "."))
