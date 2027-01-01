@@ -23,6 +23,10 @@ class MediaError(RuntimeError):
     """Only include messages safe for public logs."""
 
 
+class ImageUnavailable(MediaError):
+    """The public Pages URL may not have propagated yet."""
+
+
 def asset_hash(path, data):
     # Same input as Wrangler's createFileHasher (workers-utils/src/asset-hash.ts).
     return blake3(base64.b64encode(data) + path.rsplit(".", 1)[1].encode()).hexdigest()[:32]
@@ -74,6 +78,8 @@ def manifest(state):
 def download(session, url, types):
     with session.get(url, stream=True, allow_redirects=False, timeout=30) as response:
         mime = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
+        if response.status_code == 404 or (response.status_code == 200 and mime == "text/html"):
+            raise ImageUnavailable("Image not found")
         if response.status_code != 200 or mime not in types:
             raise MediaError("Unexpected image response")
         data = bytearray()
@@ -110,6 +116,29 @@ class Pages:
             raise MediaError("Missing Cloudflare response result")
         return body["result"]
 
+    def verify(self, path, key, *, probe=False):
+        # Keep negative cache entries from recovery probes off the gallery URL.
+        url = ORIGIN + path + ("?inventory" if probe else "")
+        _, raw = download(self.session, url, {"image/webp"})
+        if asset_hash(path, raw) != key:
+            raise MediaError("Published image differs from upload")
+
+    def recover(self, message, old, files):
+        # A failed verification can leave Pages ahead of Git, with more photos
+        # arriving before the retry. Only accept an exact, verified intermediate manifest.
+        if not isinstance(message, str) or not re.fullmatch(r"Garmin media [0-9a-f]{64}", message):
+            raise MediaError("Local file inventory does not match production")
+        live = old.copy()
+        for path in files.keys() - old.keys():
+            try:
+                self.verify(path, files[path], probe=True)
+            except ImageUnavailable:
+                continue
+            live[path] = files[path]
+        if message != "Garmin media " + manifest_digest(live):
+            raise MediaError("Local file inventory does not match production")
+        print(f"Cloudflare: recovered {len(live) - len(old)} previously deployed images")
+
     def publish(self, previous, target, assets):
         old, files = manifest(previous), manifest(target)
         if not old.items() <= files.items():
@@ -128,7 +157,7 @@ class Pages:
         else:
             original = current["id"] == INITIAL_DEPLOYMENT and not previous["managed"]
             if not original and message != "Garmin media " + manifest_digest(old):
-                raise MediaError("Local file inventory does not match production")
+                self.recover(message, old, files)
             jwt = self.api(self.project + "/upload-token").get("jwt")
             if not jwt:
                 raise MediaError("Missing Pages upload permission")
@@ -163,7 +192,12 @@ class Pages:
         if self.api(self.project)["canonical_deployment"]["id"] != deployment:
             raise MediaError("Image deployment is not active")
         for path in files.keys() - old.keys():
-            _, raw = download(self.session, ORIGIN + path, {"image/webp"})
-            if asset_hash(path, raw) != files[path]:
-                raise MediaError("Published image differs from upload")
+            for delay in (2, 5, 10):
+                try:
+                    self.verify(path, files[path])
+                    break
+                except ImageUnavailable:
+                    time.sleep(delay)
+            else:
+                self.verify(path, files[path])
         print(f"Cloudflare: verified {len(files) - len(old)} new public images")
