@@ -157,6 +157,8 @@ def refresh(site, stage, work, session, observations, rows, races, previous):
                 continue
             try:
                 urls = image_list(session, headers, item, detail)
+                if index < RECENT_ACTIVITIES:
+                    print(f"Garmin photos for activity {sid}: {len(urls)} listed, {len(visible)} previously linked")
                 try:
                     paths, missing, additions = reconcile(sid, urls, visible, state, client, work)
                 except (InvalidReference, pages.ImageUnavailable, pages.ImageDenied):
@@ -189,3 +191,5 @@ def refresh(site, stage, work, session, observations, rows, races, previous):
     for race in races:
         if race["id"] in changes:
             race["photos"] = changes[race["id"]]
+    print(f"Garmin photo scan complete: {len(changes)} galleries processed, "
+          f"{len(target['managed']) - len(state['managed'])} new verified files")

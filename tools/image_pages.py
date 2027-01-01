@@ -135,11 +135,14 @@ class Pages:
         if not isinstance(message, str) or not re.fullmatch(r"Garmin media [0-9a-f]{64}", message):
             raise MediaError("Local file inventory does not match production: missing or invalid deployment marker")
         live = old.copy()
-        for path in files.keys() - old.keys():
+        for path in sorted(files.keys() - old.keys()):
+            activity = path.split("/")[2]
             try:
                 self.verify(path, files[path], probe=True)
             except ImageUnavailable:
+                print(f"Cloudflare: candidate for activity {activity} not available")
                 continue
+            print(f"Cloudflare: verified existing candidate for activity {activity}")
             live[path] = files[path]
         if message != "Garmin media " + manifest_digest(live):
             raise MediaError(f"Local file inventory does not match production: verified {len(live) - len(old)} "

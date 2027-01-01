@@ -165,6 +165,10 @@ hosts and recovery counts are logged without signed URLs. The reader converts JP
 and WebP to metadata-free WebP, at most 2048 pixels on the longest edge. New links enter
 `photos` only after verification on the public host. A media failure warns and retains the
 previous gallery without stopping activity updates. Retry after correcting the cause.
+The separate **Check Garmin photo import** job in the generated-content workflow fails
+on any incomplete gallery or missing scan summary. It runs alongside the activity merge,
+so ordinary activity changes can still ship. Check the linked fetch run for the affected
+IDs, then verify the live `/training/photos.json` and referenced WebPs after deployment.
 
 Only new Garmin images are subject to unlinking. Two complete refreshes confirming absence
 remove the **link** from the activity and race, not the file. The URL remains publicly accessible.
