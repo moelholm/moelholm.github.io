@@ -4,7 +4,7 @@
   "source": "garmin",
   "public": true,
   "url": "https://connect.garmin.com/modern/activity/25579245706",
-  "name": "Løbebånd",
+  "name": "Evening Run @ Treadmill 🎉🥳",
   "date": "2027-01-01",
   "time": "18:03",
   "sport": "run",
@@ -15,14 +15,24 @@
   "elapsed": 2060,
   "likes": 0,
   "description": "",
-  "run_type": "easy"
+  "run_type": "easy",
+  "photos": [
+   {
+    "url": "https://moelholm-images.pages.dev/activities/25579245706/885d154610485f0aef41ee6905d55cc5.webp",
+    "thumb": "https://moelholm-images.pages.dev/activities/25579245706/885d154610485f0aef41ee6905d55cc5.webp"
+   },
+   {
+    "url": "https://moelholm-images.pages.dev/activities/25579245706/ea15d19607c788aa251af329b7e55b8d.webp",
+    "thumb": "https://moelholm-images.pages.dev/activities/25579245706/ea15d19607c788aa251af329b7e55b8d.webp"
+   }
+  ]
  },
  {
   "id": "25576754501",
   "source": "garmin",
   "public": true,
   "url": "https://connect.garmin.com/modern/activity/25576754501",
-  "name": "Billund Cykling",
+  "name": "Afternoon Ride",
   "date": "2027-01-01",
   "time": "14:43",
   "sport": "ride",
@@ -32,6 +42,7 @@
   "moving": 587,
   "elapsed": 592,
   "likes": 0,
+  "commute": true,
   "description": ""
  },
  {
@@ -132,7 +143,7 @@
   "source": "garmin",
   "public": true,
   "url": "https://connect.garmin.com/modern/activity/25575185119",
-  "name": "Billund Cykling",
+  "name": "Afternoon Ride",
   "date": "2027-01-01",
   "time": "12:16",
   "sport": "ride",
@@ -142,6 +153,7 @@
   "moving": 517,
   "elapsed": 517,
   "likes": 0,
+  "commute": true,
   "description": ""
  },
  {
@@ -194,8 +206,14 @@
   "moving": 6801,
   "elapsed": 6867,
   "likes": 0,
-  "description": "Result: 2 of 20 (shared 1st with Kasper)\n\nI ran this race from start to finish with Kasper Halkjær 🥳🏃🏼‍♂️👌🏻. We gave it pretty much everything and came in together as the first finishers 😎💪🏼. Thanks for the epic challenge Kasper 🤠🤠🤩. It was nice finishing the race with a glass of (in my case) children’s champagne 🥂 😆 and a few pieces of new year cake 🤤🤤.",
+  "description": "Result: 1 of 14 (shared 1st with Kasper)\n\nI ran this race from start to finish with Kasper Halkjær 🥳🏃🏼‍♂️👌🏻. We gave it pretty much everything and came in together as the first finishers 😎💪🏼. Thanks for the epic challenge Kasper 🤠🤠🤩. It was nice finishing the race with a glass of (in my case) children’s champagne 🥂 😆 and a few pieces of new year cake 🤤🤤.",
   "run_type": "race",
+  "race_info": {
+   "results": "https://my.raceresult.com/341683/results#0_2A4A4D",
+   "website": "https://my.raceresult.com/341683/home",
+   "position": "1 of 14",
+   "duration": "1h53m51s"
+  },
   "photos": [
    {
     "url": "https://moelholm-images.pages.dev/activities/25564783112/54484a432f384692b946d854bb2be8ca.webp",
