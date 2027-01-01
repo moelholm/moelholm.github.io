@@ -15,6 +15,13 @@ races:
     url: "https://my.raceresult.com/423515/home"
     status: "pending"
 
+  - date: "2027-01-23"
+    title: "Keep Smiling LIGHT Run"
+    distance: "1H"
+    tags: []
+    url: "https://www.sportstiming.dk/event/19913"
+    status: "pending"
+
   - date: "2027-03-13"
     title: "Grenaa Halvmarathon - 6 timers ULTRALØB"
     distance: "6H"
