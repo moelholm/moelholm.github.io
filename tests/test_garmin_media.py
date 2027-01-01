@@ -219,8 +219,8 @@ class GarminMediaTests(unittest.TestCase):
         self.inventory.write_text(json.dumps(self.state))
         denied = image_response(b"", status=403)
         public = image_response(raw, "image/webp")
-        client.get.side_effect = [denied, public, image_response(b"wrong", "image/webp"),
-                                  denied, public, public, denied]
+        client.get.side_effect = [denied, denied, public, image_response(b"wrong", "image/webp"),
+                                  denied, denied, public, public, denied, denied]
         with patch.object(pages.Pages, "publish") as publish, redirect_stderr(io.StringIO()) as warnings:
             failed, _ = self.sync(urls, refreshed=urls, client=client)
             self.assertNotIn("photos", failed)
@@ -231,6 +231,22 @@ class GarminMediaTests(unittest.TestCase):
         self.assertEqual(again["photos"], row["photos"])
         self.assertEqual(state, self.state)
         publish.assert_not_called()
+
+    def test_refreshed_original_takes_priority_over_recovered_gallery(self):
+        saved = "/activities/456/" + "c" * 32 + ".webp"
+        self.state["managed"][saved] = dict(hash="a" * 32, source=None)
+        self.inventory.write_text(json.dumps(self.state))
+        client = MagicMock()
+        fresh = URL.replace("one", "replacement")
+        raw = jpeg()
+        client.get.side_effect = [image_response(b"", status=403), image_response(raw)]
+        with patch.object(pages.Pages, "publish") as publish:
+            row, state = self.sync([URL], refreshed=[fresh], client=client)
+        path = "/activities/456/" + hashlib.sha256(raw).hexdigest()[:32] + ".webp"
+        self.assertEqual(row["photos"], [link(path)])
+        self.assertEqual(state["managed"][path]["source"], garmin_media.source_key(fresh))
+        self.assertIn(saved, state["managed"])
+        publish.assert_called_once()
 
     def test_missing_original_cannot_replace_a_gallery_with_medium_images(self):
         client = MagicMock()
@@ -297,7 +313,8 @@ class GarminMediaTests(unittest.TestCase):
 
     def test_incomplete_or_expired_images_cannot_remove_links_or_block_activity_updates(self):
         client = MagicMock()
-        client.get.side_effect = [image_response(jpeg()), image_response(b"denied", status=403)]
+        client.get.side_effect = [image_response(jpeg()), image_response(b"denied", status=403),
+                                  image_response(b"denied", status=403)]
         with patch.object(pages.Pages, "publish") as publish, redirect_stderr(io.StringIO()) as warnings:
             row, _ = self.sync([URL], client=client)
             self.sync([])
@@ -307,7 +324,7 @@ class GarminMediaTests(unittest.TestCase):
                 self.assertEqual(updated["name"], "Updated")
                 self.assertEqual(updated["photos"], row["photos"])
                 self.assertEqual(state["pending"], [])
-            self.assertEqual(client.get.call_count, 2)
+            self.assertEqual(client.get.call_count, 3)
             publish.assert_called_once()
             self.assertIn("::warning::", warnings.getvalue())
             self.assertIn("images.garmin.com.example.org", warnings.getvalue())

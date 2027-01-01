@@ -149,7 +149,12 @@ def reconcile(sid, urls, visible, state, client, work, *, retry=False):
                         raise pages.MediaError("Cannot replace an existing gallery with smaller images")
                     mime, raw = pages.download(client, url, FORMATS)
                 break
-            except (InvalidReference, pages.ImageDenied, pages.ImageUnavailable):
+            except (InvalidReference, pages.ImageDenied, pages.ImageUnavailable) as error:
+                if retry and index == 0 and position == 0 and isinstance(error, pages.ImageDenied):
+                    saved = recovered_gallery(prefix, len(urls), visible, state["managed"], client)
+                    if saved:
+                        print(f"Garmin photos for activity {sid}: using {len(saved)} verified public photos")
+                        return saved, [], {}
                 if position == len(variants) - 1:
                     raise
         if path is None:
@@ -209,17 +214,8 @@ def refresh(site, stage, work, session, observations, rows, races, previous):
                     fresh = image_list(session, {**headers, "Cache-Control": "no-cache"}, item, None)
                     if len(fresh) != len(urls):
                         raise pages.MediaError(f"Image count changed on retry: {len(urls)} to {len(fresh)}")
-                    saved = []
-                    if isinstance(error, pages.ImageDenied):
-                        saved = recovered_gallery(f"/activities/{sid}/", len(fresh), visible, state["managed"], client)
-                    if saved:
-                        print(f"Garmin photos for activity {sid}: using {len(saved)} verified public photos")
-                        paths, missing, additions = saved, [], {}
-                    else:
-                        if fresh == urls and not any(m or s for _, m, s in fresh):
-                            raise
-                        paths, missing, additions = reconcile(sid, fresh, visible, state, client, work, retry=True)
-                        print(f"Garmin photos for activity {sid}: refreshed references succeeded")
+                    paths, missing, additions = reconcile(sid, fresh, visible, state, client, work, retry=True)
+                    print(f"Garmin photos for activity {sid}: refreshed references succeeded")
             except MEDIA_ERRORS as error:
                 warn(error, sid)
                 continue

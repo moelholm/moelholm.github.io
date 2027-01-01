@@ -151,8 +151,8 @@ that digest, retains any files missing from Git and verifies their WebPs before 
 them. This recovers from a lost generated-data update without re-downloading the originals.
 An unavailable or inconsistent checkpoint blocks replacement rather than dropping files.
 
-Photos recovered before the first checkpoint have a null source. If Garmin denies the
-original, an empty gallery can reuse those public files only when all managed files for
+Photos recovered before the first checkpoint have a null source. If Garmin also denies
+the refreshed first original, an empty gallery can reuse those files only when all managed files for
 that activity have null sources, their count matches the refreshed list and every public
 WebP matches its recorded hash. This does not assign fingerprints by position.
 
