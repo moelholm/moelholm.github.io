@@ -30,7 +30,7 @@ jobs:
           echo "Source: https://github.com/$GH_REPO/actions/runs/$RUN/attempts/$ATTEMPT"
           # GitHub caps annotations, so count the original warnings in the complete log.
           gh run view "$RUN" --attempt "$ATTEMPT" --log | awk '
-            /##\[warning\]Keeping previous gallery.*; media sync incomplete/ { failures++ }
+            /##\[warning\].*; media sync incomplete/ { failures++ }
             /Garmin photo scan complete: [0-9]+ galleries processed/ { scanned = 1 }
             END {
               if (failures) {

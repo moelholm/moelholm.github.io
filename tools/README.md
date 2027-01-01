@@ -175,10 +175,15 @@ is missing or denied, try its Garmin medium then small image in an empty gallery
 galleries can reuse known variants but never substitute a new smaller image. Rejected
 hosts and recovery counts are logged without signed URLs. The reader converts JPEG, PNG
 and WebP to metadata-free WebP, at most 2048 pixels on the longest edge. New links enter
-`photos` only after verification on the public host. A media failure warns and retains the
-previous gallery without stopping activity updates. Retry after correcting the cause.
+`photos` only after verification on the public host. If a photo still fails after the fresh
+read, the others publish, previously linked photos stay, and a warning names the photo and its
+`ref` (the first 12 characters of its public fingerprint). Such a run never counts as evidence
+of removal. Other media failures warn and retain the previous gallery without stopping activity
+updates. Every photo is retried on later runs. To accept that Garmin permanently refuses a
+photo, add `<activity-id> <ref>` to `tools/garmin_unavailable_photos.txt`; it is then logged
+without a warning, and still publishes if Garmin serves it again.
 The separate **Check Garmin photo import** job in the generated-content workflow fails
-on any incomplete gallery or missing scan summary. It runs alongside the activity merge,
+on any unacknowledged photo warning, incomplete gallery or missing scan summary. It runs alongside the activity merge,
 so ordinary activity changes can still ship. Check the linked fetch run for the affected
 IDs, then verify the live `/training/photos.json` and referenced WebPs after deployment.
 

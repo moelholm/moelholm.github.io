@@ -1,0 +1,3 @@
+# Garmin photos accepted as permanently unavailable.
+# One "<activity-id> <photo-ref>" per line, copied from the fetch warning.
+# Listed photos are still retried, but no longer fail the photo check.

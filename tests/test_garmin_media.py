@@ -26,12 +26,12 @@ def link(path):
     return {"url": pages.ORIGIN + path, "thumb": pages.ORIGIN + path}
 
 
-def jpeg():
+def jpeg(color="blue"):
     out = io.BytesIO()
     exif = Image.Exif()
     exif[270] = "private metadata"
     exif[274] = 6
-    Image.new("RGB", (2400, 1200), "blue").save(out, "JPEG", exif=exif, icc_profile=b"private")
+    Image.new("RGB", (2400, 1200), color).save(out, "JPEG", exif=exif, icc_profile=b"private")
     return out.getvalue()
 
 
@@ -150,7 +150,7 @@ class GarminMediaTests(unittest.TestCase):
         with patch.object(pages.Pages, "publish") as publish, redirect_stdout(io.StringIO()) as log:
             row, state = self.sync(["https://[images.garmin.com/photo.jpg"], refreshed=[url], client=client)
         self.assertIn("activity 456: refreshing references (Malformed Garmin image URL)", log.getvalue())
-        self.assertIn("activity 456: refreshed references succeeded", log.getvalue())
+        self.assertIn("activity 456: refreshed references returned 1 of 1 photos", log.getvalue())
         self.assertIn("activity 456: 1 new files staged", log.getvalue())
         self.assertNotIn("X-Amz-Signature", log.getvalue())
         client.get.assert_called_once_with(url, stream=True, allow_redirects=False, timeout=30)
@@ -247,6 +247,44 @@ class GarminMediaTests(unittest.TestCase):
         self.assertEqual(state["managed"][path]["source"], garmin_media.source_key(fresh))
         self.assertIn(saved, state["managed"])
         publish.assert_called_once()
+
+    def test_denied_photo_is_skipped_while_rest_publish_until_acknowledged(self):
+        kept = "/activities/456/" + "d" * 32 + ".webp"
+        self.state["managed"][kept] = dict(hash="e" * 32, source="f" * 64)
+        self.inventory.write_text(json.dumps(self.state))
+        self.row["photos"] = [link(kept)]
+        garmin.write_training(self.site, [self.row], [dict(self.row, start=None)], TODAY)
+        urls = [URL, URL.replace("one", "two")]
+        denied = image_response(b"", status=403)
+        client = MagicMock()
+        client.get.side_effect = [denied, denied, image_response(jpeg()), denied, denied, image_response(jpeg("red"))]
+        ref = garmin_media.source_key(URL)[:12]
+        unavailable = self.root / "unavailable.txt"
+        with patch.object(garmin_media, "UNAVAILABLE", unavailable), patch.object(pages.Pages, "publish") as publish:
+            with redirect_stderr(io.StringIO()) as warnings:
+                row, state = self.sync(urls, refreshed=urls, client=client)
+            self.assertIn(f"Photo 1 (ref {ref}) skipped for activity 456; media sync incomplete", warnings.getvalue())
+            self.assertEqual(len(row["photos"]), 2)
+            self.assertEqual(row["photos"][1], link(kept))
+            self.assertEqual(state["pending"], [])
+            publish.assert_called_once()
+            unavailable.write_text(f"# Denied by Garmin\n456 {ref}  # note\n")
+            with redirect_stderr(io.StringIO()) as warnings, redirect_stdout(io.StringIO()) as log:
+                again, _ = self.sync(urls, refreshed=urls, client=client)
+            self.assertEqual(warnings.getvalue(), "")
+            self.assertIn(f"photo 1 (ref {ref}) acknowledged as unavailable", log.getvalue())
+            self.assertEqual(again["photos"], row["photos"])
+            available, _ = self.sync(urls, client=client)
+        self.assertEqual(len(available["photos"]), 3)
+        self.assertEqual(client.get.call_count, 6)
+
+    def test_unavailable_photo_list_accepts_only_activity_and_reference(self):
+        unavailable = self.root / "unavailable.txt"
+        with patch.object(garmin_media, "UNAVAILABLE", unavailable):
+            for line in ("456", "456 " + "a" * 64, "456 https://images.garmin.com/x", "abc " + "a" * 12):
+                unavailable.write_text(line + "\n")
+                with self.subTest(line=line), self.assertRaises(pages.MediaError):
+                    garmin_media.acknowledged()
 
     def test_missing_original_cannot_replace_a_gallery_with_medium_images(self):
         client = MagicMock()
