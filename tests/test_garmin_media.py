@@ -74,7 +74,8 @@ class GarminMediaTests(unittest.TestCase):
         api = MagicMock()
         results = ([item], [], detail, [item], []) if race else ([item], [], [item], [], detail)
         if refreshed is not None:
-            results += (dict(detail, metadataDTO={"activityImages": [{"url": u} for u in refreshed]}),)
+            images = [u if isinstance(u, dict) else {"url": u} for u in refreshed]
+            results += (dict(detail, metadataDTO={"activityImages": images}),)
         api.request.side_effect = [Mock(status_code=200, **{"json.return_value": result}) for result in results]
         api.__enter__.return_value = api
         client = client or MagicMock()
@@ -166,10 +167,30 @@ class GarminMediaTests(unittest.TestCase):
         self.assertEqual([call.args[0] for call in client.get.call_args_list], [URL, fresh])
         self.assertEqual(len(row["photos"]), 1)
 
-    def test_missing_original_can_use_medium_only_for_empty_gallery(self):
-        detail = {"metadataDTO": {"activityImages": [{"url": None, "mediumUrl": URL}]}}
-        self.assertEqual(garmin_media.image_list(None, {}, {}, detail, allow_medium=True), [URL])
-        self.assertEqual(garmin_media.image_list(None, {}, {}, detail), [None])
+    def test_denied_original_uses_verified_medium_then_reuses_it(self):
+        client = MagicMock()
+        medium = URL.replace("one", "medium")
+        refreshed = [{"url": URL, "mediumUrl": medium}]
+        denied = image_response(b"", status=403)
+        client.get.side_effect = [denied, denied, image_response(jpeg()), denied, denied]
+        with patch.object(pages.Pages, "publish") as publish, redirect_stderr(io.StringIO()) as warnings:
+            row, _ = self.sync([URL], refreshed=refreshed, client=client)
+            again, _ = self.sync([URL], refreshed=refreshed, client=client)
+        self.assertEqual(warnings.getvalue(), "")
+        self.assertEqual(len(row["photos"]), 1)
+        self.assertEqual(again["photos"], row["photos"])
+        self.assertEqual([c.args[0] for c in client.get.call_args_list], [URL, URL, medium, URL, URL])
+        publish.assert_called_once()
+
+    def test_missing_original_cannot_replace_a_gallery_with_medium_images(self):
+        client = MagicMock()
+        client.get.return_value = image_response(jpeg())
+        with patch.object(pages.Pages, "publish"), redirect_stderr(io.StringIO()) as warnings:
+            row, _ = self.sync([URL], client=client)
+            again, _ = self.sync([None], refreshed=[{"mediumUrl": URL.replace("one", "medium")}], client=client)
+        self.assertIn("Cannot replace", warnings.getvalue())
+        self.assertEqual(again["photos"], row["photos"])
+        self.assertEqual(client.get.call_count, 1)
 
     def test_new_backdated_activities_are_checked_immediately_and_history_rotates(self):
         rows = [{"id": str(i)} for i in range(1, 35)]
@@ -328,6 +349,73 @@ class GarminMediaTests(unittest.TestCase):
             row, state = self.sync([URL, URL.replace("one", "two")], client=client)
         self.assertEqual(row.get("photos"), [link(prior), link(new)])
         self.assertEqual(len(state["managed"]), 2)
+
+    def test_lost_git_update_recovers_branch_files_without_originals(self):
+        project = dict(production_branch="main", canonical_deployment=dict(
+            id="interrupted", deployment_trigger={"metadata": {"commit_message": "Garmin media " + pages.INTERRUPTED}}))
+        client = MagicMock()
+        responses = {}
+        images, inventory, head = {}, {}, []
+        stage = dict(name="deploy", status="success")
+        for index, color in enumerate(("blue", "red")):
+            buf = io.BytesIO()
+            Image.new("RGB", (32, 32), color).save(buf, "JPEG")
+            raw = buf.getvalue()
+            path = "/activities/456/" + hashlib.sha256(raw).hexdigest()[:32] + ".webp"
+            data = garmin_media.webp("image/jpeg", raw)
+            key = pages.asset_hash(path, data)
+            responses[path] = key
+            images[pages.PHOTO_ORIGIN + path] = data
+            url = URL.replace("one", color)
+            previous = json.dumps(inventory, sort_keys=True, separators=(",", ":")).encode()
+            inventory[path] = dict(hash=key, branch=pages.PHOTO_BRANCH, source=garmin_media.source_key(url))
+            checkpoint = json.dumps(inventory, sort_keys=True, separators=(",", ":")).encode()
+            checkpoint_key = pages.asset_hash(pages.INVENTORY_PATH, checkpoint)
+            downloads = [image_response(raw)]
+            if index:
+                downloads.append(image_response(previous, "application/json"))
+            downloads.append(image_response(checkpoint, "application/json"))
+
+            def get(address, **kwargs):
+                if address in images:
+                    return image_response(images[address], "image/webp")
+                return downloads.pop(0)
+
+            client.get.side_effect = get
+            with patch.object(pages.Pages, "api", side_effect=[
+                    project, head, {"jwt": "upload"}, [key, checkpoint_key], None, None, None, project, head,
+                    {"id": "batch"}, dict(environment="preview", latest_stage=stage), project]) as api:
+                row, state = self.sync([url], client=client)
+            [deploy] = [c for c in api.call_args_list if c.args[0].endswith("/deployments")]
+            payload = deploy.kwargs["files"]
+            self.assertEqual(payload["branch"][1], "garmin-photos")
+            self.assertEqual(json.loads(payload["manifest"][1]), {**responses, pages.INVENTORY_PATH: checkpoint_key})
+            head = [dict(latest_stage=stage, deployment_trigger={"metadata": {
+                "branch": pages.PHOTO_BRANCH, "commit_message": payload["commit_message"][1]}})]
+            self.assertEqual(row["photos"][0]["url"], pages.PHOTO_ORIGIN + path)
+            self.assertIn(row["photos"][0]["url"], [c.args[0] for c in client.get.call_args_list])
+            self.assertEqual(state["archive"], ARCHIVE)
+            self.assertEqual(state["managed"], inventory)
+            if not index:
+                # Simulate a runner disappearing before committing either generated file.
+                self.inventory.write_text(json.dumps(self.state))
+                garmin.write_training(self.site, [self.row], [dict(self.row, start=None, photos=[])], TODAY)
+
+        sync_garmin.read_seed(self.site)
+        project["canonical_deployment"]["deployment_trigger"]["metadata"]["commit_message"] = "unrelated"
+        target = deepcopy(state)
+        target["managed"]["/activities/456/" + "c" * 32 + ".webp"] = dict(hash="3" * 32, source="b" * 64)
+        with patch.object(pages.Pages, "api", return_value=project) as api:
+            with self.assertRaisesRegex(pages.MediaError, "Original image deployment changed"):
+                pages.Pages(client).publish(state, target, {})
+            api.assert_called_once()
+
+    def test_invalid_branch_checkpoint_cannot_trigger_upload(self):
+        client = MagicMock()
+        client.get.return_value = image_response(b"{}", "application/json")
+        publisher = pages.Pages(client)
+        with patch.object(pages.time, "sleep"), self.assertRaisesRegex(pages.MediaError, "does not match deployment"):
+            publisher.branch_manifest(self.state, deepcopy(self.state), {}, "Garmin inventory " + "a" * 64)
 
     def test_no_deployment_on_missing_archive_file_stale_inventory_or_removal(self):
         publisher = pages.Pages(MagicMock())

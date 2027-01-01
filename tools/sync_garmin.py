@@ -43,8 +43,7 @@ def read_seed(site):
             track = (site / f"assets/race-tracks/{sid}.json").is_file()
             links.append(dict(garmin_id=match[1], site_id=sid, approved=True, track=track))
             for photo in row.get("photos", []):
-                expected = re.escape(garmin.IMAGES + f"activities/{sid}/") + r"[0-9a-f]{32}\.webp"
-                if not re.fullmatch(expected, photo["url"]) or photo["thumb"] != photo["url"]:
+                if not garmin_media.valid_link(photo, sid):
                     raise garmin.ImportFailure("Unexpected gallery source")
                 photos.setdefault(sid, []).append(photo)
     if not links or by_id != history["by_id"]:

@@ -31,7 +31,7 @@ exports.test = base.test.extend({
       if (CDN[url]) return route.fulfill({ path: CDN[url] });
       if (url.includes("tile.openstreetmap.org")) return route.fulfill({ body: TILE, contentType: "image/png" });
       // Use a local image for both the live archive and the pre-migration comparison build.
-      if (/^https:\/\/(?:moelholm-images\.pages\.dev\/activities\/|[a-z0-9]+\.cloudfront\.net\/)/.test(url)) return route.fulfill({ path: "site/img/2016-10-15-gherkin-tests.png", contentType: "image/png" });
+      if (/^https:\/\/(?:(?:garmin-photos\.)?moelholm-images\.pages\.dev\/activities\/|[a-z0-9]+\.cloudfront\.net\/)/.test(url)) return route.fulfill({ path: "site/img/2016-10-15-gherkin-tests.png", contentType: "image/png" });
       return route.abort();
     });
     await use(problems);
