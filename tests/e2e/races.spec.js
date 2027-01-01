@@ -303,7 +303,7 @@ test("each race shows its own photos from its activity", async ({ page, problems
   for (const race of data.races) {
     for (const photo of race.photos) {
       if (race.source === "garmin") {
-        expect(photo.url).toMatch(new RegExp(`^https://(?:garmin-photos\\.)?moelholm-images\\.pages\\.dev/activities/${race.id}/[a-f0-9]{32}\\.webp$`));
+        expect(photo.url).toMatch(new RegExp(`^https://moelholm-images\\.pages\\.dev/activities/${race.id}/[a-f0-9]{32}\\.webp$`));
         expect(photo.thumb).toBe(photo.url);
       } else {
         expect(photo.thumb).toMatch(/^https:\/\/[a-z0-9]+\.cloudfront\.net\//);
