@@ -26,12 +26,12 @@ def link(path):
     return {"url": pages.ORIGIN + path, "thumb": pages.ORIGIN + path}
 
 
-def jpeg():
+def jpeg(color="blue"):
     out = io.BytesIO()
     exif = Image.Exif()
     exif[270] = "private metadata"
     exif[274] = 6
-    Image.new("RGB", (2400, 1200), "blue").save(out, "JPEG", exif=exif, icc_profile=b"private")
+    Image.new("RGB", (2400, 1200), color).save(out, "JPEG", exif=exif, icc_profile=b"private")
     return out.getvalue()
 
 
@@ -150,7 +150,7 @@ class GarminMediaTests(unittest.TestCase):
         with patch.object(pages.Pages, "publish") as publish, redirect_stdout(io.StringIO()) as log:
             row, state = self.sync(["https://[images.garmin.com/photo.jpg"], refreshed=[url], client=client)
         self.assertIn("activity 456: refreshing references (Malformed Garmin image URL)", log.getvalue())
-        self.assertIn("activity 456: refreshed references succeeded", log.getvalue())
+        self.assertIn("activity 456: refreshed references returned 1 of 1 photos", log.getvalue())
         self.assertIn("activity 456: 1 new files staged", log.getvalue())
         self.assertNotIn("X-Amz-Signature", log.getvalue())
         client.get.assert_called_once_with(url, stream=True, allow_redirects=False, timeout=30)
@@ -209,44 +209,27 @@ class GarminMediaTests(unittest.TestCase):
         self.assertEqual(again["photos"], row["photos"])
         publish.assert_called_once()
 
-    def test_denied_original_restores_only_verified_files_for_this_activity(self):
-        client = MagicMock()
+    def test_denied_photo_is_skipped_while_rest_publish_and_retried(self):
+        kept = "/activities/456/" + "d" * 32 + ".webp"
+        self.state["managed"][kept] = dict(hash="e" * 32, source="f" * 64)
+        self.inventory.write_text(json.dumps(self.state))
+        self.row["photos"] = [link(kept)]
+        garmin.write_training(self.site, [self.row], [dict(self.row, start=None)], TODAY)
         urls = [URL, URL.replace("one", "two")]
-        paths = ["/activities/456/" + c * 32 + ".webp" for c in "bc"]
-        raw = garmin_media.webp("image/jpeg", jpeg())
-        for path in paths + [paths[0].replace("/456/", "/4567/")]:
-            self.state["managed"][path] = dict(hash=pages.asset_hash(path, raw), source=None)
-        self.inventory.write_text(json.dumps(self.state))
         denied = image_response(b"", status=403)
-        public = image_response(raw, "image/webp")
-        client.get.side_effect = [denied, denied, public, image_response(b"wrong", "image/webp"),
-                                  denied, denied, public, public, denied, denied]
-        with patch.object(pages.Pages, "publish") as publish, redirect_stderr(io.StringIO()) as warnings:
-            failed, _ = self.sync(urls, refreshed=urls, client=client)
-            self.assertNotIn("photos", failed)
-            self.assertIn("differs", warnings.getvalue())
-            row, state = self.sync(urls, refreshed=urls, client=client)
-            again, _ = self.sync(urls, refreshed=urls, client=client)
-        self.assertEqual(row["photos"], [link(p) for p in paths])
-        self.assertEqual(again["photos"], row["photos"])
-        self.assertEqual(state, self.state)
-        publish.assert_not_called()
-
-    def test_refreshed_original_takes_priority_over_recovered_gallery(self):
-        saved = "/activities/456/" + "c" * 32 + ".webp"
-        self.state["managed"][saved] = dict(hash="a" * 32, source=None)
-        self.inventory.write_text(json.dumps(self.state))
         client = MagicMock()
-        fresh = URL.replace("one", "replacement")
-        raw = jpeg()
-        client.get.side_effect = [image_response(b"", status=403), image_response(raw)]
+        client.get.side_effect = [denied, denied, image_response(jpeg()), image_response(jpeg("red"))]
         with patch.object(pages.Pages, "publish") as publish:
-            row, state = self.sync([URL], refreshed=[fresh], client=client)
-        path = "/activities/456/" + hashlib.sha256(raw).hexdigest()[:32] + ".webp"
-        self.assertEqual(row["photos"], [link(path)])
-        self.assertEqual(state["managed"][path]["source"], garmin_media.source_key(fresh))
-        self.assertIn(saved, state["managed"])
-        publish.assert_called_once()
+            with redirect_stderr(io.StringIO()) as warnings:
+                row, state = self.sync(urls, refreshed=urls, client=client)
+            self.assertIn("Photo 1 unavailable for activity 456; retrying next run", warnings.getvalue())
+            self.assertNotIn("media sync incomplete", warnings.getvalue())
+            self.assertEqual(row["photos"][1:], [link(kept)])
+            self.assertEqual(len(row["photos"]), 2)
+            self.assertEqual(state["pending"], [])
+            available, _ = self.sync(urls, client=client)
+        self.assertEqual(len(available["photos"]), 3)
+        self.assertEqual(publish.call_count, 2)
 
     def test_missing_original_cannot_replace_a_gallery_with_medium_images(self):
         client = MagicMock()

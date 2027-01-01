@@ -151,11 +151,6 @@ that digest, retains any files missing from Git and verifies their WebPs before 
 them. This recovers from a lost generated-data update without re-downloading the originals.
 An unavailable or inconsistent checkpoint blocks replacement rather than dropping files.
 
-Photos recovered before the first checkpoint have a null source. If Garmin also denies
-the refreshed first original, an empty gallery can reuse those files only when all managed files for
-that activity have null sources, their count matches the refreshed list and every public
-WebP matches its recorded hash. This does not assign fingerprints by position.
-
 Activities already linked to photos in the original Cloudflare archive keep their entire
 gallery unchanged. Garmin copies and later additions are ignored for those galleries only;
 activity details still update. For all other activities, reuse the Garmin image reference
@@ -175,10 +170,12 @@ is missing or denied, try its Garmin medium then small image in an empty gallery
 galleries can reuse known variants but never substitute a new smaller image. Rejected
 hosts and recovery counts are logged without signed URLs. The reader converts JPEG, PNG
 and WebP to metadata-free WebP, at most 2048 pixels on the longest edge. New links enter
-`photos` only after verification on the public host. A media failure warns and retains the
-previous gallery without stopping activity updates. Retry after correcting the cause.
+`photos` only after verification on the public host. If a photo still fails after the fresh
+read, the others publish, previously linked photos stay, and a warning names the photo. Such a
+run never counts as evidence of removal, and the photo is retried on later runs. Other media
+failures warn and retain the previous gallery without stopping activity updates.
 The separate **Check Garmin photo import** job in the generated-content workflow fails
-on any incomplete gallery or missing scan summary. It runs alongside the activity merge,
+on any retained gallery or missing scan summary, not on individual unavailable photos. It runs alongside the activity merge,
 so ordinary activity changes can still ship. Check the linked fetch run for the affected
 IDs, then verify the live `/training/photos.json` and referenced WebPs after deployment.
 
