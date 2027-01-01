@@ -72,7 +72,7 @@ class GarminRouteTests(unittest.TestCase):
         race = dict(id="456", sport="trail_run", elevation=2, start=None)
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
-            importer.race_route(session, {}, "123", race, detail(), {"track": True}, root)
+            importer.race_route(session, {}, "123", race, detail(), {}, root)
             self.assertEqual(session.request.call_args.args, ("GET", importer.GARMIN + "/download-service/files/activity/123"))
             self.assertFalse(session.request.call_args.kwargs["allow_redirects"])
             self.assertEqual(json.loads((root / "_data/routes/456.json").read_text()), {"track": True, "elevation": 2})
@@ -93,7 +93,6 @@ class GarminRouteTests(unittest.TestCase):
         race = dict(id="456", sport="run", elevation=2, start=None)
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
-            importer.race_route(session, {}, "123", race, activity, {"track": False}, root)
             importer.race_route(session, {}, "123", race, activity, {"track": True}, root, has_polyline=False)
             activity["accessControlRuleDTO"]["typeKey"] = "private"
             importer.race_route(session, {}, "123", race, activity, {"track": True}, root)
@@ -171,14 +170,14 @@ class GarminRouteTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 garmin_routes.decode(data, activity)
 
-    def test_does_not_download_unapproved_nonrunning_or_trimmed_routes(self):
+    def test_does_not_download_nonrunning_or_trimmed_routes(self):
         session = Mock()
         with TemporaryDirectory() as tmp:
-            for sport, allowed, trimmed in [("run", False, False), ("ride", True, False), ("run", True, True)]:
+            for sport, trimmed in [("ride", False), ("run", True)]:
                 activity = detail()
                 activity["metadataDTO"]["trimmed"] = trimmed
                 race = dict(id="456", sport=sport, elevation=2, start=None)
-                importer.race_route(session, {}, "123", race, activity, {"track": allowed}, Path(tmp))
+                importer.race_route(session, {}, "123", race, activity, {}, Path(tmp))
                 self.assertIsNone(race["start"])
                 self.assertFalse(json.loads((Path(tmp) / "_data/routes/456.json").read_text())["track"])
             session.request.assert_not_called()

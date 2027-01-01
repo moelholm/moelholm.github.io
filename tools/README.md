@@ -68,8 +68,9 @@ If the listing omits it, the importer checks the activity details and stops the 
 neither provides it. Never substitute timer duration or moving time. `movingDuration` is
 optional and shown only as a secondary value on the individual activity.
 
-Only set `track: true` for an explicitly approved running race. The official download is an original
-recording, not a privacy-filtered public map. Never assume that Garmin privacy zones apply to it.
+Every running race (run, trail run or virtual run) gets its route automatically. The official
+download is an original recording, not a privacy-filtered public map: Garmin privacy zones do not
+apply to it, so mark an activity as a race only when its whole route may be public.
 Routes require `trimmed: false` and are excluded if Garmin explicitly reports no polyline.
 Garmin sometimes marks a FIT upload as manual. Such a race must also be public, have both GPS
 endpoints in its summary and provide a valid original FIT file. Manual entries without a recording stay off the map.

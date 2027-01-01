@@ -346,7 +346,7 @@ def race_route(session, headers, key, race, detail, link, stage, *, has_polyline
                     and (detail.get("accessControlRuleDTO") or {}).get("typeKey") == "public"
                     and all(detail["summaryDTO"].get(field) is not None for field in
                             ("startLatitude", "startLongitude", "endLatitude", "endLongitude")))
-    if (link.get("track") is True and race["sport"] in ("run", "trail_run", "virtual_run")
+    if (race["sport"] in ("run", "trail_run", "virtual_run")
             and meta.get("trimmed") is False and has_polyline is not False
             and (not meta.get("manualActivity") or uploaded_fit)):
         url = GARMIN + "/download-service/files/activity/" + key
@@ -435,7 +435,7 @@ def collect(session, headers, owner, today, items, links, photos, stage, refresh
                         raise
                     print(f"::warning::Keeping previous route ({type(error).__name__})", file=sys.stderr)
                     confirmed = False
-                if refresh is not None and link.get("track") and not confirmed:
+                if refresh is not None and not confirmed:
                     refresh.uncertain_routes.add(row["id"])
             races.append(race)
         rows.append(row)
