@@ -2,6 +2,7 @@
 import hashlib
 import io
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from urllib.parse import parse_qsl, urlsplit
@@ -20,31 +21,35 @@ else:
 INVENTORY = "_data/garmin_media.json"
 FORMATS = {"image/jpeg": "JPEG", "image/jpg": "JPEG", "image/png": "PNG", "image/webp": "WEBP"}
 HISTORY_SLOTS = 72
+RECENT_ACTIVITIES = 30
+GARMIN_BUCKET = re.compile(r"garmin-connect-prod\.s3(?:[.-][a-z]{2}-[a-z]+-\d+)?\.amazonaws\.com")
 MEDIA_ERRORS = (pages.MediaError, garmin.ImportFailure, OSError, ValueError, KeyError, TypeError,
                 AttributeError, OverflowError, Image.DecompressionBombError, SyntaxError)
 
 
-def warn(error):
+def warn(error, sid=None):
     reason = str(error) if isinstance(error, pages.MediaError) else type(error).__name__
     if isinstance(error, KeyError) and error.args and error.args[0] in (
             "canonical_deployment", "production_branch", "id", "latest_stage", "environment",
             "status", "name", "metadataDTO", "url", "activityId", "summaryDTO"):
         reason = f"missing provider field: {error.args[0]}"
-    print(f"::warning::Keeping previous gallery; media sync incomplete ({reason})", file=sys.stderr)
+    activity = f" for activity {sid}" if sid else ""
+    print(f"::warning::Keeping previous gallery{activity}; media sync incomplete ({reason})", file=sys.stderr)
 
 
 def source_key(url):
     parsed = urlsplit(url)
     if (parsed.scheme != "https" or not parsed.hostname or parsed.netloc != parsed.hostname
             or not (parsed.hostname.endswith((".garmin.com", ".garmincdn.com"))
-                    or parsed.hostname == "garmin-connect-prod.s3.amazonaws.com")
+                    or GARMIN_BUCKET.fullmatch(parsed.hostname))
             or not parsed.path.strip("/") or parsed.fragment or "\\" in url):
         raise pages.MediaError("Unexpected Garmin image origin")
     # Retain object selectors, not rotating signatures. Never persist even the unsigned URL.
     params = sorted((k, v) for k, v in parse_qsl(parsed.query, keep_blank_values=True)
                     if not k.lower().startswith("x-amz-")
                     and k.lower() not in ("expires", "signature", "policy", "key-pair-id"))
-    return hashlib.sha256(json.dumps([parsed.hostname, parsed.path, params]).encode()).hexdigest()
+    host = "garmin-connect-prod.s3.amazonaws.com" if GARMIN_BUCKET.fullmatch(parsed.hostname) else parsed.hostname
+    return hashlib.sha256(json.dumps([host, parsed.path, params]).encode()).hexdigest()
 
 
 def webp(mime, raw):
@@ -127,14 +132,14 @@ def refresh(site, stage, work, session, observations, rows, races, previous):
             # Historical galleries are complete as published; Garmin may have recompressed copies.
             if any(path in state["archive"] for path in visible):
                 continue
-            if (detail is None and not item.get("hasImages") and sid in previous and index >= 10
+            if (detail is None and not item.get("hasImages") and sid in previous and index >= RECENT_ACTIVITIES
                     and int(sid) % HISTORY_SLOTS != slot and pending.isdisjoint(visible)):
                 continue
             try:
                 urls = image_list(session, headers, item, detail)
                 paths, missing, additions = reconcile(sid, urls, visible, state, client, work)
             except MEDIA_ERRORS as error:
-                warn(error)
+                warn(error, sid)
                 continue
             changes[sid] = [{"url": pages.ORIGIN + p, "thumb": pages.ORIGIN + p} for p in paths]
             target["pending"].extend(missing)

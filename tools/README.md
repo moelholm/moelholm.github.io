@@ -138,7 +138,11 @@ and `CLOUDFLARE_API_TOKEN` as Actions secrets for the existing `moelholm-images`
 The job checks the active deployment and the pinned historical inventory. It sends only missing
 new files using the [Wrangler upload protocol](https://github.com/cloudflare/workers-sdk/blob/main/packages/wrangler/src/pages/upload.ts)
 and publishes a [complete manifest](https://developers.cloudflare.com/api/pages/deployments/methods/create/).
-An unexpected production revision, missing old asset or incomplete inventory blocks image publication.
+If verification fails after deployment and more photos arrive, the next sync checks which
+candidate WebPs are already public. Their hashes plus the saved inventory must reproduce
+the active deployment's exact manifest digest before another upload. Public verification
+retries briefly while Pages propagates new URLs. An unknown revision, missing old asset
+or incomplete inventory still blocks publication.
 Do not upload a partial directory manually. Use a single publisher.
 
 Activities already linked to photos in the original Cloudflare archive keep their entire
@@ -147,13 +151,14 @@ activity details still update. For all other activities, reuse the Garmin image 
 fingerprint across changes to URL signatures and expiry times.
 
 The listing can say `hasImages=false` even for activities with photos. For Garmin galleries, read `activityImages`
-from the activity details for new activities, the ten most recent, races, pending removals
+from the activity details for new activities, the 30 most recent, races, pending removals
 and positive flags on every run. Recheck other activities in 72 rotating hourly groups by
 site ID. Skipped hours are revisited on the next cycle. Only an explicit list can confirm
 removal; a missing field is not an empty gallery.
 
 The image reader accepts HTTPS Garmin image hosts and the exact Garmin bucket
-`garmin-connect-prod.s3.amazonaws.com` without redirects. It converts JPEG, PNG
+`garmin-connect-prod.s3.amazonaws.com` (including regional S3 endpoints for that same
+bucket) without redirects. It converts JPEG, PNG
 and WebP to metadata-free WebP, at most 2048 pixels on the longest edge. New links enter
 `photos` only after verification on the public host. A media failure warns and retains the
 previous gallery without stopping activity updates. Retry after correcting the cause.

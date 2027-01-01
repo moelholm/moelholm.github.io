@@ -65,8 +65,7 @@ function setup() {
   const source = path.join(work, "source"), build = path.join(work, "build");
   process.env.GARMIN_E2E_BUILD = build;
   fs.mkdirSync(source, { recursive: true });
-  for (const file of ["_includes", "_layouts", "_config.yml", "index.md", "races.html", "training.html", "training-history-index.json", "training-photos.json",
-    "race_calendar_2026.md", "race_calendar_2027.md"]) {
+  for (const file of ["_includes", "_layouts", "_config.yml", "index.md", "races.html", "training.html", "training-history-index.json", "training-photos.json"]) {
     fs.cpSync(path.join(repo, "site", file), path.join(source, file), { recursive: true });
   }
   function write(file, content) {
@@ -74,6 +73,15 @@ function setup() {
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, typeof content === "string" ? content : JSON.stringify(content));
   }
+  fs.appendFileSync(path.join(source, "_config.yml"), '\ntime: "2027-01-01 12:00:00 +0000"\n');
+  write("race_calendar_2027.md", `---
+permalink: /race-calendar-2027/
+races:
+  - date: "2027-01-09"
+    title: Winter trail
+    status: pending
+---
+`);
   const legacy = { ...recent[0], id: "999999", public: undefined, distance: 1000000, name: "unverified-legacy-sentinel" };
   write("_data/training.json", [legacy, ...recent]);
   const months = [...new Set(archive.map(a => a.date.slice(0, 7)))];
