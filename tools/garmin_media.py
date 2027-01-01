@@ -135,20 +135,6 @@ def photo_ref(url):
         return None
 
 
-def recovered_gallery(prefix, count, visible, managed, client):
-    # Restore only a complete activity-specific gallery. Never assign individual
-    # Garmin fingerprints by position to files recovered without their originals.
-    saved = [p for p in managed if p.startswith(prefix)]
-    if len(saved) != count or any(managed[p]["source"] is not None for p in saved):
-        return []
-    if visible:
-        return visible if set(visible) == set(saved) else []
-    publisher = pages.Pages(client)
-    for path in saved:
-        publisher.verify(path, managed[path]["hash"])
-    return saved
-
-
 def reconcile(sid, urls, visible, state, client, work, *, retry=False):
     prefix = f"/activities/{sid}/"
     known = {image["source"]: path for path, image in state["managed"].items() if path.startswith(prefix)}
@@ -173,11 +159,6 @@ def reconcile(sid, urls, visible, state, client, work, *, retry=False):
                     mime, raw = pages.download(client, url, FORMATS)
                 break
             except (InvalidReference, pages.ImageDenied, pages.ImageUnavailable) as error:
-                if retry and index == 0 and position == 0 and isinstance(error, pages.ImageDenied):
-                    saved = recovered_gallery(prefix, len(urls), visible, state["managed"], client)
-                    if saved:
-                        print(f"Garmin photos for activity {sid}: using {len(saved)} verified public photos")
-                        return saved, [], {}, []
                 if position < len(variants) - 1:
                     continue
                 if not retry:
@@ -264,7 +245,7 @@ def refresh(site, stage, work, session, observations, rows, races, previous):
                 if (sid, ref) in accepted:
                     print(f"Garmin photos for activity {sid}: photo {number} (ref {ref}) acknowledged as unavailable")
                 else:
-                    print(f"::warning::Photo {number} (ref {ref or 'unknown'}) skipped for activity {sid}; "
+                    print(f"::warning::Photo {number} (ref {ref or 'unknown'}) unavailable for activity {sid}; "
                           f"media sync incomplete ({reason})", file=sys.stderr)
             changes[sid] = [{"url": pages.ORIGIN + p, "thumb": pages.ORIGIN + p} for p in paths]
             target["pending"].extend(missing)

@@ -151,11 +151,6 @@ that digest, retains any files missing from Git and verifies their WebPs before 
 them. This recovers from a lost generated-data update without re-downloading the originals.
 An unavailable or inconsistent checkpoint blocks replacement rather than dropping files.
 
-Photos recovered before the first checkpoint have a null source. If Garmin also denies
-the refreshed first original, an empty gallery can reuse those files only when all managed files for
-that activity have null sources, their count matches the refreshed list and every public
-WebP matches its recorded hash. This does not assign fingerprints by position.
-
 Activities already linked to photos in the original Cloudflare archive keep their entire
 gallery unchanged. Garmin copies and later additions are ignored for those galleries only;
 activity details still update. For all other activities, reuse the Garmin image reference

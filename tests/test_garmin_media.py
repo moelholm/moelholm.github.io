@@ -209,45 +209,6 @@ class GarminMediaTests(unittest.TestCase):
         self.assertEqual(again["photos"], row["photos"])
         publish.assert_called_once()
 
-    def test_denied_original_restores_only_verified_files_for_this_activity(self):
-        client = MagicMock()
-        urls = [URL, URL.replace("one", "two")]
-        paths = ["/activities/456/" + c * 32 + ".webp" for c in "bc"]
-        raw = garmin_media.webp("image/jpeg", jpeg())
-        for path in paths + [paths[0].replace("/456/", "/4567/")]:
-            self.state["managed"][path] = dict(hash=pages.asset_hash(path, raw), source=None)
-        self.inventory.write_text(json.dumps(self.state))
-        denied = image_response(b"", status=403)
-        public = image_response(raw, "image/webp")
-        client.get.side_effect = [denied, denied, public, image_response(b"wrong", "image/webp"),
-                                  denied, denied, public, public, denied, denied]
-        with patch.object(pages.Pages, "publish") as publish, redirect_stderr(io.StringIO()) as warnings:
-            failed, _ = self.sync(urls, refreshed=urls, client=client)
-            self.assertNotIn("photos", failed)
-            self.assertIn("differs", warnings.getvalue())
-            row, state = self.sync(urls, refreshed=urls, client=client)
-            again, _ = self.sync(urls, refreshed=urls, client=client)
-        self.assertEqual(row["photos"], [link(p) for p in paths])
-        self.assertEqual(again["photos"], row["photos"])
-        self.assertEqual(state, self.state)
-        publish.assert_not_called()
-
-    def test_refreshed_original_takes_priority_over_recovered_gallery(self):
-        saved = "/activities/456/" + "c" * 32 + ".webp"
-        self.state["managed"][saved] = dict(hash="a" * 32, source=None)
-        self.inventory.write_text(json.dumps(self.state))
-        client = MagicMock()
-        fresh = URL.replace("one", "replacement")
-        raw = jpeg()
-        client.get.side_effect = [image_response(b"", status=403), image_response(raw)]
-        with patch.object(pages.Pages, "publish") as publish:
-            row, state = self.sync([URL], refreshed=[fresh], client=client)
-        path = "/activities/456/" + hashlib.sha256(raw).hexdigest()[:32] + ".webp"
-        self.assertEqual(row["photos"], [link(path)])
-        self.assertEqual(state["managed"][path]["source"], garmin_media.source_key(fresh))
-        self.assertIn(saved, state["managed"])
-        publish.assert_called_once()
-
     def test_denied_photo_is_skipped_while_rest_publish_until_acknowledged(self):
         kept = "/activities/456/" + "d" * 32 + ".webp"
         self.state["managed"][kept] = dict(hash="e" * 32, source="f" * 64)
@@ -263,7 +224,7 @@ class GarminMediaTests(unittest.TestCase):
         with patch.object(garmin_media, "UNAVAILABLE", unavailable), patch.object(pages.Pages, "publish") as publish:
             with redirect_stderr(io.StringIO()) as warnings:
                 row, state = self.sync(urls, refreshed=urls, client=client)
-            self.assertIn(f"Photo 1 (ref {ref}) skipped for activity 456; media sync incomplete", warnings.getvalue())
+            self.assertIn(f"Photo 1 (ref {ref}) unavailable for activity 456; media sync incomplete", warnings.getvalue())
             self.assertEqual(len(row["photos"]), 2)
             self.assertEqual(row["photos"][1], link(kept))
             self.assertEqual(state["pending"], [])
