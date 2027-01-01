@@ -138,9 +138,7 @@ and `CLOUDFLARE_API_TOKEN` as Actions secrets for the existing `moelholm-images`
 The job checks the active deployment and the pinned historical inventory. It sends only missing
 new files using the [Wrangler upload protocol](https://github.com/cloudflare/workers-sdk/blob/main/packages/wrangler/src/pages/upload.ts)
 and publishes a [complete manifest](https://developers.cloudflare.com/api/pages/deployments/methods/create/).
-If verification fails after deployment and more photos arrive, the next sync checks which
-candidate WebPs are already public. Their hashes plus the saved inventory must reproduce
-the active deployment's exact manifest digest before another production upload. Public verification
+Public verification
 retries briefly while Pages propagates new URLs. An unknown revision, missing old asset
 or incomplete inventory still blocks publication.
 Do not upload a partial directory manually. Use a single publisher.
@@ -153,15 +151,10 @@ that digest, retains any files missing from Git and verifies their WebPs before 
 them. This recovers from a lost generated-data update without re-downloading the originals.
 An unavailable or inconsistent checkpoint blocks replacement rather than dropping files.
 
-For deployments predating the checkpoint, if Garmin no longer supplies the original
-files, the importer tries the active deployment's file listing. If that listing is
-unavailable, supply the missing public `/activities/...webp` paths separated by whitespace
-in the `GARMIN_RECOVERY_PATHS` Actions variable for one run. This also works when no new
-photos are staged: the sync records the verified inventory without redeploying. Remove
-the variable after recovery.
-The importer downloads those files from the production host and requires the complete
-manifest digest to match the active deployment before writing anything. Recovered files
-stay in the inventory with a null source until their Garmin original is seen again.
+Photos recovered before the first checkpoint have a null source. If Garmin denies the
+original, an empty gallery can reuse those public files only when all managed files for
+that activity have null sources, their count matches the refreshed list and every public
+WebP matches its recorded hash. This does not assign fingerprints by position.
 
 Activities already linked to photos in the original Cloudflare archive keep their entire
 gallery unchanged. Garmin copies and later additions are ignored for those galleries only;
@@ -178,8 +171,8 @@ The image reader accepts HTTPS Garmin image hosts and the exact `garmin-connect-
 bucket in both S3 URL forms (bucket in the host or first path segment), including regional
 endpoints, without redirects. An invalid reference, 403 or unavailable image triggers one
 fresh activity detail read. Only retry with the same photo count. If a refreshed original
-is missing or denied, try its Garmin medium image in an empty gallery. Existing galleries
-can reuse a known medium image but never substitute a new one for an original. Rejected
+is missing or denied, try its Garmin medium then small image in an empty gallery. Existing
+galleries can reuse known variants but never substitute a new smaller image. Rejected
 hosts and recovery counts are logged without signed URLs. The reader converts JPEG, PNG
 and WebP to metadata-free WebP, at most 2048 pixels on the longest edge. New links enter
 `photos` only after verification on the public host. A media failure warns and retains the

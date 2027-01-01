@@ -195,6 +195,43 @@ class GarminMediaTests(unittest.TestCase):
         self.assertEqual([c.args[0] for c in client.get.call_args_list], [URL, URL, medium, URL, URL])
         publish.assert_called_once()
 
+    def test_denied_original_and_medium_use_small_only_for_an_empty_gallery(self):
+        client = MagicMock()
+        small = URL.replace("one", "small")
+        refreshed = [{"url": URL, "mediumUrl": URL.replace("one", "medium"), "smallUrl": small}]
+        denied = image_response(b"", status=403)
+        client.get.side_effect = [denied, denied, denied, image_response(jpeg()), denied, denied]
+        with patch.object(pages.Pages, "publish") as publish, redirect_stderr(io.StringIO()) as warnings:
+            row, _ = self.sync([URL], refreshed=refreshed, client=client)
+            again, _ = self.sync([URL], refreshed=refreshed, client=client)
+        self.assertEqual(warnings.getvalue(), "")
+        self.assertEqual(client.get.call_args_list[3].args[0], small)
+        self.assertEqual(again["photos"], row["photos"])
+        publish.assert_called_once()
+
+    def test_denied_original_restores_only_verified_files_for_this_activity(self):
+        client = MagicMock()
+        urls = [URL, URL.replace("one", "two")]
+        paths = ["/activities/456/" + c * 32 + ".webp" for c in "bc"]
+        raw = garmin_media.webp("image/jpeg", jpeg())
+        for path in paths + [paths[0].replace("/456/", "/4567/")]:
+            self.state["managed"][path] = dict(hash=pages.asset_hash(path, raw), source=None)
+        self.inventory.write_text(json.dumps(self.state))
+        denied = image_response(b"", status=403)
+        public = image_response(raw, "image/webp")
+        client.get.side_effect = [denied, public, image_response(b"wrong", "image/webp"),
+                                  denied, public, public, denied]
+        with patch.object(pages.Pages, "publish") as publish, redirect_stderr(io.StringIO()) as warnings:
+            failed, _ = self.sync(urls, refreshed=urls, client=client)
+            self.assertNotIn("photos", failed)
+            self.assertIn("differs", warnings.getvalue())
+            row, state = self.sync(urls, refreshed=urls, client=client)
+            again, _ = self.sync(urls, refreshed=urls, client=client)
+        self.assertEqual(row["photos"], [link(p) for p in paths])
+        self.assertEqual(again["photos"], row["photos"])
+        self.assertEqual(state, self.state)
+        publish.assert_not_called()
+
     def test_missing_original_cannot_replace_a_gallery_with_medium_images(self):
         client = MagicMock()
         client.get.return_value = image_response(jpeg())
@@ -334,43 +371,6 @@ class GarminMediaTests(unittest.TestCase):
             **ARCHIVE, path: key, pages.INVENTORY_PATH: pages.asset_hash(pages.INVENTORY_PATH, checkpoint)})
         self.assertEqual(client.get.call_count, 6)
 
-    def test_sync_recovers_verified_partial_batch_before_publishing_more_photos(self):
-        first = jpeg()
-        second = io.BytesIO()
-        Image.new("RGB", (100, 100), "red").save(second, "JPEG")
-        client = MagicMock()
-        public = {}
-        for data in (first, second.getvalue()):
-            path = "/activities/456/" + hashlib.sha256(data).hexdigest()[:32] + ".webp"
-            public[path] = garmin_media.webp("image/jpeg", data)
-        prior, new = public
-        # Pages went live but verification failed before the site inventory was saved.
-        marker = "Garmin media " + pages.manifest_digest({**ARCHIVE, prior: pages.asset_hash(prior, public[prior])})
-        project = dict(production_branch="main", canonical_deployment=dict(
-            id="prior", deployment_trigger={"metadata": {"commit_message": marker}}))
-        deployed = dict(canonical_deployment=dict(id="new"))
-        publisher = Mock(side_effect=[project, {"jwt": "upload"}, [], None, project, {"id": "new"},
-                                      dict(environment="production", latest_stage=dict(name="deploy", status="success")),
-                                      deployed])
-
-        def get(url, **kwargs):
-            if url == pages.ORIGIN + pages.INVENTORY_PATH:
-                images = {p: dict(hash=pages.asset_hash(p, public[p]), source=garmin_media.source_key(u))
-                          for p, u in zip(public, (URL, URL.replace("one", "two")))}
-                return image_response(json.dumps(images, sort_keys=True, separators=(",", ":")).encode(),
-                                      "application/json")
-            if url.startswith(pages.ORIGIN):
-                if url == pages.ORIGIN + new + "?inventory":
-                    return image_response(b"", status=404)
-                return image_response(public[url.removeprefix(pages.ORIGIN).removesuffix("?inventory")], "image/webp")
-            return image_response(first if url == URL else second.getvalue())
-
-        client.get.side_effect = get
-        with patch.object(pages.Pages, "api", publisher):
-            row, state = self.sync([URL, URL.replace("one", "two")], client=client)
-        self.assertEqual(row.get("photos"), [link(prior), link(new)])
-        self.assertEqual(len(state["managed"]), 2)
-
     def test_lost_git_update_recovers_production_files_without_originals(self):
         project = dict(production_branch="main", canonical_deployment=dict(id=pages.INITIAL_DEPLOYMENT))
         client = MagicMock()
@@ -440,63 +440,6 @@ class GarminMediaTests(unittest.TestCase):
         with patch.object(pages.time, "sleep"), self.assertRaisesRegex(pages.MediaError, "does not match deployment"):
             publisher.read_checkpoint("Garmin inventory " + "a" * 64)
 
-    def test_pre_checkpoint_files_recovered_only_with_matching_production_bytes(self):
-        path = "/activities/456/" + "c" * 32 + ".webp"
-        data = garmin_media.webp("image/jpeg", jpeg())
-        key = pages.asset_hash(path, data)
-        marker = "Garmin media " + pages.manifest_digest({**ARCHIVE, path: key})
-        client = MagicMock()
-        publisher = pages.Pages(client)
-        publisher.api = Mock(return_value={"files": [{"path": path[1:]}], "total": 1})
-        target = deepcopy(self.state)
-        client.get.side_effect = [image_response(b"wrong", "image/webp"), image_response(data, "image/webp")]
-        with patch.dict(os.environ, GARMIN_RECOVERY_PATHS=""):
-            with self.assertRaisesRegex(pages.MediaError, "does not match production"):
-                publisher.recover(marker, ARCHIVE, ARCHIVE, "active", target)
-            self.assertEqual(target, self.state)
-            publisher.recover(marker, ARCHIVE, ARCHIVE, "active", target)
-        self.assertEqual(target["managed"][path], {"source": None, "hash": key})
-        self.assertEqual(client.get.call_args.args[0], pages.ORIGIN + path)
-        self.assertEqual(pages.manifest(target), {**ARCHIVE, path: key})
-
-    def test_deployment_file_shapes_only_yield_valid_activity_paths(self):
-        name = OLD.rsplit("/", 1)[-1]
-        for listing in (
-            [{"path": OLD}, {"path": "/index.html"}],
-            {"files": {OLD: ARCHIVE[OLD]}, "metadata": {"total": 1}},
-            {"activities": {"456": {name: ARCHIVE[OLD]}}},
-            {"name": "activities", "children": [{"name": "456", "files": [{"name": name}]}]},
-        ):
-            with self.subTest(listing=listing):
-                self.assertEqual(pages.deployment_paths(listing), {OLD})
-        self.assertEqual(pages.deployment_paths(["https://example.org" + OLD, OLD + "?key=private",
-                                                 "/activities/456/../" + name, "/index.html"]), set())
-
-    def test_manual_recovery_without_new_photos_does_not_redeploy(self):
-        path = "/activities/456/" + "c" * 32 + ".webp"
-        data = garmin_media.webp("image/jpeg", jpeg())
-        key = pages.asset_hash(path, data)
-        marker = "Garmin media " + pages.manifest_digest({**ARCHIVE, path: key})
-        current = dict(id="active", deployment_trigger={"metadata": {"commit_message": marker}})
-        client = MagicMock()
-        client.get.return_value = image_response(data, "image/webp")
-        with patch.dict(os.environ, GARMIN_RECOVERY_PATHS=path), patch.object(
-                pages.Pages, "api", return_value=dict(canonical_deployment=current)) as api:
-            row, state = self.sync([], client=client)
-        api.assert_called_once()
-        self.assertNotIn("photos", row)
-        self.assertEqual(state["managed"][path], dict(hash=key, source=None))
-
-    def test_manual_recovery_paths_cannot_redirect_downloads_or_override_digest(self):
-        client = MagicMock()
-        publisher = pages.Pages(client)
-        marker = "Garmin media " + "a" * 64
-        for value in ("https://example.org/other", "/activities/456/../../file.webp"):
-            with patch.dict(os.environ, GARMIN_RECOVERY_PATHS=value), self.assertRaisesRegex(
-                    pages.MediaError, "Unexpected path"):
-                publisher.recover(marker, ARCHIVE, ARCHIVE, "active", deepcopy(self.state))
-        client.get.assert_not_called()
-
     def test_no_deployment_on_missing_archive_file_stale_inventory_or_removal(self):
         publisher = pages.Pages(MagicMock())
         path = "/activities/456/" + "b" * 32 + ".webp"
@@ -513,13 +456,9 @@ class GarminMediaTests(unittest.TestCase):
         with self.assertRaisesRegex(pages.MediaError, "production"):
             publisher.publish(self.state, target, {})
         current["deployment_trigger"] = {"metadata": {"commit_message": "Garmin media " + "a" * 64}}
-        publisher.api.side_effect = [dict(canonical_deployment=current), [], dict(canonical_deployment=current)]
-        publisher.session.get.return_value = image_response(b"", status=404)
         with self.assertRaisesRegex(pages.MediaError, "production"):
             publisher.publish(self.state, target, {})
-        publisher.session.get.return_value = image_response(b"wrong", "image/webp")
-        with self.assertRaisesRegex(pages.MediaError, "differs"):
-            publisher.publish(self.state, target, {})
+        publisher.session.get.assert_not_called()
         current["id"] = pages.INITIAL_DEPLOYMENT
         publisher.api.side_effect = [dict(canonical_deployment=current), {"jwt": "upload"}, [ARCHIVE[OLD]]]
         with self.assertRaisesRegex(pages.MediaError, "missing"):

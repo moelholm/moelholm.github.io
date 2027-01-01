@@ -47,4 +47,3 @@ jobs:
           AWS_SSM_APP_PATH: ${{ secrets.AWS_SSM_APP_PATH }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          GARMIN_RECOVERY_PATHS: ${{ vars.GARMIN_RECOVERY_PATHS }}

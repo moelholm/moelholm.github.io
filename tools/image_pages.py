@@ -82,39 +82,6 @@ def manifest(state):
     return files
 
 
-def recovery_paths():
-    return os.getenv("GARMIN_RECOVERY_PATHS", "").split()
-
-
-def deployment_paths(listing):
-    """Extract only public photo paths, not directory names or response metadata."""
-    paths = set()
-
-    def visit(node, parent=""):
-        if isinstance(node, list):
-            for item in node:
-                visit(item, parent)
-        elif isinstance(node, dict):
-            name = node.get("path") or node.get("name")
-            for key, value in node.items():
-                visit(key, parent)
-                prefix = name if key in ("children", "files", "entries") else key
-                folder = prefix.strip("/") if isinstance(prefix, str) else ""
-                if re.fullmatch(r"activities(?:/[1-9][0-9]*)?", folder):
-                    visit(value, folder + "/")
-                elif parent == "activities/" and re.fullmatch(r"[1-9][0-9]*", folder):
-                    visit(value, parent + folder + "/")
-                else:
-                    visit(value, parent)
-        elif isinstance(node, str):
-            for path in ("/" + node.lstrip("/"), "/" + parent + node.lstrip("/")):
-                if PHOTO.fullmatch(path):
-                    paths.add(path)
-
-    visit(listing)
-    return paths
-
-
 def download(session, url, types):
     with session.get(url, stream=True, allow_redirects=False, timeout=30) as response:
         mime = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
@@ -166,55 +133,10 @@ class Pages:
             raise MediaError("Missing Cloudflare response result")
         return body["result"]
 
-    def verify(self, path, key, *, probe=False):
-        # Keep negative cache entries from recovery probes off the gallery URL.
-        url = ORIGIN + path + ("?inventory" if probe else "")
-        _, raw = download(self.session, url, {"image/webp"})
+    def verify(self, path, key):
+        _, raw = download(self.session, ORIGIN + path, {"image/webp"})
         if asset_hash(path, raw) != key:
             raise MediaError("Published image differs from upload")
-
-    def recover(self, message, old, files, deployment, target):
-        # A failed verification can leave Pages ahead of Git, with more photos
-        # arriving before the retry. Only accept an exact, verified intermediate manifest.
-        if not isinstance(message, str) or not re.fullmatch(r"Garmin media [0-9a-f]{64}", message):
-            raise MediaError("Local file inventory does not match production: missing or invalid deployment marker")
-        live = old.copy()
-        for path in sorted(files.keys() - old.keys()):
-            activity = path.split("/")[2]
-            try:
-                self.verify(path, files[path], probe=True)
-            except ImageUnavailable:
-                print(f"Cloudflare: candidate for activity {activity} not available")
-                continue
-            print(f"Cloudflare: verified existing candidate for activity {activity}")
-            live[path] = files[path]
-        if message != "Garmin media " + manifest_digest(live):
-            # Before checkpoints, a deployed file may no longer be available from Garmin.
-            # Only trust paths after hashing the public bytes and matching the complete marker.
-            paths = recovery_paths()
-            if not paths:
-                listing = self.api(f"{self.project}/deployments/{deployment}/files")
-                paths = deployment_paths(listing)
-                print(f"Cloudflare: {len(paths)} photo paths in deployment listing, "
-                      f"{len(paths - live.keys())} absent from reconstructed inventory")
-                if not paths:
-                    raise MediaError("No photo paths in production deployment listing")
-            for name in paths:
-                path = "/" + name.lstrip("/")
-                if path in live:
-                    continue
-                if not PHOTO.fullmatch(path):
-                    raise MediaError("Unexpected path in recovery inventory")
-                _, raw = download(self.session, ORIGIN + path, {"image/webp"})
-                key = asset_hash(path, raw)
-                if path in files and files[path] != key:
-                    raise MediaError("Conflicting recovered photo")
-                live[path] = key
-            if message != "Garmin media " + manifest_digest(live):
-                raise MediaError("Local file inventory does not match production after recovery")
-            for path in live.keys() - files.keys():
-                target["managed"][path] = {"hash": live[path], "source": None}
-        print(f"Cloudflare: recovered {len(live) - len(old)} previously deployed images")
 
     def read_checkpoint(self, marker):
         for delay in (0, 2, 5, 10):
@@ -239,7 +161,7 @@ class Pages:
         old, files = manifest(previous), manifest(target)
         if not old.items() <= files.items():
             raise MediaError("Cannot remove or replace published files")
-        if files == old and not recovery_paths():
+        if files == old:
             return
         project = self.api(self.project)
         current = project["canonical_deployment"]
@@ -255,15 +177,8 @@ class Pages:
             for path, image in published.items():
                 if target["managed"].setdefault(path, image)["hash"] != image["hash"]:
                     raise MediaError("Conflicting production checkpoint entry")
-        elif not original and message != "Garmin media " + manifest_digest(old):
-            self.recover(message, old, files, current["id"], target)
-        if files == old:
-            # Recovery alone need not create a deployment. Verify any checkpoint-only
-            # additions before recording them in Git.
-            recovered = manifest(target)
-            for path in recovered.keys() - old.keys():
-                self.verify(path, recovered[path])
-            return
+        elif not original:
+            raise MediaError("Missing or invalid deployment marker in production")
         files, marker, checkpoint = self.checkpoint(target)
         if message == marker:
             # A prior run may have published successfully before its site update landed.
