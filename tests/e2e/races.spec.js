@@ -221,7 +221,7 @@ test("Garmin races are listed with or without a race report", async ({ page, pro
   expect(races.find((r) => r.title === "Garmin trail marathon").tags).toEqual(["race", "running", "trailrunning"]);
   // A report without a Garmin race flag adds no race.
   const titles = (await platformData(page)).races.map((r) => r.title);
-  expect(titles.sort()).toEqual(["Garmin only trail race", "Garmin trail marathon", "Synthetic race", "Tagged race"]);
+  expect(titles.sort()).toEqual(["Garmin only trail race", "Garmin trail marathon", "Synthetic race", "Tagged race", "Tagged report race"]);
   expect(problems).toEqual([]);
 });
 
@@ -332,6 +332,9 @@ test("Garmin race tags win over notes and the calendar completes matching races"
   const races = (await platformData(page)).races;
   expect(races.find((r) => r.title === "Synthetic race").website).toBe("https://synthetic.example.org");
   expect(races.find((r) => r.title === "Garmin trail marathon").website).toBe("");
+  const report = races.find((r) => r.title === "Tagged report race");
+  expect([report.results, report.website, report.position, report.duration, report.distance])
+    .toEqual(["https://results.example.org/tag", "https://tag.example.org", "2 of 30", "1h40m00s", 21.1]);
 
   await page.goto("/race-calendar-2025/");
   const row = (title) => page.locator(".race-row", { hasText: title });

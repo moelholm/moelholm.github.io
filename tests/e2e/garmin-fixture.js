@@ -121,8 +121,13 @@ races:
       elevation: 900, moving: 18000, elapsed: 19000, likes: 2, start: [56.12, 10.18] }),
     race(recent[15].id, { name: "Tagged race", date: recent[15].date, time: "09:00", sport: "run", distance: 50000,
       elevation: 100, moving: 20000, elapsed: 21000, likes: 1, start: [55.5, 9.5], race_info: {
-        results: "https://results.example.org/tagged", website: "https://tagged.example.org", position: "3 of 40", duration: "5h01m02s" } })
+        results: "https://results.example.org/tagged", website: "https://tagged.example.org", position: "3 of 40", duration: "5h01m02s" } }),
+    race("980004", { name: "Tagged report race", date: "2025-11-08", time: "09:00", sport: "run", distance: 21300,
+      elevation: 50, moving: 6000, elapsed: 6100, likes: 1, race_info: {
+        results: "https://results.example.org/tag", website: "https://tag.example.org", position: "2 of 30", duration: "1h40m00s", distance: 21.1 } })
   ]);
+  write("blog_collections/_running/2025-11-08-tagged-report.md",
+    `---\ntitle: Tagged report race\nrace_date: 2025-11-08\ntags: [race]\ndistance_km: 25\nduration_formatted: '1h50m00s'\nrace_results_official: https://results.example.org/post\nrace_website: https://post.example.org\nrace_activity_id: "980004"\n---\n{% capture rows %}\nPosition|9 of 30;\n{% endcapture %}\n{% assign rows_array = rows | split: \";\" %}\n{% include blog_race_summary.html rows=rows_array %}\n`);
   write("blog_collections/_running/2025-10-11-report-only.md",
     `---\ntitle: Report only race\nrace_date: 2025-10-11\ntags: [race]\ndistance_km: 10\nrace_activity_id: "980003"\n---\n{% include blog_race_summary.html %}\n`);
   write(`_data/routes/${gpsId}.json`, { track: true, public_gpx: true });
