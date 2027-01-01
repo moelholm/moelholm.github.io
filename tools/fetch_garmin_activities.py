@@ -233,7 +233,7 @@ def race_info(description):
     """Race facts from tags in the notes: links, position, official time and distance."""
     text = unicodedata.normalize("NFC", description)
     info, invalid = {}, []
-    for tag, value in re.findall(r"(?<!\S)#([A-Za-z]+)(?![\w-])[ \t]*:?[ \t]*((?:(?!\s#)[^\n])*)", text):
+    for tag, value in re.findall(r"(?<!\S)#([A-Za-z]+)(?![\w-])[ \t]*:?[ \t]*((?!#)(?:(?!\s#)[^\n])*)", text):
         tag = tag.lower()
         if tag not in RACE_TAGS:
             continue
@@ -250,7 +250,7 @@ def race_info(description):
                  or re.match(r"(\d+)h\s*([0-5]?\d)m\s*([0-5]?\d)s\b", value, re.I))
             result = m and {"duration": f"{int(m[1])}h{int(m[2]):02d}m{int(m[3]):02d}s"}
         else:
-            m = re.match(r"(\d+(?:[.,]\d+)?)\s*(?:km)?(?!\S)", value, re.I)
+            m = re.fullmatch(r"(\d+(?:[.,]\d+)?)(?:\s*km)?", value, re.I)
             km = m and float(m[1].replace(",", "."))
             result = km and 0 < km < 10000 and {"distance": km}
         if result:
