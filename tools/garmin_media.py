@@ -45,7 +45,10 @@ class InvalidReference(pages.MediaError):
 def source_key(url):
     if not isinstance(url, str) or not url:
         raise InvalidReference("Missing Garmin image URL")
-    parsed = urlsplit(url)
+    try:
+        parsed = urlsplit(url)
+    except ValueError:
+        raise InvalidReference("Malformed Garmin image URL") from None
     host, path = parsed.hostname, parsed.path
     if (parsed.scheme != "https" or not host or parsed.netloc.lower() not in (host, host + ":443")
             or not path.strip("/") or parsed.fragment or "\\" in url):

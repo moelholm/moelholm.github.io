@@ -133,7 +133,7 @@ class GarminMediaTests(unittest.TestCase):
         client.get.return_value = image_response(jpeg())
         url = "https://s3.amazonaws.com/garmin-connect-prod/activity_images/photo.jpg?X-Amz-Signature=fresh"
         with patch.object(pages.Pages, "publish") as publish:
-            row, state = self.sync([""], refreshed=[url], client=client)
+            row, state = self.sync(["https://[images.garmin.com/photo.jpg"], refreshed=[url], client=client)
         client.get.assert_called_once_with(url, stream=True, allow_redirects=False, timeout=30)
         publish.assert_called_once()
         self.assertEqual(row["photos"], [link(next(iter(state["managed"])))])
