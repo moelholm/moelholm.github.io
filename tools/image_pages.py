@@ -13,6 +13,7 @@ PROJECT = "moelholm-images"
 ORIGIN = f"https://{PROJECT}.pages.dev"
 PHOTO_BRANCH = "garmin-photos"
 PHOTO_ORIGIN = f"https://{PHOTO_BRANCH}.{PROJECT}.pages.dev"
+INVENTORY_PATH = "/garmin-inventory.json"
 # The interrupted deployment contains files absent from Git. Never replace it.
 INTERRUPTED = "facceccd5d5e24d5499fe3e2b314eb137cd20b949a7004576df57d3db90e92f5"
 API = "https://api.cloudflare.com/client/v4"
@@ -161,6 +162,73 @@ class Pages:
                              f"reconstructed {manifest_digest(live)}")
         print(f"Cloudflare: recovered {len(live) - len(old)} previously deployed images")
 
+    def branch_head(self):
+        page = 1
+        while True:
+            deployments = self.api(f"{self.project}/deployments?env=preview&page={page}&per_page=10")
+            if not isinstance(deployments, list):
+                raise MediaError("Invalid Pages deployment list")
+            for deployment in deployments:
+                metadata = deployment["deployment_trigger"]["metadata"]
+                if metadata["branch"] != PHOTO_BRANCH:
+                    continue
+                stage = deployment["latest_stage"]
+                if stage["status"] in ("failure", "canceled"):
+                    continue
+                if stage["name"] != "deploy" or stage["status"] != "success":
+                    raise MediaError("Photo branch deployment still in progress")
+                marker = metadata.get("commit_message")
+                if not isinstance(marker, str) or not re.fullmatch(r"Garmin inventory [0-9a-f]{64}", marker):
+                    raise MediaError("Unrecognized photo branch deployment")
+                return marker
+            if len(deployments) < 10:
+                return None
+            page += 1
+
+    def read_checkpoint(self, marker):
+        for delay in (0, 2, 5, 10):
+            if delay:
+                time.sleep(delay)
+            try:
+                _, raw = download(self.session, PHOTO_ORIGIN + INVENTORY_PATH, {"application/json"})
+            except ImageUnavailable:
+                continue
+            if marker == "Garmin inventory " + hashlib.sha256(raw).hexdigest():
+                return json.loads(raw)
+        raise MediaError("Photo branch inventory does not match deployment")
+
+    def branch_manifest(self, previous, target, assets, head):
+        old = {p: img["hash"] for p, img in previous["managed"].items() if img.get("branch") == PHOTO_BRANCH}
+        if head is not None:
+            # The branch may be ahead of Git if a runner stopped after deployment.
+            published = self.read_checkpoint(head)
+            if not isinstance(published, dict):
+                raise MediaError("Invalid photo branch inventory")
+            for path, image in published.items():
+                if (not PHOTO.fullmatch(path) or image.get("branch") != PHOTO_BRANCH
+                        or set(image) != {"branch", "source", "hash"}
+                        or not re.fullmatch("[0-9a-f]{32}", image["hash"])):
+                    raise MediaError("Invalid photo branch entry")
+                entry = target["managed"].setdefault(path, image)
+                if entry["hash"] != image["hash"] or entry.get("branch") != PHOTO_BRANCH:
+                    raise MediaError("Conflicting photo branch entry")
+            if not old.items() <= {(p, img["hash"]) for p, img in published.items()}:
+                raise MediaError("Photo branch is missing recorded files")
+        elif old:
+            raise MediaError("Missing photo branch deployment")
+        manifest(target)
+        images = {p: img for p, img in target["managed"].items() if img.get("branch") == PHOTO_BRANCH}
+        files = {p: img["hash"] for p, img in images.items()}
+        if not old.items() <= files.items() or len(files) >= 20000:
+            raise MediaError("Incomplete or oversized photo branch")
+        raw = json.dumps(images, sort_keys=True, separators=(",", ":")).encode()
+        key = asset_hash(INVENTORY_PATH, raw)
+        inventory = next(iter(assets.values())).parent / key
+        inventory.write_bytes(raw)
+        assets[key] = inventory
+        files[INVENTORY_PATH] = key
+        return old, files, "Garmin inventory " + hashlib.sha256(raw).hexdigest()
+
     def publish(self, previous, target, assets):
         old, files = manifest(previous), manifest(target)
         if not old.items() <= files.items():
@@ -181,15 +249,12 @@ class Pages:
             # Keep all previously linked branch files, even after Garmin unlinks them.
             for path in files.keys() - old.keys():
                 target["managed"][path]["branch"] = PHOTO_BRANCH
-            files = {path: image["hash"] for path, image in target["managed"].items()
-                     if image.get("branch") == PHOTO_BRANCH}
-            old = {path: image["hash"] for path, image in previous["managed"].items()
-                   if image.get("branch") == PHOTO_BRANCH}
-            if not old.items() <= files.items():
-                raise MediaError("Cannot remove previously published branch files")
-            print(f"Cloudflare: publishing {len(files)} files on {PHOTO_BRANCH}; production left untouched")
-        marker = "Garmin media " + manifest_digest(files)
-        if not isolated and message == marker:
+            message = self.branch_head()
+            old, files, marker = self.branch_manifest(previous, target, assets, message)
+            print(f"Cloudflare: {len(files) - 1} photos on {PHOTO_BRANCH}; production left untouched")
+        else:
+            marker = "Garmin media " + manifest_digest(files)
+        if message == marker:
             # A prior run may have published successfully before its site update landed.
             deployment = current["id"]
         else:
@@ -203,15 +268,18 @@ class Pages:
             missing = self.api("/pages/assets/check-missing", jwt=jwt, json=hashes)
             if not isinstance(missing, list) or not set(missing).issubset(assets):
                 raise MediaError("Pages is missing previously published assets")
-            print(f"Cloudflare: {len(assets)} new image assets, {len(missing)} to upload")
+            print(f"Cloudflare: {len(assets)} staged assets, {len(missing)} to upload")
             for key in missing:
                 encoded = base64.b64encode(assets[key].read_bytes()).decode("ascii")
+                mime = "application/json" if key == files.get(INVENTORY_PATH) else "image/webp"
                 self.api("/pages/assets/upload", jwt=jwt, json=[
-                    dict(key=key, value=encoded, base64=True, metadata={"contentType": "image/webp"})
+                    dict(key=key, value=encoded, base64=True, metadata={"contentType": mime})
                 ])
             self.api("/pages/assets/upsert-hashes", jwt=jwt, json=hashes)
             if self.api(self.project)["canonical_deployment"]["id"] != current["id"]:
                 raise MediaError("Image project changed during upload")
+            if isolated and self.branch_head() != message:
+                raise MediaError("Photo branch changed during upload")
             branch = PHOTO_BRANCH if isolated else project["production_branch"]
             environment = "preview" if isolated else "production"
             result = self.api(self.project + "/deployments", files={
@@ -232,6 +300,9 @@ class Pages:
         if self.api(self.project)["canonical_deployment"]["id"] != (current["id"] if isolated else deployment):
             raise MediaError("Image deployment is not active")
         origin = PHOTO_ORIGIN if isolated else ORIGIN
+        if isolated:
+            self.read_checkpoint(marker)
+            del files[INVENTORY_PATH]
         for path in files.keys() - old.keys():
             for delay in (2, 5, 10):
                 try:

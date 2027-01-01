@@ -153,6 +153,12 @@ includes every previously recorded branch file, even unlinked photos. Verify new
 at `https://garmin-photos.moelholm-images.pages.dev` before saving their links. A change
 to the original deployment stops publication until the inventories are reconciled.
 
+Each branch deployment includes `/garmin-inventory.json` alongside the WebPs. Its SHA-256
+is recorded in the deployment message. Before publishing another batch, the importer checks
+that digest, retains any files missing from Git and verifies their WebPs before recording
+them. This recovers from a lost generated-data update without re-downloading the originals.
+An unavailable or inconsistent checkpoint blocks replacement rather than dropping files.
+
 Activities already linked to photos in the original Cloudflare archive keep their entire
 gallery unchanged. Garmin copies and later additions are ignored for those galleries only;
 activity details still update. For all other activities, reuse the Garmin image reference
