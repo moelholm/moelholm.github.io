@@ -145,19 +145,21 @@ retries briefly while Pages propagates new URLs. An unknown revision, missing ol
 or incomplete inventory still blocks publication.
 Do not upload a partial directory manually. Use a single publisher.
 
-The interrupted December 28 deployment is pinned by its exact manifest digest. While
-it is active, never replace it: publish new files to the dedicated `garmin-photos`
-[branch alias](https://developers.cloudflare.com/pages/configuration/preview-deployments/)
-in the same project. Keep this branch public and reserved for the importer. Its manifest
-includes every previously recorded branch file, even unlinked photos. Verify new WebPs
-at `https://garmin-photos.moelholm-images.pages.dev` before saving their links. A change
-to the original deployment stops publication until the inventories are reconciled.
-
-Each branch deployment includes `/garmin-inventory.json` alongside the WebPs. Its SHA-256
+Use only the existing production branch of `moelholm-images` and its original
+`https://moelholm-images.pages.dev` hostname. No preview branches or alternate hosts.
+Each production update includes `/garmin-inventory.json` alongside the WebPs. Its SHA-256
 is recorded in the deployment message. Before publishing another batch, the importer checks
 that digest, retains any files missing from Git and verifies their WebPs before recording
 them. This recovers from a lost generated-data update without re-downloading the originals.
 An unavailable or inconsistent checkpoint blocks replacement rather than dropping files.
+
+For deployments predating the checkpoint, if Garmin no longer supplies the original
+files, the importer tries the active deployment's file listing. If that listing is
+unavailable, supply the missing public `/activities/...webp` paths separated by whitespace
+in the `GARMIN_RECOVERY_PATHS` Actions variable for one run. Remove it after recovery.
+The importer downloads those files from the production host and requires the complete
+manifest digest to match the active deployment before writing anything. Recovered files
+stay in the inventory with a null source until their Garmin original is seen again.
 
 Activities already linked to photos in the original Cloudflare archive keep their entire
 gallery unchanged. Garmin copies and later additions are ignored for those galleries only;

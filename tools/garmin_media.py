@@ -42,13 +42,6 @@ class InvalidReference(pages.MediaError):
     """Garmin may return a different reference on a fresh detail read."""
 
 
-def valid_link(photo, sid):
-    url = photo["url"]
-    return photo["thumb"] == url and any(
-        re.fullmatch(re.escape(origin + f"/activities/{sid}/") + r"[0-9a-f]{32}\.webp", url)
-        for origin in (pages.ORIGIN, pages.PHOTO_ORIGIN))
-
-
 def source_key(url):
     if not isinstance(url, str) or not url:
         raise InvalidReference("Missing Garmin image URL")
@@ -174,10 +167,8 @@ def refresh(site, stage, work, session, observations, rows, races, previous):
             if sid not in observations:
                 continue
             item, detail, headers = observations[sid]
-            photos = row.get("photos", [])
-            visible = [urlsplit(photo["url"]).path for photo in photos]
-            if not files.keys() >= set(visible) or any(
-                    pages.photo_url(state, path) != photo["url"] for path, photo in zip(visible, photos)):
+            visible = [photo["url"].removeprefix(pages.ORIGIN) for photo in row.get("photos", [])]
+            if not files.keys() >= set(visible):
                 raise pages.MediaError("Published gallery not covered by inventory")
             # Historical galleries are complete as published; Garmin may have recompressed copies.
             if any(path in state["archive"] for path in visible):
@@ -204,7 +195,7 @@ def refresh(site, stage, work, session, observations, rows, races, previous):
             except MEDIA_ERRORS as error:
                 warn(error, sid)
                 continue
-            changes[sid] = paths
+            changes[sid] = [{"url": pages.ORIGIN + p, "thumb": pages.ORIGIN + p} for p in paths]
             target["pending"].extend(missing)
             target["managed"].update(additions)
             if additions:
@@ -214,8 +205,6 @@ def refresh(site, stage, work, session, observations, rows, races, previous):
                     assets[image["hash"]] = work / image["hash"]
         if assets:
             pages.Pages(client).publish(state, target, assets)
-    for sid, paths in changes.items():
-        changes[sid] = [dict(url=url, thumb=url) for url in (pages.photo_url(target, path) for path in paths)]
     target["pending"].sort()
     output = stage / INVENTORY
     output.parent.mkdir(parents=True, exist_ok=True)

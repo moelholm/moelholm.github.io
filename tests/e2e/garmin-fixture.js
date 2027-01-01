@@ -6,8 +6,7 @@ const repo = path.resolve(__dirname, "../..");
 const cache = path.join(repo, "node_modules/.cache/garmin-e2e");
 const today = "2026-12-12", through = "2026-06-12", gpsId = "980001";
 const photo = (id, i = 0) => {
-  const host = i % 2 ? "moelholm-images.pages.dev" : "garmin-photos.moelholm-images.pages.dev";
-  const url = `https://${host}/activities/${id}/${i.toString(16).padStart(32, "0")}.webp`;
+  const url = `https://moelholm-images.pages.dev/activities/${id}/${i.toString(16).padStart(32, "0")}.webp`;
   return { url, thumb: url };
 };
 const date = (from, days) => new Date(Date.parse(from) + days * 864e5).toISOString().slice(0, 10);
