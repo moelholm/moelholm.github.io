@@ -234,25 +234,29 @@ def race_link(url):
 
 
 def race_info(description):
-    """Race facts from tags in the notes: links, position, official time and distance."""
+    """Race facts from tags in the notes, and the notes without the valid tags."""
     text = unicodedata.normalize("NFC", description)
-    info, invalid = {}, []
-    for tag, value in re.findall(r"(?<!\S)#([A-Za-z]+)(?![\w-])[ \t]*:?[ \t]*((?!#)(?:(?!\s#)[^\n])*)", text):
-        tag = tag.lower()
+    info, invalid, spans = {}, [], []
+    for match in re.finditer(r"(?<!\S)#([A-Za-z]+)(?![\w-])[ \t]*:?[ \t]*((?!#)(?:(?!\s#)[^\n])*)", text):
+        tag = match[1].lower()
         if tag not in RACE_TAGS:
             continue
-        value = value.strip()
+        value = match[2].strip()
+        used = len(value)
         if tag in RACE_LINKS:
             key = RACE_LINKS[tag]
             url = race_link(value.split()[0]) if value else None
             result = url and {key: url}
+            used = len(value.split()[0]) if value else 0
         elif tag in ("position", "place"):
             m = re.match(r"(\d+)(?:st|nd|rd|th)?\s*(?:of|/)\s*(\d+)(?!\S)", value, re.I)
             result = m and 0 < int(m[1]) <= int(m[2]) and {"position": f"{int(m[1])} of {int(m[2])}"}
+            used = m and m.end()
         elif tag == "official":
             m = (re.match(r"(\d+):([0-5]\d):([0-5]\d)(?!\S)", value)
                  or re.match(r"(\d+)h\s*([0-5]?\d)m\s*([0-5]?\d)s(?!\S)", value, re.I))
             result = m and any(int(x) for x in m.groups()) and {"duration": f"{int(m[1])}h{int(m[2]):02d}m{int(m[3]):02d}s"}
+            used = m and m.end()
         else:
             m = re.fullmatch(r"(\d+(?:[.,]\d+)?)(?:\s*km)?", value, re.I)
             km = m and float(m[1].replace(",", "."))
@@ -260,11 +264,26 @@ def race_info(description):
         if result:
             for key, val in result.items():
                 info.setdefault(key, val)
+            spans.append((match.start(), match.start(2) + used))
         else:
             invalid.append(tag)
     for tag in dict.fromkeys(invalid):
         print(f"::warning::Ignoring race tag #{tag} without a valid value", file=sys.stderr)
-    return info
+    return info, without_spans(text, spans) if spans else description
+
+
+def without_spans(text, spans):
+    """Remove the spans and tidy the spacing and blank lines they leave behind."""
+    for start, end in reversed(spans):
+        text = text[:start] + "\0" + text[end:]
+    lines = []
+    for line in text.split("\n"):
+        if "\0" in line:
+            line = re.sub(r"[ \t]*(?:\0[ \t]*)+", " ", line).strip()
+            if not line:
+                continue
+        lines.append(line.rstrip())
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
 
 
 def run_type(event, tags):
@@ -329,8 +348,10 @@ def compact(item, detail, link, photos):
         row["tags"] = free_tags
     if sport.endswith("run"):
         row["run_type"] = run_type(event, tags)
-    if event == "race" and (info := race_info(row.get("description", ""))):
-        row["race_info"] = info
+    if event == "race" and row.get("description"):
+        info, row["description"] = race_info(row["description"])
+        if info:
+            row["race_info"] = info
     if site in photos:
         row["photos"] = photos[site]
     return row

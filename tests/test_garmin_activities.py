@@ -317,7 +317,9 @@ class GarminTests(unittest.TestCase):
                 self.assertEqual(rows[0]["tags"], ["night"])
                 if event != "race":
                     self.assertNotIn("race_info", rows[0])
+                    self.assertEqual(rows[0]["description"], text)
                     continue
+                self.assertEqual(rows[0]["description"], "Great day\n#position 0/3 #official soon #url http://insecure.example.org #night")
                 self.assertEqual(races[0]["race_info"], {
                     "results": "https://results.example.org/e/1?bib=7", "website": "https://race.example.org",
                     "position": "12 of 340", "duration": "10h03m05s", "distance": 100.5})
@@ -337,6 +339,16 @@ class GarminTests(unittest.TestCase):
                                                   "results": "https://en.example.org/Race_(2026)"})
         for tag in ("#official", "#position", "#distance", "#results"):
             self.assertIn(f"Ignoring race tag {tag} without a valid value", warnings.getvalue())
+
+    def test_valid_race_tags_are_removed_from_the_published_notes(self):
+        item, detail = activity(123, "running", "race")
+        detail["description"] = ("Result: 1 of 14\n\n#results https://r.example.org/x#0_2A\n"
+                                 "#place 1 of 14 (shared with Kasper)\n#official 1h53m51s   #info https://i.example.org\n\n\n"
+                                 "What a day!  #night")
+        pages = [response([item]), response([])]
+        rows, _ = self.fetch(*pages, response(detail), *pages, links=config(link(description=True)))
+        self.assertEqual(rows[0]["description"], "Result: 1 of 14\n\n(shared with Kasper)\n\nWhat a day!  #night")
+        self.assertEqual(rows[0]["tags"], ["night"])
 
     def test_race_without_tags_keeps_existing_report_values(self):
         item, detail = activity(123, "running", "race")
