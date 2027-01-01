@@ -5,7 +5,7 @@ import json
 import re
 import sys
 from datetime import datetime, timezone
-from urllib.parse import parse_qsl, urlsplit
+from urllib.parse import parse_qsl, unquote, urlsplit
 
 import requests
 from PIL import Image, ImageOps
@@ -22,7 +22,8 @@ INVENTORY = "_data/garmin_media.json"
 FORMATS = {"image/jpeg": "JPEG", "image/jpg": "JPEG", "image/png": "PNG", "image/webp": "WEBP"}
 HISTORY_SLOTS = 72
 RECENT_ACTIVITIES = 30
-GARMIN_BUCKET = re.compile(r"garmin-connect-prod\.s3(?:[.-][a-z]{2}-[a-z]+-\d+)?\.amazonaws\.com")
+S3_ENDPOINT = re.compile(r"s3(?:[.-][a-z]{2}-[a-z]+-\d+)?\.amazonaws\.com")
+BUCKET = "garmin-connect-prod"
 MEDIA_ERRORS = (pages.MediaError, garmin.ImportFailure, OSError, ValueError, KeyError, TypeError,
                 AttributeError, OverflowError, Image.DecompressionBombError, SyntaxError)
 
@@ -37,19 +38,49 @@ def warn(error, sid=None):
     print(f"::warning::Keeping previous gallery{activity}; media sync incomplete ({reason})", file=sys.stderr)
 
 
+class InvalidReference(pages.MediaError):
+    """Garmin may return a different reference on a fresh detail read."""
+
+
 def source_key(url):
-    parsed = urlsplit(url)
-    if (parsed.scheme != "https" or not parsed.hostname or parsed.netloc != parsed.hostname
-            or not (parsed.hostname.endswith((".garmin.com", ".garmincdn.com"))
-                    or GARMIN_BUCKET.fullmatch(parsed.hostname))
-            or not parsed.path.strip("/") or parsed.fragment or "\\" in url):
-        raise pages.MediaError("Unexpected Garmin image origin")
+    if not isinstance(url, str) or not url:
+        raise InvalidReference("Missing Garmin image URL")
+    try:
+        parsed = urlsplit(url)
+    except ValueError:
+        raise InvalidReference("Malformed Garmin image URL") from None
+    host, path = parsed.hostname, parsed.path
+    if parsed.scheme != "https":
+        raise InvalidReference("Garmin image URL is not HTTPS" if parsed.scheme else "Missing Garmin image scheme")
+    if not host:
+        raise InvalidReference("Missing Garmin image host")
+    if parsed.username is not None:
+        raise InvalidReference("Garmin image URL contains user information")
+    if parsed.netloc.lower() not in (host, host + ":443"):
+        raise InvalidReference("Unexpected Garmin image port")
+    if not path.strip("/"):
+        raise InvalidReference("Missing Garmin image path")
+    if parsed.fragment:
+        raise InvalidReference("Garmin image URL contains a fragment")
+    if "\\" in url:
+        raise InvalidReference("Garmin image URL contains a backslash")
+    # S3 can put the same bucket in the path or the host. Normalize only the
+    # fingerprint: the request must keep the original signed URL.
+    if S3_ENDPOINT.fullmatch(host) and path.startswith(f"/{BUCKET}/"):
+        path = path.removeprefix(f"/{BUCKET}")
+        if not path.strip("/") or any(part in (".", "..") for part in unquote(path).split("/")):
+            raise InvalidReference("Invalid Garmin bucket path")
+        host = f"{BUCKET}.s3.amazonaws.com"
+    elif host.startswith(BUCKET + ".") and S3_ENDPOINT.fullmatch(host.removeprefix(BUCKET + ".")):
+        host = f"{BUCKET}.s3.amazonaws.com"
+    elif not host.endswith((".garmin.com", ".garmincdn.com")):
+        safe_host = host if re.fullmatch(r"[a-z0-9.-]{1,253}", host) else "invalid hostname"
+        raise InvalidReference(f"Unexpected Garmin image origin: {safe_host}")
     # Retain object selectors, not rotating signatures. Never persist even the unsigned URL.
     params = sorted((k, v) for k, v in parse_qsl(parsed.query, keep_blank_values=True)
                     if not k.lower().startswith("x-amz-")
                     and k.lower() not in ("expires", "signature", "policy", "key-pair-id"))
-    host = "garmin-connect-prod.s3.amazonaws.com" if GARMIN_BUCKET.fullmatch(parsed.hostname) else parsed.hostname
-    return hashlib.sha256(json.dumps([host, parsed.path, params]).encode()).hexdigest()
+    return hashlib.sha256(json.dumps([host, path, params]).encode()).hexdigest()
 
 
 def webp(mime, raw):
@@ -70,7 +101,7 @@ def webp(mime, raw):
     return data
 
 
-def image_list(session, headers, item, detail):
+def image_list(session, headers, item, detail, *, allow_medium=False):
     if detail is None:
         key = garmin.identifier(item["activityId"])
         detail = garmin.request(session, "GET", garmin.GARMIN + "/activity-service/activity/" + key, headers).json()
@@ -79,7 +110,7 @@ def image_list(session, headers, item, detail):
     # Garmin can return real photos even when the listing says hasImages=false.
     if not isinstance(images, list) or (not images and item.get("hasImages") is True):
         raise pages.MediaError("Incomplete Garmin image list")
-    return [image["url"] for image in images]
+    return [image.get("url") or (image.get("mediumUrl") if allow_medium else None) for image in images]
 
 
 def reconcile(sid, urls, visible, state, client, work):
@@ -137,13 +168,28 @@ def refresh(site, stage, work, session, observations, rows, races, previous):
                 continue
             try:
                 urls = image_list(session, headers, item, detail)
-                paths, missing, additions = reconcile(sid, urls, visible, state, client, work)
+                if index < RECENT_ACTIVITIES:
+                    print(f"Garmin photos for activity {sid}: {len(urls)} listed, {len(visible)} previously linked")
+                try:
+                    paths, missing, additions = reconcile(sid, urls, visible, state, client, work)
+                except (InvalidReference, pages.ImageUnavailable, pages.ImageDenied) as error:
+                    print(f"Garmin photos for activity {sid}: refreshing references ({error})")
+                    # Never count a shorter retry as evidence that a photo was removed.
+                    fresh = image_list(session, headers, item, None, allow_medium=not visible)
+                    if len(fresh) != len(urls):
+                        raise pages.MediaError(f"Image count changed on retry: {len(urls)} to {len(fresh)}")
+                    if fresh == urls:
+                        raise
+                    paths, missing, additions = reconcile(sid, fresh, visible, state, client, work)
+                    print(f"Garmin photos for activity {sid}: refreshed references succeeded")
             except MEDIA_ERRORS as error:
                 warn(error, sid)
                 continue
             changes[sid] = [{"url": pages.ORIGIN + p, "thumb": pages.ORIGIN + p} for p in paths]
             target["pending"].extend(missing)
             target["managed"].update(additions)
+            if additions:
+                print(f"Garmin photos for activity {sid}: {len(additions.keys() - files.keys())} new files staged")
             for path, image in additions.items():
                 if path not in files:
                     assets[image["hash"]] = work / image["hash"]
@@ -162,3 +208,5 @@ def refresh(site, stage, work, session, observations, rows, races, previous):
     for race in races:
         if race["id"] in changes:
             race["photos"] = changes[race["id"]]
+    print(f"Garmin photo scan complete: {len(changes)} galleries processed, "
+          f"{len(target['managed']) - len(state['managed'])} new verified files")

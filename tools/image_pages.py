@@ -27,6 +27,10 @@ class ImageUnavailable(MediaError):
     """The public Pages URL may not have propagated yet."""
 
 
+class ImageDenied(MediaError):
+    """A signed image reference may have expired."""
+
+
 def asset_hash(path, data):
     # Same input as Wrangler's createFileHasher (workers-utils/src/asset-hash.ts).
     return blake3(base64.b64encode(data) + path.rsplit(".", 1)[1].encode()).hexdigest()[:32]
@@ -78,8 +82,10 @@ def manifest(state):
 def download(session, url, types):
     with session.get(url, stream=True, allow_redirects=False, timeout=30) as response:
         mime = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
+        if response.status_code == 403:
+            raise ImageDenied("Image access denied (HTTP 403)")
         if response.status_code == 404 or (response.status_code == 200 and mime == "text/html"):
-            raise ImageUnavailable("Image not found")
+            raise ImageUnavailable(f"Image unavailable (HTTP {response.status_code})")
         if response.status_code != 200 or mime not in types:
             raise MediaError("Unexpected image response")
         data = bytearray()
@@ -127,16 +133,21 @@ class Pages:
         # A failed verification can leave Pages ahead of Git, with more photos
         # arriving before the retry. Only accept an exact, verified intermediate manifest.
         if not isinstance(message, str) or not re.fullmatch(r"Garmin media [0-9a-f]{64}", message):
-            raise MediaError("Local file inventory does not match production")
+            raise MediaError("Local file inventory does not match production: missing or invalid deployment marker")
         live = old.copy()
-        for path in files.keys() - old.keys():
+        for path in sorted(files.keys() - old.keys()):
+            activity = path.split("/")[2]
             try:
                 self.verify(path, files[path], probe=True)
             except ImageUnavailable:
+                print(f"Cloudflare: candidate for activity {activity} not available")
                 continue
+            print(f"Cloudflare: verified existing candidate for activity {activity}")
             live[path] = files[path]
         if message != "Garmin media " + manifest_digest(live):
-            raise MediaError("Local file inventory does not match production")
+            raise MediaError(f"Local file inventory does not match production: verified {len(live) - len(old)} "
+                             f"of {len(files) - len(old)} candidates; expected {message.removeprefix('Garmin media ')}, "
+                             f"reconstructed {manifest_digest(live)}")
         print(f"Cloudflare: recovered {len(live) - len(old)} previously deployed images")
 
     def publish(self, previous, target, assets):

@@ -11,6 +11,38 @@ permissions:
   pull-requests: write
 
 jobs:
+  verify_garmin_photos:
+    name: Check Garmin photo import
+    if: github.event.workflow_run.name == 'fetch-activities' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'master' && github.event.workflow_run.head_repository.full_name == github.repository
+    permissions:
+      actions: read
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report incomplete galleries independently of activity publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          set -euo pipefail
+          echo "Source: https://github.com/$GH_REPO/actions/runs/$RUN/attempts/$ATTEMPT"
+          # GitHub caps annotations, so count the original warnings in the complete log.
+          gh run view "$RUN" --attempt "$ATTEMPT" --log | awk '
+            /##\[warning\]Keeping previous gallery.*; media sync incomplete/ { failures++ }
+            /Garmin photo scan complete: [1-9][0-9]* galleries processed/ { scanned = 1 }
+            END {
+              if (failures) {
+                print "::error::Garmin photo import incomplete: " failures " media warnings. See the source run."
+                exit 1
+              }
+              if (!scanned) {
+                print "::error::No completed Garmin photo scan in the source run."
+                exit 1
+              }
+            }'
+
   automerge_from_run:
     if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'master' && github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest

@@ -4,7 +4,7 @@ import io
 import json
 import os
 import unittest
-from contextlib import redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 from copy import deepcopy
 from datetime import date
 from pathlib import Path
@@ -61,7 +61,7 @@ class GarminMediaTests(unittest.TestCase):
             context.start()
             self.addCleanup(context.stop)
 
-    def sync(self, urls, *, name="Race", flag=None, client=None, race=True):
+    def sync(self, urls, *, name="Race", flag=None, client=None, race=True, refreshed=None):
         item = dict(activityId=123, ownerId=45, activityType={"typeKey": "running"},
                     eventType={"typeKey": "race" if race else "uncategorized"},
                     startTimeLocal="2026-12-19 10:00:00", hasImages=bool(urls) if flag is None else flag)
@@ -73,6 +73,8 @@ class GarminMediaTests(unittest.TestCase):
                       elapsedDuration=110), metadataDTO={"activityImages": [{"url": u} for u in urls]})
         api = MagicMock()
         results = ([item], [], detail, [item], []) if race else ([item], [], [item], [], detail)
+        if refreshed is not None:
+            results += (dict(detail, metadataDTO={"activityImages": [{"url": u} for u in refreshed]}),)
         api.request.side_effect = [Mock(status_code=200, **{"json.return_value": result}) for result in results]
         api.__enter__.return_value = api
         client = client or MagicMock()
@@ -114,6 +116,60 @@ class GarminMediaTests(unittest.TestCase):
                          "other.s3.us-east-1.amazonaws.com", "garmin-connect-prod.s3.us-east-1.amazonaws.com.evil.org"):
                 with self.assertRaises(pages.MediaError):
                     garmin_media.source_key("https://" + host + "/photo.jpg")
+
+    def test_path_style_garmin_bucket_preserves_signature_and_object_identity(self):
+        path = "/activity_images/photo.jpg?X-Amz-Signature=temporary"
+        original = "https://garmin-connect-prod.s3.amazonaws.com" + path
+        for host in ("s3.amazonaws.com", "s3.us-east-1.amazonaws.com", "s3-us-west-2.amazonaws.com"):
+            url = f"https://{host}/garmin-connect-prod{path}"
+            self.assertEqual(garmin_media.source_key(url), garmin_media.source_key(original))
+        for invalid in ("other", "garmin-connect-prod-other", "garmin-connect-prod/..",
+                        "garmin-connect-prod/%2e%2e", "garmin-connect-prod/%2E%2E%2Fother"):
+            with self.assertRaises(pages.MediaError):
+                garmin_media.source_key(f"https://s3.amazonaws.com/{invalid}{path}")
+
+    def test_rejections_identify_the_rule_without_exposing_url_contents(self):
+        for url, reason in [
+            ("http://images.garmin.com/private", "not HTTPS"),
+            ("https://private@images.garmin.com/photo", "user information"),
+            ("https://images.garmin.com:8080/private", "port"),
+            ("https://images.garmin.com/?signature=private", "path"),
+            ("https://images.garmin.com/photo#private", "fragment"),
+            ("https://images.garmin.com/photo\\private", "backslash"),
+            ("https://other.example.org/private?signature=private", "other.example.org"),
+        ]:
+            with self.subTest(reason=reason), self.assertRaisesRegex(garmin_media.InvalidReference, reason) as caught:
+                garmin_media.source_key(url)
+            self.assertNotIn("private", str(caught.exception))
+
+    def test_stale_reference_is_relisted_before_recovering_the_batch(self):
+        client = MagicMock()
+        client.get.return_value = image_response(jpeg())
+        url = "https://s3.amazonaws.com/garmin-connect-prod/activity_images/photo.jpg?X-Amz-Signature=fresh"
+        with patch.object(pages.Pages, "publish") as publish, redirect_stdout(io.StringIO()) as log:
+            row, state = self.sync(["https://[images.garmin.com/photo.jpg"], refreshed=[url], client=client)
+        self.assertIn("activity 456: refreshing references (Malformed Garmin image URL)", log.getvalue())
+        self.assertIn("activity 456: refreshed references succeeded", log.getvalue())
+        self.assertIn("activity 456: 1 new files staged", log.getvalue())
+        self.assertNotIn("X-Amz-Signature", log.getvalue())
+        client.get.assert_called_once_with(url, stream=True, allow_redirects=False, timeout=30)
+        publish.assert_called_once()
+        self.assertEqual(row["photos"], [link(next(iter(state["managed"])))])
+        self.assertNotIn("fresh", json.dumps(state))
+
+    def test_expired_download_uses_fresh_signature_and_rechecks_every_photo(self):
+        client = MagicMock()
+        client.get.side_effect = [image_response(b"", status=403), image_response(jpeg())]
+        fresh = URL.replace("temporary", "renewed")
+        with patch.object(pages.Pages, "publish"):
+            row, _ = self.sync([URL], refreshed=[fresh], client=client)
+        self.assertEqual([call.args[0] for call in client.get.call_args_list], [URL, fresh])
+        self.assertEqual(len(row["photos"]), 1)
+
+    def test_missing_original_can_use_medium_only_for_empty_gallery(self):
+        detail = {"metadataDTO": {"activityImages": [{"url": None, "mediumUrl": URL}]}}
+        self.assertEqual(garmin_media.image_list(None, {}, {}, detail, allow_medium=True), [URL])
+        self.assertEqual(garmin_media.image_list(None, {}, {}, detail), [None])
 
     def test_new_backdated_activities_are_checked_immediately_and_history_rotates(self):
         rows = [{"id": str(i)} for i in range(1, 35)]
@@ -175,14 +231,16 @@ class GarminMediaTests(unittest.TestCase):
             row, _ = self.sync([URL], client=client)
             self.sync([])
             for urls, flag in [([], True), ([URL.replace("one", "two")], True),
-                               (["https://images.garmin.com.example.org/private"], True)]:
-                updated, state = self.sync(urls, flag=flag, name="Updated", client=client)
+                               (["https://images.garmin.com.example.org/private?signature=temporary"], True)]:
+                updated, state = self.sync(urls, flag=flag, name="Updated", client=client, refreshed=urls)
                 self.assertEqual(updated["name"], "Updated")
                 self.assertEqual(updated["photos"], row["photos"])
                 self.assertEqual(state["pending"], [])
             self.assertEqual(client.get.call_count, 2)
             publish.assert_called_once()
             self.assertIn("::warning::", warnings.getvalue())
+            self.assertIn("images.garmin.com.example.org", warnings.getvalue())
+            self.assertNotIn("/private", warnings.getvalue())
             self.assertNotIn("temporary", warnings.getvalue())
 
     def test_failed_publication_never_exposes_unverified_links(self):
