@@ -327,12 +327,14 @@ class GarminTests(unittest.TestCase):
     def test_empty_or_partly_valid_race_tags_do_not_hide_later_values(self):
         item, detail = activity(123, "running", "race")
         detail["description"] = ("#official #official 0:00:00 #official 1:02:03:04 #official 10:03:05 #position 3/4/5 #position #place 2/9\n"
-                                 "#distance 100 miles #distance 160.9 km #results #info https://race.example.org")
+                                 "#distance 100 miles #distance 160.9 km #results #results https://r.example.org:x/1 "
+                                 "#results (https://en.example.org/Race_(2026)). #info https://race.example.org")
         pages = [response([item]), response([])]
         with redirect_stderr(io.StringIO()) as warnings:
             _, races = self.fetch(*pages, response(detail), *pages, links=config(link(description=True)))
         self.assertEqual(races[0]["race_info"], {"duration": "10h03m05s", "position": "2 of 9",
-                                                  "distance": 160.9, "website": "https://race.example.org"})
+                                                  "distance": 160.9, "website": "https://race.example.org",
+                                                  "results": "https://en.example.org/Race_(2026)"})
         for tag in ("#official", "#position", "#distance", "#results"):
             self.assertIn(f"Ignoring race tag {tag} without a valid value", warnings.getvalue())
 

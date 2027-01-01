@@ -217,10 +217,14 @@ def description_tags(description):
 
 
 def race_link(url):
-    url = url.rstrip(".,;:!?)]}>\"'")
+    pairs = {")": "(", "]": "[", "}": "{", ">": "<"}
+    url = url.lstrip("(<[{\"'")
+    while url and (url[-1] in ".,;:!?\"'" or url[-1] in pairs and url.count(url[-1]) > url.count(pairs[url[-1]])):
+        url = url[:-1]
     try:
         parsed = urlsplit(url)
         host = parsed.hostname
+        parsed.port
     except ValueError:
         return None
     if (parsed.scheme != "https" or not host or "." not in host or parsed.username is not None
