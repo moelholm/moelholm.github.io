@@ -82,10 +82,51 @@ def manifest(state):
     return files
 
 
+def recovery_paths():
+    return os.getenv("GARMIN_RECOVERY_PATHS", "").split()
+
+
+def deployment_paths(listing):
+    """Extract only public photo paths, not directory names or response metadata."""
+    paths = set()
+
+    def visit(node, parent=""):
+        if isinstance(node, list):
+            for item in node:
+                visit(item, parent)
+        elif isinstance(node, dict):
+            name = node.get("path") or node.get("name")
+            for key, value in node.items():
+                visit(key, parent)
+                prefix = name if key in ("children", "files", "entries") else key
+                folder = prefix.strip("/") if isinstance(prefix, str) else ""
+                if re.fullmatch(r"activities(?:/[1-9][0-9]*)?", folder):
+                    visit(value, folder + "/")
+                elif parent == "activities/" and re.fullmatch(r"[1-9][0-9]*", folder):
+                    visit(value, parent + folder + "/")
+                else:
+                    visit(value, parent)
+        elif isinstance(node, str):
+            for path in ("/" + node.lstrip("/"), "/" + parent + node.lstrip("/")):
+                if PHOTO.fullmatch(path):
+                    paths.add(path)
+
+    visit(listing)
+    return paths
+
+
 def download(session, url, types):
     with session.get(url, stream=True, allow_redirects=False, timeout=30) as response:
         mime = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
         if response.status_code == 403:
+            # Never echo the XML response: it can include the signed request.
+            if mime in ("application/xml", "text/xml"):
+                body = next(iter(response.iter_content(4096)), b"")
+                for reason in (b"ExpiredToken", b"SignatureDoesNotMatch", b"RequestTimeTooSkewed", b"AccessDenied"):
+                    if b"<Code>" + reason + b"</Code>" in body:
+                        if b"<Message>Request has expired</Message>" in body:
+                            raise ImageDenied("Image request expired (HTTP 403)")
+                        raise ImageDenied(f"Image access denied (HTTP 403, {reason.decode('ascii')})")
             raise ImageDenied("Image access denied (HTTP 403)")
         if response.status_code == 404 or (response.status_code == 200 and mime == "text/html"):
             raise ImageUnavailable(f"Image unavailable (HTTP {response.status_code})")
@@ -150,10 +191,14 @@ class Pages:
         if message != "Garmin media " + manifest_digest(live):
             # Before checkpoints, a deployed file may no longer be available from Garmin.
             # Only trust paths after hashing the public bytes and matching the complete marker.
-            paths = os.getenv("GARMIN_RECOVERY_PATHS", "").split()
+            paths = recovery_paths()
             if not paths:
                 listing = self.api(f"{self.project}/deployments/{deployment}/files")
-                paths = listing.keys() if isinstance(listing, dict) else [row["path"] for row in listing]
+                paths = deployment_paths(listing)
+                print(f"Cloudflare: {len(paths)} photo paths in deployment listing, "
+                      f"{len(paths - live.keys())} absent from reconstructed inventory")
+                if not paths:
+                    raise MediaError("No photo paths in production deployment listing")
             for name in paths:
                 path = "/" + name.lstrip("/")
                 if path in live:
@@ -194,7 +239,7 @@ class Pages:
         old, files = manifest(previous), manifest(target)
         if not old.items() <= files.items():
             raise MediaError("Cannot remove or replace published files")
-        if files == old:
+        if files == old and not recovery_paths():
             return
         project = self.api(self.project)
         current = project["canonical_deployment"]
@@ -212,6 +257,13 @@ class Pages:
                     raise MediaError("Conflicting production checkpoint entry")
         elif not original and message != "Garmin media " + manifest_digest(old):
             self.recover(message, old, files, current["id"], target)
+        if files == old:
+            # Recovery alone need not create a deployment. Verify any checkpoint-only
+            # additions before recording them in Git.
+            recovered = manifest(target)
+            for path in recovered.keys() - old.keys():
+                self.verify(path, recovered[path])
+            return
         files, marker, checkpoint = self.checkpoint(target)
         if message == marker:
             # A prior run may have published successfully before its site update landed.
