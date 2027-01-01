@@ -110,27 +110,48 @@ def image_list(session, headers, item, detail):
     # Garmin can return real photos even when the listing says hasImages=false.
     if not isinstance(images, list) or (not images and item.get("hasImages") is True):
         raise pages.MediaError("Incomplete Garmin image list")
-    return [(image.get("url"), image.get("mediumUrl")) for image in images]
+    return [(image.get("url"), image.get("mediumUrl"), image.get("smallUrl")) for image in images]
+
+
+def recovered_gallery(prefix, count, visible, managed, client):
+    # Restore only a complete activity-specific gallery. Never assign individual
+    # Garmin fingerprints by position to files recovered without their originals.
+    saved = [p for p in managed if p.startswith(prefix)]
+    if len(saved) != count or any(managed[p]["source"] is not None for p in saved):
+        return []
+    if visible:
+        return visible if set(visible) == set(saved) else []
+    publisher = pages.Pages(client)
+    for path in saved:
+        publisher.verify(path, managed[path]["hash"])
+    return saved
 
 
 def reconcile(sid, urls, visible, state, client, work, *, retry=False):
     prefix = f"/activities/{sid}/"
     known = {image["source"]: path for path, image in state["managed"].items() if path.startswith(prefix)}
     additions, found = {}, []
-    for index, (original, medium) in enumerate(urls):
-        for url in (original, medium):
+    for index, (original, medium, small) in enumerate(urls):
+        variants = [("original", original)]
+        if retry:
+            variants.extend((size, url) for size, url in (("medium", medium), ("small", small))
+                            if url and url != original)
+        for position, (size, url) in enumerate(variants):
             try:
+                if position:
+                    print(f"Garmin photos for activity {sid}: trying {size} image {index + 1}")
                 source = source_key(url)
                 path = known.get(source)
                 if path is None:
-                    if url != original and visible:
-                        raise pages.MediaError("Cannot replace an existing gallery with medium images")
+                    if position and visible:
+                        if position < len(variants) - 1:
+                            continue
+                        raise pages.MediaError("Cannot replace an existing gallery with smaller images")
                     mime, raw = pages.download(client, url, FORMATS)
                 break
             except (InvalidReference, pages.ImageDenied, pages.ImageUnavailable):
-                if not retry or not medium or url == medium:
+                if position == len(variants) - 1:
                     raise
-                print(f"Garmin photos for activity {sid}: trying medium image {index + 1}")
         if path is None:
             path = prefix + hashlib.sha256(raw).hexdigest()[:32] + ".webp"
             if path in state["archive"]:
@@ -188,10 +209,17 @@ def refresh(site, stage, work, session, observations, rows, races, previous):
                     fresh = image_list(session, {**headers, "Cache-Control": "no-cache"}, item, None)
                     if len(fresh) != len(urls):
                         raise pages.MediaError(f"Image count changed on retry: {len(urls)} to {len(fresh)}")
-                    if fresh == urls and not any(medium for _, medium in fresh):
-                        raise
-                    paths, missing, additions = reconcile(sid, fresh, visible, state, client, work, retry=True)
-                    print(f"Garmin photos for activity {sid}: refreshed references succeeded")
+                    saved = []
+                    if isinstance(error, pages.ImageDenied):
+                        saved = recovered_gallery(f"/activities/{sid}/", len(fresh), visible, state["managed"], client)
+                    if saved:
+                        print(f"Garmin photos for activity {sid}: using {len(saved)} verified public photos")
+                        paths, missing, additions = saved, [], {}
+                    else:
+                        if fresh == urls and not any(m or s for _, m, s in fresh):
+                            raise
+                        paths, missing, additions = reconcile(sid, fresh, visible, state, client, work, retry=True)
+                        print(f"Garmin photos for activity {sid}: refreshed references succeeded")
             except MEDIA_ERRORS as error:
                 warn(error, sid)
                 continue
@@ -203,7 +231,7 @@ def refresh(site, stage, work, session, observations, rows, races, previous):
             for path, image in additions.items():
                 if path not in files:
                     assets[image["hash"]] = work / image["hash"]
-        if assets or pages.recovery_paths():
+        if assets:
             pages.Pages(client).publish(state, target, assets)
     target["pending"].sort()
     output = stage / INVENTORY
