@@ -12807,33 +12807,5 @@
     "thumb": "https://moelholm-images.pages.dev/activities/19171643355/06fe34665159273d156f076c8daf66ba.webp"
    }
   ]
- },
- {
-  "id": "19164693712",
-  "source": "garmin",
-  "public": true,
-  "url": "https://connect.garmin.com/modern/activity/23466287680",
-  "name": "Afternoon Trail Run",
-  "date": "2026-07-03",
-  "time": "16:09",
-  "sport": "trail_run",
-  "non_training": false,
-  "distance": 12054,
-  "elevation": 134,
-  "moving": 4455,
-  "elapsed": 4468,
-  "likes": 0,
-  "description": "",
-  "run_type": "easy",
-  "photos": [
-   {
-    "url": "https://moelholm-images.pages.dev/activities/19164693712/63460a138d831ffd56592b3644177654.webp",
-    "thumb": "https://moelholm-images.pages.dev/activities/19164693712/63460a138d831ffd56592b3644177654.webp"
-   },
-   {
-    "url": "https://moelholm-images.pages.dev/activities/19164693712/735eedbe001a21e5b36feb860af7cc66.webp",
-    "thumb": "https://moelholm-images.pages.dev/activities/19164693712/735eedbe001a21e5b36feb860af7cc66.webp"
-   }
-  ]
  }
 ]
