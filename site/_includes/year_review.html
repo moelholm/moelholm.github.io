@@ -18,7 +18,7 @@ recent sessions below plus the monthly history files, which js/year-review.js fe
   {%- assign _sep = "" -%}
   {%- assign _public = site.data.training | where: "public", true -%}
   {%- for a in _public -%}{%- if a.date >= _from and a.date <= _to -%}
-    {{ _sep }}{"id":{{ a.id | jsonify }},"name":{{ a.name | jsonify }},"date":{{ a.date | jsonify }},"sport":{{ a.sport | jsonify }},
+    {{ _sep }}{"id":{{ a.id | jsonify }},"name":{{ a.name | jsonify }},"date":{{ a.date | jsonify }},"time":{{ a.time | default: "" | jsonify }},"sport":{{ a.sport | jsonify }},
     "run_type":{{ a.run_type | default: "" | jsonify }},"non_training":{% if a.non_training == true %}true{% else %}false{% endif %},
     "distance":{{ a.distance | default: 0 | jsonify }},"elevation":{{ a.elevation | default: 0 | jsonify }},"elapsed":{{ a.elapsed | default: 0 | jsonify }}}
     {%- assign _sep = "," -%}

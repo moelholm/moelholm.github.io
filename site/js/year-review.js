@@ -67,6 +67,17 @@
     return Math.round((Date.parse(end) - Date.parse(first)) / 864e5) + 1;
   }
 
+  // A day counts as active when a session was under way at any point of it, so an overnight race covers the next day too.
+  function activeDays(activities, year) {
+    var days = new Set();
+    activities.forEach(function (a) {
+      if (a.non_training === true) return;
+      var start = Date.parse(a.date + "T" + (a.time || "00:00") + ":00Z"), last = new Date(start + Math.max((a.elapsed || 0) - 1, 0) * 1000).toISOString().slice(0, 10);
+      for (var d = a.date; d <= last; d = Core.addDays(d, 1)) if (d.slice(0, 4) === year) days.add(d);
+    });
+    return days.size;
+  }
+
   function training(all, year, today) {
     var activities = dedupe(all);
     var runs = activities.filter(function (a) { return isRun(a) && yearOf(a) === year; });
@@ -99,10 +110,10 @@
     var moving = activities.filter(function (a) { return yearOf(a) === year && !isRun(a) && a.non_training === true; });
 
     return {
-      year: year, runs: t, months: months, weeks: weekList, peakWeek: peakWeek, peakTrainingWeek: peakTraining,
+      year: year, days: days, runs: t, months: months, weeks: weekList, peakWeek: peakWeek, peakTrainingWeek: peakTraining,
       runTypes: Core.runTypeSplit(prepared), longestRun: longest, longestTrainingRun: longestTraining,
       otherSports: other, everyday: { count: moving.length, km: totals(moving).km, secs: totals(moving).secs },
-      activeDays: new Set(activities.filter(function (a) { return yearOf(a) === year && a.non_training !== true; }).map(function (a) { return a.date; })).size
+      activeDays: activeDays(activities, year)
     };
   }
 
@@ -200,7 +211,8 @@
       ". That's an average of " + code(kmText(r.weeklyKm)) + " / " + code(Core.fmt(r.weeklySecs / 3600, 1) + "h") + " per week.</p>" +
       (p ? "<p>Compared with " + esc(prevYear) + " (" + code(kmText(p.km)) + " / " + code(hours(p.secs)) + "), that's " +
         code(pct(r.km, p.km)) + " in distance and " + code(pct(r.secs, p.secs)) + " in time on feet.</p>" : "") +
-      "<p>I was active on " + code(t.activeDays + " days") + " of the year.</p>");
+      (t.activeDays >= t.days ? "<p>I was active " + code("every single day") + (partial ? " so far" : " of the year") + ", counting the nights that overnight races ran into.</p>"
+        : "<p>I was active on " + code(t.activeDays + " days") + " of the year.</p>"));
   }
 
   function weekSentence(label, w) {

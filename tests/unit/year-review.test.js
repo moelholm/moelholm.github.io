@@ -51,3 +51,11 @@ test("best times skip fixed-time events and mark a personal best only when no ea
   assert.deepEqual(best.map((b) => [b.band.key, b.pb]), [["half", false], ["marathon", true]]);
   assert.equal(best[0].previous.year, "2025");
 });
+
+test("an overnight race makes the next day active too", () => {
+  const t = Review.training([
+    run(1, "2026-05-30", 190, { time: "12:00", elapsed: 24 * 3600, run_type: "race" }),
+    run(2, "2026-06-01", 10, { time: "23:30", elapsed: 1800 })  // finishes exactly at midnight
+  ], "2026", "2026-12-31");
+  assert.equal(t.activeDays, 3);
+});
