@@ -1,0 +1,20 @@
+const { test, expect } = require("./fixtures");
+
+test("the year in review fills every section from the data and shows the race gallery", async ({ page, problems }) => {
+  await page.goto("/blog/running/2026/12/31/2026_running_year_in_review.html");
+  const review = page.locator("[data-year-review]");
+  await expect(review.locator('[data-yr="numbers"]')).toContainText(/In 2026 I ran [\d,]+K/);
+  await expect(review.locator('[data-yr="volume"]')).toContainText("My peak week was the week of");
+  await expect(review.locator("[data-yr-training]", { hasText: "Loading" })).toHaveCount(0);
+  await expect(review.locator('[data-yr="months"] .pf-bar')).toHaveCount(12);
+  expect(await review.locator('[data-yr="weeks"] .pf-bar').count()).toBeGreaterThanOrEqual(52);
+  await expect(review.locator('[data-yr="races"] tbody tr').first()).toBeVisible();
+  await expect(review.locator('[data-yr="best-times"] tbody tr').first()).toBeVisible();
+  await expect(review.locator('[data-yr="other"] tbody tr').first()).toBeVisible();
+
+  const photos = review.locator(".year-review__race .pf-photos img.spotlight");
+  const stated = Number((await review.locator("#race-gallery + p").textContent()).match(/All (\d+) photos/)[1]);
+  await expect(photos).toHaveCount(stated);
+  expect(stated).toBeGreaterThan(0);
+  expect(problems).toEqual([]);
+});
