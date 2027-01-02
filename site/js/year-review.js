@@ -116,6 +116,42 @@
     };
   }
 
+  // Timed events are ranked by how far I got: kilometres for fixed-time races, completed yards for backyard ultras.
+  var YARD_KM = 6.7056;
+  var TIMED_BANDS = [
+    { key: "6h", label: "6 hours", hours: 6 },
+    { key: "12h", label: "12 hours", hours: 12 },
+    { key: "24h", label: "24 hours", hours: 24 },
+    { key: "48h", label: "48 hours", hours: 48 },
+    { key: "backyard", label: "Backyard ultra", backyard: true }
+  ];
+  function yardsOf(r) {
+    var m = /(\d+)\s*yards?\b/i.exec(r.title) || /\((\d+)\s*x\s/i.exec(r.title) || /\b(\d+)\s*hours?\b/i.exec(r.title);
+    return m ? Number(m[1]) : Math.floor(r.distance / YARD_KM);
+  }
+  function timedBandOf(r) {
+    if (r.relay || !TIMED.test(r.title) || /dages/i.test(r.title)) return null;
+    if (/backyard/i.test(r.title)) return TIMED_BANDS[TIMED_BANDS.length - 1];
+    var hours = null, re = /\b(\d+)\s*(?:h|hours?|timer|timers)\b/ig, m;
+    while ((m = re.exec(r.title))) hours = Number(m[1]);
+    return TIMED_BANDS.filter(function (b) { return b.hours === hours; })[0] || null;
+  }
+  function timedScore(r, band) { return band.backyard ? yardsOf(r) : r.distance; }
+  function furthestIn(list, band) {
+    return list.filter(function (r) { return timedBandOf(r) === band; })
+      .sort(function (a, b) { return timedScore(b, band) - timedScore(a, band); })[0] || null;
+  }
+  function bestTimed(races, year) {
+    var thisYear = races.filter(function (r) { return r.year === year; });
+    var before = races.filter(function (r) { return r.year < year; });
+    return TIMED_BANDS.map(function (band) {
+      var best = furthestIn(thisYear, band);
+      if (!best) return null;
+      var previous = furthestIn(before, band);
+      return { band: band, race: best, previous: previous, pb: !previous || timedScore(best, band) > timedScore(previous, band) };
+    }).filter(Boolean);
+  }
+
   function bandOf(r) {
     if (r.relay || !r.secs || TIMED.test(r.title)) return null;
     for (var i = 0; i < BANDS.length; i++) {
@@ -158,7 +194,7 @@
       longest: most("distance"), longestTime: most("secs"), climb: most("elevation"),
       bestPlacing: Core.bestPerformances(list, 1)[0] || null,
       topThree: list.filter(function (r) { return r.rank && r.rank.place <= 3; }),
-      bestTimes: bestTimes(races, year), editions: editions
+      bestTimes: bestTimes(races, year), bestTimed: bestTimed(races, year), editions: editions
     };
   }
 
@@ -173,7 +209,7 @@
     return (available || []).filter(function (m) { return m >= from && m <= to; });
   }
 
-  var api = { BANDS: BANDS, training: training, races: raceYear, bestTimes: bestTimes, bandOf: bandOf, change: change, historyMonths: historyMonths, daysCovered: daysCovered };
+  var api = { BANDS: BANDS, training: training, races: raceYear, bestTimes: bestTimes, bestTimed: bestTimed, bandOf: bandOf, timedBandOf: timedBandOf, yardsOf: yardsOf, change: change, historyMonths: historyMonths, daysCovered: daysCovered };
   if (typeof document === "undefined") return api;
 
   // Browser ---------------------------------------------------------------------------------------
@@ -274,11 +310,32 @@
       ", as well as " + link(racesHref(year, "trail"), code(y.trail + " trail races")) + " and " + link(racesHref(year, "road"), code(y.road + " road races")) + ".";
     if (prevRaces && prevRaces.summary.count) html += " In " + esc(String(Number(year) - 1)) + " it was " + link(racesHref(String(Number(year) - 1)), code(prevRaces.summary.count + " races")) + " and " + code(kmText(prevRaces.summary.km)) + ".";
     html += "</p>" + table(["Date", "Race", "Distance", "Time", "Position"], y.list.map(function (r) {
-      return [esc(dayText(r.date)), raceLink(r), code(Core.fmt(r.distance, 1) + "K"), r.secs ? code(Core.clock(r.secs)) : "", r.position ? esc(r.position) : ""];
+      return ['<span class="year-review__nowrap">' + esc(dayText(r.date)) + "</span>", raceLink(r), code(Core.fmt(r.distance, 1) + "K"), r.secs ? code(Core.clock(r.secs)) : "", r.position ? esc(r.position) : ""];
     }));
     fill(root, "races", html);
   }
 
+  // Timed events and editions over another distance compare on distance; the rest on finish time.
+  function byDistance(then, now) { return TIMED.test(now.title) || !then.secs || !now.secs || Math.abs(now.distance - then.distance) >= 2; }
+  function result(r, withDistance) {
+    var km = Core.fmt(r.distance, 1) + "K";
+    if (/backyard/i.test(r.title)) return timedResult(r, { backyard: true });
+    if (TIMED.test(r.title) || !r.secs) return code(km);
+    return code(Core.clock(r.secs) + (withDistance ? " · " + km : ""));
+  }
+  function shortClock(secs) { return Core.clock(secs).replace(/^0:/, "").replace(/^0(?=\d)/, ""); }
+  function editionChange(then, now) {
+    if (/backyard/i.test(now.title)) {
+      var yards = yardsOf(now) - yardsOf(then);
+      return yards === 0 ? "Same" : code((yards > 0 ? "+" : "−") + Math.abs(yards) + (Math.abs(yards) === 1 ? " yard" : " yards")) + (yards > 0 ? " further" : " shorter");
+    }
+    if (byDistance(then, now)) {
+      var km = now.distance - then.distance;
+      return Math.abs(km) < 0.05 ? "Same" : code((km > 0 ? "+" : "−") + Core.fmt(Math.abs(km), 1) + "K") + (km > 0 ? " further" : " shorter");
+    }
+    var secs = now.secs - then.secs;
+    return secs === 0 ? "Same" : code(shortClock(Math.abs(secs))) + (secs < 0 ? " faster" : " slower");
+  }
   function renderHighlights(root, y) {
     var items = [];
     if (y.longest) items.push("Longest race: " + raceLink(y.longest) + " with " + code(Core.fmt(y.longest.distance, 1) + "K"));
@@ -289,24 +346,40 @@
     if (y.topThree.length) items.push("Top-3 finishes: " + y.topThree.map(function (r) { return raceLink(r) + " (" + esc(r.position) + ")"; }).join(", "));
     var html = items.length ? "<ul>" + items.map(function (i) { return "<li>" + i + "</li>"; }).join("") + "</ul>" : "";
     if (y.editions.length) {
-      html += "<p>Races I have run before:</p>" + table(["Race", "Before", "This year"], y.editions.map(function (e) {
-        var faster = e.race.secs && e.previous.secs && Math.abs(e.race.distance - e.previous.distance) < 2 ? (e.race.secs < e.previous.secs ? " ⬆️" : "") : "";
-        return [raceLink(e.race), '<a href="' + esc(raceHref(e.previous)) + '">' + esc(e.previous.year) + "</a>: " + (e.previous.secs ? code(Core.clock(e.previous.secs)) : "") + " " + code(Core.fmt(e.previous.distance, 1) + "K"),
-          (e.race.secs ? code(Core.clock(e.race.secs)) : "") + " " + code(Core.fmt(e.race.distance, 1) + "K") + faster];
+      html += "<p>Races I have run before, compared with the last time:</p>" + table(["Race", "Last time", "Then", "Now", "Change"], y.editions.map(function (e) {
+        var both = byDistance(e.previous, e.race);
+        return [raceLink(e.race), link(raceHref(e.previous), esc(e.previous.year)), result(e.previous, both), result(e.race, both), editionChange(e.previous, e.race)];
       }));
     }
     fill(root, "highlights", html || "<p>No race highlights this year.</p>");
   }
 
-  function renderBestTimes(root, y) {
-    if (!y.bestTimes.length) { fill(root, "best-times", "<p>No races over a standard distance this year.</p>"); return; }
-    fill(root, "best-times", "<p>My fastest race per distance this year. 🏆 marks a personal best across all my races.</p>" +
-      table(["Distance", "Time", "Pace", "Race", "Previous best"], y.bestTimes.map(function (b) {
-        var r = b.race;
-        return [esc(b.band.label) + (b.pb ? " 🏆" : ""), code(Core.clock(r.secs)), code(Core.pace(r.secs, r.paceKm)), raceLink(r),
-          b.previous ? code(Core.clock(b.previous.secs)) + " (" + link(raceHref(b.previous), esc(b.previous.year)) + ")" : "First"];
-      })));
+  function timedResult(r, band) {
+    if (!band.backyard) return code(Core.fmt(r.distance, 1) + "K");
+    var yards = yardsOf(r);
+    return code(yards + (yards === 1 ? " yard" : " yards") + " · " + Core.fmt(yards * YARD_KM, 1) + "K");
   }
+  function renderBestTimes(root, y) {
+    if (!y.bestTimes.length && !y.bestTimed.length) { fill(root, "best-times", "<p>No races over a standard distance or time this year.</p>"); return; }
+    var html = "";
+    if (y.bestTimes.length) {
+      html += "<p>My fastest race per distance this year. 🏆 marks a personal best across all my races.</p>" +
+        table(["Distance", "Time", "Pace", "Race", "Previous best"], y.bestTimes.map(function (b) {
+          var r = b.race;
+          return [esc(b.band.label) + (b.pb ? " 🏆" : ""), code(Core.clock(r.secs)), code(Core.pace(r.secs, r.paceKm)), raceLink(r),
+            b.previous ? code(Core.clock(b.previous.secs)) + " (" + link(raceHref(b.previous), esc(b.previous.year)) + ")" : "First"];
+        }));
+    }
+    if (y.bestTimed.length) {
+      html += "<p>In the timed events it's about how far I got. 🏆 marks my furthest in that format.</p>" +
+        table(["Event", "Result", "Race", "Previous best"], y.bestTimed.map(function (b) {
+          return [esc(b.band.label) + (b.pb ? " 🏆" : ""), timedResult(b.race, b.band), raceLink(b.race),
+            b.previous ? timedResult(b.previous, b.band) + " (" + link(raceHref(b.previous), esc(b.previous.year)) + ")" : "First"];
+        }));
+    }
+    fill(root, "best-times", html);
+  }
+
 
   function renderOther(root, t) {
     if (!t.otherSports.length) { fill(root, "other", "<p>Running only this year.</p>"); return; }

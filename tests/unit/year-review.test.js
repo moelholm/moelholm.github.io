@@ -58,3 +58,18 @@ test("an overnight race makes the next day active too", () => {
   ], "2026", "2026-12-31");
   assert.equal(t.activeDays, 3);
 });
+
+test("timed events rank by distance or yards, taking the event length from the last duration in the title", () => {
+  const races = Core.prepareRaces([
+    { title: "24 Timer ved Havet - 12 Timers Singleløb", slug: "a", date: "2024-06-01", distance: 103, duration: "12h00m00s", tags: ["race", "running"] },
+    { title: "Backyard Ultra | 113.9K (17 x 6.706m)", slug: "b", date: "2024-03-30", distance: 119, duration: "17h00m00s", tags: ["race", "running"] },
+    { title: "Backyard Ultra 2026 | 21 Yards (140K)", slug: "b", date: "2026-03-27", distance: 140.7, duration: "21h00m00s", tags: ["race", "running"] },
+    { title: "Grenaa - 6 timers", slug: "c", date: "2026-03-14", distance: 71, duration: "6h00m00s", tags: ["race", "running"] },
+    { title: "Trollrun 2026 - 6 Hours", slug: "d", date: "2026-11-07", distance: 68, duration: "6h00m00s", tags: ["race", "running"] },
+    { title: "Åbybro 10 dages løb | Day 1", slug: "e", date: "2026-08-22", distance: 60, duration: "8h00m00s", tags: ["race", "running"] }
+  ]);
+  assert.equal(Review.timedBandOf(races.find((r) => r.slug === "a")).key, "12h");
+  const best = Review.bestTimed(races, "2026");
+  assert.deepEqual(best.map((b) => [b.band.key, b.race.slug, b.pb]), [["6h", "c", true], ["backyard", "b", true]]);
+  assert.equal(Review.yardsOf(best[1].previous), 17);
+});

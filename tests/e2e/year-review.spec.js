@@ -15,6 +15,10 @@ test("the year in review fills every section from the data and shows the race ga
   await expect(review.locator("#other-sports ~ #race-gallery")).toHaveCount(1);
   await expect(review.locator('[data-yr="highlights"]')).toContainText("Top-3 finishes:");
   await expect(review.locator('[data-yr="highlights"] tr', { hasText: "FiT Nytårs" })).toContainText("2025");
+  expect(await review.locator('[data-yr="highlights"] td').evaluateAll(cells => cells.filter(td => td.querySelectorAll("code").length > 1).length)).toBe(0);
+  await expect(review.locator('[data-yr="best-times"]')).toContainText("timed events");
+  await expect(review.locator('[data-yr="best-times"] tr', { hasText: "Backyard ultra" })).toContainText("21 yards · 140.8K");
+  await expect(review.locator('[data-yr="highlights"] tr', { hasText: "Wayout" })).toContainText("+1 yard further");
 
   const volume = review.locator('[data-yr="volume"]');
   await expect(volume.locator('p:has-text("My peak week") a[href*="view=week"]')).toHaveCount(1);
