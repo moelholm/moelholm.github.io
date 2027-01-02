@@ -48,6 +48,9 @@ recent sessions below plus the monthly history files, which js/year-review.js fe
 <h1 id="best-times">Best Times</h1>
 <div data-yr="best-times"></div>
 
+<h1 id="other-sports">Other Sports</h1>
+<div data-yr="other" data-yr-training><p>Loading training data…</p></div>
+
 <h1 id="race-gallery">Race Gallery 📸</h1>
 {%- assign _races = site.data.races | sort: "date" -%}
 {%- assign _reports = site.running | where_exp: "p", "p.race_activity_id" -%}
@@ -65,13 +68,10 @@ recent sessions below plus the monthly history files, which js/year-review.js fe
   <h3><a href="{{ _href }}">{{ r.name | escape }}</a> <small>{{ r.date | date: "%-d %B" }} · {{ r.photos.size }} {% if r.photos.size == 1 %}photo{% else %}photos{% endif %}</small></h3>
   <div class="pf-photos">
     {%- for p in r.photos -%}
-    <img class="spotlight" src="{{ p.thumb }}" data-src="{{ p.url }}" alt="{{ r.name | escape }} · Photo {{ forloop.index }}" loading="lazy">
+    <a class="spotlight" href="{{ p.url }}"><img src="{{ p.thumb }}" alt="{{ r.name | escape }} · Photo {{ forloop.index }}" loading="lazy"></a>
     {%- endfor -%}
   </div>
 </div>
   {%- endif -%}
 {%- endfor -%}
-
-<h1 id="other-sports">Other Sports</h1>
-<div data-yr="other" data-yr-training><p>Loading training data…</p></div>
 </div>

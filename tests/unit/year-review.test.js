@@ -29,7 +29,7 @@ test("a peak week without races has no separate training week, and the weekly av
   assert.equal(Math.round(t.runs.weeklyKm), 20);
 });
 
-test("other sports leave out walks, rides and commutes but mention them separately", () => {
+test("other sports leave out walks, rides and commutes", () => {
   const t = Review.training([
     run(1, "2026-02-01", 10),
     { id: 2, date: "2026-02-02", sport: "strength", distance: 0, elevation: 0, elapsed: 3600, public: true },
@@ -37,7 +37,6 @@ test("other sports leave out walks, rides and commutes but mention them separate
     { id: 4, date: "2026-02-04", sport: "hike", distance: 8000, elevation: 0, elapsed: 7200, public: false }
   ], "2026", "2026-12-31");
   assert.deepEqual(t.otherSports.map((g) => g.label), ["Strength"]);
-  assert.equal(t.everyday.count, 1);
 });
 
 test("best times skip fixed-time events and mark a personal best only when no earlier race was faster", () => {

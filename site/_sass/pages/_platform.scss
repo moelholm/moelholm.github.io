@@ -764,5 +764,6 @@ $heat-levels: ($surface-3, rgba(16, 185, 129, 0.3), rgba(16, 185, 129, 0.55), rg
   margin: 1.4rem 0;
   h3 { font-size: 1.1rem; small { color: $text-muted; font-size: 0.8rem; white-space: nowrap; } }
 }
+.year-review__race .pf-photos a { display: block; }
 .year-review__table td { vertical-align: middle; }
 .year-review__table code, .year-review__table td:first-child { white-space: nowrap; }

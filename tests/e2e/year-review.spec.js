@@ -11,6 +11,10 @@ test("the year in review fills every section from the data and shows the race ga
   await expect(review.locator('[data-yr="races"] tbody tr').first()).toBeVisible();
   await expect(review.locator('[data-yr="best-times"] tbody tr').first()).toBeVisible();
   await expect(review.locator('[data-yr="other"] tbody tr').first()).toBeVisible();
+  await expect(review.locator('[data-yr="other"]')).not.toContainText("walks, rides and commutes");
+  await expect(review.locator("#other-sports ~ #race-gallery")).toHaveCount(1);
+  await expect(review.locator('[data-yr="highlights"]')).toContainText("Top-3 finishes:");
+  await expect(review.locator('[data-yr="highlights"] tr', { hasText: "FiT Nytårs" })).toContainText("2025");
 
   const volume = review.locator('[data-yr="volume"]');
   await expect(volume.locator('p:has-text("My peak week") a[href*="view=week"]')).toHaveCount(1);
@@ -22,9 +26,13 @@ test("the year in review fills every section from the data and shows the race ga
   const box = await time.boundingBox(), lineHeight = parseFloat(await time.evaluate(el => getComputedStyle(el).lineHeight));
   expect(box.height).toBeLessThan(lineHeight * 1.5);
 
-  const photos = review.locator(".year-review__race .pf-photos img.spotlight");
+  const photos = review.locator(".year-review__race .pf-photos a.spotlight[href] img");
   const stated = Number((await review.locator("#race-gallery + p").textContent()).match(/All (\d+) photos/)[1]);
   await expect(photos).toHaveCount(stated);
   expect(stated).toBeGreaterThan(0);
+  await photos.first().scrollIntoViewIfNeeded();
+  await review.locator(".year-review__race .pf-photos a.spotlight").first().focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#spotlight")).toBeVisible();
   expect(problems).toEqual([]);
 });

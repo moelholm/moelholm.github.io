@@ -107,12 +107,11 @@
 
     var otherActivities = activities.filter(function (a) { return yearOf(a) === year && !isRun(a) && a.non_training !== true; });
     var other = Core.sportSplit(otherActivities.map(function (a) { return Object.assign({}, a, { elapsed: a.elapsed || 0, distance: a.distance || 0 }); }));
-    var moving = activities.filter(function (a) { return yearOf(a) === year && !isRun(a) && a.non_training === true; });
 
     return {
       year: year, days: days, runs: t, months: months, weeks: weekList, peakWeek: peakWeek, peakTrainingWeek: peakTraining,
       runTypes: Core.runTypeSplit(prepared), longestRun: longest, longestTrainingRun: longestTraining,
-      otherSports: other, everyday: { count: moving.length, km: totals(moving).km, secs: totals(moving).secs },
+      otherSports: other,
       activeDays: activeDays(activities, year)
     };
   }
@@ -316,7 +315,6 @@
       table(["Sport", "Sessions", "Time", "Distance"], t.otherSports.map(function (g) {
         return [link(yearHref(t.year, { sport: g.label }), esc(g.label)), code(g.count), code(Core.hoursMinutes(g.secs)), g.km >= 1 ? code(kmText(g.km)) : ""];
       }));
-    if (t.everyday.count) html += "<p>On top of that come " + code(t.everyday.count + " walks, rides and commutes") + " (" + code(kmText(t.everyday.km)) + ").</p>";
     fill(root, "other", html);
   }
 
