@@ -158,7 +158,7 @@
       road: list.filter(function (r) { return r.types.indexOf("road") > -1; }).length,
       longest: most("distance"), longestTime: most("secs"), climb: most("elevation"),
       bestPlacing: Core.bestPerformances(list, 1)[0] || null,
-      podiums: list.filter(function (r) { return r.rank && r.rank.place <= 3; }),
+      topThree: list.filter(function (r) { return r.rank && r.rank.place <= 3; }),
       bestTimes: bestTimes(races, year), editions: editions
     };
   }
@@ -287,7 +287,7 @@
     else if (y.longest && y.longest.secs) items[items.length - 1] += " in " + code(Core.clock(y.longest.secs));
     if (y.climb) items.push("Most elevation gain: " + raceLink(y.climb) + " with " + code(metres(y.climb.elevation)));
     if (y.bestPlacing) items.push("Best placing: " + raceLink(y.bestPlacing) + " with " + code(y.bestPlacing.position) + " (top " + Core.topPercent(y.bestPlacing) + "%)");
-    if (y.podiums.length) items.push("Podiums: " + y.podiums.map(function (r) { return raceLink(r) + " (" + esc(r.position) + ")"; }).join(", "));
+    if (y.topThree.length) items.push("Top-3 finishes: " + y.topThree.map(function (r) { return raceLink(r) + " (" + esc(r.position) + ")"; }).join(", "));
     var html = items.length ? "<ul>" + items.map(function (i) { return "<li>" + i + "</li>"; }).join("") + "</ul>" : "";
     if (y.editions.length) {
       html += "<p>Races I have run before:</p>" + table(["Race", "Before", "This year"], y.editions.map(function (e) {
