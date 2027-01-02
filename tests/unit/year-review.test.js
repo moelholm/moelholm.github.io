@@ -1,0 +1,53 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const Core = require("../../site/js/platform-core.js");
+const Review = require("../../site/js/year-review.js");
+
+function run(id, date, km, extra) {
+  return Object.assign({ id: id, name: "Run " + id, date: date, sport: "run", distance: km * 1000, elevation: 10, elapsed: km * 300, public: true }, extra);
+}
+
+test("weeks belong to the year of their Monday, and a race week gets a separate biggest training week", () => {
+  const t = Review.training([
+    run(1, "2025-12-29", 50), run(2, "2026-01-02", 50),  // Monday in 2025: not a 2026 week
+    run(3, "2026-03-02", 20), run(4, "2026-03-05", 20),
+    run(5, "2026-05-30", 100, { run_type: "race", name: "24h" }), run(6, "2026-05-26", 10),
+    run(7, "2026-12-28", 15), run(8, "2027-01-02", 15),  // Monday in 2026: the whole week counts
+    run(8, "2027-01-02", 15)                              // the same session in two sources counts once
+  ], "2026", "2027-01-02");
+  assert.equal(t.runs.count, 6);
+  assert.equal(t.peakWeek.monday, "2026-05-25");
+  assert.deepEqual(t.peakWeek.races.map((a) => a.name), ["24h"]);
+  assert.equal(t.peakTrainingWeek.monday, "2026-03-02");
+  assert.equal(t.weeks.find((w) => w.monday === "2026-12-28").km, 30);
+  assert.ok(!t.weeks.some((w) => w.monday === "2025-12-29"));
+});
+
+test("a peak week without races has no separate training week, and the weekly average covers the year so far", () => {
+  const t = Review.training([run(1, "2026-01-05", 30), run(2, "2026-01-12", 10)], "2026", "2026-01-14");
+  assert.equal(t.peakTrainingWeek, null);
+  assert.equal(Math.round(t.runs.weeklyKm), 20);
+});
+
+test("other sports leave out walks, rides and commutes but mention them separately", () => {
+  const t = Review.training([
+    run(1, "2026-02-01", 10),
+    { id: 2, date: "2026-02-02", sport: "strength", distance: 0, elevation: 0, elapsed: 3600, public: true },
+    { id: 3, date: "2026-02-03", sport: "ride", distance: 20000, elevation: 0, elapsed: 3600, public: true, non_training: true },
+    { id: 4, date: "2026-02-04", sport: "hike", distance: 8000, elevation: 0, elapsed: 7200, public: false }
+  ], "2026", "2026-12-31");
+  assert.deepEqual(t.otherSports.map((g) => g.label), ["Strength"]);
+  assert.equal(t.everyday.count, 1);
+});
+
+test("best times skip fixed-time events and mark a personal best only when no earlier race was faster", () => {
+  const races = Core.prepareRaces([
+    { title: "City Half 2025", slug: "a", date: "2025-06-01", distance: 21.1, duration: "1h30m00s", tags: ["race", "running", "halfmarathon"] },
+    { title: "City Half 2026", slug: "a", date: "2026-06-01", distance: 21.1, duration: "1h31m00s", tags: ["race", "running", "halfmarathon"] },
+    { title: "Marathon 2026", slug: "b", date: "2026-05-10", distance: 42.2, duration: "3h00m00s", tags: ["race", "running", "marathon"] },
+    { title: "Trollrun 2026 - 6 Hours", slug: "c", date: "2026-11-07", distance: 52, duration: "6h00m00s", tags: ["race", "running", "ultrarunning"] }
+  ]);
+  const best = Review.bestTimes(races, "2026");
+  assert.deepEqual(best.map((b) => [b.band.key, b.pb]), [["half", false], ["marathon", true]]);
+  assert.equal(best[0].previous.year, "2025");
+});

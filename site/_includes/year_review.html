@@ -1,0 +1,77 @@
+{%- comment -%}
+A year in review, generated from the site's data. Use in a running post with
+  year_review: <year>
+  stylesheets: ["/css/platform.css"]
+  scripts: ["/js/race-types.js", "/js/platform-core.js", "/js/platform-charts.js", "/js/year-review.js"]
+and {% include year_review.html year=page.year_review %}. Races come from platform_data.html; training comes from the
+recent sessions below plus the monthly history files, which js/year-review.js fetches. The race gallery is static.
+{%- endcomment -%}
+{%- assign _year = include.year | append: "" -%}
+{%- assign _prev = include.year | minus: 1 | append: "" -%}
+{%- assign _next = include.year | plus: 1 | append: "" -%}
+{%- assign _from = _prev | append: "-01-01" -%}
+{%- assign _to = _next | append: "-01-31" -%}
+{%- capture _yr_json -%}{
+  "year": {{ _year | jsonify }},
+  "archiveMonths": {{ site.data.training_history.months | jsonify }},
+  "activities": [
+  {%- assign _sep = "" -%}
+  {%- assign _public = site.data.training | where: "public", true -%}
+  {%- for a in _public -%}{%- if a.date >= _from and a.date <= _to -%}
+    {{ _sep }}{"id":{{ a.id | jsonify }},"name":{{ a.name | jsonify }},"date":{{ a.date | jsonify }},"sport":{{ a.sport | jsonify }},
+    "run_type":{{ a.run_type | default: "" | jsonify }},"non_training":{% if a.non_training == true %}true{% else %}false{% endif %},
+    "distance":{{ a.distance | default: 0 | jsonify }},"elevation":{{ a.elevation | default: 0 | jsonify }},"elapsed":{{ a.elapsed | default: 0 | jsonify }}}
+    {%- assign _sep = "," -%}
+  {%- endif -%}{%- endfor -%}
+  ]
+}{%- endcapture -%}
+{% include platform_data.html %}
+<script type="application/json" id="year-review-data">{{ _yr_json | replace: '<', '\u003c' }}</script>
+
+<div class="year-review" data-year-review>
+<h1 id="the-year-in-numbers">The Year in Numbers</h1>
+<div data-yr="numbers" data-yr-training><p>Loading training data…</p></div>
+
+<h1 id="training-volume">Training Volume</h1>
+<div data-yr="volume" data-yr-training><p>Loading training data…</p></div>
+<p class="year-review__caption">Distance per month</p>
+<div class="pf-chart" data-yr="months"></div>
+<p class="year-review__caption">Distance per week</p>
+<div class="pf-chart" data-yr="weeks"></div>
+
+<h1 id="races">Races</h1>
+<div data-yr="races"></div>
+
+<h1 id="highlights">Highlights</h1>
+<div data-yr="highlights"></div>
+
+<h1 id="best-times">Best Times</h1>
+<div data-yr="best-times"></div>
+
+<h1 id="race-gallery">Race Gallery 📸</h1>
+{%- assign _races = site.data.races | sort: "date" -%}
+{%- assign _reports = site.running | where_exp: "p", "p.race_activity_id" -%}
+{%- assign _photo_count = 0 -%}
+{%- for r in _races -%}{%- assign _ry = r.date | slice: 0, 4 -%}{%- if _ry == _year -%}{%- assign _photo_count = _photo_count | plus: r.photos.size -%}{%- endif -%}{%- endfor -%}
+<p>All {{ _photo_count }} photos from this year's races, in race order. Tap a photo to see it in full size.</p>
+{%- for r in _races -%}
+  {%- assign _ry = r.date | slice: 0, 4 -%}
+  {%- if _ry == _year and r.photos.size > 0 -%}
+    {%- assign _sid = r.id | append: "" -%}
+    {%- assign _report = nil -%}
+    {%- for post in _reports -%}{%- assign _pid = post.race_activity_id | append: "" -%}{%- if _pid == _sid -%}{%- assign _report = post -%}{%- break -%}{%- endif -%}{%- endfor -%}
+    {%- if _report -%}{%- assign _href = _report.url -%}{%- else -%}{%- assign _slug = r.name | slugify -%}{%- assign _href = "/races/#" | append: _year | append: "-" | append: _slug -%}{%- endif -%}
+<div class="year-review__race">
+  <h3><a href="{{ _href }}">{{ r.name | escape }}</a> <small>{{ r.date | date: "%-d %B" }} · {{ r.photos.size }} {% if r.photos.size == 1 %}photo{% else %}photos{% endif %}</small></h3>
+  <div class="pf-photos">
+    {%- for p in r.photos -%}
+    <img class="spotlight" src="{{ p.thumb }}" data-src="{{ p.url }}" alt="{{ r.name | escape }} · Photo {{ forloop.index }}" loading="lazy">
+    {%- endfor -%}
+  </div>
+</div>
+  {%- endif -%}
+{%- endfor -%}
+
+<h1 id="other-sports">Other Sports</h1>
+<div data-yr="other" data-yr-training><p>Loading training data…</p></div>
+</div>

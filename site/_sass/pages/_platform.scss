@@ -757,3 +757,11 @@ $heat-levels: ($surface-3, rgba(16, 185, 129, 0.3), rgba(16, 185, 129, 0.55), rg
   font-size: 0.72rem;
   i { width: 10px; height: 10px; border-radius: 2px; }
 }
+
+// Year in review posts ------------------------------------------------------------------
+.year-review__caption { margin: 1rem 0 0.2rem; color: $text-muted; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.year-review__race {
+  margin: 1.4rem 0;
+  h3 { font-size: 1.1rem; small { color: $text-muted; font-size: 0.8rem; white-space: nowrap; } }
+}
+.year-review__table td { vertical-align: middle; }
